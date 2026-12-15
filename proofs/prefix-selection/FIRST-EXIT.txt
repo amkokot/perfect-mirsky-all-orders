@@ -1,0 +1,162 @@
+Stopping at the first exit from the hull vertices
+==================================================
+
+Research proof for independent review. This adds (3,17) at 19.
+Use JOINT-CHARGE and its dependencies, HULL-RETURN, SECOND-SCORE
+and the following refinements. The first two bounds are general.
+
+1. Deficit for the whole return
+
+Suppose K has m vertices and the k-step return has positive angle
+delta. Use HULL-RETURN with an upper bound tau on
+(r^(-k)-cos delta)/sin delta, eta=atan tau, S=2m eta-2 pi.
+Write d_i=eta-alpha_i>=0 with the outgoing normals of that note.
+For vertex spacings l_i and L=2 pi/m put
+
+ V=sum (l_i-L)^2/2,       T=tau S-S^2/(2m).
+
+By HULL-RETURN (1), V+sum l_i d_i<=T. Hence for Z=sum d_i,
+
+ L Z - (m-1) Z^2/(2m) <= T.
+
+Indeed min l_i>=L-sqrt(2V(m-1)/m) by centering a point
+indicator. Minimize over V. If T<m L^2/(2(m-1)), use the lower
+root as an UPPER bound on Z. This follows by scaling all d_i
+by every factor between zero and one in the original inequality.
+Thus the large-root branch cannot occur. If this bound on Z is
+below 2 eta then all |alpha_i|<=eta. As in HULL-RETURN the total
+deficit of the return against the outgoing facets, normalized to
+one at their vertices, is at most
+
+ G=sin(delta) (1+tau^2) Z.
+
+This version does not divide by a possibly very small vertex
+spacing. All the slack including the nonzero mean of l_i-2 eta
+is accounted for.
+
+2. Keep the first exit over all k steps
+
+Suppose the disk of radius H lies in K and a_(m+1)<=b<H, in
+decreasing modulus order with maximum one. The leading labels
+are then exactly the vertices, once each. Write B for their
+principal submatrix in the given doubly stochastic matrix A.
+Set q=sum_(i<=m,j>m) A_ij and
+
+ D=sum_(i<=m,j>m) A_ij (1-a_j/H),       U=G H/(H-b).
+
+Starting at each vertex expand the return by the eigenvector
+equation until first exit, or k steps. At first exit j on step l,
+the remaining value is lambda^(k-l) v_j, lying in (a_j/H) K.
+Indeed v_j lies in that dilate by the disk assumption, and the
+dilate is invariant. Thus the deficit at this exit is at least
+1-a_j/H. Nonexiting paths contribute nonnegatively. In particular
+D<=G, so q<=U. Suppose U<1. Every column sum of B is at least
+1-q by uniform column masses. By induction the pre-exit mass
+at each vertex on step l is at least (1-q)^(l-1), starting
+with one unit at each vertex. Therefore
+
+ G >= D sum_(j=0 to k-1) (1-q)^j,
+ 1-(1-q)^k <= U.
+
+With p=1-(1-U)^(1/k) we obtain the radial bound
+
+ R_m <= H(1-b)D/(H-b) <= (1-b) p.
+
+The first inequality uses 1-a_j<=H(1-b)(1-a_j/H)/(H-b)
+and missing radii at most one. For the second, replace q by
+p in the geometric sum and use 1-(1-p)^k=U. The one-step
+version loses the geometric sum.
+
+3. Application
+
+Write theta=2 pi(1/3+t/51). At hull count 14 and t in [.45,.58],
+use k=3 and delta=2 pi t/17. The program guard158.py checks
+r>=.9908, and tau=.2432 with sin delta<=.196 through .53,
+then tau=.241 with sin delta<=.215. It divides t in steps of
+1/10000, using both the 17 and 18 chords. The bound H=.854
+uses ORBIT-BUDGET (1) with 14 cones. This is the averaged
+transport proof with two powers, giving the lower bound
+
+ .9908^2 min(exp(-14 tau^2/6),1-delta^2/2).
+
+Here delta<=2 pi(.58)/17<.215 and in the first interval
+delta<=2 pi(.53)/17<.196. The checker uses the exponential
+lower cubic. T increases with S in this range. Use the
+alternating upper bound for eta through degree nine and
+the smaller root from section 1. Its upper bound is less
+than twice the lower cubic for eta. In intervals in order
+the resulting upper bounds on U at b=.775 are below .648
+and .554. Thus R_14<.069 if a_15<=.775. Otherwise we may
+raise the floor on a_15 to .775.
+
+In the last band stage the kernel loops over every possible
+hull count, including counts eliminated at entry. At exactly
+14 vertices in these panels do the two tests separately. The
+first passes the R cap through the forward argument and also
+gives the path test upper bounds on every radius after 14.
+The second raises the floor on reaching the fifteenth radius.
+
+At 18 use SECOND-SCORE when its floors hold. The remaining
+angular condition follows from
+
+ 13(E+shift^2/2)<=.130,   shift=pi |17-26t|/(13 times 51).
+
+Take the maximum shift at the interval ends. At 17 the extra
+TWO-WINNERS guard in guard158.py uses stride 5, deviation
+1/6+t/3 and the normalization of PREFIX-CYCLE.
+
+4. Terminal path refinements
+
+Use CUT-PATH, PROFILE-CHORD and the signed suffix shift in
+JOINT-CHARGE. A missing suffix of radius floors can always
+be filled with zero and gap ceilings one when seeking an
+unconditional contradiction in the path test. A nonpositive
+lower radius is replaced by zero. No such test is run inside
+a conditional goal. The single-row endprice discount B a_n
+on (i,n] in CUT-PATH section 3 can use the exact probability
+sum_(j<i) q_(j,n) of missing the terminal edge instead of p_i.
+
+There is also a test of the two last rows. Give row n-1
+weight t=2,4,8 or 16 and row n weight one. Shift only the
+last row by A. The expected angular cost is at most
+
+ t R_(n-2) - (t-1) R_(n-1) + t E a_(n-1) + (E+A^2/2) a_n.
+
+For a singleton terminal edge use a_n f(theta+A). For a
+two-row terminal edge the rows must exchange their arrivals.
+With z=a_n and l a floor on a_(n-1), the charge is at least
+
+ t z+l - sqrt((t z+l)^2-2 t z l f(2 theta+A)).
+
+Indeed minimize the two angular costs with prescribed total
+angle, using the modulus of a sum of two complex numbers.
+It is safe to use the floor l because both losses are
+nonnegative. Each expression is concave in z as a minimum
+of affine functions. Subtract B z as in CUT-PATH and take
+the lesser endpoint bound. On every other terminal edge
+use -B U_n, then restore B a_n once. The two terminal edge
+probabilities are explicit path variables. For f take the
+distance at the left endpoint reduced by variation and ten
+fixed point units, followed by its lower Taylor polynomial
+through degree twelve on [0,pi]. All shifts here are between
+-1 and 1, so at most one period correction is needed.
+All tests retain the signed overflow sanitizer and integer
+acceptance rule.
+
+5. Replay
+
+Use NumPy, SciPy, g++ and the dependencies of JOINT-CHARGE.
+
+ python3 -I -B threshold113.py
+ python3 -I -B guard146.py
+ python3 -I -B guard158.py
+ python3 -I -B check105.py three158.py
+ python3 -I -S -B three158.py
+
+179 terminal leaves pass. For receipt aggregation alone use
+ python3 -I -S -B three158.py join three158-receipts.txt
+
+This gives 57/59 noninitial chambers at order 19 and adds two
+incidences by DESCENT. The total is 368/565 over 9 through 22
+with 81 direct tasks remaining. At 19 only (10,11) and (10,13)
+remain open.

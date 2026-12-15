@@ -1,0 +1,99 @@
+Two further chambers at order 14
+=================================
+
+Private ordinary PM proof candidates pending review. Use
+ORDER-15 for the initial 22 transfers. Here (5,13) and
+(5,14) bring the total to 24/31. Write t for the Farey
+coordinate. Use PROFILE-CLAUSES, RANK-PRICES and the angular
+checks of FIVE-COVERS with their earlier dependencies.
+
+1. Prices
+
+Use the following data. B is the midpoint of the two normal
+angles L,R, and A is given in the B frame.
+
+ e   theta/(2 pi)    L/pi    R/pi         A             cap
+13   2/5-t/65        7/10   11/13  (.986890, .043691) .229
+14   1/5+t/70        5/14    5/10  (.987755,-.053639) .224
+
+The first line uses conjugation. Each setup checks that A
+is on the interior side of both supporting lines. All lists
+with shifts relative to B between -cap and cap therefore
+use A. The first list is the exact normal of Pi_e. Discard
+a partition at that list if every block length k satisfies
+dist(b k,2 e Z)>=k, with b=11 or 5 respectively. This is
+the spectral tie test in PROFILE-CLAUSES. The sums of the
+actual prices in any block are positive and below 38.
+Thus multiples zero through eight of 2 pi suffice for the
+nearest turn. Keep the pi and Taylor errors of RANK-PRICES.
+
+At e=14 restrict these guards to 1024t<=590. Then
+theta-L <= (3+2*590/1024) pi/70 < .187. Allow shifts
+down to -.600 using PROFILE-CLAUSES section 2 with second
+target (cos(pi/14),.187) in the L frame. If the certified
+box minimum of sum X_i sin(u_i-L) is nonnegative, the
+aggregate direction is at least L and only A is needed.
+Otherwise test both targets. All directions stay in
+(L-pi/2,R] and the direction interval has length below pi.
+
+2. Profiles
+
+Use normalized decreasing radii, X_i=a_i^2, g_i=a_i-a_(i+1).
+The ten initial floors in thousandths are
+
+  1000 986 972 958 944 910 875 790 790 790.
+
+Take a_14<=.790 by WEIGHTED-INTERPOLATION at full height.
+For each line use the following additional inequalities,
+also in thousandths. Each is a separate excluded domain.
+
+ e    min g10     floors 11..13    upper gaps 10..13
+13        0        420 280 120       370 154 166 1000
+13      320        340 195  60       450 154 175 1000
+13      440        190  30   0       600 164 190 1000
+14        0        380 240 100       420 158 168  195
+14      390        230 100   0       560 135 150  180
+14        0        790 790 480      1000 1000 310  195
+
+For a gap floor d use a_i<=1-d after rank ten and
+the chord of (sqrt(X_10)-d)^2 on [.790^2,1] as in
+ALTERNATING-PRICES. For e=13 also impose
+
+           X_13 <= .770^2 + 2 X_14.
+
+Below .770 this is immediate. Otherwise the stride-five
+price of WEIGHTED-INTERPOLATION gives g_13<=.385,
+and (a_14+.385)^2<=2 X_14+2(.385)^2. The angular
+drivers also use the .378 ceiling at .780 for that
+stride. Other changes from both767 are the three domain
+tests per chamber and a smaller recursion allowance.
+An exhausted allowance cannot certify a leaf.
+
+3. Replay
+
+Use Python with assertions and one BLAS thread. Keep the
+dependency checks from FIVE-COVERS and joint861.py.
+
+  python3 -I -B guard877.py i           i=0,1,2
+  python3 -I -B guard881.py i           i=0,1,2
+  python3 -I -B check105.py third877.py
+  python3 -I -B check105.py fourth881.py
+  python3 -I -S -B third877.py 0 1
+  python3 -I -S -B fourth881.py 0 1
+
+All six guards passed. See records877.json, records881.json.
+The two angular covers used 252 and 221 successful leaves.
+The join command with the corresponding -receipts.txt checks
+the records separately from replay. For descent to 13 use
+the first chamber only. Its price guards need Pi_10 and
+Pi_13. At a padded zero the full-height lower bound cannot
+hold. Keep the physical-prefix convention of DESCENT.
+
+For clarity, the earlier guard852.py covers only a subdomain
+at (5,11). In conjugated coordinates use 1/5-t/55, normals
+3 pi/10 and 5 pi/11, A=(.984129,.017548), shifts of size
+at most .242 and ALTERNATING-PRICES. Its floors are
+1000-17j for j=0..5 then 785 four times, 370 255 90 0.
+The caps on gaps 10..13 are 415 147 180 200. It requires
+a_10<=.930, g_10>=.265 and a_14<=.580. Neither chamber
+above uses that test.

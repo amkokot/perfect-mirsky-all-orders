@@ -1,0 +1,56 @@
+Direct work and smaller-order checks
+====================================
+
+Private working map, 13 December 2026. Other collaborators
+are welcome to edit the route, add alternative proofs or
+replace any part. Report new coverage with its polygon
+inputs, padding range and evidence. This is bookkeeping
+for the cited proof route, not a replay of every proof or a
+list of all independent results. See issue 3 for coordination.
+
+Use DESCENT with the specific corrections and order limits
+in the intervening order notes. For a denominator pair d<e
+at n, the same interval and endpoint polygons persist up to
+
+             N=min(d+e,(floor(n/d)+1)d)-1.
+
+We group by (N,d,e). If d divides N+1, the next polygon
+changes and the same pair can occur in a separate task.
+A packet at N still needs the transfer argument. A
+lower-order proof only clears the stated smaller incidence.
+
+The direct work list on this route, reading ORDER-14,
+THREE-SEVENS-13 and SEVEN-TEN-13, is
+
+ 13    (2,13) (3,11) (5,9) (7,8) (7,9)
+ 12    (2,11) (3,10) (4,9) (5,8) (6,7)
+ 11    (2,11) (3,10) (3,11) (4,9) (4,11) (5,7) (6,7) (6,11)
+ 10    (2,9) (3,8) (4,7) (5,6)
+  9    (2,9) (3,7) (5,6) (5,7) (5,8) (5,9).
+
+These are 28 distinct tasks, assuming the earlier candidates
+and transferable replacements for the remaining sectors.
+Some could use the same theorem. This list is conditional
+on the grouping method, not a necessary case count for PM.
+
+For order 9 specifically the first interval is analytical.
+Of 13 noninitial intervals use the following four results.
+
+ (8,9)   EIGHT-NINE-15 section 2, using guard824 at the
+         smaller orders.
+ (7,8)   ../order9-first-transition-proof.md
+ (6,7)   ../order9-next-gap-closure-proof.md
+ (7,9)   SHORTER-PROFILES index 0.
+
+That leaves exactly the nine profiles of ONE-MISSING on
+this route. In particular (3,8), (4,7), (4,9) can be
+handled either here or by transfer. Lower-order checks
+at 10 include (6,7) from ../dimension10-r2-transition-proof.md
+and (7,9) and (5,9) from SHORTER-PROFILES. Earlier exact
+results are used as reported in the project.
+
+Run python3 -I -S -B map1169.py for the lists. This
+calculates the grouping only. It does not check the
+scientific validity of a packet or its dependencies.
+Pending searches, partial sectors and conditional radius
+floors are given no whole-sector credit.

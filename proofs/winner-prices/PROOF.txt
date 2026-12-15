@@ -1,0 +1,257 @@
+GOAT | Common-vector prices for negative-ray winners
+====================================================
+14 December 2026. Ordinary PM. Computer-assisted proof for review.
+Claim https://github.com/amkokot/perfect-mirsky-hjl/issues/3#issuecomment-7684293811
+Based on f9024eb741c92303e5ca0a1d8c9168ef9acfc402, in particular
+notes/stopped-angular-cuts/{WINNING-MODE,ODD-CROSS-TEST,CYCLIC-PRICES}.txt.
+
+1. Results and limits
+---------------------
+
+Let n=9,...,13, M the largest even order <=n and e the largest odd
+order <=n. Put L=pi-pi/M, c=cos(pi/M), D=cos(pi/e). Suppose a doubly
+stochastic matrix has a nonreal eigenpair lambda,x with
+
+        Re(exp(-iL) lambda)>c,       -Re lambda>D.                 (1)
+
+These are necessary for upper-half-plane exteriority in (2,e),
+using only Pi_M and Pi_e. Reflect the lower sector. Normalize the
+largest modulus to one; write a_i for descending moduli. Then
+
+                       a_10 < .364   at n=10,
+                       a_12 < .368   at n=12.                    (2)
+
+No penultimate floor is required. The earlier ODD-CROSS-TEST bounds
+were .460 and .440 under additional penultimate floors.
+
+Call P a winner if Re(exp(-iL) x*Px)>c ||x||^2, with (Px)_i=x_{P(i)}.
+Some winner exists by Birkhoff, but the conclusions apply to EVERY
+winner, whether or not in the chosen decomposition. In particular:
+
+  10   7+3, 7+1+1+1 impossible.
+       9+1 forces the fixed mark below .320.
+       7+2+1 forces the fixed mark below .364.
+
+  12   9+3, 9+1+1+1, 7+5, 7+3+1+1, 7+1+1+1+1+1 impossible.
+       The 7+5 conclusion was known. 11+1 forces the fixed mark
+       below .300. 9+2+1 forces the fixed mark below .360.
+       7+3+2 forces a_12<.368 and a_10<.475.
+       Other winners have 7 and a fixed point below .236.
+
+  9,11,13   Every all-odd winner other than the full e-cycle is
+       excluded, except possibly 9+1+1 at 11 (a_10<.190) and
+       11+1+1 at 13 (a_12<.250). In particular the latter is
+       impossible in the (2,13) box of FIVE-PROFILES-13, where
+       a_12>=.390. No reliance here on that box being necessary.
+
+The partition ledger has 3,2,2,5,6 outright exclusions respectively
+at orders 9 through 13. These are NOT sector counts. The first
+surviving inequality at 10, for example, is
+
+   F_9(y)+2c*81 |y_0|^2<0,   9|y_0|<.320,
+
+with the full row and column conditions still required. A regular
+nonconstant wave and zero singleton even satisfy those two inequalities;
+they do not supply an exterior eigenpair. The same obstruction remains
+with 11,.300 at 12. Mixed even tails and the full odd cycle remain
+important at odd orders. No transfer on the premise that PM is monotone,
+no change to map1215, no whole-order or unrestricted HJL conclusion.
+
+2. Charge at a single arriving coordinate
+------------------------------------------
+
+On a cycle of length j in forward lookup order, use unnormalized
+Fourier coordinates y_k, x_i=sum_k exp(2 pi i k i/j) y_k. Its cost
+in the winner comparison is
+
+  F_j(y) = j sum_k G_j(k) |y_k|^2,
+  G_j(k) = c-cos(2 pi k/j-L).                                    (3)
+
+A negative mode lies strictly between the turns 1/2-1/M and 1/2.
+Only an odd h>M/2 works, with k=r=(h-1)/2. There is only one such
+cycle in a winner, the longest, and y_r is nonzero there. Even cycles
+can have zero cost and are NEVER divided by their smallest cost.
+
+On a strictly paid cycle of length j outside the h-cycle, Cauchy on
+one Fourier evaluation gives, for EACH mark z on it,
+
+       F_j >= B_j |z|^2,     B_j = j/(sum_k 1/G_j(k)).             (4)
+
+In particular it is the harmonic mean, not the minimum eigenvalue,
+that prices a single incoming coordinate. One must not SUM (4) over
+marks. Instead use one copy in each separate edge comparison below.
+No independent choice of phases for the different comparisons is made.
+
+3. The price lemma
+------------------
+
+Hereafter use only the h-cycle coordinates y, F=F_h, omega=exp(2 pi i/h),
+Z_i=diag(omega^(ik)), U_i the row with these entries. Set x_i=U_i y
+on this cycle, called active. Its labels need not be a radius prefix.
+For arbitrary p_k,q_k>=0 with p_r=1 put
+
+       w=-p+exp(-iL)q,      v=D p+c q.
+
+The score of arrival z on active row i is Re((Z_i y)* w z); inactive
+rows score zero. For the ACTUAL matrix of the eigenpair, summing
+its entry-weighted scores gives
+
+    h sum_k Re(w_k lambda) |y_k|^2 > h sum_k v_k |y_k|^2           (5)
+
+by orthogonality and (1). No hypothesis that P acts by lambda.
+
+First consider rows of the certificate with T=0. Assume these
+nonpositive forms:
+
+  F<0;   F+g |x_i|^2<=0 on all labels if g>0;
+  F+b |z|^2<=0 for every ordinary inactive column z.
+
+Allow at most m exceptional inactive columns, for which we use g>0
+instead of b. Write f_k=h G_h(k). Use Hermitian prices A and B and
+a fee delta>=0, with
+
+         A_kk+B_kk = v_k + m delta f_k/h.                         (6)
+
+On active row i and column i the prices are respectively the forms
+A and B evaluated at Z_i y. Inactive prices vanish except for
+-delta F on each exceptional column. If there are m'<=m exceptions
+the total is the right side of (5) plus (m-m') delta F, hence no
+larger. This is the reason a fee charged to two columns need not be
+paid to every possible outside arrival.
+
+It suffices to dominate the score on EVERY edge by its two prices,
+by the unit row and column sums. Write Her for Hermitian part. The
+following list gives price minus score before adding constraints.
+Reduce cyclically to row zero, or column zero for the inactive row:
+
+ active to active at shift l    A + Z_l* B Z_l - Her(w U_l)
+ inactive to active             B
+ active to ordinary z           y* A y - Re(y* w z)
+ active to exceptional z        y* A y - Re(y* w z) - delta F.
+
+Inactive to inactive is automatic. Rotating y by Z_i preserves F,
+permutes the active assumptions, and does not change any outside z.
+In each test with g=0 add a nonnegative multiple of F. With g>0
+add a nonnegative combination of F+g |U_i y|^2 for i=0,...,h-1.
+In either outside column test add also beta (F+b |z|^2), beta>=0,
+replacing b by g for the exceptional test. Check positive definiteness
+in y or (y,z) as appropriate. All additions are nonpositive on the
+putative witness, so the original price dominates. This contradicts
+(5) without enumerating another permutation.
+
+Centered endpoint variant (T>0). There is exactly one inactive
+label, a fixed point of P. Its value is z=-h y_0 since the column
+sums imply sum x_i=0. Assume |z|>=T. Use no fee. In EVERY test
+add a nonnegative combination of
+
+       F+2c h^2 |y_0|^2,    T^2 |U_i y|^2-h^2 |y_0|^2.            (7)
+
+The first is the strict total winner inequality, including the
+fixed point. The others use the maximum normalization. For the
+outside column the base matrix is A+h Her(w e_0^t), e_0 the
+constant-coordinate unit vector, not a free extra variable. Cyclic
+shifts fix y_0. The same summation proves exclusion. Without the
+assumption on z the regular wave is a necessary equality mode on
+the two adjacent shifts; strict positivity there is not asserted.
+
+4. Inputs and applications
+---------------------------
+
+The following are sufficient conditions for the price lemma. The
+verifier checks all ten rows. A larger e in (1) is allowed with
+unchanged M, since it only increases D. This is support comparison,
+not transfer of a theorem to a different order.
+
+ row       M   e   h      b       g      m       T
+ 8-5       8   9   5     .317     0      0       0
+ 8-7       8   9   7    1.847     0      0       0
+ 10-7     10   9   7     .449     0      0       0
+ 12-7     12  11   7     .138     0      0       0
+ 12-9     12  11   9     .517     0      0       0
+ two-9    10  11   9    1.902    .068    0       0
+ two-11   12  13  11    1.931    .120    0       0
+ mixed    12  11   7     .517    .10514  2       0
+ end-9    10   9   9      0       0      0      .320
+ end-11   12  11  11      0       0      0      .300
+
+For the first five rows, every all-odd complement in the stated
+applications has B_j>=b on every cycle. Since the total cost is
+negative, (4) gives each ordinary column condition. For two-9
+and two-11 both outside labels are fixed. If the penultimate radius
+were at least .190 or .250 respectively, at least one fixed mark
+would reach that threshold. Its cost alone is >=g. This supplies
+F+g |x_i|^2<0 everywhere, and (4) still supplies the ordinary bounds.
+
+For 7+3+2 at 12 the pair is exceptional. The triple has B_3>=.517.
+If a_12>=.368, its cost is at least 3 min G_3 (.368)^2>=.10514.
+This gives all the mixed-row hypotheses. Even without the floor,
+each triple modulus squared is < -7 min G_7 / B_3 since the seven
+marks have total squared mass <=7. Hence all three are below .475.
+
+Use (7) for 9+1 and 11+1. Finally if a singleton of value z occurs
+in another winner at an even order, the other n-1 marks sum to -z.
+Their cycle-constant modes alone therefore pay >=2c |z|^2/(n-1).
+The negative term on h is bounded below by h min G_h using total
+active mass <=h. Thus
+
+                 2c n |z|^2/(n-1) < -h min G_h.
+
+This gives the remaining ceilings in section 1. The verifier lists
+integer partitions, tests the strict angular condition by rational
+turns, and applies these alternatives. An open type is not a witness.
+
+5. Exact replay and limitations
+--------------------------------
+
+From this directory, with Python 3 and its standard library only:
+
+    python -I -S -B verify.py
+
+Expected: 10 rows, 103 strict matrix checks. No solver in replay.
+prices.json stores one list per row in units 10^-8. In order: p,
+q, fee if m>0; for each i, A_ii then for j>i the real and imaginary
+parts of A_ij then B_ij. B_ii is NOT read: (6) reconstructs the
+diagonal algebraically with the true phases. Then in edge order
+above, with internal l increasing: one F multiplier if g=T=0,
+h multipliers if g>0, or the 1+h multipliers in (7) if T>0.
+For a free outside coordinate append its beta. All multipliers and
+weights are nonnegative and all stored numbers have magnitude <=1000.
+
+As in verify1216.py the integer recurrence on the upper triangle
+is fraction-free Hermitian elimination. The pivots are successive
+leading principal determinants, not floating-point eigenvalues.
+Here there are no deleted kernels. The rounded rational phases obey
+the following error budget:
+
+ * Machin's identity and alternating tails enclose pi to 2*10^-24.
+   Reduce cosine arguments rationally in units of pi to [-1,1].
+   Taylor through degree 49 and nearest rounding at 10^-24 give
+   error <10^-22 per real component. Conjugate the computed product
+   when forming Her. The scalar rates in the ledger use LOWER costs.
+ * For one phase use absolute error <10^-21 and modulus <=2. Then
+   each f_k has error <22*10^-21; w and v have errors <2*10^-18.
+   A rotated off-diagonal B entry has error <2000*10^-21. Its
+   diagonal uses exact phase 1 and (6). The score contains at most
+   a weight times two phases, scaled by at most h<=11. The largest
+   multiplier of F after collecting terms is <=13000, and the
+   extra constant term in (7) uses 2 h^2 times a multiplier. Even
+   adding all these errors and the h weighted phase terms gives
+   entry error <10^-14. Nearest rounding each component at 10^-12
+   then costs <2*10^-12 per entry in total. With at most 12 rows
+   the operator error is below the subtracted 10^-5 diagonal reserve.
+
+Optional proposal only: python -B search.py NEW_OUTPUT.json with
+NumPy, CVXPY and Clarabel (here 2.4.3, 1.9.3 and 0.11.1); use one
+BLAS thread. Its floating-point margins are not evidence. Earlier
+single spectral-minimum charges for 7+3 and 9+3 failed to separate;
+retaining the harmonic one-arrival cost was decisive. A first
+verifier independently rounded opposite sines and refused a nonreal
+diagonal at 8-7; the conjugation above corrects this without changing
+data or dropping a check. Negative controls on the committed data:
+negative weight, changed winning normalization, altered diagonal,
+zeroed exception fee, oversized last row multiplier and -O all refused.
+As a sign/normalization diagnostic, 515 separate direct complex-score
+and balance evaluations also agreed within 10^-8; these were numerical
+controls, not part of the proof. Unconditional endpoint prices, the
+initial one-defect ellipsoid test and a nonperiodic price probe for
+the first broken assignment at 10 did not close the remaining cases.

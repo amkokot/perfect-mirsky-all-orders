@@ -1,0 +1,286 @@
+Conditional radius profiles and a sharp phase bound
+===================================================
+
+Computer-assisted ordinary PM proof candidate for 40..44. This uses
+FLUX and its dependencies, including the reciprocal tilt in corrected
+PROOF section 4. All changes are detailed below. Independent review
+of the arguments, range checks and implementation is requested.
+
+1. Joining conditional conclusions
+-----------------------------------
+
+Let a_i be the decreasing physical radii, l_i their floors and
+g_i=a_i-a_(i+1). The WEIGHTED conditional calculation at rank h
+assumes full rank or, if proper, g_h>G. Even if it does not reach
+a contradiction, it may return much better floors and gap caps.
+Use these inside the hypothesis. In particular any earlier cap
+can be intersected with the largest of the caps over all bins at
+that earlier rank. State bins need only cover the actual history.
+
+For proper h, sweep increasing G_1,...,G_s. Let z_0 be the original
+floor at h and z_j the floor at h under g_h>G_j. A report of a
+finite cap C_j at the goal by the physical or signed test also
+excludes full rank, since each of these tests contradicts full
+rank under the same hypothesis. We now have
+
+ g_h <= max(G_j,C_j),
+ a_(h+1) >= min(z_0-G_1, z_1-G_2,...,z_(j-1)-G_j, z_j-C_j).          (1)
+
+These are unconditional. Just partition the possible gaps at the
+thresholds. A contradiction at the last threshold drops the final
+term and gives cap G_j. Earlier conditional floors and caps are
+available at later thresholds by nesting. For an inconclusive
+calculation the original unconditional floors remain in force.
+This resolves a difficulty with a single threshold. The gap cap
+and the radius to which one applies it can improve together.
+
+The kernel tries this near the end and at e on fine panels, starting
+at .15 in increments of .035 up to .465, raising to 5/h as needed.
+It can stop at any certified bound. Otherwise use the single test.
+The FLUX split also allows C=5.0. In the large-e branch at e the
+conditional hypothesis with G equal to the split threshold holds
+already. Thus if the branch survives we may start over using the
+improved floors through e in this branch alone. This is the prior
+argument of block. The ordinary sweep saves and restores the outer
+floors. Full rank is never discarded for having a small proper gap.
+
+2. A single extremal profile
+-----------------------------
+
+Suppose 0<=x_i<=u_i with x and u increasing and x_(i+1)-x_i<=B_i
+for i<h. Set D_i=sum_{k=i}^{h-1} B_k and
+
+ X_i(t)=min(u_i,max(0,t-D_i)).
+
+Choose t giving the actual sum, possible by continuity. Then X
+majorizes x. Indeed once X_i>x_i we have t-D_i>x_i, and the same
+strict inequality before clipping persists to the right by the
+increment bound. Clipping still leaves X_j>=x_j there. Thus all
+tail sums of X dominate those of x. The clipped vector need not
+itself satisfy the increment bounds. This one-crossing proof also
+gives domination of all tail sums after applying any increasing
+convex function, by the secant slopes on the two sides of the
+crossing. Increasing t preserves this last conclusion.
+
+Use x_i=1-a_i^2, u_i=1-l_i^2 rounded up, B_i=2G_i-G_i^2 rounded up
+where G_i<=1 caps g_i. In the S bin of COUPLED with lower end low,
+sum x_i<=h(1-low). Bisect t from above for this target and use X
+in sum 1/(1-x_i). If the target exceeds total capacity, saturation
+suffices. The previous upper value of t still suffices as the target
+decreases. The code uses S bins of width at most .001.
+
+Also use x_i=1-a_i, u_i=1-l_i and B_i=G_i. The resulting radius
+profile is A_i(s)=max(l_i,min(1,s+D_i)), s=1-t. For the one-step
+decreasing weights c_i of WEIGHTED, both Lb=sum c_i a_i and
+Qb=sum 1/(c_i a_i) are bounded above using the SAME profile at
+the actual sum. Use the prefix sums for Lb and the convex tail
+comparison with increasing weights 1/c_i for Qb. Thus for H>=0
+an upper bound for E Lb-H/Qb follows by scanning the breakpoints
+l_i-D_i, 1-D_i. Indeed 1/Qb is concave in the radii, being the
+infimum of sum c_i a_i y_i^2 over sum y_i=1. Hence the objective
+is convex on each affine piece and constant beyond the extremes.
+This also bounds Lb Qb by taking H equal to the largest breakpoint
+product and E=1. The conditional kernel takes the better of these
+bounds and the old suffix scan. The slope selection in JOINT still
+uses the all-floors upper bound on Qb.
+
+3. Return geometry
+-------------------
+
+Write eta=atan(tau) in the return slope bound of PROOF. The log
+radial derivative on a facet is tan(beta-normal) at polar angle
+beta. With the direction of traversal chosen for the lower bound
+-tau, the initial angle relative to the normal is at least -eta.
+Over an angular width w the increase in log radius is therefore
+at least log cos eta - log cos(w-eta). Summing around the hull
+and using convexity gives 2 pi/k<=2 eta for k vertices. Thus
+start=ceil(pi/eta) is safe with eta rounded up. Integrate
+1/(1+t^2)<=1-t^2+t^4, also using atan(t)<=t.
+
+The convex hull contains the orbit of a unit mark under lambda.
+For each j from 0 to 4N take r_j=(1-E)^j rounded down. To test a
+level H'<=r_j, directions within sqrt(2(1-H'/r_j)) radians of the
+jth orbit point have support at least H'. Intersect these intervals
+over the panel using the unwrapped endpoint angles, rounding inward.
+A union covering a circle proves the new floor for all vertices.
+Three translates suffice to test coverage on one turn. Bisection
+uses only levels actually proved. No assertion about a numerical
+orbit or an approximate support direction is needed.
+
+4. Crediting both sides of the tilt
+------------------------------------
+
+Use the conditional angular tests and FLUX (4). A reciprocal tilt
+of x turns has weights w_i=1/(c_i a_i Qb), sum w_i=1. By the row
+equations its exact additional expected cost is
+
+ r sum c_i a_i (1-cos(2 pi x w_i)),
+ r=|lambda|.
+
+By the Taylor upper polynomial through degree six and Jensen this
+is at most r (2 pi^2/Qb) x^2 F(x), with
+
+ F(x)=1-theta^2(1-theta^2/30)/12,    theta=2 pi x/h.
+
+Indeed w^3(1-(2 pi x w)^2/30) is convex for 2 pi x w<=1 as here.
+The half-turn tests use h z>=5.1 or the explicit weighted bound.
+The longer-turn tests require 2 pi C/(Nb z)<1. In the total
+(1-r)Lb plus the tilt cost one may set r=1-E since Lb Qb>=h^2
+and 2 pi^2 x^2<h^2. Replace x^2 by loss(x)=(1-E)x^2 F(x).
+Both loss and x^2-loss increase on the range used. In JOINT
+section 2 use the additional credit
+
+ (.5-nu)^2-loss(.5-nu)
+
+in the base numerator. Indeed loss(c-v)<=loss(c-nu) and the credit
+at c-nu is at least that at .5-nu. Only that fixed saving is used.
+
+For a preserving draw let p_i=c_i a_P(i). With absolute principal
+sum at least 2 pi c, c<=C, use the JOINT tangent with slope
+2 pi c/(Qb p_i) if B=2 pi C/(Nb z)<=.70. Summing gives a lower
+bound 2 pi^2 c^2/Qb times
+
+ 1-(2 pi C)^2(1/12+B^2/20) sum (1/(c_i l_i))^3 / Nb^3.
+
+Indeed the integrated arcsine remainder in PARTITION has coefficient
+1/(40(1-B^2))<=1/20. The reciprocal and reciprocal-cube sums are
+bounded by Qb and the displayed floor sum by rearrangement, and
+Qb>=Nb. Use the better of this debit and the old sinc debit. The
+conditional weighted and unweighted tests can use both improvements.
+The carry from a large split uses only the first improvement.
+
+5. Projected logarithmic remainder
+-----------------------------------
+
+Here is a separate useful inequality. For 0<|z|, |arg z|<=1.9,
+|gamma|<=pi/10, with principal logarithm,
+
+ min(1,|z|)^2 |Im(exp(i gamma)(log z-z+1))| <= |z-1|^2/2.              (2)
+
+For |z|>=1 use w=z. For |z|<=1 put w=1/z and divide by |z|^2.
+In each case compare either sign of the projected analytic function
+to |w-1|^2/2 on |w|>=1. At infinity the quadratic dominates.
+The gradient length of the projection is |w-1|/|w| in the first
+case and |w-1|/|w|^2 in the second. Both are strictly smaller than
+|w-1| in the interior, so it suffices to check the boundary.
+
+On the unit circle put t=|arg w|. Divide the projected remainder
+by |w-1|^2. Its absolute value is bounded by
+
+ cos(gamma) (t-sin t)/(2-2 cos t) + |sin gamma|/2.
+
+The quotient increases by 2 tan(t/2)>=t. The bound increases
+with |gamma| up to pi/10 and at t=1.9 is <.498 there. At w=1
+use continuity of the undivided inequality. On either bounding
+ray w=R exp(+-1.9i) compare radial derivatives to R-cos(1.9).
+In the direct case the absolute derivative is <=1+sin(pi/10).
+In the inverse case it is bounded by
+
+ sin(1.9) cos(gamma)/R^2 +
+ |sin gamma| (1/R-cos(1.9)/R^2).
+
+This is largest at R=1 and |gamma|=pi/10, and is <1.312.
+Both bounds are below 1-cos(1.9). The decimal comparisons follow
+from .9462<sin(1.9)<.9464, -.3234<cos(1.9)<-.3232,
+.9510<cos(pi/10)<.9511 and .3090<sin(pi/10)<.3091 by Taylor
+series through degree 14 with the next term as error. This proves
+(2). The factor 1/2 is sharp by approaching 1 along a diagonal
+from the exterior with gamma=0.
+
+Apply (2) to the ratio W/Z in FLUX section 5. The two good phases
+are adjacent and their mean lies in their sector, so the argument
+of xi_P is within 2 pi/h<=pi/10 of zero. Only the imaginary part
+of the weighted remainder is needed. Thus replace Klog by 1/2
+when the angle guard is <=1.9, retaining FLUX otherwise.
+
+6. Physical test at bounded height
+-----------------------------------
+
+Keep FLUX with the following changes. The class 1 threshold for
+zz is .305 n and class 6 is identical with .39 n instead. Two
+additional classes 7 and 8 for d>=3 use (X,L,zz) equal to
+(6,4,.2 n^2) and (3.15,2,.08 n^2), respectively. Class 8 uses
+the mean penalty and eta of class 4. In addition to common checks,
+bound |1-lambda^j| below by 2(1-jE)(u-u^3/6) for j=1,2 with u
+the lower endpoint-distance bound in radians times one half.
+There is no intervening zero in the panel interior. The kernel
+uses the larger grouped N in n h, or N^2, so the entry guards are
+valid throughout the group. Class parameters use n>=40 and
+20<=h<=44. Keep the two branches for the normalized minimum.
+
+In PARTITION use b<=.80 for angles through 2.75, since
+.80(2.75)-.80^2/2<1.9. Put U=1/rho^2, B=min(.8,2g U/Z1)
+at the lower height, and let corr be the PARTITION bracket from
+the third moment using B. Fix
+
+ d0=min(2/(Z1 corr), .8/(g U)),     p2=4 d0-d0^2 Z1 corr
+
+with the first term of the minimum rounded down. Use D=g d0 at
+the actual height. Its slopes are <=B there. In the two-winding
+estimate this gives p2 in units of g^2. In (5) of FLUX use d0
+in place of d in the positive-part improvement. The proof uses
+only the linear term 2 d0 t and the saved penalty >=d0^2 t/U_o
+where U_o is the omitted mean square. Thus for A=.020,
+
+ Tplus/a >= R p2 + t P,
+ R=1+A/12,  P=R (d0-V1)_+^2/V1 - (R-1)V1.                              (3)
+
+Indeed g^2/a>=1+a/12>=R by arcsine and h<=44. The main contribution
+is at least R(p2-2 d0 t+d0^2 t/U_o) by positivity of the bracket,
+using p2>=3, t<.4 and d0<=2. The omitted contribution is t U_o
+in units of a. Adding and using U_o<=V1 proves (3). At t=0 use
+just R p2. For every unit winding use the whole-set bound R p2
+regardless of the number of cycles.
+
+Since 2 cos g=2-a, the far coefficient for Y'>=y is now
+
+ 2-A + max(0,4-A-R p2)/y.
+
+On the middle range divide [t1,t0] into four parts. On each [lo,hi]
+replace R p2 by R p2+min(lo P,hi P) and y by the lower bound for
+Y' on that part. Use the better of the endpoint estimate of FLUX
+and 1/(Zc L(g/(Zc rho^2)))-1 with Zc=Z1-lo/V1. The latter follows
+by applying the one-turn line on the winding cycle alone as in
+SHIFT section 3. Use the smallest of y and these bounds for cb.
+The area floor is (R p2-2-y+A/2)/2 by the second Tplus identity
+in SHIFT and cos(g)<=1-A/2.
+
+Finally the primed coefficient is at most 3. For s=pi/l on the
+winding cycle and a primed angle with absolute half-angle u in
+[2s,pi/2], the ratio is at most
+
+ sin^2(min(u+s,pi/2))/(sin^2 u-sin^2 s) <= 3-4 sin^2 s <=3.
+
+Indeed translation by a half-angle no larger than s costs at most
+sin^2(min(u+s,pi/2)) in the numerator. Up to pi/2-s, divide by
+sin^2 u to see that the ratio decreases and evaluate at 2s.
+Thereafter the ratio with numerator 1 still decreases. Here
+4 cos^2 s>3.8 ensures 2s<pi/2-s. This improves the common charge
+for all primed modes. Other tests are unchanged.
+
+7. Replay and scope
+--------------------
+
+Use python3 -I -S -B profile_join.py with g++ on PATH. The
+five first chords, 355 smaller-denominator and 1015 larger-denominator
+incidences give 1375 conjugate representatives. See SHIFT section 6
+for the output format. All scalar tests are rational, and integer
+propagation uses assertions and undefined behavior checks.
+
+An initial setup assertion caught unreachable rows above height 44.
+A later exploratory replay applied the extra factor R to the main
+bound without paying for the units of the omitted term. That run
+is excluded. Formula (3) includes the correction -(R-1)V1 and uses
+both endpoints for its sign. Two guard parameter choices had to
+change. Only the corrected pair and receipt below are proposed as
+evidence. The conclusion concerns ordinary PM at these five orders.
+
+range 40 44
+guards 354 20 172999 11089
+profile_join.cpp 699e275371c1961d1313520e340d25002083a528a86f51c71404bb3295a337e1
+profile_join.py 9e72c1db9f2634f3f71714662c2adabf352f082435e13beb352475f042f2ba61
+upper incidences 1015
+268 2054 0 0 d323e8240445f12b12e7667f21bd24a7084b34c967716f0da58e11b21b2c18cd
+lower from 40
+355 4773 0 0 89d3af75a7cb1b98a519ded040a18d11c4841e0de7f0d13afd74e880791d7bc8
+complete 40 44

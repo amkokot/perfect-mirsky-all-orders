@@ -1,0 +1,71 @@
+A variable direction on a path of cuts
+=========================================
+
+Private PM proof for checking. Use ANGLE-EXIT section 6,
+LAST-PAIR, NESTED-ANGLES, FIVE-16 and their dependencies.
+The application here is step563 for (7,10) at order 16.
+It is an additional test with no presumption of success.
+
+1. The row identity
+
+On a prefix through a retained stop j choose signed shifts
+x_i. Price row i at theta+x_i. With radial flux R_j the
+expected sum of arriving radii times angular cosine losses
+is exactly
+
+ sum_(i<=j) a_i (1-r cos x_i) - R_j.
+
+This follows row by row from the eigenvalue equation, since
+the expected sum of arriving radii is the initial sum minus
+R_j. Each coefficient admits the upper bound E+(1-E)x_i^2/2
+when |x_i|<=1. On a path arc (s,t] wholly contained in this
+prefix the arrivals permute the radii there. Their errors
+sum modulo a turn to
+
+ -(t-s) theta - sum_(s<i<=t) x_i.
+
+Take the distance of this number from 2 pi Z. Use the same
+two lower costs as in CUT-PATH, first by the cosine bound
+at equal angle with the lowest weight, second by the common
+support slope and reciprocal sum on the arc. Other losses
+are nonnegative. One gets an inequality for the marginal
+probabilities of ALL the contained arcs together. Shifts
+can be selected independently of the cuts preserved by the
+draw. In particular a change of shift inside a single arc
+is allowed even if that arc crosses the change point.
+
+step563 uses j=14, one shift through row 10 and another
+through row 14. With fixed-point denominator 10^12 the turn
+calculation subtracts the full variation over the panel and
+100 units. Indeed replacing pi by its floor costs less than
+two units per turn, both in the initial angle term and at
+the closest multiple, and the block length is at most 16.
+Integer reduction of the signed remainder takes absolute
+value before the minimum with its complement.
+
+2. Exact constants for the other rows
+
+For theta=2 pi(2/7+t/70), 456<=1024t<=722, use the common
+Y=X(14,4). The other lists are X(10,3), X(11,3), X(13,4).
+guard564.py checks the lower bounds for p X+q Y used by
+step563 in the order (1,1),(1,2),(1,5),(2,1),(5,1).
+Use the Y intervals cut at 20,45,80,125,220 thousandths
+and NESTED-ANGLES (3). The exit at 14 uses TWO-WINNERS
+with projection in [.08,.16], displacement -1/2+t/5,
+gap cap .398 and floors in thousandths
+
+ 1000 986 972 958 944 930 916 840 840 840 760 760 760 760.
+
+For E<=.015 the final-swap row of LAST-PAIR section 3
+uses 1+cos theta>=.70 and 1+r cos(2 theta)<=.20.
+For the general last-radius row use FIVE-16. No inequalities
+specific to the other pairs are activated.
+
+3. Replay
+
+Use python3 -I -B guard564.py and check105.py step563.py,
+then python3 -I -S -B step563.py i 16 with 0<=i<16.
+The panels have width four in units of 1/1024 with a
+shorter final panel. The starting indices are 456+4i+64j
+below 722. Credit only the complement of the residuals
+in the receipts. No whole-chamber assertion here.

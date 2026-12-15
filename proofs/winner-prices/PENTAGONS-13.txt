@@ -1,0 +1,252 @@
+GOAT | Direct common-vector prices for (5,9) at thirteen
+========================================================
+14 December 2026. Computer-assisted ordinary PM proof candidate.
+This argument replaces the need for a (5,9) profile exclusion;
+it does not certify the individual outstanding profile searches.
+It uses neither an order-twelve inclusion nor a higher-order one.
+
+Claim. An eigenvalue lambda of a real doubly stochastic matrix B
+of order thirteen cannot satisfy both strict inequalities
+
+    Re(exp(-iL) lambda)>c,       Re(exp(-iR) lambda)>D,          (1)
+    L=pi/3, R=pi/2, c=cos(pi/9), D=cos(pi/10).
+
+These are necessary for exteriority to the union of Pi_9 and
+Pi_10 between turns 1/5 and 2/9. Both endpoints belong to the
+union. The same conclusion holds at orders ten through twelve
+by identity padding; no claim of descent to nine is made.
+
+1. The triangle, selector and inventory
+---------------------------------------
+
+Write e(t)=exp(2 pi i t). By determinant one and 5+9=14, no
+root of order <=13 is strictly between these rays. The chord of
+the two roots therefore supports the numerical range of every
+permutation (unitary, with spectrum among these roots), hence
+that of B by Birkhoff. This bound and (1) place lambda in the
+closed triangle Z with vertices e(1/5), e(2/9) and the intersection
+of the lines in (1). In particular for h=11 and 13 respectively
+
+    Re(exp(-5 pi i/h) lambda) > cos(pi/h).                      (2)
+
+The verifier checks excesses above .014 and .0006 respectively
+at all three vertices, with errors bounded in section 5. No
+exteriority assumption to those two polygons is needed.
+
+Use RINGS-9 section 1 with t=.53, u=t exp(-iL)+(1-t)exp(-iR)
+and C=tc+(1-t)D. Take a nonzero right eigenvector x of B. It is
+centered by column sums and (1). Some permutation P in a Birkhoff
+law has C ||x||^2-Re(u x^* P x)<0. On an h-cycle in forward
+lookup order its contribution is the sum over k=0,...,h-1 of
+
+    g(h,k) |w_k|^2,     g(h,k)=C-Re(u e(k/h)),
+    w_k=sum_j e(-kj/h) x_j/sqrt(h).                             (3)
+
+The checker proves that exactly (5,1),(9,2),(10,2),(11,2),(13,3)
+are negative, with every other mode positive. It keeps the full
+cost of every cycle of length >=4. Write b=.273, a=.68. The
+remaining cycles cost at least b times their squared mass; if
+all have length <=2 they pay a. These are bounds on the SUM,
+not on each arrow. On a tail y of length three one may charge
+
+    T(y)=a ||y||^2+(b-a)|w_1(y)|^2.                             (4)
+
+Indeed g(3,1)>.273001, and g(3,0),g(3,2)>.68. For a triple put
+it in successor order. For a pair and singleton or three fixed
+points even a ||y||^2 works. The checks use only g(3,1)>b and
+the indicated bounds by a. The relaxed total F is still negative.
+
+    retained     other labels            charge    partitions   rows
+    13           none                       -           1         14
+    11           parts <=2                  a           2         20
+    10           any three                  T           3          9
+     9           parts <=3                  b           4         16
+     9+4         none                       -           1         21
+     5           parts <=3                  b          10          9
+     5+4         parts <=3                  b           4         16
+     5+4+4       none                       -           1         15
+     5+6         parts <=2                  a           2         18
+     5+7         singleton                  a           1         14
+     5+8         none                       -           1          9
+     5+5         any three                  T           3        104
+                                                      ---        ---
+                                                       33        265
+
+All price tests use the actual thirteen rows. Recall BALANCE-10
+section 1: write x=Xy with X the 12-row identity followed by a
+row of minus ones. For F and the other nonpositive forms below,
+each comparison adds its own nonnegative multiples of these forms
+to one of the following Hermitian matrices:
+
+   A_i+B_j-Her(W_i^* X_j),                every physical edge i,j,
+   Her(z W^* X)-sum_i (A_i+B_i),          every z in Z's vertex set.
+
+Here W has thirteen rows; the Hermitian prices A_i,B_j are common
+to all the comparisons within a test. Strict positive definiteness
+implies positivity of the base forms on y. Average with the actual
+entries of B and barycentric weights of lambda. The prices cancel,
+leaving Re((Wy)^*(lambda x-Bx))>0, impossible. The winner and any
+improving permutations below are not assumed to equal B or even
+to be the same draw. All conditions concern the SAME x.
+
+2. Projected defects
+---------------------
+
+Use RINGS-8 section 2 with the following shift table.
+
+    h    k    psi/pi    r   s
+   13    3      5/13    1   5
+   11    2      5/11    1   7
+    9    2      1/3     1   5
+   10    1      1/2     2   3   (interlacing only)
+
+For w=w_k on the indicated list use W_j=w e(kj/h)/sqrt(h).
+The active score S_ij=Re(exp(-i psi) conj(W_i) x_j) averaged
+with B exceeds H=cos(pi/h)|w|^2 by (1) or (2) if w is nonzero.
+The total for shift v equals cos(2 pi kv/h-psi)|w|^2. Both
+listed shifts attain H. Solve alpha_i+beta_{i+v}=S_{i,i+v}
+for v=r,s. Subtraction gives a single difference orbit since
+gcd(s-r,h)=1; its consistency follows from the equal totals.
+An improving permutation thus needs a negative reduced cost
+
+   alpha_i+beta_j-S_ij              internal shift other than r,s,
+   alpha_i+beta_j-S_iu              outside arrival u, missing j.
+
+Indeed pair the outside arrivals bijectively with the missing
+active columns and sum. Test all missing columns. Relabeling by
+rotation preserves the sums of the potentials (the gauge cancels).
+For a single ring use receiving row 0. At eleven this costs nine
+internal and eleven external rows; at nine, seven and nine. The
+tail is interchangeable. For 13 and 9+4 use section 3 as well.
+
+For h=5 or h=10 in successor order, use the repeated class test
+instead (RINGS-9 section 3), w=w_{h/5}, W_j=w e(j/5), psi=R.
+The references S_{j-1,j} of all active columns sum to
+sqrt(h) D |w|^2. Again B beats this when w is nonzero. Hence
+some active column beats its reference, or an outside arrival
+beats a missing column's reference. Rotate to receiving class 0.
+Check all four internal residues except 1 and every outside type
+against all five missing residues. For a single decagon a further
+rotation by five puts the cited column in the first copy. The
+tail (4) is transitive by cyclic rotation. This excludes the
+decagon with (4) for EVERY labeling. For a single five and for
+5+7 and 5+8 use the same test. A retained outside cycle can
+rotate to use its first label. In 5+7 also test the singleton.
+Here and in section 3 only one mode can be negative, so w is
+nonzero.
+
+3. Four ratio covers and a second square
+----------------------------------------
+
+Use the following unitary coefficients on the named cycles
+and cuts on |p/w|. In the first line both coefficients are on
+the SAME thirteen-cycle; the other lines have separate cycles.
+
+    type      w       p        cuts                              N
+    13        3       2        .15  .24  .40  .60                13
+     9+4      2       1        .44  .50  .60  .75  .95  1.20     36
+     5+4      1       1        .65  .86 1.18                     20
+     5+6      1       1        .65  .86 1.18 1.45 1.70           30
+
+For the first cut r add |p|^2-r^2 |w|^2<=0 to the corresponding
+defect test. This is invariant under all required rotations.
+For 13 there is no outside type. For 9+4 there is one and for
+5+4 or 5+6 there are two. At the last cut R0 the verifier proves
+g_w+R0^2 g_p>.001, so the remaining high range contradicts F<0.
+
+For each intermediate closed band [l,r] use F with just the disk
+
+   |p|^2+lr |w|^2-(l+r) Re(exp(-i theta) conj(w)p)/cos(eps)<=0.  (5)
+
+This is valid for argument in theta+[-eps,eps], eps<pi/2,
+by comparison with (|p|-l|w|)(|p|-r|w|). Take theta=0 and
+eps=pi/N. Cyclic rotation in the first line changes the phase
+of p/w by -2 pi/13; independent rotations for the other lines
+give all N-th roots since the periods are coprime. We no longer
+fix any arriving or receiving label in these disk tests.
+
+For 5+4+4 use w,p,q at frequency one on the respective cycles.
+If both |p| and |q| are <=.70|w|, add both cap forms to the
+five test. Either square can be named first; this gives nine
+rows. Otherwise name the larger of the squares p and keep
+|q|^2-|p|^2<=0. The same high exclusion as 5+4 applies since
+every mode on the second square is positive. Use (5) for p/w
+with N=20 on [.70,.85] and [.85,1.18]. For the other square
+use either the .45 cap or (5) on [.45,r] with theta=+/-pi/8
+and eps=pi/8. Only the rotation of this square is still free;
+it suffices to get into [-pi/4,pi/4]. These are six more rows.
+
+4. The two pentagons
+---------------------
+
+Order the two first coefficients so |w|>=|p|, hence w is nonzero.
+Add the NEGATIVES of the five costs obtained by concatenating the
+cycles starting at a common index, each time keeping precisely
+the same T on the last three labels. Section 2 has already ruled
+out negativity of those relaxed costs on every labeling. Choose
+these five merges after any relabeling. Negating an arbitrary
+lower bound rather than the excluded cost would not suffice.
+
+At |p/w|<=.70 add that cap to the first five test. Both the
+other pentagon and the last three marks supply an arrival type:
+14 rows. Above .70 rotate to argument in [-pi/5,pi/5] and use
+|p|^2-|w|^2<=0 throughout. Use (5) with l=.70 and r=1.
+
+* On the middle arc of half width .07 pi, fuse the two lists
+  A then B. Its second coefficient is (w+p)/sqrt(2), nonzero.
+  Apply the repeated class test. Simultaneous rotations put the
+  receiving class at 0. Test BOTH copies of the cited active
+  or missing column because ordering spends the interchange.
+  This is 2(4+5)=18 rows.
+* On either remaining closed arc use theta=s .135 pi and
+  eps=.065 pi, s=+1 or -1. Put A_j at 2j and B_j at 2j+s
+  modulo ten. Its first coefficient is
+  (w+exp(-i s pi/5)p)/sqrt(2), nonzero on this arc. Use the
+  last line of the shift table. Simultaneous rotations leave
+  receiving rows 0 and 1 as representatives. All missing
+  columns are tested: 2 signs times 2 parities times (8+10),
+  giving 72 rows. No angular sorting of x is assumed.
+
+5. Arithmetic and reproduction
+-------------------------------
+
+From this tree, standard-library Python 3.10 or later:
+
+    python -I -S -B notes/winner-prices/thirteen.py
+
+Inputs beside the driver: thirteen.json, rings.py, balance.py
+and verify.py. The expected verdict is 33 winner partitions,
+265 rows and 45,580 strict comparisons. Optional numerical search:
+use fit.py --thirteen with a new output filename (NumPy/SciPy).
+No numerical optimizer or proposal status enters the replay.
+
+Use the error argument of RINGS-9 and RINGS-8. Machin and Taylor
+bounds in verify.py give cosine errors <10^-22. The lower rates
+subtract twice that; all upper sign checks add twice that. The
+absolute complex phase error is <10^-21 and inverse square roots
+err by <10^-24. The support determinant exceeds .49, giving
+corner errors below 10^-18. With mark entries <=1 the unitary
+coefficient rows have entries <4 and errors <2*10^-20. Even
+in (5), all cosines exceed .92, l+r<=3.15 and lr<2.5. Both
+the disk and cost entries, including (4), err by <10^-15. In
+the shift test projected components are bounded by 1 with
+error <3*10^-20. Keeping the computed gap divided by h as
+in RINGS-9, even 13 difference steps, the row recovery and a
+defect subtraction cost <10^-15 per entry.
+
+Prices and multipliers are exact multiples of 10^-8 with decoded
+magnitudes per real component <=10^6. With at most nine assumed
+forms and thirteen corner products, the entry error including
+rounding at 10^-12 is <2*10^-8. In dimension twelve the operator
+error is below the 10^-5 diagonal reserve. The positive leading
+minors after its subtraction are checked by Gaussian-integer
+elimination with exact divisions.
+
+Separate FFT, successor-swap and least-squares diagnostics gave
+agreement within 4*10^-15 on 11,961 evaluations. These and the
+search observations are not substitutes for the positive-minor
+checks. The order-twelve .40 tilt left a new thirteen-cycle;
+at .50 the simple low and middle 9+4 searches did not meet.
+The stronger triple tail and the secondary six-wave split let
+us move to .53 without losing the decagon or 5+6. Failed searches
+are not claims of impossibility.

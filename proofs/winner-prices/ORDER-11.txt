@@ -1,0 +1,145 @@
+GOAT | A complete candidate for ordinary Perfect--Mirsky at eleven
+==================================================================
+14 December 2026. Computer-assisted research proof, subject to
+independent review of the arguments, certificates and dependencies.
+Claim: D_11 = U_11, the UNION of the filled regular root polygons.
+
+Use the following immutable source trees with their prerequisites:
+
+  S  f9024eb741c92303e5ca0a1d8c9168ef9acfc402  notes/stopped-angular-cuts
+  W  9caf6ff22732d5c948e1adc834742bb1fb76c0d3  notes/winner-prices
+
+The argument uses sector lemmas, not PM at twelve or thirteen.
+In particular there is no general descent of the conclusion of PM.
+
+1. Full ledger
+--------------
+
+Every permutation has numerical range in the convex hull of
+roots of orders <=11, by unitary diagonalization. By Birkhoff
+so does every doubly stochastic matrix of order eleven. Hence
+its eigenvalues have modulus <=1, and the chord from 1 to the
+first upper root e(1/11), e(t)=exp(2 pi i t), supports their
+region since there is no intervening root. Along that initial
+interval up to the chord we are inside Pi_11. Every root ray
+up to unit modulus and the real segment are covered. Reflect
+by conjugation. It remains to exclude exterior eigenvalues on
+the following open intervals in turns. Here d<e are the sorted
+reduced denominators, M=d floor(11/d), N the order of the
+applied proof (final guard for a shorter profile).
+
+   left   right    d   e   M   N   source
+BEGIN SECTORS
+   1/11   1/10    10  11  10  19   COMPATIBILITY
+   1/10   1/9      9  10   9  17   ORDER-17:2
+   1/9    1/8      8   9   8  15   EIGHT-NINE-15:2
+   1/8    1/7      7   8   7  11   FIRST-ROOT-RATIOS
+   1/7    1/6      6   7   6  11   SIXTHS-7
+   1/6    2/11     6  11   6  11   SIXTHS-11
+   2/11   1/5      5  11  10  14   GAP-SLOPE
+   1/5    2/9      5   9  10  13   PENTAGONS-13
+   2/9    1/4      4   9   8  11   FOURTHS
+   1/4    3/11     4  11   8  11   FOURTHS
+   3/11   2/7      7  11   7  13   THREE-SEVENS-13
+   2/7    3/10     7  10   7  13   SEVEN-TEN-13
+   3/10   1/3      3  10   9  11   TRIPLE
+   1/3    4/11     3  11   9  11   TRIPLE
+   4/11   3/8      8  11   8  15   EIGHT-ELEVEN-15
+   3/8    2/5      5   8  10  12   RINGS-8
+   2/5    3/7      5   7  10  11   RELAY
+   3/7    4/9      7   9   7  11   FOUR-SHORTER
+   4/9    5/11     9  11   9  17   ORDER-17:1
+   5/11   1/2      2  11  10  11   BALANCE-11
+END SECTORS
+
+2. Ten inherited intervals
+--------------------------
+
+For N>11 the ledger has max(M,e)<=11<=N<d+e, M=d floor(N/d).
+Pad an alleged exterior eigenpair with an identity block and
+zero marks. Both endpoint projections are still violated. In W
+use RINGS-8 for (5,8) and PENTAGONS-13 for (5,9). These directly
+exclude the two projections; the additional normals in them
+are consequences of their triangles. Neither requires Pi_12
+or Pi_13. For the other eight rows use S, including DESCENT:
+fix each added label in every permutation, putting it after
+physical zeros in ties. The hull is unchanged. A positive
+physical prefix has length <=11; larger forced positive ranks
+are impossible. At padded ranks use only automatic inequalities
+or the explicit zero branches. In particular:
+
+* (7,11),(7,10): use prime1013 indices 2,3 with extra919 for
+  stride three at length twelve (automatic at a padded zero).
+  Keep guard1012 index 2 for (7,11). For (7,10) below .275
+  use guard1049 indices 0..4 and guard1042 indices 1..3 from
+  SEVEN-TEN-13, not the unfinished guard1034 index 0.
+* (5,11): GAP-SLOPE includes test896 instead of guard894 index
+  zero. The extra squared-radius rows are automatic past eleven.
+* (8,11): the special proper prefix in EIGHT-ELEVEN-15 has
+  positive eleventh radius. At (8,9) drop just the last fixed
+  zero in the two profile guards and use guard824 on fourteen
+  labels with Pi_8,Pi_9, not the original Pi_15 targets.
+* (9,11): include the wide431 completion. At (9,10) use the
+  corrected guard543 instead of guard484; a fixed last zero
+  precludes a final long block. No Pi_17 is required.
+* (10,11): use COMPATIBILITY with a_19=0, hence no Pi_19.
+
+3. Ten actual-order intervals
+-----------------------------
+
+Two use S. For (7,8) use FIRST-ROOT-RATIOS sections 1,2,4:
+floors 1000,977,954,932,910,889,868,781 in thousandths, then
+g_8<=.609 and a_9>=.171. Use step1199 index 3 at eleven.
+For (7,9) pad just for the conditional angular reduction
+first1044 in FIVE-PROFILES-13. The necessary Pi_7,Pi_9 are
+available. If this has not already excluded the witness,
+use the forced profile on the original eleven ranks with
+SHORTER-PROFILES and FOUR-SHORTER, including the rise options,
+reflected stride four at ten and small1157 index 3.
+
+The other eight use W: BALANCE-11 with its single 10-7 price
+prerequisite for (2,11), FOURTHS for the two sides of i,
+RELAY for (5,7), SIXTHS-11 for (6,11), and SIXTHS-7 for (6,7)
+with the available Pi_11. For (3,10) and (3,11) apply THIRDS
+first. Its two remaining partitions are exactly those covered
+by TRIPLE on the same support triangles and cost selectors.
+Use both replays; neither alone suffices.
+
+This proves the inclusion using the cited results. Conversely
+every convex combination of j-th roots is an eigenvalue of the
+corresponding combination of powers of a j-cycle on one Fourier
+vector. Pad by identity to eleven and take the union.
+
+4. Replay and scope
+-------------------
+
+From the root with standard-library Python 3.10+, run
+
+    python -I -S -B notes/winner-prices/join11.py
+
+This checks the ledger only. For the W inputs at the pin run
+
+    python -I -S -B notes/winner-prices/order11.py
+    python -I -S -B notes/winner-prices/fourths.py
+    python -I -S -B notes/winner-prices/relay.py
+    python -I -S -B notes/winner-prices/sixths.py
+    python -I -S -B notes/winner-prices/sixths7.py
+    python -I -S -B notes/winner-prices/thirds.py
+    python -I -S -B notes/winner-prices/triple.py
+    python -I -S -B notes/winner-prices/rings8.py
+    python -I -S -B notes/winner-prices/thirteen.py
+
+For S use the named notes and all their dependencies. Three
+targeted checks were repeated here from the pinned S sources,
+with assertions enabled and the existing NumPy/SciPy for the
+last two:
+
+    python -I -S -B ratios1204.py
+    python -B step1199.py 3
+    python -B small1157.py 3
+
+All passed. The two adaptive guards both checked [0,.790],
+taking 539 and 2285 calls here versus 535 and 2311 recorded
+at S; the searches need not propose identical subdivisions.
+This is not a fresh audit of all dependencies or a claim
+about unrestricted HJL.

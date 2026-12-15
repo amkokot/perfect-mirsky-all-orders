@@ -1,0 +1,176 @@
+Angular error on a half turn and its neighboring stride
+========================================================
+
+Private research argument. These estimates apply to the negative
+sector at order 21. Use the inequalities and notation of
+BOTH-WINDINGS, SORTED, ASSIGNMENT and LOCAL-GRID. This is a
+sufficient comparison on a box of radii, not a sector theorem.
+
+1. Dependence on dispersion
+
+Use h=20 or 21. Suppose the first h moduli are at least z>=.7
+and at most one. Set b=pi/h, s=sin b, c=cos b, f=1-cos,
+mu=mean a_i and
+
+ V=sum (a_i-mu)^2/a_i = mu^2 sum 1/a_i - h mu.
+
+Bound V by trying upper radii one followed by any suffix of
+the decreasing floors. At fixed sum fill the early coordinates
+first to maximize the reciprocal sum (majorization). On the
+remaining single variable x the objective is convex by the
+quadratic-over-linear expressions (a_i-mu)^2/a_i. Thus it
+suffices to check these endpoints.
+
+Assume violation of the side with p=10. At 20 this is the side
+from -1 to the next root. At 21 this is the negative real side.
+Assume also a gap >=h b^2/2 at 20. With the constant tilt b in
+LOCAL-GRID, a winning draw preserves the first h and has errors
+of absolute value <1 since z f(1)>h b^2/2. Their absolute sum
+is less than four by Cauchy and f(x)>=.45 x^2 here. Thus the
+mean error is b or -b. In the Taylor estimate there subtract
+mu in the linear term and apply weighted Cauchy to see that
+the Euclidean norm of the jump errors about their mean is at
+most
+
+ x0 = b sqrt(V/z)/J(v,b),    J(v,t)=1/2-(v^2+2vt+3t^2)/24.
+
+Start at v=1 then take v=min(v,b+x0). After cyclic sorting
+this bounds the norm of the corresponding stride difference
+of the angular offsets. At 21 either stride gives the same
+bound for stride 11, since 10 and 11 are negatives.
+
+2. Forcing both strides at 20
+
+As in BOTH-WINDINGS use t_i=asin(K/a_i) with weighted mean
+direction b. Put d_i=t_i-b, t=asin(s/z). The reference loss
+is at most h f(b). To check this with the new floor, the
+squared error estimate comparing t_i to asin K costs at most
+
+ b^2 (1-z) sum(1-a_i) / (2 z^2 cos^2 t),
+
+using K<=s. The coefficient is smaller than f(b) for z>=.7
+and h>=20. This gives another preserving draw. The same
+absolute bounds apply to its errors v_i. Their sum is minus
+sum t_i or 2 pi minus that sum. Taylor expansion at minus the
+arriving t eliminates the former possibility, exactly as in
+BOTH-WINDINGS. With u=1 initially, we have
+
+ J(u,t) sum a_P(i) (v_i-t_P(i))^2 <= 2K sum d_i.
+
+Here K<=mu s by the weighted mean direction. Expanding
+asin(s mu/a_i) at s gives
+
+ K sum d_i <= b^2 V [1/c + b^2/(2 z^2 cos^3 t)] = b^2 V R.
+
+Indeed sum(mu/a_i-1)=V/mu, sum(mu/a_i-1)^2<=V/z
+and the second derivative is at most s/(z cos^3 t).
+Consequently with L0=b sqrt(2 V R/(z J(u,t))) we may
+replace u by min(u,t+L0). The norm of the centered t_i
+is at most b sqrt(V/z)/cos t, by comparing with asin(K/mu)
+and using K<=mu s. Center the decomposition of the jump
+errors into v_i-t_P(i), d_i and d_P(i) before adding norms.
+Thus the forced stride has difference norm at most
+
+ x=L0 + 2 b sqrt(V/z)/cos t.
+
+Repeat on the conjugate side for the other stride. Both
+estimates hold simultaneously on the same cyclic order.
+Each stride satisfies x and at least one satisfies x0.
+The code iterates the bounds six times. For t it uses the
+upper bound y/(1-y^2/2), y=b/z<=.225, valid by the cubic
+lower sine bound at that argument.
+
+3. Combining the two differences
+
+Write the sorted arguments as phi0+2bj+w_j with sum w_j=0.
+Use D_q for the cyclic difference of stride q. Split w into
+the parts unchanged and negated by shift 10. On the first
+part D_11=D_1. On the second part w=-D_10 w/2. Therefore
+
+ max |D_1 w| <= .671 ||D_11 w|| + .5 ||D_10 w||.
+
+The first term uses the average of entries j and j+10 of
+D_11 w, whose centered coefficient norm is sqrt(.45).
+The second uses half the difference of two entries of
+D_10 w. Those entries have their negatives ten places
+further on, giving coefficient norm 1/2.
+
+If stride 11 has the x0 bound, SORTED gives
+D=max |w_j|<=1.290 x0 and L=||w||<=x0/(2 sin b).
+Otherwise apply it on the repeated ten-point part, using
+the norm on one copy, and add the negated part. This gives
+
+ D <= .643 x + .354 x0,     L^2 <= (x/.618)^2 + (x0/2)^2,
+
+since 2 sin(pi/10)>.618. Take the larger of the two bounds
+for each quantity. At 21 use the coprime estimate directly
+with x=x0. For the one-step difference the inverse of 11
+is 2, and the centered norm for a two-step sum is
+sqrt(2-4/21)<1.346.
+
+4. Prices
+
+Use the rotation of ASSIGNMENT to get offsets v'_i with
+sum a_i sin v'_i=0. As in that proof the rotation has
+magnitude at most
+
+ H=[(1-z)/2+D^2/6] L / (sqrt(h) mu cos D).
+
+Put W=D+H. Require W<=.48 and put
+
+ X=W(1/z-1)/sqrt(1-(W/z)^2).
+
+Require the lower spacing bound 2b-max|D_1 w| to be >=X,
+and 2W+X+12b<=pi. For the forward comparison (3) of
+LOCAL-GRID through step l=6 put u=v'_j-2lb, v=v'_(j+l).
+Then -pi+W+X<=u<=v-X. For any ratio q in [z,1/z]
+we have |asin(q sin v)-v|<=X by the mean value theorem.
+Thus sin u<=q sin v, using both ends of the interval for u.
+The backward comparisons follow by reflection. For more
+distant columns the score is <=z cos(15b-.48)<-.12
+(by 15b-.48>=15 pi/21-.48 and z>=.7). The price sum is
+at least z c cos W minus the range of U. At 21 the latter
+is <=h s sin W/2 since U increments are 2s a_i sin v'_i
+and one can take the shorter arc. Hence the price sum
+is >-.12. At 20 use the exterior condition below, which
+makes the price sum nonnegative.
+
+For h=20 the range is at most
+
+ .640 a0 x + b sqrt(h) [(1-z)/2+W^2/6] sqrt(L^2+h H^2),
+
+where a0=(1+z)/2. Indeed the range uses sums of a_i sin v'_i
+over an interval. Center its indicator since the whole sum
+vanishes. Subtract a0 v'_i, use Cauchy with indicator norm
+at most sqrt(h)/2 on the remainder, and express the linear
+part using D_11 w. To verify the .640, for l=1,...,10
+take the Euclidean norms of the coefficients
+
+ (2 pi/20) sum_(j=0,...,l-1) [((k-j)11 mod 20)-9.5]/20.
+
+Their respective upper bounds rounded out to thousandths are
+.406, .410, .568, .597, .634, .637, .568, .562, .406, .497.
+Longer intervals are complements. The common x bounds either
+draw. Consequently the further gap
+
+ (b^2+W^2)/2 + range bound
+
+suffices at h=20 by ASSIGNMENT. The function anti returns the
+larger required gap at 20 and reports an exclusion at 21 only
+when the full-height conditions hold. It may also use the
+prior 3/4 test at 21. No use of the 21-gon is made at height 20.
+
+5. Partial replay
+
+Start with BANDS. On the remaining 444 panels of (2,21) run
+python3 -I -S -B anti20.py with anti20.cpp. The optional
+arguments i 12 select shard i, zero based. This driver is
+deliberately incomplete. Read the receipt lines before the
+expected final failed assertion on nonempty residuals. The
+kernel adds the estimates above to the BANDS kernel. It keeps
+both arrival orientations in the underlying prices.
+
+The 12 receipts, sorted by pair, have SHA256
+6fa197cf90ac800fc80a2f0765e30cb61acfec97f883d2d0f84962d93f29e671.
+Exactly 222 more panels pass, leaving [292,514]/1024. This
+changes neither the number of open pairs nor the order count.

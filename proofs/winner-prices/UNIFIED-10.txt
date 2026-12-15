@@ -1,0 +1,480 @@
+GOAT | One Fourier argument for Perfect--Mirsky at ten
+=======================================================
+14-15 December 2026. Ordinary Perfect--Mirsky, computer-assisted proof
+for review. Issue 3, claims 7717484852 and 7717748586.
+
+Claim. D_10=U_10 in the notation of UNIFIED.txt. Sections 1-3 give
+the six long-denominator sectors, sections 4-5 seven shorter ones,
+sections 6-8 the two facing the third root. No result above ten,
+transition orbit packet or profile classification is an input.
+Use UNIFIED sections 1-3 throughout. The essential point is that
+the very same eigenvector must win a cost comparison, admit an
+improving arrow, and satisfy the doubly stochastic row equations.
+
+1. A tail with one discount
+---------------------------
+Use UNIFIED.txt sections 1-3 for the geometry, the winning permutation
+and the two terminal tests. In brief, an exterior eigenpair Bx=lambda x
+violates the facing sides of every available polygon. Let u,C be a
+convex combination of the two endpoint normals (as multipliers) and
+heights, with weight t on the LEFT polygon. The endpoints and the
+intersection of the two lines give the enclosing triangle Z. Some
+permutation P in a Birkhoff decomposition has negative cost
+
+   C ||x||^2 - Re(u x*Px) = sum g(j,l) |w_l|^2,
+   g(j,l) = C - Re(u exp(2 pi i l/j)).
+
+Sum over cycles and their unitary Fourier coefficients in successor
+order. Suppose every negative mode (h,k) has 2h>n, gcd(h,k)=1,
+and at most one such k occurs for each h. Then exactly one cycle of
+the winner has a negative mode, and its coefficient is nonzero.
+There is no need to name the partition of the n-h other labels.
+
+Here is the reduction. For all lengths j<=n-h use certified lower
+bounds on g(j,l). Charge the tail y at the least of those bounds,
+or omit the tail if empty. More generally suppose all these bounds
+are >=a except one, of value b on (r,l), with 2r>n-h. Reserve r
+slots in the tail, and let p be their l-th unitary coefficient.
+The tail pays at least
+
+                       a ||y||^2 - (a-b)|p|^2.                  (6)
+
+Indeed there is room for at most one r-cycle. If present, put it
+first, in successor order, and use Parseval. Otherwise fill the slots
+arbitrarily: the discount only lowers the bound. The remaining labels
+may be permuted freely, even across cycles. The slot may be rotated.
+This is the same relaxation as the slots in TEN.txt, now selected
+from the mode prices alone.
+
+Add this charge to the exact cost on the h-cycle to get F<0. Project
+onto its nonzero k-th coefficient. Since h>n/2 the supporting polygon
+of this test is simply Pi_h. The two tied shifts have a difference
+coprime to h. Solve the shift equations and rotate the receiver to
+zero as in UNIFIED (4). There are h-2 internal tests, plus h for
+each outside type: the slot if used and all remaining labels if any.
+In particular the latter type is not dropped when there is a slot.
+Some test has defect E<0. For each, exclude F,E<=0 by a positive
+pencil or by UNIFIED (3), using all entries of B and all of Z.
+Nothing requires B itself to preserve the slot or the cycle.
+
+2. Six rows of geometry
+-----------------------
+Check the signs for every 1<=j<=10 and 0<=l<j. Use t=.47 except
+on (7,10), where t=.30. List all negative modes below, h:k. P is
+the number of winning integer partitions before (6); it can be
+obtained by summing the partition numbers of 10-h. The last three
+columns count tests, not permutations.
+
+  d,e    left   right    negative h:k        P   rows pencils prices
+  9,10   1/10   1/9      9:1 10:1            2     24     24      0
+  8,9    1/9    1/8      8:1 9:1 10:1        4     38     25     13
+  7,8    1/8    1/7      7:1 8:1 9:1 10:1    7     50     26     24
+  6,7    1/7    1/6      6:1 7:1 8:1 9:1    11     52     20     32
+  7,10   2/7    3/10     7:2 10:3            4     20     11      9
+  7,9    3/7    4/9      7:3 9:4             4     35     26      9
+                                            --    ---    ---     --
+                                            32    219    132     87
+
+Use the least lower bound >=.10 as a. The only tail modes below
+.10 are at h=7 in the last two lines: (3,1) and (2,1), respectively.
+For instance (7,9) needs 5+7+7 tests on seven and 7+9 on nine.
+For (6,7) every tail has just one type: 10+12+14+16 tests suffice.
+
+Descent. Each row works unchanged from order e through ten, since
+the Farey interval and the two endpoint sides are identical there.
+Pad by identity and zero marks, and select P from the padded law.
+The active cycle cannot contain a padded label, so h is affordable
+at the original order. This accounts for thirteen incidences, seven
+already covered at 7-9. These six rows may replace exactly the four
+groups with both denominators >5 in UNIFIED section 6 at N=9.
+This is not descent of the whole-order conclusion.
+
+3. Exact replay: long cycles
+----------------------------
+From the tree root with standard-library Python 3.10 or later:
+
+    python -I -S -B notes/winner-prices/unified.py --block long10
+
+Inputs alongside the checker: rings.py, balance.py, verify.py and
+long10.json (1,755,931 bytes, SHA256
+4f3fbe22a254738dd168bdc47d39864c5b7e4bb2cadb9e1ae8a494e684ff5dd5).
+The checker enumerates the six intervals from all adjacent turns,
+then all 17 possible winning cycles and all 219 defects in order.
+Each of 132 pencils checks one matrix. Each of 87 price rows checks
+100 edges and three vertices. Total: 9,093 strict checks.
+
+Use the encoding and bounds of UNIFIED section 7. In (6) the fees
+are exact rationals: subtract twice the cosine error 10^-22 from
+the computed mode cost. The two trigonometric averages each cost
+at most 10^-22. All signs are strict here. With at most ten summands
+a wave entry is <4 in modulus and has error <2*10^-20. This also
+bounds the slot wave; its coefficient in (6) has modulus <2. The
+projected score and target errors are <10^-18 per entry. As before
+allow 3*10^-18 per corrected score; nine successive differences cost
+at most 54*10^-18. Including a row and a column price, the defect
+error is <2*10^-16. The 10^-15 allowance per form thus suffices.
+The same determinant guard >.30 gives vertex errors <10^-18.
+Two multipliers <=10^6, ten W entries of modulus <=2*10^6 and
+rounding to the 10^-12 grid cost <3*10^-9 per entry, so even nine
+times this is below the 10^-5 diagonal reserve.
+
+Optional proposal search from this directory with NumPy and SciPy:
+    python -B fit_unified.py --block long10 NEW.json
+The first trial at .40 with a single scalar fee left several outside
+defects at (6,7), (7,9) and (7,10). Those search failures imply no
+obstruction. The exact checks above, not the search or numerical
+crosschecks, are the computational argument.
+
+4. Keep only the inexpensive cycles
+-----------------------------------
+For the seven rows below use the largest affordable endpoint
+multiples, as in UNIFIED section 1. Keep a cycle if ANY of its
+mode lower bounds is below .21. Forget the cycle structure of
+the other f labels and charge them at the least lower bound over
+all forgotten lengths <=f and their modes. This works by Parseval;
+no negative or neutral mode can be forgotten. For instance at (5,8)
+a triangle is kept but a square is not. The .21 cutoff only chooses
+a relaxation, not a required margin in the final prices.
+
+Enumerate the 42 integer partitions of ten. Retain those with some
+negative mode. Identical lists of kept lengths give one template:
+write the f free positions as ones, put the winning cycle first for
+the test and leave the other lengths in decreasing order. All the
+free positions together give one outside type in (4) of UNIFIED,
+in addition to one per distinct inactive kept length. As in section
+1 it does not matter whether a hypothetical improving permutation
+respects any of these lists. P counts partitions, T templates.
+
+  d,e   a,b     t     negative h:k           P   T  rows pencils prices
+  5,6   6,10  .000    6:1 7:1 8:1 9:1       11   5    62    11    51
+  5,9  10,9   .500    5:1 9:2 10:2           9   5    64    35    29
+  4,9   9,8   .720    4:1 7:2 8:2 9:2       17  10   122    83    39
+  4,7   8,7   .436    4:1 7:2 8:2 9:2 10:3  18  11   130    61    69
+  5,8   8,10  .320    5:2 8:3 10:4          10   5    62    25    37
+  5,7  10,7  1.000    7:3 9:4                4   4    76    14    62
+  2,9   9,10  .000    7:3 9:4                4   4    76    14    62
+                                              --  --   ---   ---   ---
+                                              73  44   592   243   349
+
+There are just two refinements to the single projection of UNIFIED
+section 3. Neither requires a minimizing permutation.
+
+Two copies of a primitive wave. The only double winners are two
+squares or two pentagons with the same frequency k. Apply the
+.61/.89 comparison of UNIFIED section 3 unchanged: for length q>=3
+the nearest combined phase is still within pi/6. Independent
+rotations generate all q-th roots since gcd(k,q)=1. Thus as before
+there are three representatives. Use frequency k for the individual,
+2k on the concatenation for the even combination. For the odd
+combination put a=k^(-1) mod q and INTERLACE IN PHASE ORDER:
+
+            A_0,B_0,A_a,B_a,...,A_{(q-1)a},B_{(q-1)a}.
+
+At frequency one the A terms have phase exp(-2 pi i j/q) on A_{ja},
+exactly the k-mode phase there. The B terms pick up one extra
+exp(-i pi/q), as required. A one-place rotation interchanges lists
+and advances one by a. This preserves the costs in original successor
+order and permutes competitors, so rotation of the receiver is valid.
+For example k=2 at (5,8) gives index order 0,3,1,4,2, not 0,1,2,3,4.
+
+A neutral transposition. In the last two rows the selected line
+is the SAME decagon side, psi=9 pi/10. The winners 9+1, 7+3 and
+7+1+1+1 need only ordinary projection (16,12,12 tests). For 7+2+1
+let w be the third coefficient on seven and p the alternating unit
+coefficient on two. Use the companion lemma of UNIFIED section 5,
+with cuts for |p/w| at
+
+                .30, .39, .48, .56, .66, .83, 1.20.
+
+At the low cap project w on seven (5+7+7 defects). On each closed
+middle band forget the arrow; independent rotations give all 14th
+roots, so split [-pi/14,pi/14] into two disks of half width pi/28.
+At the high cap project the nonzero p with period two on the decagon
+(1+2+2 defects). The step is -1 on the selected side; its zero cost
+is never a divisor. The singleton is an outside type on BOTH caps.
+This is 19+12+5 tests with no swaps or real-character bound.
+
+5. Exact replay: short denominators other than three
+----------------------------------------------------
+    python -I -S -B notes/winner-prices/unified.py --block short10
+
+Same checker dependencies as in section 3, with short10.json
+(7,577,847 bytes, SHA256
+623118c100810ba18f610ff76ead8db836a87a9d30028ab99632dff746737619).
+Optional search in this directory:
+    python -B fit_unified.py --block short10 NEW.json
+
+The t=0,1 rows use exact angular equality for zero rates. Others
+use the same 2*10^-22 rate bound as in section 3. The new two-wave
+sums have entries <8 and errors <5*10^-20; squaring, halving and
+comparing with reciprocal weights <2 costs <10^-16 per entry.
+For the disk the cosine exceeds .99 and the cross coefficient is
+<3. Thus the 10^-15 form allowance of section 3 still suffices.
+There are at most 14 forms (F, defect, cap and eleven comparisons);
+including vertex and grid errors the entry error is <2*10^-8,
+hence the operator error is below the same 10^-5 reserve. Each
+physical row with k forms uses 1800+103k integers. The 243 pencils
+and 349 physical rows give 36,190 strict checks.
+
+Controls, not proof: all 2,423 earlier rows through long10 reconstructed
+identically to 5a6867b7. Independent FFT and assignment calculations
+agreed on 14,256 evaluations of the 2,376 new forms; 253 damaged
+inputs and both optimized Python modes were rejected. Treating all
+triangles as free at (4,7) and using unsplit disks for the neutral
+pair at (2,9) were inconclusive in search.
+
+6. Both sides of the third root
+-------------------------------
+At nine a pure ninth-polygon selector made triangles neutral. At
+ten use an interior selector instead: the only negative modes are
+the THIRD ROOT on 3,6,9 labels and the OTHER ENDPOINT. There may
+be three independent coefficients. Both sides use the same proof.
+
+   d,e    left   right   a,b     t     other h:k    psi_9/pi   d'
+   3,10   3/10   1/3    10,9   .70       10:3          5/9     -1
+   3,8    1/3    3/8     9,8   .54        8:3          7/9     +1
+
+Use section 4 with threshold .08 in place of .21: exactly lengths
+1,2,4 are forgotten. The following are all the kept lists, with
+an implicit tail completing ten. One exception to the scalar charge:
+for 3+3 use (6) on the four tail positions. Take b=g_lower(4,1),
+a the least other lower bound on lengths 1,2,4. For a square use
+successor order. Otherwise the discount is gratuitous. Rotation
+of the four slots leaves the cost invariant. The entries below
+are partition counts and numbers of terminal tests.
+
+                        3,10       3,8
+    kept                P rows    P rows
+    3                   6    5    6    5
+    6                   4    5    4    5
+    9                   1    5    1    5
+    other endpoint      1    8    2   14
+    3+5                 2    8    2   10
+    3+7                 1    7    1    5
+    3+3+3               1   74    1   74
+    3+3                 4   23    4   23
+    3+6                 1   47    1   47
+                       --  ---   --  ---
+                       21  182   22  188
+
+With one negative mode use the ordinary projection. Only for
+3+h with 3+h=e add a refinement. Write w,p for the first triangle
+and second h-cycle coefficients. At |p/w|<=5/4 include that cap
+with the usual projection of w. At |p/w|>=2 use F and the high cap
+alone. Between them use F and ONE free disk [5/4,2], half width
+pi/(3h), since h=5,7 is coprime to three and two is a unit mod h.
+The two outside types in 3+5 are the five-cycle and the free tail.
+
+7. A small coefficient lemma on two triangles
+----------------------------------------------
+Here is a replacement for the 56,974-box coefficient step of
+TRIPLE.txt. It proves the same bound, independently of the order.
+The triangles in this lemma are ordinary planar parameter sets,
+not cycles.
+
+Let z consist of the three unitary first coefficients on winning
+three-cycles and S=sum |z_i|^2>0. For each pattern a on m of them
+form E_a=|sum exp(-i pi a_j/9) z_j|^2/m over the occupied positions.
+Allow all permutations and all independent additions of multiples
+of 6 to the indices modulo 18. Ignore a common phase. The weights
+are those of TRIPLE; the last column is used in section 8 only.
+
+   class    pattern     c     directions   defects
+     0       0        .500         3           8
+     1       0,0      .740         9           8
+     2       0,3      .799         9          16
+     3       0,0,0    .820         9           5
+     4       0,3,3    .915        27          21
+     5       0,2,4    .912        18          16
+
+Lemma. Some E_a>c S. To prove it, sort the three arguments around
+the circle modulo 2 pi/3, giving arbitrary arguments to zero terms.
+Start at the smallest gap, choosing the sense so the remaining gaps
+are nondecreasing. This uses only a common phase, permutations,
+cube-root rotations and possibly conjugation: negation preserves
+each pattern family (for the last, interchange 2 and 4 modulo 6).
+In units of pi/3 the lifted angles t start at zero and lie in
+
+   A = conv{(0,0,0), (0,0,1), (0,2/3,4/3)}.
+
+Indeed their gaps are t_2, t_3-t_2, 2-t_3 in one-based notation.
+Independently divide the moduli by the largest. For each ordering
+i,j,k the radii r lie in R=conv{e_i,e_i+e_j,(1,1,1)}. Here e_i
+denotes the coordinate unit vector. Boundaries and ties are included.
+
+Only eight directions are needed in these coordinates: i alone;
+each pair containing i with indices (0,0) or (0,3) in angle order;
+and (0,0,0), (0,0,3), (0,2,4). The middle triple is in class 4 by a
+common shift and a cube-root rotation. For each use the margin
+
+   m(E_a-c S) = sum_{p active} r_p^2 - mc sum_p r_p^2
+       + 2 sum_{p<q active} r_p r_q cos(pi (t_p-t_q-(a_p-a_q)/3)/3).
+
+This is concave in t for fixed r: the cosine arguments are within
+[-pi/2,pi/2], checked on A's vertices. It is also concave in r for
+fixed t: r_i=1, and the quadratic part of the positive square on
+increments v is <=(m-1)||v||^2 by Cauchy, whereas mc>m-1.
+Consequently any fixed sum of margins positive at all NINE pairs
+of vertices of two subtriangles is positive on their product, by
+successive interpolation. At least one summand must then be positive.
+One may not just choose a different winning direction at each corner.
+
+Exact check: start with A,R for each of the six orders of radii.
+At every corner use the cosine lower bound cos_computed-10^-22;
+multiply each margin by 10^9 and round DOWN to an integer. Try all
+sums of one to four margins, repetitions allowed. If none is positive
+on all nine corners, bisect the longest of the six edges, splitting
+only its triangle from the opposite vertex. Compare squared lengths
+in the displayed coordinates, breaking ties by the larger triangle
+index (A=0,R=1) then the lexicographically larger ordered pair of
+vertex indices (smaller first); replace one endpoint by the midpoint
+in each child. An unresolved cell at depth 24 fails. The check ends
+in 337 products of triangles, maximum depth 16. No angular order or
+conjugation of the physical eigenpair is assumed after the lemma.
+
+8. Maximize the projected energy per unit weight
+------------------------------------------------
+In 3+3+3 maximize E_a/c over the full 75 directions. By section 7
+the winner is nonzero. Keep its cap c S-E_a<=0 and comparisons
+E_b/c_b-E_a/c<=0. The code may omit comparisons: it keeps the
+neighbors in triple.comparisons (normalized coefficient-row inner
+product of modulus about .54 or larger). No precision of this filter
+is required. Relabel as the representative pattern before testing.
+Further symmetries preserving that energy leave the ENTIRE set of
+comparisons valid again, so one may filter after relabeling.
+
+For 3+3r, r=1,2, use the identical principle on the coefficients
+w at frequency one on A and p at frequency r on B. Use S=|w|^2+|p|^2
+and maximize among
+
+     |w|^2, |p|^2, |w+sqrt(r) exp(-i pi j/3)p|^2/(1+r), 0<=j<6.
+
+Weights and numbers of defects (even and odd reduce to j=0,1):
+
+   r    w    p    even  odd    alpha      w   p   even  odd
+   1   .61  .61   .89   .89     1/6       8   -     5    10
+   2   .54  .84   .84   .91     .21       8   8    10    21
+
+This is the two-wave calculation of section 4 with multiplicity.
+Unless one individual suffices, x=|w|^2/S is in [1-c_p,c_w].
+The argument of p/w is within pi alpha of an even direction or
+pi(1/3-alpha) of an odd one. For distance bound theta, the combined
+share is at least
+
+       (x+r(1-x)+2 sqrt(r x(1-x)) cos(theta))/(1+r).
+
+This concave function exceeds the respective weight at both endpoints
+by the squared comparison in cubic10.pair_weights. Keep the winning
+cap and all seven comparisons. As before independent rotations reduce
+the phases; interchange coalesces the individual cases for r=1.
+
+All these projections use psi=psi_9. Here are the arrow prices of
+UNIFIED (4) in the various lists, including two small modifications:
+
+* For a single active list or aligned concatenation use period three.
+  The receiving class rotates to zero. Interchange equal aligned lists
+  to put the cited active or missing column in the first one. In the
+  mixed concatenation test BOTH lists, since B alone can rotate by
+  three. For every projection use one outside type per inactive cycle
+  length and one for the tail, if present.
+* For the two or three interlaced triangles put coordinate i of list
+  j at mi+j, starting at zero. Its frequency-one wave has the selected
+  energy by substitution. On h=3m use shifts m and m+d'. The first
+  ties the ninth-root target. The other ties for h=9 and falls SHORT
+  for h=6. In both cases use the correction in UNIFIED section 3:
+  add (target minus shift sum)/h on each reference arrow. Thus both
+  shifts have nonnegative defects; their difference still generates
+  the list. A one-step rotation preserves the costs and chosen energy.
+* For class 4 and the odd mixed direction put A_i at group 2i modulo
+  six; at 2i+1 put B_i,C_i (three triangles) or B_i,B_{i+3} (mixed).
+  Write m_q for group size. Put
+
+    v=sum_q sum_{j in q} exp(-i pi q/3) x_j / 3,
+    S(t,j)=Re(exp(-i psi-i pi t/3) conj(v) x_j).
+
+  Then |v|^2 is the chosen energy. Column j in group q has reference
+  S(q-2,j); the sum 3 cos(pi/9)|v|^2 is beaten by the row equations.
+  Let D_q be the group average of S(q-2,j)-S(q-2-d',j), G=sum D_q.
+  Set row and column prices by
+
+    R_0=0,  R_{q-2-d'}=R_{q-2}-D_q+(m_q-1)G/3,
+    L_j=S(q-2,j)-R_{q-2}.
+
+  There is one orbit and the increments sum to zero. The reference
+  sum is preserved since m_q=m_{q-2}. Only reference edges and
+  secondary edges into SINGLETON groups are discarded. Rotate to
+  receiver group 0 or 1. Interchange the two equal triangles or
+  rotate B by three to choose the cited doubled column. This gives
+  nine internal and twelve external defects, including the secondary
+  comparisons into double groups.
+
+For this last mixed direction use also three signs. Rotate B by
+0,1,2 and split it into two consecutive triangles. Include MINUS
+the resulting three-triangle cost with A and the same singleton fee.
+Indeed 3+3+3 was excluded first for ANY labeling with negative relaxed
+cost, not only permutations present in a chosen Birkhoff law. No
+supposition that splitting a cycle preserves its cost sign is needed.
+
+9. All of ten
+--------------
+The two third-root sectors use the same terminal test (3) of UNIFIED.
+The one new disk has cosine >.97 and cross coefficient <4. For the
+two-wave combination sqrt(r) is r times the computed inverse root;
+the extra error is <2*10^-24. Each sum of up to three rotated wave
+entries before division has modulus <12 and error <10^-19. Squaring,
+normalizing, adding three squares and comparing with weights >=.5
+therefore keep the 10^-15 allowance per entry. In the six-group
+case the formula for v has error <10^-20 per entry, each score
+<10^-19 in error and each average difference <2*10^-19. Even six
+steps of the recurrence and two potentials cost <10^-15. The slot
+and split costs use the same bounds as section 3. At most 69 forms
+(including the comparisons) give entry error <10^-7 with vertex
+and grid errors included. Nine times this is below the unchanged
+10^-5 reserve. Section 7 uses rational lower bounds directly.
+
+From the tree root, standard-library Python 3.10 or later:
+
+    python -I -S -B notes/winner-prices/unified.py --block third10
+    python -I -S -B notes/winner-prices/unified.py --ten
+
+The first runs sections 6-8 alone. It imports the projection and
+comparison routines in cubic10.py, triple.py and thirds.py as well
+as the three modules in section 3. It does NOT run their old covers
+or read their packets. Additional input: third10.json (9,020,912
+bytes, SHA256
+da98d486c691eb37bfef324eedb3ad66af94dee179afed8bdf3924c995a637a8).
+Optional untrusted search in this directory:
+    python -B fit_unified.py --block third10 NEW.json
+
+The second command replays all three blocks, requires disjointness
+and checks equality to the full list of noninitial adjacent turns.
+P counts partitions, T winning rings or compressed templates.
+
+    block      sectors     P    T    rows   pencils   prices   strict
+    long10        6       32   17     219      132       87     9093
+    short10       7       73   44     592      243      349    36190
+    third10       2       43   18     370       47      323    33316
+                 --      ---   --    ----      ---      ---    -----
+                 15      148   79    1181      422      759    78599
+
+Each pencil needs one strict check and each price row 103. Together
+with the first chord, root rays, real segment and conjugation this
+proves the claimed inclusion. The reverse inclusion is the common
+cycle construction of UNIFIED section 1.
+
+Controls, not proof: a second construction of the eight directions
+and bisections gave the same 337 products; the symmetry checks covered
+all 75 directions, both orientations and all labeled two- and three-
+wave defects. Independent FFT and assignment calculations agreed on
+47,586 evaluations of the 7,931 forms for third10. Rejected 289 damaged
+inputs and both optimized modes. All 3,015 preceding unified rows
+reconstructed identically to 19a239f4. The pure ninth-polygon rule
+at ten, comparisons without a cap, and several trials omitting the
+doubled pattern were inconclusive. The doubled pattern is retained;
+the new coefficient proof replaces the old box search, not the
+competition among shapes.
+
+This route replaces the eight transfers and seven separate arguments
+of ORDER-10.txt, including R2 and the transfer from eleven at (3,10).
+It preserves that ledger as an alternative. Independent mathematical
+review is pending. This is ordinary PM only, not unrestricted HJL.

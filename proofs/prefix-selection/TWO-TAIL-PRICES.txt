@@ -1,0 +1,123 @@
+Two terminal row prices require at most two cycles
+==================================================
+
+Private theorem for review. This extends the oriented price
+argument beyond alternating multipliers. It is an exact
+optimization on one indecomposable block when phases may be
+chosen afresh. It makes no independent-phase assumption about
+an actual doubly stochastic eigenpair.
+
+1. Contract a constant-multiplier head to its last two ports
+
+On a block of m=h+r ranks with h>=1 and r>=1 take decreasing
+positive radii a_i and decreasing positive row factors b_i,
+allowing ties. Suppose b_i=c a_i on the first h ranks.
+Allow arbitrary positive b_i on the remaining r ranks subject
+to the ordering just stated. For arbitrary real psi_i consider
+
+        sum b_i a_P(i) cos(phi_P(i)-phi_i-psi_i).
+
+Maximize over indecomposable permutations P (no proper prefix
+preserved) and all phases phi. Let H(v,T) be the maximum of
+sum v_i cos t_i with t_i>=0 and sum t_i=T, where T is the
+distance of sum psi_i from 2 pi Z.
+
+There are at most 2^(r-1) product lists to test, regardless
+of h. The maximum is exactly the largest H on these lists.
+
+* For h>=2 the common internal head products are c a_1 a_2
+  and c a_i a_(i-2) for 3<=i<=h. Set z=a_(h-1), w=a_h.
+  For h=1 the common list is empty and z=w=a_1.
+* Order the tail along a path that goes up to m and then
+  down. Each tail index other than m independently goes
+  on the increasing or decreasing side. Call the first and
+  last indices p,q. Insert b_i a_j for every consecutive
+  directed pair i,j of this path.
+* Insert z max(c a_p,b_q) and w min(c a_p,b_q).
+
+This includes r=1 where p=q=m. For r=2 one need only try
+the two orders of the final pair. In particular taking
+b_i=w_i a_i allows two consecutive decreases of w at the
+end, which ALTERNATING-PRICES cannot directly use.
+
+2. Proof
+
+Apply the adjacent-swap subword argument of BITONIC to
+the block. It gives a two-arm cycle Q whose northwest counts
+N(i,j)=#{k<=i:Q(k)<=j} dominate those of P. For every real s
+the array A_ij=(log b_i + log a_j - s)_+ has nonnegative
+adjacent mixed differences by convexity. Summation by parts
+therefore increases sum A_(i,P(i)). Total log product is
+unchanged, so the log products for Q majorize those for P.
+Apply the H monotonicity and total-turn argument of CYCLE-PRICE.
+Thus it suffices to treat the two-arm cycles, with exact
+attainability of H by propagation around each such cycle.
+
+Encode the cycle by the arm chosen at each internal rank
+2,...,m-1. For i<j<m, N(i,j) is i minus the indicator that
+no increasing-arm index lies in (i,j]. Indeed only the upward
+edge crossing cut i can go beyond j. N(j,i) has the analogous
+formula with the decreasing arm. Also N(i,i)=i-1 for i<m.
+
+For h>=2 keep the arm of h and every tail index. Reassign
+2,...,h-1 to alternate backwards starting from h. For a pair
+of cuts at distance at least two, neither count can decrease.
+An affected interval of length at least two contains two
+adjacent alternating indices, including the pair h-1,h if
+it extends into the tail. For distance one only the arm of
+i+1 matters. If that changed, i+2<=h and A is symmetric on
+these head ranks. Hence the two transposed mixed differences
+are equal and the sum of the two counts remains 2i-1.
+Consequently this reassignment also gives log majorization.
+
+The head now forms one undirected path with edges {1,2}
+and {i-2,i} for 3<=i<=h. The two orientations give the same
+internal products. Its ends are h-1,h. The links into and
+out of the tail have products obtained by matching z,w with
+c a_p,b_q. Both matchings occur by reversing the head only.
+Pairing the larger with the larger maximizes the larger
+product at fixed product of the pair, hence majorizes in logs.
+For h=1 there is no choice. This proves the claimed formula.
+Zero radii with b_i=w_i a_i and positive w_i follow by a
+limit adding small rapidly decreasing radii preserving both
+orderings. The general nonnegative version also follows by
+perturbing a,b together on the head and sufficiently little
+on the tail.
+
+3. A strict reversal
+
+Take a=(10,4,2,1) and b=(100,40,18,2), so the first two
+multipliers are 10, followed by 9 and 2. The two lists are
+
+       A=(400,200,18,8),     B=(400,180,40,4).
+
+At T=0 they give 626 and 624. At T=pi they give 610 and
+616. Indeed for either list the smallest weight d satisfies
+d sum_other 1/v_i < 1. Place pi entirely on this edge.
+Moving a total s to the other edges can gain d(1-cos s).
+By the triangle inequality for chords and Cauchy,
+
+  1-cos s <= (sum_other 1/v_i) sum_other v_i (1-cos t_i).
+
+So no gain is possible. Moreover at T=0 the maximizing
+permutation is unique. All mixed differences of b_i a_j
+are strictly positive. Any permutation other than a two-arm
+cycle loses strictly to its subword, since distinct
+permutations have different northwest counts. On four ranks
+the two tail orders and the two head orientations exhaust
+the two-arm cycles, and the port comparisons are strict.
+Thus no single permutation chosen before the total turn is
+known works even on four ranks.
+
+4. Reproduction and limits
+
+Run python3 -I -S -B ports1229.py. It checks sorted partial
+products and realization by cycles against all indecomposable
+permutations at 31 sample inputs of lengths 3 through 7
+(23,983 comparisons), and the strict reversal. The proof
+covers arbitrary lengths. In box computations the comparison
+of c a_p against b_q depends on the radii. Branch on that
+comparison or retain both orientations. One cannot freeze
+the winning orientation at a sample point. If ordering of
+the b_i is unproved, a separate failed-order alternative
+must be retained. No PM sector is counted by this reduction.

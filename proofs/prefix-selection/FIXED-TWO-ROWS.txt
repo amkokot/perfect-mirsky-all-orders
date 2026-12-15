@@ -1,0 +1,90 @@
+Last two rows and the order-13 (3,11) profile
+==============================================
+
+Private ordinary PM progress, pending independent review.
+Section 1 stands alone. The extra charge in section 2 is
+a separate search tool and is not assumed in section 1.
+
+1. An unconditional improvement within the radius profile
+
+Under the hypotheses of FIXED-FACTORS section 3 one has
+a_12 > .292. Here and below ranks start at one.
+
+Indeed FIXED-FACTORS gives a_12 > .285. If a_12 <= .292,
+then a_11 <= .738. This is automatic below .720, and
+above or at .720 follows from the g_11 <= .446 row of
+SHIFT-BEFORE-SORTING. The sorted tenth rank is then at
+least .720 in that latter case, so all its floors hold.
+
+Apply exactly the same four vertex tests as in FIXED-FACTORS
+with a_12 in [.285,.292], the new ceiling at eleven and
+a_13 split at .120,.185,.235. The last interval now goes
+up to .292. Keep h=9 and the original last three prices.
+The first price is replaced. Run python3 -B check1227.py
+alongside flat1094.py and flat1091.json. The 400 vertices
+in each box passed. The integer margins in units of 10^-20
+are at least
+
+    445625884029418376
+    401943624221922136
+   1474288568948749580
+   3359613438156494442
+
+Thus in the desktop 1223 grid of this sector indices 16,
+21, 23 and 28 can be removed even though the search there
+stopped without a certificate. No whole sector is claimed.
+
+2. A two-row price attached to the block crossing a cut
+
+Consider a doubly stochastic eigenpair. Write x,y for the last
+two sorted radii, z,w for the marks, and P for one draw in a
+Birkhoff law. For sigma <= Im lambda consider the column
+
+                    sigma (x^2+y^2) - C(P).
+
+Its expectation is nonpositive. Indeed the expected imaginary
+part of conjugate(z) times the first arrival plus conjugate(w)
+times the second is Im(lambda) times the sum of squares. If
+P preserves the cut n-2, this imaginary part vanishes even
+for a swap. Use C=0 there. If the unique indecomposable block
+(i,j] crossing n-2 ends at n-1, the last arrival is fixed.
+Take C=x a_(i+1). If it ends at n, the two distinct arrivals
+give C=x a_(i+1)+y a_(i+2) by rearrangement.
+
+This is compatible with FINAL-BLOCK on the same permutation.
+Put the positive terms on their two ranks. Bound each negative
+product from below by the negative Young quadratic at positive
+scales, charged only to the crossing block. No such term reaches
+a rank outside that block. One may use sigma=.755 in (3,11)
+since N_L(lambda)>cos(pi/11) with L=7pi/11 and |lambda|<=1
+implies Im(lambda)>=sin(8pi/11). In (5,9) the right normal
+is pi/2 so sigma=.951 follows from cos(pi/10).
+
+3. A version for linear vertex tests
+
+Let alpha be any real angle, beta=pi-alpha and u,v>=0.
+Use the unit phase of z,w respectively on the two rows,
+arbitrary at zero. Take projections of the arrivals in those
+phase frames at angles alpha,beta with weights u,v. If the
+eigenvalue projections are bounded below by p,q respectively,
+the expected score is at least upx+vqy. Its upper bounds
+for individual draws are
+
+  both fixed                 cos(alpha)(ux-vy)
+  last swap                  |uy-vx|
+  crossing ends at n-1       u a_(i+1) - cos(alpha) v y
+  crossing ends at n         max(u,v)a_(i+1)+min(u,v)a_(i+2).
+
+For the swap the cosines are opposites since the relative
+phases reverse. The other cases are direct. Subtract the
+appropriate upper bound from upx+vqy. This admissible charge
+is concave in the ordered radii for each fixed partition.
+Thus the vertex argument of FIXED-FACTORS still applies,
+including arbitrary nonnegative mixtures of these columns.
+For a path computation put the last fixed contribution on a
+final singleton and the first fixed contribution on the
+singleton ending at n-1 whenever present. A singleton ending
+at n-1 forces the final singleton. The swap cost is attached
+to (n-2,n]. Charge the crossing contribution on its own arc.
+
+These generalizations are not a replacement theorem for HJL.

@@ -1,0 +1,263 @@
+GOAT | A boundary test for ordinary Perfect--Mirsky
+====================================================
+15 December 2026. Issue 3, claim 7719954547. Written reduction for
+review. Not an additional matrix exclusion. Notation as in PAPER.txt.
+
+The test is NOT whether a point of the old boundary is an eigenvalue.
+Every such point is one. Ask instead whether a strictly positive
+doubly stochastic matrix can realize it. A counterexample can be
+contracted to such a contact, and a positive contact can be pushed
+out. Even the marking (the right eigenvector) can be kept fixed.
+
+1. Which contacts matter?
+-------------------------
+Suppose D_L is contained in U_L. For 6<=n<L, it is necessary and
+sufficient for the result throughout this range to exclude
+
+                   D_n in Pi_{n+1} outside U_n.                 (1)
+
+Indeed, pad a counterexample and stop just BEFORE the first order
+at which the point belongs to the union. Without a finite cutoff
+the same equivalence holds for all n>=6: a counterexample has
+modulus <1 by the convex hull bound, and Pi_j contains the disk
+of radius cos(pi/j). There is no appeal to descent through five.
+
+On a noninitial Farey sector write X,Y for the consecutive roots,
+oriented from denominator d to e, d<e, by reflection if needed.
+Intersect Pi_{n+1} with the triangle 0XY and the closed EXTERIOR
+half-planes of all the old facing sides. Retain intersections with
+nonempty interior. Call this convex polygon the cell. Section 3
+constructs it from at most three old and two new sides. It is the
+closure of the geometric region in (1) below the outer hull chord.
+
+Take the chain of its sides on the OLD union. Drop any side whose
+line passes through 1, keeping the corner it shares with the rest.
+Let V list the endpoints and intervening corners of what remains.
+In particular, do not keep the isolated far end of a dropped side.
+
+Theorem. In each cell the following tests are equivalent:
+
+  (i)   No eigenvalue as in (1).
+  (ii)  No positive matrix realizes a point on the relative interior
+        of any retained segment.
+  (iii) No positive matrix realizes any point of conv V.
+  (iv)  For every centered complex marking x whose real and imaginary
+        columns are independent, there are complex w_i and real
+        a_i,b_j such that
+
+              a_i+b_j >= Re(conj(w_i) x_j)       for every i,j,
+              sum_i(a_i+b_i) = 1,
+              Re(z w* x) >= 1                    for every z in V.   (2)
+
+Thus one assignment test per marking serves the WHOLE cell. It has
+two, three or four scalar target inequalities. Weak inequalities
+suffice in (2). The marking still varies; this is not a claim that
+finitely many linear programs prove PM.
+
+Proof. Put J=11^T/n. For a nonreal eigenvalue, column balance centers
+x and reality makes its two columns independent. From (1), contract
+on that ray to the old union by mixing the matrix with J. The new
+matrix is strictly positive and the contact belongs to the old
+chain: the new polygon covers the whole radial contraction.
+
+For the same marking, a positive realization is open in the scalar.
+For example B+u(I-J)+v(B-J) shifts lambda by u+v lambda, with u,v
+arbitrary small reals. On a side through 1 the contact can be moved
+along that line towards 1 by mixing with I, still positively. In
+section 3 this is precisely the first leg from the d end, and the
+move reaches its inner corner strictly before 1. At a corner move
+slightly onto a retained open segment by openness. Conversely a
+positive realization anywhere in conv V can be moved a little into
+the interior of the cell, hence outside U_n and inside Pi_{n+1}.
+The only possible real target is -1 itself, impossible for a positive
+stochastic matrix (strict averaging at a maximal mark). This proves
+equivalence through (iii).
+
+Fix x. In the real space of centered complex vectors put
+K=conv{Px}. The image of the positive doubly stochastic matrices
+under B -> Bx is exactly int K. Indeed if U=[Re x, Im x], adding
+E(U^T U)^(-1)U^T to B changes its two output columns by any small
+centered E and preserves both stochastic sums. Conversely move an
+interior point slightly farther on its ray, realize the result by
+Birkhoff and mix back with J. In particular 0 is interior.
+
+Separate int K from the compact convex set (conv V)x. For the
+separating real functional <w,.> the maximum on K is positive,
+so normalize it to one. This is precisely (2): the cost of the
+best assignment equals the minimum total row and column price.
+For completeness relabel the columns so the diagonal is optimal,
+write c_ij=Re(conj(w_i)x_j), and give arc ij weight c_ij-c_jj.
+No directed cycle has positive weight. Take a_i the greatest weight
+of a walk starting at i, allowing length zero. Deleting cycles shows
+the maximum exists. Then b_j=c_jj-a_j works by prepending arc ij,
+with total equal to the diagonal sum. Conversely (2) bounds every
+permutation by one, strictly separating its hull's interior from
+the targets. This proves (iv).
+
+Generic markings suffice. If a positive realization fails the test,
+replace x by any sufficiently close centered y. With U now formed
+from y and E the two columns of z y-B y, the same correction realizes
+the same z, still positively. Thus we may take distinct nonzero
+moduli and no collinear pairs of marks, and even scale the marks
+to Gaussian integers. The excluded equalities are finitely many
+proper polynomial zero sets in the centered space; rational points
+are dense. In a branch requiring a zero below, keep that one fixed
+and apply this argument to the remaining marks. This simplification
+does not assume genericity of the original matrix or of a maximizer.
+
+2. A zero is an exact switch, not a new transport problem
+---------------------------------------------------------
+The set of scalars realized on (x,0) is EXACTLY that on x. Pad for
+one direction. For the other, if the matrix is [B u; v^T a], then
+v^T x=0 and B+uv^T/(1-a) is doubly stochastic and works on x. If
+a=1 use B. This standard stochastic complement is also in section 1
+of notes/zero-coordinate-spectrum-and-real-mode-budget.md. Positive
+realizability is preserved too: it is the interior of the same scalar
+set by the preceding proof (expand radially and mix with J).
+
+The dual lift is just as short. Duplicate a least-priced row k of
+(2), including w_k and a_k, and give the new zero column price -a_k.
+The total, all target scores and the assignment bound are unchanged.
+Restriction of a functional to the old rows cannot increase the
+assignment maximum: fix the new label. The choice of k is pointwise
+in x; no least matrix in the semidefinite order is presumed.
+
+Here is the resulting two-event version. Use just S (split) and M
+(multiple) of FAREY.txt. At such a terminal N the old union normally
+uses two incident sides. If it has an extra side, include that side
+for marks with no zero, OMIT it for marks with a zero. In either
+case run (2) on the resulting V. For a clipped terminal this one
+rule is equivalent to the two tests, at N and just before the clip
+at N-1.
+
+Indeed the endpoint polygons are unchanged from N-1 to N. The part
+added by the clip is contained in Pi_{N+1} on this sector (section
+3). For zero marks the enlarged cell outside the two old polygons
+therefore splits exactly according as the point is already in Pi_N
+or not. In the former case delete a zero to get (1) at N-1; in the
+latter use (1) at N. Conversely pad an N-1 failure with one zero.
+These arguments use the same marking up to that zero, so contraction,
+openness and separation apply on each branch. At a finite cutoff L
+which is itself clipped, keep the incoming C test at L-1 unless the
+upper input supplies the stronger zero-mark conclusion. The ordinary
+conclusion at L alone would NOT give this.
+
+3. Exact construction on the outer chord
+-----------------------------------------
+Use coordinates
+
+           z(t,s) = ((1-t)X+tY)/(1+s),    0<=t<=1, s>=0.
+
+These are projective: lines stay lines and segments stay segments.
+t is chord position, not fractional angle. Put j=n+1, M=d floor(n/d)
+and use the excess function of FAREY.txt, extended to signed u:
+
+  H_m(u)=cos((1-2u)pi/m)/cos(pi/m)-1,
+  A=H_e(1/d),  B=H_M((M/d)/e),   c=A/(A+B).
+
+On the outer chord the two old excess lines are Bt and A(1-t).
+Let f be their minimum, including the extra line if present.
+Exteriority is s<f(t); the outer hull is s>=0. The inner chain
+of the cell is s=f(t) from l to r below. Initially it bends at c.
+
+For a clip at order h let U,V be that side's excesses at X,Y
+(here V is a scalar). They are H_h(1/d), H_h(3/e) in the consecutive
+case and H_7(1/3), H_7(1/5) in the isolated case, by multiplying
+the endpoint turns by h. Write
+
+  L=U/(B+U-V),  R=(A-U)/(A-U+V).
+
+We have U/A+V/B<1, so L<c<R. A clip already present replaces the
+bend c by L,R, using U(1-t)+Vt between them. Omission in section 2
+restores c. There cannot be two such clips on the same sector.
+
+The outer chain of the cell is s=g(t) on [l,r]; g<f exactly on
+(l,r). The following formulas give all vertices:
+
+  C: clip arriving at j. Use g=U(1-t)+Vt, l=L, r=R.
+
+  M: d divides j. Put b=H_j((j/d)/e). Then g=bt, l=0, r=A/(A+b).
+     The incident chord gets flatter, so 0<b<B. An old clip occurs
+     only at n=2d-1, e=d+1. In this case U/A+V/b>1 by the strict
+     k=2 comparison of FAREY.txt section 3. Thus bt lies below the
+     clip wherever the clip cut the old corner, and r>R.
+
+  S: j=d+e. Put p=H_j(1/d), q=H_j(1/e),
+     a=-H_j(-1/d), b=-H_j(-1/e). The two sides meeting at the
+     mediant, together with the outer hull chord, give
+
+            g=max(0, p(1-t)-bt, qt-a(1-t)),
+            l=p/(p+B+b),      r=(A+a)/(A+a+q).
+
+     Indeed the endpoint turns times j are 1/d before and 1/e
+     after that root in units of a j-gon step. Thus the displayed
+     signed excesses are evaluations of the two extended lines.
+     Here a>p>0 and b>q>0 by cosine subtraction; the chord piece
+     runs from p/(p+b) to a/(a+q). Also p<A and q<B by monotonicity
+     of H in m and symmetry about u=1/2. Hence the first line can
+     cut only the Bt side and the second only the A(1-t) side.
+     In the sole clipped case (n,d,e)=(7,3,5), U>p and V>q.
+     The added part at seven is again below the new polygon.
+
+In particular every old bend is strictly between l and r. To get
+the contact vertices, take l, the bends, r, evaluated on f. Omit l
+exactly when M=d and e=d+1. Indeed on the oriented interval only a
+last side ending at 1 or a first side starting at 1 could qualify.
+The e and extra polygons have step at most 1/e and the sector is
+noninitial. At X the outgoing M-side ends at 1 just when the turn
+is 1-1/M, requiring M=d and e congruent to 1 modulo d by Farey
+adjacency. Since e<=n<2d this gives e=d+1, and conversely. Along
+that side increasing t moves towards 1, as used in section 1.
+
+4. Size of the reduction
+------------------------
+For the incoming consecutive clips (n=2d-2, e=d+1) only the segment
+c..R on the e-side remains. Its angular length is asymptotic to
+
+                          pi^3/(6 d^4).
+
+To see the cancellation set D=1-U/A-V/B. In (5) of FAREY.txt the
+uncorrected weights are (d+1)^2 and 3d(d-2), summing to (2d-1)^2.
+For u=O(1/d), m comparable to d, the factor R_m(u) there equals
+1+pi^2/(3m^2)+O(d^-3) by Taylor. Thus both correction ratios are
+1-pi^2/(4d^2)+O(d^-3), so D~pi^2/(4d^2). Since A/B tends to one
+and V/B to 3/4,
+
+    R-c=AB D/((A+B)(A-U+V)) ~ D/3.
+
+The derivative of argument is sin(2pi/(de))/|(1-t)X+tY|^2,
+uniformly asymptotic to 2pi/d^2. This proves the length claim.
+
+Run python -I -S -B notes/winner-prices/entry.py [--cells].
+The optional list gives d-first t,s enclosures for the vertices,
+in units 10^-12. For the grouped version use the Z line instead
+of the clipped S/M line when a mark is zero; do not also charge
+the precursor C. There is no incoming clip at the even cutoff.
+
+With L=26 the 201 separate cells at 6..25 give 79 pentagons and
+one hexagon in S, 100 triangles and 10 quadrilaterals in M, and
+11 triangles in C. Their contact hulls are just 10 segments, 190
+triangles and one quadrilateral. Pairing each C with its successor
+gives 80 S and 110 M tests with 11 zero alternatives (10 segments,
+one triangle).
+
+In the separate accounting, sum areas once per cell, one orientation
+only. Compare with the same 201 whole exterior regions between the
+old union and the outer chord. First entry retains between 41.4594
+and 41.4595 percent of their area. The convex hulls in (iii) retain
+between 23.0058 and 23.0059 percent. The open-segment test (ii)
+needs no planar area at all.
+
+These are rational enclosures, not sampled areas. For consecutive
+points (t,s),(u,v) the Cartesian determinant is
+
+                sin(2pi/(de)) (u-t)/((1+s)(1+v)).
+
+Subtract the sum on the inner chain from that on the outer, both
+traversed in increasing t, to get twice the area. Use a single
+chord for the convex hull, and zero area for a segment. entry.py
+propagates the cosine enclosures of verify.py (error <10^-22),
+rounding areas outwards at 10^-17 before summing. The other measure
+printed is the unweighted mean t width, not an angular or area ratio.
+These are reductions of the mathematical target, not of the number
+of price rows in the existing stronger whole-sector certificates.

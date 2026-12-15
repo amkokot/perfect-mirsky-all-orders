@@ -1,0 +1,280 @@
+GOAT | A half turn on the same radii
+====================================
+15 December 2026. Ordinary Perfect--Mirsky, issue 3, claim 7725474882.
+Research proof for review. T is PM-FROM-40.md, notes/stopped-angular-cuts
+at 0bdcfc0953a61464d492d0b83e1157a2e6f17018. Keep the two draws,
+complex squares and logarithm of T, B2--B4. Replace the calibrated
+pair test B5. No table, fitted split point or signed-area test.
+
+The point is not to throw away the radial part of a winding cost.
+Give the same radii artificial angles totalling HALF a turn. The
+resulting antiperiodic vector has no constant mode, and the angular
+price we must subtract uses the very same reciprocal sum as before.
+
+1. Chord bound
+--------------
+Use the prefix of T, B1: Av=lambda v, A doubly stochastic, 0<|lambda|<1.
+Sort by decreasing modulus. Use means and squared norms divided by h,
+the prefix length, and rescale to mean square one on that prefix.
+Write rho=|v_h|. Take bounds
+
+    h>=H>=17,   h rho^2>=R>=17,   max |v_i|^2 <= V <= 4/3,
+    mean |v_i|^(-2) <= Z <= 1.165,   .667 R > 10.2+22(Z-1).
+
+Put x=1-|lambda|^2, L=h x/|1-lambda|, take 2<z0<=|1-lambda^2|/x and
+
+    3.6(1+Vh/18)/(z0(z0-1.2)) <= f <= 1/11,    F=f/(1-f),
+    K=10+22(Z-1)+7.3 L^2+(2+.56h)F.
+
+If lambda is outside the filled h-gon and the test below passes,
+then h is not full and, writing delta=rho-|v_{h+1}|,
+
+     h [rho^2-|v_{h+1}|^2+.46 delta^2] = h delta(2rho-.54 delta) < K.  (1)
+
+In particular the test passes for the single choice
+
+                H=40,  R=27,  V=1.25,  Z=1.11,  f=1/11.             (2)
+
+Use (2) for the PAIR test only. In (1) keep the actual upper bounds
+V,Z,f, not the enlarged ones. This is how a single proof of the
+pair estimate suffices for both infinite tails.
+
+Here are the rational tests, derived in sections 2--4. Write
+
+    S=3.1416/H, p=3.1416/R, c0=1-S^2/2, v0=p/c0^2,
+    k=v0(1+v0 S^2/(1/2-v0)),   2<C<=(1-f)/k.
+
+Use the right endpoint for C, or 7.6 in (2). Define
+
+    B=S^2+(Z-1)(3S^2+p^2+2Sp),
+    e=Z-1+.35 B,      loss=.04+3.24(Z-1)+4.4 B.
+
+Require e<=1/6 and V(e+loss/(C-2))<=1/3. Put
+
+    a(t)=(1-Vt)/(4(1-t)^2)-1/(4(Z-t/V)),   A=max(0,min(a(0),a(1/3))),
+    y=(loss-A)/(C-2), z=(1.8-V)^2/[V(C-2)], T0=(e-A+y)/(1/V+z).
+
+Require T0<=1/4. Write b=1/7, u=.7 S^2 and set
+
+    I(t)=(1-t)^2+ut,  H(t)=.95 V/(.95-t),  D(t)=2-t-u-H(t).
+
+If T0>=b require at JUST t=b,T0
+
+                  t D(t) >= (y-zt)_+ I(t).                         (3)
+
+Finally with W0=I(b)/D(b), put
+
+    beta=max(1.6,W0 H(b)),   cost=max(3.2,W0 [H(b)+b/((1-b)(1-S^2/6))^2]),
+    m1=1-[beta+C/(4(1-S^2))]y,     gap=3(1-b)m1-1.
+
+Require gap>0 and cost+3 beta^2 y/gap<=C. Here y>0 since A<=(Z-1)/(4Z);
+D(b)>0 even at H=17,V=4/3. No optimization or rounding is needed.
+
+For (2) direct substitution gives k C<.892, B<.01171, e<.1141,
+loss<.448, V(e+loss/(C-2))<.243, A=11/444, .1955<T0<.1956.
+The two margins in (3) exceed .00349 and .00074. Then beta<2.836,
+cost<3.211, gap>.649 and the last upper bound is <6.018.
+
+2. Winding and radial energy
+----------------------------
+For a pair of good draws use the notation of T, B2. With equal
+signs the two squared distances agree and (7) of T is immediate.
+Otherwise put the positive sign second. Undo the common rotation
+and reindex by the first arrivals. The permutation P from first to
+second arrivals has lifted differences theta_i=arg((Pv)_i/v_i)
+in [-2.60,2.60] with sum 2 pi. Put
+
+    s=pi/h, g=2s, a=4 sin^2 s, m=mean v, M=mean v^2,
+    J=||Pv-v||^2/a,          D=J-1+40|m|^2,
+    tau=||Pv-exp(ig)v||^2/a, sigma=||Pv-exp(-ig)v||^2/a.
+
+We need J>=5/6, D>=0, tau<=C D+3|M|^2. The identity
+
+      tau+sigma=2 cos(g) J+2    gives    tau<=2D+4-sigma.            (4)
+
+One cycle has positive winding. Select it; its length is l=qh,
+q=1-t. Write r_i=|v_i|, w_i=r_i r_{P(i)}, W=sum_cycle(1/w_i)/h
+and Y=sum_outside r_i^2/h. Then
+
+       Y<=Vt,   q/V<=W<=Z-t^2/Y<=w:=Z-t/V
+
+by AM-GM on adjacent reciprocals and Cauchy on the omitted set.
+Read t^2/Y as zero if t=0. All cycle sums below still divide by h.
+
+Angular part. For j=1,1.8 and angles d_i=theta_i,theta_i+g
+respectively, on ANY subset we have
+
+  sum 2w_i(1-cos d_i)/(h g^2)
+   >= 2j sum d_i/(hg) - j^2 sum (1/w_i)/h - E_j,      E_j=.35B,4.4B.  (5)
+
+Indeed |d_i|<=2.60+2S<pi and the slopes x_i=jg/w_i satisfy
+x_i<=2jp<.70. Use the elementary line of T, B5:
+
+    2(1-cos d)>=2xd-x^2[1+x^2/12+x^4/(40(1-x^2))].
+
+To see it, maximize xd+cos d-1 on [-pi,pi]. At the endpoints
+pi x-x^2/2<2 for 0<=x<=.70. The interior maximum at arcsin x is
+the integral of arcsin from 0 to x. After division by x^2/2 its
+series in x^2 has coefficients 2 binom(2j,j)/[4^j(2j+1)(2j+2)],
+decreasing from 1,1/12,1/40. Sum a geometric tail.
+
+The averaged cubic estimate of T follows by expanding L_i^3 for L_i=r_i^(-2):
+mean (L_i-1)^2/L_i<=Z-1, L_i<=h/R, so
+
+    s^2 mean w_i^(-3) <= s^2 mean L_i^3 <= B.
+
+The error multiplier 4j^4[1/12+(2jp)^2/(40(1-(2jp)^2))] is below
+.35 or 4.4 respectively. Apply (5) first on the cycle and second
+on all labels. As g^2>=a, we get
+
+              J>=1-e+t/V>=5/6,       sigma>=4-loss.
+
+If tau<=C D we are done, including D>=0. Otherwise (4) implies
+D<loss/(C-2), so t<V(e+loss/(C-2))<=1/3. In particular W>=1/2.
+
+Radial part. Give the selected cycle artificial angular increments
+pi/(h W w_i), summing to pi. Starting with the actual radii, assign
+arguments by these increments; the last edge ends at the NEGATIVE
+of the initial value. The signed shift has eigenvalues exp((2j+1)pi i/l)
+by the geometric progression eigenvectors. Its difference from the
+identity therefore has squared norm on this vector at least
+4 sin^2(pi/(2l))(1-Y). Its angular part is at most
+sum w_i[pi/(h W w_i)]^2/h=g^2/(4W). Hence the actual radial part,
+the same for both translations, satisfies
+
+  sum_cycle (r_i-r_{P(i)})^2/(ha) >= (1-Y)/(4q^2) - g^2/(4aW).      (6)
+
+Here sin(s/(2q))>=sin(s)/(2q) since q>=1/2. The artificial angles
+use only 2(1-cos d)<=d^2; no assumption about their sizes is needed.
+
+Apply (5) on the cycle in both cases and add (6) to each separate
+estimate. The terms multiplied by g^2/a now have sum at least
+
+      2j d - j^2 W - 1/(4W) - E_j,    d=1 or 1+q respectively.
+
+This is positive (1/2<=W<=1.165, B<.069), so discard the factor
+g^2/a>=1. The expression decreases with W. For sigma the omitted
+cycles contribute at least Y: on any cycle of length <=h/3 the
+root closest to exp(-ig) is 1. Do NOT just replace Y by Vt here.
+For j=1.8 the derivative in W is <=-2.24 and
+
+             w-W >= t^2/Y-t/V >= (Vt-Y)/V^2.
+
+Thus replacing W by w pays for that replacement since V^2<2.24.
+Also 1-Y>=1-Vt. The resulting common correction is a(t). If both
+endpoint values are positive their minimum bounds a(t) below:
+multiply by 4(1-t)^2 w, obtaining a linear numerator minus a
+positive multiple of a convex function. Otherwise omit (6) and
+the term -1/(4W) together; the same compensation works. This gives
+
+    J>=1-e+t/V+A,       sigma>=4-loss+A+(1.8-V)^2 t/V.
+
+Consequently D<y-zt, t<T0 and tau<C y by (4). Only a cycle
+occupying at least three quarters of the labels remains to study.
+
+3. The first two harmonics
+--------------------------
+Multiply the usual Fourier coefficients on this cycle by sqrt(q),
+calling them c_j, so sum |c_j|^2=1-Y. Write
+
+    Lambda_j=sin^2(js/q)/sin^2 s,  Lambda=Lambda_1,
+    U=Y+|c_0|^2,    X=sum' (Lambda_j-Lambda)|c_j|^2,
+    D0=Lambda(1-U)-1+40|m|^2.
+
+The prime omits 0,1,-1. With J_o the omitted energy in J,
+D=D0+X+J_o. We have 1<=Lambda<=1/q^2 and 1/Lambda<=I(t).
+Indeed sinc decreases; the derivative of sinc^2(sqrt(x)) has
+modulus <=1/3 here by the cosine integral for sinc. Thus the excess
+of 1/Lambda over q^2 is at most
+(1-q^2)s^2/(3 sinc^2(s/q))<=ut, since s/q<=4S/3. On primed modes
+Lambda_j>=4 cos^2(s/q) Lambda>=3.7 Lambda.
+
+The omitted mean has modulus at most sqrt(V)t. Completing one
+square, for 0<=d<=2,
+
+   d U-40|m|^2 <= d Vt + d(|m|+sqrt(V)t)^2/q-40|m|^2
+               <= d Vt(1+t/(q-d/40)) <= d t H(t).
+
+Use d=Lambda to get D0>=Lambda t D(t). If b<=t<=T0, (3) holds
+throughout: its left side is concave and its right side a product
+of nonnegative decreasing convex functions. This contradicts
+D<y-zt. Thus t<b, D(t)>0 and D>=0.
+
+Now I(t)/D(t)<=W0: indeed I(t)>=D(t)>0, -D'(t)>=2>=-I'(t).
+For d=Lambda+1/beta or Lambda+1/cost we still have d<=49/36+1/1.6<2.
+Use the same completed square to get, respectively,
+
+   U<=beta D0,       U+t^2/(q sinc(s))^2 <= cost D0.
+
+For example cost D0-U >= t[cost Lambda D(t)-H(t)], enough by
+the definition of cost. These are separate bounds on the same
+quantity D0; the mean penalty is not spent twice in either one.
+
+Let P=|c_1|^2, N=|c_{-1}|^2, B0=1-P-N. We conclude
+
+         B0<=beta D,            tau<=cost D+4N/q.                    (7)
+
+Indeed the primed mass is at most X/2.7, and translation costs
+at most (1+1/sqrt(3.7))^2 X/(1-1/3.7)<3.2 X when X>0, by the
+triangle inequality on each multiplier. On the omitted cycles
+translation costs at most Y+(1+pi t/2)^2 J_o: nonzero chords
+there have length >=4/(th). The constant mode costs |c_0|^2.
+The positive first multiplier in tau is at most t^2/(q sinc(s))^2;
+the negative one exceeds it by sin(2s/q) sin(2s)/sin^2(s)<=4/q.
+
+No separate sign estimate is needed. The negative multiplier is
+at least 4 cos^2 s, so tau<C y implies N<=C y/[4(1-S^2)] and
+P>=m1. Since |M-2c_1 c_{-1}|<=B0 by Parseval and Cauchy,
+
+    4N/q <= (|M|+B0)^2/(qP) <= 3|M|^2+3 B0^2/(3qP-1).
+
+Insert B0^2<=beta^2 y D and 3qP-1>=gap into (7). The last scalar
+test proves the required estimate, including the case D=0.
+
+4. Leakage and the squared gap
+------------------------------
+We record exactly how to use this pair proof in T. In B2--B3
+suppose the prefix is full or (1) fails. Keep the notation THERE:
+ell is expected exits divided by h, Gamma is the missing mean
+square, Y the unconditional bad squared displacement, p the bad
+probability. Then ell<=h Gamma/9. Indeed if the normalized squared
+gap Delta were below 9/h we would have
+
+  sqrt(h) delta <= sqrt(17)-sqrt(8)<1.3,   h(Delta+.46 delta^2)<10.
+
+This contradicts failure of (1). A full prefix has ell=0.
+
+Use B2 through its (3) unchanged. Sections 2--3 give (7) of T
+with C_T=C. In bounding the two copies of |M| use
+(x-Gamma)(x-Gamma+2V ell)<=x^2(1+Vh/18), giving our f. For the
+mean term keep ONE factor ell: since (x-Gamma)ell<=h x^2/36,
+
+    20 B |m|^2/c <= 48 V L^2 ell/(9 c h) <= 7.3 L^2 ell/h,
+
+where B is now the opposite-sign charge of T and c=cos s. In B3
+the logarithm still applies (1.30+S<pi/2). Since tan s/(c rho^2)
+<=pi/(R c^2)<=v0, the multiplier is at most k, k/c<.2 even at
+H=R=17 and k C(1+F)<=1. Equality in the last comparison is
+harmless: the excess in the support inequality is strictly positive.
+Thus in (5) of T the first term becomes (7.3 L^2+.56hF) ell/h;
+the .56 follows from 2V k/c<=.56. The remaining terms are unchanged.
+In particular (h tan s)^2/.48<22, so B3 gives
+
+  Gamma+.46 Y < (7.3 L^2+.56hF) ell/h
+                +[pi^2(1+.3F)+22(Z-1)] p/h^2.
+
+Each exit pays at least (Delta+.46 delta^2)/h on the left: an
+incoming tail radius is at least delta below its row's radius.
+Since pi^2(1+.3F)<10+2F, this pays both the exit term and the
+bad-draw term for every leaking draw. On a preserving bad draw
+h^2 times the squared displacement is at least 1.45 R for one
+angle beyond 1.30, or at least 9 pi^2 sinc^2(.65)/Z>60 by Cauchy
+for three or more half turns. The .667 R test pays for these too.
+This is a contradiction, also if there are no bad draws.
+
+Charging a crossing in both quantities was already used in the
+sharper cap of T, B3. Here the single threshold 9 and the linear
+exit payment give (1) throughout, with no small-Z branch. See
+BRIDGE sections 3 and 7 for the scaled cap, replay and exact limits.
+This replaces B5 on the forward route, not in the cited native
+calculations. It does not assert a new whole order or unrestricted HJL.

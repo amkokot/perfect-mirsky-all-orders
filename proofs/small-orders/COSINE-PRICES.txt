@@ -1,0 +1,162 @@
+Using the cosine loss at a common tilt
+========================================
+
+Private research proof for checking. This sharpens the local
+certificate in TWO-WINNERS at full height. It is useful when
+one or two of the smallest radii have substantially lower
+floors than the bulk. It uses no support assumptions on the
+eigenvector. The result is a sufficient exclusion test.
+
+1. Keep the two scores
+
+Use TWO-WINNERS section 1, including the tilt normalization
+in PREFIX-CYCLE section 3. Use h=n, b=pi/n, s=sin b, c=cos b,
+and the projection coordinate p in [pl,ph] inside (0,1).
+At a common tilt y with |y|<=Y there are two permutations,
+indexed by sigma=-1,1, of oriented strides m=-r,r+1. Write
+w for the centered cyclic offsets, e for the centered jump
+errors on the corresponding draw, and a' for the list of
+arriving moduli on that draw, indexed as in TWO-WINNERS.
+For y_m=sigma y put
+
+ f_m(e)=cos(b+e)+y_m sin(b+e)-c-y_m s,
+ F_m=sum_i a'_i f_m(e_i),       p_m=1-p,p respectively.
+
+The winning inequalities give sum_m p_m F_m >= 0. Indeed
+the two right sides are -2p M y s and 2(1-p) M y s, with
+M the total radius. This cancellation is essential.
+
+For a centered target v choose rows C_m, t>0, S>=s positive,
+and any constants d_m. Put
+
+ R_mi=S t C_mi/p_m + d_m,
+ rho=7 ||v-sum_m D_m^T C_m||_1,
+
+where (D_m w)_j=w_(j+m)-w_j. For any |y|<=Y, bound
+
+ v.w + sum_m p_m F_m/(S t)                                      (1)
+
+from above. To do so pay rho, then use the periodic sorting
+in LOCAL-GRID to pair each C_m with a permutation of e,
+paying the largest dot product. Since sum e_i=0 the result
+is at most rho plus 1/(S t) times the sum over m with weight
+p_m of the maximum over pairings of
+
+ sum_i [R_mi e_i + a'_i f_m(e_i)].
+
+The pairs in a row may be completely arbitrary. For a fixed
+pair R,a set u=b+e-arctan(y_m). Then
+
+ R e + a f_m(e)
+ <= -R (b-arctan(y_m)) + a(1+Y^2/2-c-y_m s) + H(|R|,a),
+ H(x,a)=x^2/(2a) [1+(x/a)^2/12+(x/a)^4/20].                    (2)
+
+Use |R|<=.7 z, where z is the smallest modulus floor. In fact
+sqrt(1+y_m^2) cos u <= 1+Y^2/2-(1-cos u). Maximize
+R u-a(1-cos u) as in BITONIC or COUPLED-LIFTS. For the actual
+winning tilt we have |u|<1.5. When using the *endpoint* tilt
+in (2) for the same lifts, |u|<=1.5+2Y. It suffices that this
+be below pi and the maximum still be at the small stationary
+point or bounded by it. In this application we verify
+1.5+2Y<pi/2, so the interior conjugate bound suffices.
+
+As a result pair increasing R^2 with decreasing radii. All
+terms in H are positive constants times inverse powers of
+the radius with nondecreasing coefficients. At fixed M the
+cost increases on transferring mass from later to earlier
+radii. Transfer until the list is an initial string of ones,
+one intermediate radius and a suffix of the ordered floors.
+The combined bound is convex on that intermediate coordinate.
+Thus the n+1 lists obtained by taking the initial string of
+ones followed by the corresponding floor suffix suffice.
+Sum both rows before taking the maximum. Use the same rule
+for V in TWO-WINNERS.
+
+For a fixed choice at a p endpoint it suffices to check
+y=+Y and y=-Y, since (1) on the original lifts is affine in
+y. The d_m can vary. Next interpolate the two resulting
+bounds for the two p endpoints. Indeed for any actual common
+tilt and pair of winners, both bounds apply to those lists.
+The coefficient vectors (p_m/(S t)) at the endpoints have
+positive sums. The normalized second coefficient along their
+segment runs through [pl,ph]. Choose the point with normalized
+coefficient p. At that point the added term in (1) is
+nonnegative, so the larger of the endpoint bounds controls
+v.w. In particular t,C_m can be different at the endpoints.
+The lifts and their majorization stay fixed in both arguments.
+
+2. A second bound on the rotation
+
+Take J from TWO-WINNERS (1). Multiply those inequalities
+by p_m, sum, center the radii at their mean in each linear
+term, and apply Cauchy. Then
+
+ sum_m p_m sum_i a'_i e_i^2 <= (S+Y)^2 V/J^2.
+
+By sorting, sum_m p_m ||D_m w||^2 is at most the right side
+divided by z. On centered w the left side dominates
+lambda0 ||w||^2, where lambda0 is the minimum over p endpoints
+and 1<=k<n of
+
+ sum_m p_m (2-2 cos(2 pi k m/n)).
+
+This follows by Fourier diagonalization and affinity in p.
+It is positive since the two strides are coprime to one
+another. Thus ||w||<=R0=(S+Y) sqrt(V/(z lambda0))/J.
+Given |w_i|<=D, the ASSIGNMENT rotation magnitude is bounded by
+
+ (sqrt(V) R0 + D R0^2/6)/(M cos D).
+
+Indeed subtract the mean radius in the linear term using
+sum w_i=0, apply Cauchy using a_i<=1 and use the cubic
+remainder for sine. Take the smaller of this and the old
+bound. Complete the assignment as in TWO-WINNERS section 3.
+
+3. Exact checks
+
+bridge764.py uses floats for trial coefficients only. It
+tries changes in the nullspace of the combined transpose,
+then recomputes the entire residual rationally. For a row
+the arctangent error is paid once, |sum R| Y^3/3. Each
+rounded-up H enters positively. When replacing a one by a
+floor, the running total removes exactly the rounded value
+previously added and adds the new rounded value. The linear
+coefficient on mass is rounded upward and subsequently
+multiplied by the actual trial mass. Set the step target
+to w_0-q w_j after centering. Reflection with sign reversal
+as in TWO-WINNERS gives the reverse comparisons. All floor,
+cap, trigonometric and projection comparisons use the same
+rounding principles as there. Use NumPy and SciPy, assertions
+on and one thread. Keep Y<=4 s min(pl,1-ph).
+
+At order 15 on (4,15) the angle in turns is 1/4+t/60.
+The signed distance from the side normal in units of 1/15
+is 1/4+t/4. Use the fifteen lower profiles of guard767.py
+on 400<=1024t<=530. Each gives a forbidden lower bound on
+the last radius. The first eight floors in thousandths are
+
+  1000 988 976 964 944 932 920 908.
+
+For example if the next four are at least .810, the next
+two at least .760 and .710, then a_15<.630. Use the
+maximum of f and the later floors on ranks 9 to 12, by
+monotonicity. At (5,11) use 4/5+t/55 with distance
+-1/2+3t/11 and the profiles in guard770.py.
+
+For the other tests of both767.cpp use guard756.py. This
+uses the unmodified TWO-WINNERS and PREFIX-CYCLE for the
+proper gaps at 12 and 13 on (4,13), and at 12 on (4,15),
+and three further full-height floors on (4,15). The angle
+on (4,13) is 3/4+t/52. In each proper prefix the positive
+height floor and the gap are prerequisites. Use ROTATED-
+VERTICES section 1 and the general baseline tests of
+FOUR-CUT-TESTS section 4. No special (3,13) tests apply.
+
+  python3 -I -B guard756.py
+  python3 -I -B guard767.py
+  python3 -I -B guard770.py
+  python3 -I -B check105.py both767.py
+  python3 -I -S -B both767.py i 2     (i=0,1)
+
+The first three programs are arithmetic checks. The final
+driver is a coverage test. No complete chamber claim here.

@@ -1,0 +1,147 @@
+Two-block phase bounds at arbitrary ranks
+==========================================
+
+Ordinary PM proof candidate for orders 60 through 69. This uses
+WEIGHTED.txt, COUPLED.txt, SHIFT.txt and their dependencies. Apply
+the reciprocal tilt correction to PROOF.txt. No order outside this
+range needs to have been solved in order to use the present argument.
+
+1. Removing the special relationship among the ranks
+-----------------------------------------------------
+
+Suppose the first h marks are considered, h full or g_h>G, and
+orient the panel so h alpha is an integer plus v with
+0<=nu<=v<=vmax<=1/2. Fix any earlier cut i and c in (1/2,1).
+Let q be the fraction of the reciprocal sum carried by the first i
+marks. The two lifted sums used in COUPLED (1) can be taken as
+
+ w=u+(c-v) q,    c-w,
+
+up to an overall sign, where u is any oriented lift of i alpha.
+The second lift is forced by subtraction modulo integers. Thus the
+only extra condition to force the cost of the longer turn is
+
+ c-1/2 <= w <= 1/2.                                                       (1)
+
+Given decreasing radius floors l_j, use
+
+ i/(i+sum_{i<j<=h} 1/l_j) <= q <= i/h.
+
+The lower bound uses a_j<=1 in the first i places. Select a lift
+at the smaller oriented endpoint of the panel and continue it by
+the full oriented interval length. Check (1) using the extremes
+of u, q and v. Then apply COUPLED (2), retaining the requirements
+on sigma and the cost of the longer turn. The test G h>=2 pi^2 c^2
+is unnecessary if h=N, the largest order in the group. Trial c values
+run from .515 to .865 by .010. Skip this extra test on an orientation
+ambiguity or a wrap of the terminal residual. All checks use the same
+panel. In particular crossing a half integer in the earlier lift does
+not cause any independent rounding to a new integer.
+
+Use the conditional descent of WEIGHTED with up to nine improvements.
+Recompute the moment bound and short-angle coefficient each time
+from the improved floors. Keep all earlier unconditional caps as
+before. A paid but expensive proper rank may also be revisited.
+G=.320 for d<16, .150 for d>=16 and h>=50, and .245 for the remaining
+calls. No depth or iteration cap certifies anything by itself. The
+conditional pass is optional and is never applied to its own conclusion.
+
+2. A moment improvement for double winding
+--------------------------------------------
+
+The circular supporting line in SHIFT section 2 holds for |u|<=2.4
+and b<=B<=.77 with
+
+ L(B)=1+B^2/12+B^4/(40(1-B^2)).
+
+Indeed b u+cos u-1 has its positive maximum either at asin b or
+the right endpoint. At 2.4 it is <=b^2/2 by checking b=.77, since
+the difference is increasing and cos(2.4)<-.7 by the cosine series.
+At asin b its value is the integral of asin t from 0 to b. Divide
+by b^2/2. The coefficients in b^2 are 1,1/12,1/40,... and decreasing
+from the arcsine series, so a geometric majorant proves the formula.
+The extension at b<=.5 through pi in COUPLED remains valid.
+
+For w_i=|v_Q(i)v_P(i)| put d_i=1/w_i and U=1/rho^2. Then
+d_i<=U, mean d_i<=Z1 and mean 1/d_i<=1. Consequently
+
+ mean(d_i-1)^2/d_i <= Z1-1,
+ mean d_i^3 <= M3=1+(Z1-1)(3+U(U+2)).
+
+The second claim follows from d^3=1+3(d-1)+(d-1)^2(d+2).
+Use the supporting line with b_i=D d_i. For 0<=D<=2g/Z1, put
+B=2g U/Z1. The nonconstant terms of L satisfy
+
+ L(D d_i)-1 <= (L(B)-1) d_i^2/U^2.
+
+Hence the average quadratic penalty, apart from D^2, is bounded by
+
+ mean d_i L(D d_i) <= Z1 [1+(L(B)-1) min(1,M3/(Z1 U^2))].
+
+In the double-winding calculation use the reciprocal of the bracket
+as chi2 and D=2g chi2/Z1. The same lower bound p2=4chi2/Z1 now uses
+the observed inverse moment. This improves the signed area and the
+coefficient for a winding pair outside the near case simultaneously.
+The proof of all the remaining pair estimates is unchanged.
+
+3. Leakage probability and parameters
+--------------------------------------
+
+In the normalized bad-draw argument the minimum prefix radius m is
+<=1. Write u for the mean normalized radius, w for the deficit from
+the harmonic mean divided by u. As in PREFIX section B,
+
+ w <= min((Z1-1)/4, (V1^(1/4)-sqrt(m))^2/m).
+
+For the second bound let R=sqrt(V1), so all normalized radii
+are in [m,R]. Evaluate the harmonic-mean deficit as the minimum
+mean((a-t)^2/a) at the trial value t=sqrt(mR). The convex integrand
+has the same value at both endpoints. Divide by u>=m. In particular
+the upper endpoint is R. An exploratory guard used 1 here, which is
+invalid after normalization. That trial is superseded and excluded.
+
+The leakage probability ratio is at most
+
+ cs w / ((k0+4 kz w)/m - pi^2)
+
+since S=1 after normalization, u<=1 and Z-1>=4w. It increases with
+w for fixed m. Use m upper endpoints in this denominator and m lower
+endpoints for the bound on w, with the grid 0,.80,.88,.93,.97,1.
+The initial interval uses just (Z1-1)/4. Also split each row at
+
+ cut=min(1,max(.755,rho+.015)).
+
+Below cut cap all the denominator endpoints at cut. Above cut keep
+the full-grid probability upper bound but use cut in place of rho in
+the other tests. The program checks BOTH implications for every row
+and reports the smaller margins. No dependence on an observed
+floating-point eigenvector is used.
+
+Class 5 has the same entry bounds as class 2, using the class 4
+mean penalty and Young parameter. Replace 3.7 by 3.6 in the lower
+entry test and the matching denominator zz in all nonwestern rows.
+Every scalar test is redone at its own lower rank.
+
+4. Replay
+----------
+
+Run python3 -I -S -B partition.py with g++ on PATH. The Python
+checker tests both minimum-radius ranges of all 413 rows, compiles
+partition.cpp with assertions and undefined behavior checks and
+verifies the entire adaptive cover. The first chords contribute 10,
+the smaller denominators 710 and the larger 5715, total 6435
+conjugate representatives. The receipt format follows SHIFT section 6.
+Use only the corrected guard version with the hash below. No general
+HJL conclusion is claimed.
+
+range 60 69
+guards 413 351 405549 9882
+partition.cpp 5ddb2e48c54234ebad7986ecfc771053996c677297b382c2dba335e0870f97ac
+partition.py f5bcac051235b4def4c4f4db50ec2401201334d559d812871ba793b2419b80fd
+upper incidences 5715
+910 4367 0 0 79622ef73e1f5ccf3802d53095064c4892a74f368b8e337e73ca7f805c84b118
+lower from 60
+355 4419 0 0 0e86a9a3217a9239e7674c3006844433d17f53a0647c43cfa90e4b59caa71552
+lower from 65
+355 3938 0 0 6518470d15bcf2351257a56a6c419ee3269889e7df622edb15e41532260223af
+complete 60 69

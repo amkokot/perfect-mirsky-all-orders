@@ -1,0 +1,153 @@
+Two last chambers at order 18
+==============================
+
+Private computer-assisted proof candidate. Use ORDER-19,
+TAIL-CYCLES and PARTIAL-SUMS, including their dependencies.
+Coordinates, intervals and gaps below are normalized as
+there. Write t for the Farey parameter, X_i=a_i^2.
+
+1. (8,11)
+
+Start with the 51 remaining panels from rem256, left indices
+587 through 637 at depth 10. rem280 repeats the rem256
+argument with PARTIAL-SUMS (3) at height 16. Use K=.940
+by guard275 in the guarded range. This covers 43 panels.
+
+On the last eight, indices 622 through 629, rem294 uses
+the same resolvent. Its bound E<=.00785 still gives
+r>=.992. The reflected offset from the e-endpoint lies in
+[.0274,.0281]. In the notation of PARTIAL-SUMS sections
+1 and 2, guard294 gives the following implications at h=11,
+under the same radius floors as there. Values in thousandths.
+
+      lower g       150   180   190   210   220
+      upper R        70    55    43    18    18
+
+One can round the R bounds up as in the code. To exclude
+g>=.220, repeat the firstRun check there with 11E<=.087,
+t between .60 and .62, and a_12 between .430 and .780,
+both in steps .010. This covers the relevant range by
+a_11>=.885 and the INTERPOLATION bound g_11<=.446.
+The driver checks the bounds before using the exclusion.
+All eight panels pass.
+
+2. (4,15), two different prices within a prefix
+
+Here 484<=1024t<=550. Use the original upper angle
+theta=pi/2+2 pi t/60 and B=9 pi/16. In the B-frame
+exteriority to Pi_16 gives real part strictly above
+cos(pi/16). The imaginary part is between -.147 and
+-.136 by the two sine checks in guard267 and guard279.
+Hence target(y)/F rounds down a lower bound for
+Re(lambda exp(-i(B+y/1000))). The true inequality is
+strict for all shifts used.
+
+For both tests assume, in thousandths,
+
+   g_12<=136, g_13<=120, g_14<=135, g_15<=40, g_16>=400.
+
+The lower floors on a_1 through a_16, also in thousandths,
+are as follows.
+
+ A   1000 990 980 971 961 952 942 933 924 915 906 855 719 630 600 580
+ B'  1000 990 980 970 960 950 940 930 920 910 900 850 714 630 600 560
+
+Claim. In A, a_17>.085. In B', a_17>.055. In either
+case if a_16>=.620 we have a_17>.140.
+
+Proof. Suppose a_17 is at most the indicated threshold T.
+Subdivide the a_13,a_16 rectangle as in check, propagating
+the gaps and monotonicity on the radii. Denote the lower
+and upper vectors by L,U, expressed here in real units.
+Use the CYCLE-PRICE score on the first sixteen rows only.
+Choose shifts y for rows 1 through 13 and z for the last
+three, relative to B, in milliradians. Put c_i equal to
+the lower target in its row. The expected score strictly
+exceeds sum c_i X_i.
+
+A draw breaking the prefix loses at least a_16 g_16 from
+sum X_i by rearrangement, even ignoring phase. The first
+test in prove requires
+
+   sum (1-c_i) U_i^2 <= L_16 max(.400,L_16-T).
+
+Thus every breaking draw is under the target. For every
+preserving draw split at its preserved prefixes and apply
+CYCLE-PRICE. For a block of length l take the cosine of
+the distance of the sum of its prices from 2 pi Z divided
+by l. This common upper diagonal gives a lower bound for
+the deficit by choosing L_i^2 or U_i^2 according to sign.
+At zero shifts, a multiple of four has distance l pi/16
+for l<=16, so its contribution is nonnegative exactly.
+
+Where useful replace the common diagonal with any better
+majorizing diagonal. The optimizer only proposes entries.
+The exact continuant check positive in pair74 verifies the
+twisted quadratic inequality before use. The recurrence
+dp[j]=min_{i<j}(dp[i]+cost(i,j]) bounds every partition.
+At each nonempty terminal rectangle some choice passes
+the break check and dp[16]>=0, a contradiction. This is
+guard267 for A and guard279 for B'. The prefix need never
+actually split into invariant subspaces.
+
+3. Application to the 66 panels of (4,15)
+
+At h=12 use PARTIAL-SUMS with stride three and gcd three.
+guard268 uses the first twelve floors of A, guard278 those
+of B'. They give g_12<.136. For this estimate divide the
+range into eleven pieces of width 6/1024. Take the smaller
+error bound from the Pi_16 and Pi_15 chords on each piece,
+using their respective far endpoints. The offset lower
+bound uses the left endpoint. The largest possible offset
+is below pi/12-.190 as required in (2).
+
+The additional h=16 check in guard278 uses TWO-WINNERS
+at stride four, mixing fraction in [.121,.15] and floors
+
+   1000 990 980 970 960 950 940 930 920 910 900 820 820 760 740 720.
+
+This gives g_16<=.340. As throughout, apply a rule only
+when its floors and other hypotheses hold. In rem303 the
+two-row inequality with K=.970 uses PARTIAL-SUMS section 3.
+
+4. Cover and replay
+
+On all 66 indices 484 through 549 from rem236, rem269
+uses A. It pays 32 outright. For the other 34, indices
+502 through 535, the final loop in main checks successive
+hull sizes starting at the established minimum and stops
+at the first incomplete size. Capture the lines beginning
+'fail m ' from standard error, in order, and match them
+to the residual panels in the receipt. Each failure in
+this loop has one such line. At this depth every unpaid
+panel reaches the loop and the driver runs them in order.
+The first 30 stop at size 13 and the last four at 12.
+See rem269-hulls.txt. Thus this replay alone pays every
+size below 13 outside 532 through 535.
+
+high293 uses A with the additional h=16 check and starts
+the final loop at max(13,start). Its 66 passes are credited
+only at hull sizes at least 13. rem303 uses B' and the
+additional h=16 and resolvent checks, with no restriction
+on size. It passes all 18 indices 532 through 549. The
+union covers the product of angles and hull sizes.
+
+Run python3 -I -B on guards 267,268,275,278,279,294 (each
+filename guardNUMBER.py), and with check105.py followed
+by rem269.py high293.py rem303.py rem280.py rem294.py.
+With the paired C++ sources run python3 -I -S -B on each
+of these five drivers without arguments. Keep assertions
+and the sanitizer on. rem269 and rem280 intentionally
+fail the final completeness assertion after printing their
+partial receipts. Compare all receipts to the pinned
+ones. A join alone does not replay the proof.
+
+Order 18 inherits 42 noninitial chambers from ORDER-19.
+TAIL-CYCLES adds five and PARTIAL-SUMS one. These last
+two complete the 50. Both also descend through 16 as in
+DESCENT. With the initial sector, real points, conjugation
+and the reverse inclusion of PROOF this gives D_18=U_18.
+Across 9 through 22 this accounts for 403 of 565 noninitial
+incidences before any new work at 17. There are 71 fresh
+tasks under the same transfer strategy. No conclusion
+about unrestricted HJL. Independent audit requested.

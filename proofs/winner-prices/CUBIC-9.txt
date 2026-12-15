@@ -1,0 +1,233 @@
+GOAT | The left of the third root at nine: (3,7)
+=================================================
+14 December 2026. Computer-assisted ordinary PM proof candidate.
+The dimension, normals, winner costs and price records are new.
+This is not an inference from an order-ten inclusion.
+
+1. Statement and cost census
+---------------------------
+
+No real doubly stochastic matrix B of order nine has an eigenvalue
+lambda satisfying the simultaneous strict inequalities
+
+    Re(exp(-i L) lambda)>cos(pi/9),       L = 5 pi/9,
+    Re(exp(-i R) lambda)>cos(pi/7),       R = 5 pi/7.             (1)
+
+Indeed, suppose otherwise. These are the sides of Pi_9 and Pi_7
+facing the open interval of turns (2/7,1/3). Since 7-2*3=1 and
+7+3>9, the chord joining exp(4 pi i/7) to exp(2 pi i/3) supports
+the numerical range of every permutation of nine labels. By
+Birkhoff it supports the eigenvalue region too. With (1) this
+places lambda in the closed triangle with these two vertices and
+the intersection of the two lines. Use sin(R-L)=sin(10 pi/63)>.47,
+checked only for this geometry. Each exterior point on these
+open rays would satisfy (1); the endpoints are root rays.
+
+Fix a nonzero right eigenvector x. Since lambda is not 1 it has
+zero sum. Take t=.68 on L, 1-t on R. In a Birkhoff decomposition
+of B, a permutation with forward lookup (Px)_i=x_{P(i)} has
+negative cost for some choice of P, as the mean cost is negative.
+Explicitly sum the following over its cycles in successor order:
+
+   sum_k g(h,k) |w_k|^2,    w_k=sum_j exp(-2 pi i kj/h) x_j/sqrt(h),
+   g(h,k)=t(cos(pi/9)-cos(2 pi k/h-L))
+          +(1-t)(cos(pi/7)-cos(2 pi k/h-R)).
+
+Only (h,k)=(3,1),(6,2),(7,2),(9,3) are profitable (negative).
+Keep all modes on the retained cycles below. The fee on the
+remaining labels multiplies their total squared mass. The
+resulting lower bound F is negative.
+
+    retained   remaining parts    fee      partitions    rows
+     3          1,2,5             .10          5           5
+     3+4        1,2               .33          2           8
+     6          1,2               .33          2           5
+     7          1,2               .33          2          12
+     9          none               -           1           2
+     3+3+3      none               -           1          38
+     3+3        1,2               .33          2          23
+     3+6        none               -           1          23
+                                              16         116
+
+The other 14 integer partitions cannot win. All signs and scalar
+fees follow from the 45 checked mode costs. In particular the
+first square mode does not pay .10; the square stays in full.
+
+2. Projected improvements
+-------------------------
+
+Use CUBIC-10 sections 2-4 at
+12110d9e2e2c394cb53a0c57b8559c5b0aee8e95 with these changes:
+the active third-root normal is now psi=L, the secondary step
+is delta=-1, and there is NO outside label when nine positions
+are active. We give the choices and reductions explicitly.
+
+For a period-three list of h labels let v=w_(h/3). Give a row q
+score S(q,j)=Re(exp(-i psi) conj(v exp(2 pi i q/3)) x_j)
+against any column j. The sum of the active column references
+S(j-1,j) is sqrt(h) cos(pi/9)|v|^2. If v is nonzero the actual
+score of B on these rows strictly exceeds that sum by (1) and
+Bx=lambda x. Some permutation beats the references. Match
+outside arrivals bijectively to missing active columns. There
+is a negative defect H: reference minus actual arrow score
+on an internal column or a matched pair. Rotate the receiver
+to class zero. Test wrong residues 0,2 and all three missing
+residues for each outside type. On a single repeated cycle
+rotate by three more as needed to put the cited column in
+the first copy.
+
+This handles each of 3,6,9 alone since the corresponding mode
+is the only profitable one. A scalar tail gives one arrival
+type when present. In 3+4 use the triangle, with one arrival
+type for the independently rotating square and one for the
+two scalar labels. Arbitrary permutations of scalar labels
+are legitimate because only their total mass is retained.
+
+For the seven-cycle project onto frequency two. Use RINGS-8
+section 2 with normal R, height cos(pi/7), shifts 1 and 5.
+Indeed their residues after doubling are 2 and 3 modulo seven
+and their difference is coprime to seven. In general, for the
+projected vector W on the active rows use
+
+  S(i,j)=Re(exp(-i normal) conj(W_i) x_j),  T=height ||W||^2.
+
+For a shift s write G_s=T-sum_i S(i,i+s). Solve row/column
+potentials A_i+C_(i+s)=S(i,i+s)+G_s/h for both shifts. The
+two totals agree and the difference orbit is connected. Thus
+the sum of prices is T; both shifts have nonnegative defects
+when G_s>=0. As B beats T, test the other internal defects
+A_i+C_j-S(i,j) and the external ones A_i+C_l-S(i,j) for
+missing l. Here both shifts tie; rotate to row zero, giving
+five internal and seven external cases.
+
+3. Three triangles, including the no-tail cases
+----------------------------------------------
+
+Use precisely TRIPLE sections 2 and 3 at
+9caf6ff22732d5c948e1adc834742bb1fb76c0d3. The three frequency-one
+coefficients have positive total energy S. Maximize E/c over
+all 75 weighted directions. The integer cover proves E>=cS.
+Relabel to the representative, retain cS-E<=0 and the comparisons
+against the chosen subset of competitors as there. This does
+not impose any ordering or angle restriction from the cover.
+All relabelings below preserve the maximization assertion.
+
+  k   pattern      weight    internal  external  active construction
+  0   (0)           .500         2         3     one triangle
+  1   (0,0)         .740         2         3     aligned pair
+  2   (0,3)         .799         4         6     interlaced pair
+  3   (0,0,0)       .820         2         0     all aligned
+  4   (0,3,3)       .915         9         0     unequal groups
+  5   (0,2,4)       .912         7         0     interlaced triple
+
+Use TRIPLE section 4. For aligned triangles apply the period-three
+test to their concatenation and interchange the active copies.
+Inactive triangles, if any, give a single arrival type. For m=2
+or 3 interlaced lists put mark i of list j in slot mi+j.
+The first frequency is the chosen coefficient. Use projected
+shifts m and m-1 on h=3m labels against cos(pi/9) at L. The
+first ties, the other ties for m=3 and has positive gap for
+m=2; include the latter gap in the potential equations above.
+A one-place rotation preserves the energy and the selector,
+leaving row zero.
+
+For k=4 use THIRDS section 5 with side +1 and delta=-1:
+one triangle in the even groups 2i, both others at 2i+1.
+Use the average reference-minus-secondary score D_q at each
+group q, G=sum_q D_q, multiplicity m_q and
+
+    A_(q-1)=A_(q-2)-D_q+(m_q-1)G/3.
+
+These increments sum to zero. The column prices complete
+the reference equations, so secondary edges into singleton
+groups tie. Keep those into doubles. Rotate to receiving
+group 0 or 1 and interchange the doubled triangles to put
+the cited column in the first of them. No external comparisons
+are possible here. In particular no zero mark is appended.
+
+The exclusion proves that the actual cost on ANY three disjoint
+triangles is nonnegative on a putative eigenpair satisfying (1):
+only negativity of that cost and the eigenpair were needed, not
+positive Birkhoff weight on that particular permutation.
+
+4. Two cycles
+-------------
+
+Apply the eight-direction lemma of CUBIC-10 section 4 to the
+triangle A and cycle B of length 3r, r=1,2. With w=w_1(A),
+p=w_r(B), use w,p and
+
+   (w+sqrt(r) exp(-i pi j/3) p)/sqrt(1+r), j=0,...,5.
+
+Use the same weights (.61,.61,.89,.89) or (.54,.84,.84,.91)
+and the same concave endpoint checks. The winning energy,
+its cap and all seven comparisons are retained. Even j reduce
+to 0 and odd j to 1 by independent rotations. For r=1 interchange
+also exchanges the individual directions. Counts:
+
+             A only    B only    fused     interlaced
+   3+3          8       by swap     5           10
+   3+6          5         5         4            9
+
+Use the period-three or interlaced constructions above. For
+an individual winner the other cycle supplies one arrival type,
+plus the scalar tail if r=1. Fusing 3+6 requires both possible
+column copies A,B and permits a rotation by three within B.
+For the odd direction of 3+6, put A_i at 2i and B_i,B_(i+3)
+at 2i+1 in the unequal group construction. The coefficient
+there is exactly (w+sqrt(2) exp(-i pi/3)p)/sqrt(3). Retain the
+nine internal cases as for k=4, rotating B by three rather
+than swapping triangles. For i=0,1,2 split B starting at i
+into two consecutive triangles U_i,V_i. Include three more
+nonpositive forms on this branch, one per i:
+
+             -(cost(A)+cost(U_i)+cost(V_i)) <= 0.
+
+Section 3 justifies every sign after relabeling. This does not
+assert that a six-cycle must be dominated by one of its splits.
+
+5. Prices, errors and replay
+-----------------------------
+
+Apply BALANCE-10 section 1 to F, H and any further nonpositive
+forms in the indicated row. For x=Xy, X the identity with a
+final row of minus ones, add nonnegative combinations of these
+forms separately to each of
+
+   A_i+C_j-Her(W_i^* X_j),        Her(z W^* X)-sum_i(A_i+C_i)
+
+on 81 physical edges and the three corners z. The augmented
+forms are positive definite. Average the base forms on the
+same nonzero y against B and the barycentric coefficients
+of lambda. Prices cancel to give Re((Wy)^*(lambda x-Bx))>0,
+a contradiction. The improving permutations need not be the
+permutation selected by the negative cost.
+
+The bounds of CUBIC-10 section 5 apply: determinant >.47,
+phase errors <10^-21, corner errors <10^-18, form entry errors
+<10^-15. The seven-cycle potential takes only six difference
+steps. At most 69 multipliers of size <=10^6, the W terms and
+rounding each component at 10^12 cost <10^-7 per entry. The
+operator error in dimension eight is below the subtracted
+10^-5 diagonal reserve. Leading minors use Gaussian integers.
+
+Run from the tree root with standard-library Python 3.10+:
+
+    python -I -S -B notes/winner-prices/cubic9.py
+
+Inputs: cubic9.json, cubic10.py, triple.py, thirds.py, rings.py,
+balance.py and verify.py. No prices at higher orders are needed.
+The 56,974-leaf cover and 116 rows give 9,744 strict comparisons.
+Optional numerical proposals, from this directory:
+python -B fit.py --cubic9 NEW_OUTPUT.json.
+
+Controls: 30 partitions enumerated independently. Recovered the
+same 38 and 46 representatives from 501 and 630 labeled triple
+and paired defects respectively. Direct FFT, successor and
+least-squares checks agreed within 5*10^-15 on 25,800 values.
+Refused 144 damaged price records, 57 geometry, sign and fee
+controls and both disabled-assertion modes. Exact inputs for
+the earlier 188 ten-order rows and 468 mixed and triple rows
+at eleven agree with their pre-extension values. Discovery
+without the mixed splits left the secondary edge into group
+one unpaid. This is not an impossibility claim or proof input.

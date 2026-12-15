@@ -1,0 +1,84 @@
+Order 15, with the last common profile
+=======================================
+
+Private computer-assisted candidate for ordinary PM. Subject
+to review of the analytic arguments, code and earlier packets,
+D_15=U_15. The coverage is as follows.
+
+  25    ORDER-16 and DESCENT
+   2    THREE-COVERS       (2,15) (3,13)
+   5    FIVE-COVERS        (4,13) (4,15) (5,11) (8,13) (8,15)
+   1    EIGHT-NINE-15      (8,9)
+   1    EIGHT-ELEVEN-15    (8,11)
+   1    here               (7,9)
+
+The ten direct drivers used 3006 successful angular leaves.
+Include the initial stochastic chord, endpoints, reflection
+and real segment as before. Circulants and identity padding
+give the reverse inclusion.
+
+1. Last chamber
+
+Use PROFILE-CLAUSES sections 1 through 3, with the earlier
+forward estimates including ROTATED-VERTICES. At (7,9),
+direct793 checked the whole angle interval in 299 leaves
+conditional on the two profile tests. In the first profile
+use guard785 at indices 1 through 5, and guard801 at all
+seven indices in place of guard785 index 0. For the second
+use guard793 at indices 1 through 4. records844.json gives
+the 16 successful indexed records.
+
+The missing domain of the second profile has a_15<=.120.
+Use guard857 with the same profile conditions as in
+PROFILE-CLAUSES. The band starts at or above 2.2/9 for
+g_9. This gives a_10<=.756 and hence a_14<=.756. It also
+gives the upper chord of ALTERNATING-PRICES section 2 at
+k=9, d=11/45, L=.83. The chord depends only on the gap
+and ordering. No alternating multipliers are needed here.
+
+Split a_14 at 0,265,360,440,510,570,630,700,756 in
+thousandths. For each interval apply its lower endpoint
+to ranks 1 through 14. The last radius retains its full
+range from zero to .120. The initial exact uniform normal,
+the two alternative targets for each list going outside the
+cone and the conflict proof are those of PROFILE-CLAUSES.
+All seed lists are checked on each range. The third list
+was suggested by a profile at which a different, narrower
+angle search stopped. The new proof uses that list only
+as a proposal. All eight intervals passed with a total
+of 69745 recursive calls. See records869.json.
+
+2. Reproduction
+
+In addition to the earlier packets and their dependencies
+use Python with assertions and one BLAS thread.
+
+  python3 -I -B guard786.py
+  python3 -I -B guard785.py i       1<=i<=5
+  python3 -I -B guard801.py i       0<=i<=6
+  python3 -I -B guard793.py i       1<=i<=4
+  python3 -I -B guard857.py i       0<=i<=7
+  python3 -I -B check105.py direct793.py
+  python3 -I -S -B direct793.py 0 1
+  python3 -I -B check869.py
+
+Neither guard811, guard830 nor guard840 is a dependency.
+The last program checks the list of chambers, earlier angular
+records and profile records. Record checks are separate from
+the proof and do not replace replay.
+
+3. Transfer
+
+At 14 there are 31 noninitial chambers. The 22 inherited
+ones include five of the direct checks above. For (4,13)
+and (8,13) use the transfer in FIVE-COVERS. For (8,9) use
+the separate argument of EIGHT-NINE-15. For (8,11) use
+EIGHT-ELEVEN-15. At (7,9) the projection guards use only
+Pi_9 and Pi_14 and thus apply at 14. In all older inherited
+proofs keep the restrictions on physical prefixes as well as
+the singleton correction in ORDER-17.
+
+Nine new pairs at 14 are (2,13), (3,13), (3,14), (4,11),
+(5,11), (5,12), (5,13), (5,14), (7,8). There is no claim
+of completion for 14 here. This packet does not use or
+establish a general HJL replacement.

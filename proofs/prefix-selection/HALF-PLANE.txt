@@ -1,0 +1,68 @@
+A sharp half-plane bound for the phase comparison
+=================================================
+
+This replaces the angular tables for the projected logarithm in
+PROFILES, BLOCK-TILT, ORBIT-BUDGET and CHAIN-ENERGY when the
+test below holds. It is independent of order.
+
+Lemma. Suppose Re a>0, Re b>0. Use the logarithms in the right
+half-plane. Then
+
+ min(|a|,|b|)^2 |Im{(b/|b|)(log a-log b-a/b+1)}| <= |a-b|^2/2.       (1)
+
+Proof. Set gamma=arg b, t=arg a-gamma, x=|a/b|. Put
+
+ F(x,t)=t cos(gamma)+(1+log x)sin(gamma)-x sin(t+gamma).
+
+Take R>=1. For both x=R and x=1/R we need
+ |F(x,t)| <= (R^2+1-2R cos t)/2.
+
+On R=1, dividing F by 1-cos t gives
+
+ sin(gamma)+cos(gamma) (t-sin t)/(1-cos t).
+
+The removable value at zero is sin(gamma). This is increasing
+on (-pi,pi) by 2 tan(t/2)>=t for t>=0 and symmetry. At the upper
+endpoint t=pi/2-gamma the desired upper bound reduces to
+t sin t<=2(1-cos t). Conjugation gives the lower endpoint.
+
+On that upper ray, the radial derivatives of F are
+sin(gamma)/R-1 and (1/R-sin(gamma))/R. Both have absolute
+value at most R-sin(gamma), the radial derivative of the bound.
+Indeed 1-sin(gamma)/R <= R-sin(gamma), and
+|1/R-sin(gamma)| <= (1-sin(gamma))+(1-1/R).
+Use conjugation on the other ray.
+
+In the interior write w=R exp(it). The gradient length of the
+right side is |w-1|. For F it is |w-1|/R in the first case and
+|w-1|/R^2 in the second, by differentiating log z-z+1 at z=w
+or at z=1/conjugate(w). Both are strictly smaller for R>1.
+The quadratic dominates uniformly at infinity. A violation for
+either sign would give an interior maximum of the signed
+difference with zero gradient, a contradiction. This proves (1).
+The constant is sharp already for b=1, a=1+(1+i)u as u tends
+to zero through positive values.
+
+Application. Use PREFIX D and the ray expansion of FLUX section
+5 with the variance identity of BLOCK-TILT section 3. For each
+good draw put Z_i on the ray of U_i=mu_G,i/b_G as in FLUX.
+Rotate W_P,i and Z_i by the same unit factor to obtain a,b
+with arg b=arg xi_P. Then a has argument
+
+ arg xi_P + arg W_P,i - arg U_i
+     = arg(v_P,i) - arg(mu_G,i).                                    (2)
+
+The right side is measured using the lifts relative to lambda v_i.
+Indeed xi_P=exp(i g k_P)/b_G and W_P,i=exp(-i g k_P)v_P,i.
+The first angle is bounded by 2 pi/h since the two possible
+good phases are adjacent. The second, (2), has absolute value
+at most theta0+asin(e0/(r0 rho)). Require both bounds <pi/2.
+The difference of these lifts is in (-pi,pi), as required for
+the lifted logarithm. Thus in the weighted remainder estimate
+
+ C = min(1+(spread+offset)^2, rho/(m b0^2)) / (4 rho^2 b0).
+
+The modulus |xi_P|=1/|b_G| is already charged in 1/b0. The
+cancellation in (2) is why large individual angle bounds can
+be harmless. There is no need to maximize the two projections
+and the angular separation independently.

@@ -1,0 +1,201 @@
+Order 21 via simultaneous angular scores
+==========================================
+
+Research proof candidate for review. Ordinary PM. This closes
+the remaining band [450,520]/1024 in (11,12) using BANDS,
+CYCLE-PRICE and the following common-profile argument. See below
+for the rest of the proof tree. The new stage has no stochastic
+sampling, search over matrices or empirical exclusion.
+
+1. Common profile, possibly different permutations
+
+For any real price directions psi_i on the ordered radii, set
+X_i=a_i^2 in maximum normalization. The expected angular score
+of CYCLE-PRICE is sum X_i Re(lambda exp(-i psi_i)). Thus some
+draw has score at least this expectation. Split it at every
+preserved prefix. By CYCLE-PRICE we may upper bound each piece
+using the prescribed cycle in that interval.
+
+Use several tests. A witness has to admit a list of winning
+interval partitions, one per test. Every choice in that list
+must work for the SAME X. No couplings of the winning draws
+or their probabilities are assumed. All diagonal upper bounds
+for that cycle must work on its block, even if proposed from
+a different point of the current relaxation.
+
+This works in any dimension. The key computational gain is that
+a failed test on its own can provide a small list, and the next
+test can cut that list to zero. A draw used in the proof never
+needs to be an eigenvalue witness itself.
+
+2. Inputs to the last comparison
+
+Use the angle and reflection in CYCLE-PRICE section 3. Run the
+BANDS kernel for each depth-ten panel in the residual band,
+splitting 12 g_12 at the same 35 intervals as in angular2.cpp
+(the full interval is used at 11). The code profiles37.cpp
+changes only main and adds the output of the radius floors and
+gap ceilings at the two possible unresolved exits. It uses
+bins=2, step=5000, trialG=.240, as in the final conditional
+stage. The driver requires exactly 21 radius floors and nine
+gap ceilings starting at 12 at every unresolved exit. Discard
+neither a small radius nor a band at the bottom of the split.
+Of 70 times 35 branches, 893 require this additional proof.
+
+join37.py takes coordinatewise minima of floors and
+maxima of gap caps over five groups of the exported profiles.
+The units are thousandths. Each branch has also retained its
+lower bound on g_12, given by the lower level for the first
+band of that group divided by 12000. The first 12 radii are
+at least .899. Hence CYCLE-PRICE applies to rule out a_21>=.70.
+This use of Pi_21 is made only after obtaining a strictly
+positive floor at rank 21 in every exported profile.
+
+3. Exact linear constraints
+
+Take the reflected orientation and b=pi/21. The verifier
+common39.py uses the following directions Y on the first h ranks
+and Z on the rest, in radians.
+
+       h         Y               Z
+ D    11      3b+.040         3b-.020
+ A    11      3b+.030         3b-.033
+ E    12       .532            .370
+ G    12       .550            .370
+
+With y=Y-3b and w=Z-3b check h sin y+(21-h) sin w>0.
+Thus sum X_i sin(psi_i-3b)>0 by sorting since y>0>w.
+Use the CYCLE-PRICE lower reference coefficient
+
+ cos b cos v+.096 sin v,     v=psi_i-3b.
+
+It suffices as a lower bound AFTER summation against X.
+For each direction pair enumerate all compositions of 21,
+except that a block of length 2 through 5 with constant price
+may be split into singletons. Indeed the largest cosine in its
+cycle is cos psi since 5Y<pi. These singletons charge exactly
+the same elementary upper bound, with no change to the other
+blocks. The resulting partition is only used for scoring.
+
+For a proposed partition, subtract any valid block diagonal
+upper coefficients from the reference coefficients. The dot
+product of the resulting vector with X must be nonpositive.
+Use either the largest cycle cosine on every label or a checked
+diagonal as in section 4. In addition require the following
+necessary linear conditions.
+
+* The X are decreasing in the squared boxes, with X_1=1.
+* For g_i<=c and z>0,
+
+    X_i <= (1+c/z) X_(i+1) + c(z+c).
+
+  This is the tangent inequality 2 a_(i+1)<=X_(i+1)/z+z.
+* For g_12>=p and a_13 in [l,u], use
+
+    X_12 >= X_13+p^2+2p(X_13+l u)/(l+u),
+
+  by the secant lower bound on the square root. Also
+  a_j<=1-p from rank 13 on.
+
+Constants are written as multiples of X_1. When writing each
+row as an expression <=0, round every coefficient down. All
+X are nonnegative.
+
+4. Checking a diagonal price
+
+On a block of length n>=2 let T be the sum of the row angles
+and F=10^11. Traverse the prescribed cycle. A unitary change
+of phase moves all twist to the closing edge. For the proposed
+integer diagonal d the matrix 2F times the difference between
+diag(d/F) and the Hermitian score has diagonal 2d in traversal
+order. The successive off-diagonal entries are -F, with closing
+edge -F exp(i T) and its conjugate. For n=2 both edges contribute
+to the same pair of entries.
+
+Let K be the continuant of the open path with this diagonal.
+Append each entry v by K_new=v K_old-F^2 K_previous, starting
+at 1 with previous 0. Check positive leading continuants through
+n-1. The full determinant is
+
+ K_full - F^2 K_interior - 2 F^n cos T,                              (1)
+
+where the interior omits both endpoints. Expand according to
+the two corner entries, with the two full cycles contributing
+the last term. At n=2 this follows from |1+exp(i T)|^2 directly.
+Use an upper cosine bound and require strict positivity. These
+are all the leading minors, proving the diagonal majorizes the
+Hermitian score. It would be overly restrictive to demand also
+that the length-n open-path continuant be positive. Its sign
+does not decide (1).
+
+The diagonal proposals solve a scalar angle problem on the
+current profile estimate. No aspect of that optimization is
+trusted. In particular any rejected proposal falls back to the
+ordinary maximum cosine, always valid. The trigonometric
+rounding is as in cycle_price.py, including the 10^-13 error
+and P approximation to pi. All sums use at most 21 angles
+below .56, and reducing a total to the nearest turn costs
+less than 10^-14 of argument error. Sine arguments in price
+are below .11 in magnitude. The cosine at the reduced angle
+uses the series through degree 30.
+
+5. Exact rejection and replay
+
+The floating LP gives candidate points and multipliers only.
+Each newly proposed row must be valid on the whole group.
+Accept a contradiction if a row has positive minimum on the
+squared box, or if a nonnegative integer combination of rows
+has positive minimum there. Both tests use coefficient signs
+and arbitrary precision integers. No solver status, convergence
+test, iteration cap or floating sign can accept an exclusion.
+An unsuccessful attempt leaves the choice in play. The algorithm
+keeps every individually unresolved partition for the current
+test, pairs each one with every surviving earlier history and
+tests the joint constraints. Finish a group only at an empty list.
+
+In notes/stopped-angular-cuts use these commands.
+
+ python3 -I -S -B cycle_price.py
+ python3 -I -S -B profiles37.py > profiles.log
+ python3 -I -S -B join37.py profiles.log > joined.txt
+ cmp joined.txt profile-boxes.txt
+ python3 -I -B common39.py
+
+The second command needs g++ and can instead run as i 5 for
+i=0,...,4 with all five logs given to the join. The last uses
+NumPy and SciPy. Compare terminal profile receipts with
+profiles37-receipts.txt. The actual merged input hash is
+e2434d1289b7d04849c489f8aaf7068babf0c3be3cf0dd1fa02dbe23c1acc2ca.
+Surviving joint lists in the completed run were
+
+ bands     D    DA    DAE    DAEG
+ 0..4      3     0
+ 5..9      5     6      8       0
+10..13     6    13     24       0
+14..15     6    13     21       0
+16         5    13     14       0
+
+Counts can vary with proposal quality. All groups must finish.
+
+6. Conclusion and scope
+
+For the complementary panels of (11,12) use BANDS. This
+completes that pair. For the other previously missing intervals
+at 21 use BANDS with CUT-PATH for (11,14),(11,15), HULL-RETURN
+for (11,13), and HALF-TURN with NESTED for (2,21). These add
+to the earlier coverage through PARTIAL-ASSIGNMENT, TWENTY
+and their dependencies. Hence all 69 noninitial chambers at
+21 are covered, as is the first chord by PROOF. The reverse
+inclusion and two-permutation boundary consequence are in
+PROOF. The resulting research claim is D_21=U_21, pending
+independent mathematical and code audit.
+
+The last chamber transfers through DESCENT to every order from
+12 to 21. A zero-padded lower-order counterexample cannot reach
+the new score tests, because every export requires a positive
+last radius. Thus the proof never invokes an unavailable polygon
+on a smaller witness. This adds ten incidences to the NESTED
+count, giving 308/565 noninitial incidences on 9..22 by this
+route, including 52/63 at 20. There are 104 direct tasks by that
+accounting. This is not a proof of any lower complete order,
+a replay of external results or a proof of unrestricted HJL.

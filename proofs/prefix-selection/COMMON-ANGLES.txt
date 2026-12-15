@@ -1,0 +1,141 @@
+A strict separation between two tests at order nine
+===================================================
+
+Private computer-assisted result for review. In the order-nine
+(5,8) sector, a radial relaxation can accept an open set even
+after all directed-cycle ratio tests on all powers. A convex
+test using the same arguments on all rows excludes a whole box
+around the example. This is a local exclusion, with no claim
+about other profiles at the same eigenvalue.
+
+1. The stronger obstruction
+
+Use the notation of REPHASING-BARRIER. Keep
+
+   lambda0 = -.7483989 + .6075153 i
+
+but replace the radii by
+
+   x = (1,1,1,.965,.965,.845,.810,.632,.125).
+
+Run python3 -I -S -B barrier1193.py. The new thirteen records
+give lambda0 x in the full interior of C(x) by the rational
+proof there, including the transposition check. The minimum
+weight exceeds one millionth. Exteriority is unchanged.
+
+At every cut k<=4 the consecutive ratio is at least .965,
+strictly greater than |lambda0| and hence than the projection
+of every positive power. At k>=5 every power is already in
+the convex hull of roots of orders up to five. In fact for
+powers one and two use triangles on zero and the roots at
+turns (1/3,2/5) and (-1/4,-1/5), respectively. The three
+oriented determinant tests have margins above .001. Powers
+three through five are interior to Pi_5, checked directly
+at all facets. From power six on use modulus below .808.
+This proves the assertion for all powers by finite strict
+tests. The trigonometric errors are as in REPHASING-BARRIER.
+All these conclusions persist on a neighborhood.
+
+2. A certificate using a common vector
+
+Normalize the decreasing radii to a_1=1. The following
+entire closed box contains no order-nine doubly stochastic
+eigenpair:
+
+   |lambda-lambda0| <= .0005,     |a_i-x_i| <= .005.
+
+For any convex function f on the plane the row equations
+and unit column sums imply
+
+           sum_i [f(lambda z_i)-f(z_i)] <= 0.                 (1)
+
+Also sum z_i=0. Take nonnegative combinations of (1) with
+f(z)=(Re(exp(-i phi) z)-c)_+ and the four signed real and
+imaginary sum constraints. A single such combination may
+depend on the current angular box. For every mark minimize
+the combined expression over its allowed arguments, using
+a lower bound uniform in its radius and in lambda. If the
+sum of those minima is positive the whole box is impossible.
+In particular the argument of a given mark is shared among
+all the terms before taking the minimum.
+
+There is a useful exact radius simplification for each term.
+At fixed direction of the mark let b be the projection of
+its image at unit radius, reduced by replacing lambda by
+lambda0 and subtracting .0005. Write a for its own projection.
+For c>=0 and r>=0 the function
+
+             (b r-c)_+ - (a r-c)_+
+
+is monotone in r. It is increasing weakly for b>=a and
+decreasing weakly otherwise, directly from the slopes.
+Thus one may take the lesser endpoint value for each term
+separately. This is a lower bound before the common angle
+minimization. Each signed linear term also uses its lesser
+endpoint. This procedure never requires the minimizers of
+different terms to agree in radius.
+
+3. Domain and arithmetic
+
+Rotate a maximal mark to one. For j=1 through 4 the convex
+hull contains lambda^j. Use direction p=lambda0^j. Some
+mark z satisfies
+
+        Re(conjugate(p) z) >= |p|^2 - j .0005,
+
+since telescoping bounds |lambda^j-p| by j .0005.
+Its radius exceeds .850, by |p|-j .0005>.850 using the
+stronger bound |p| j .0005 on the projection loss. The
+first five marks therefore suffice. The angular sets for
+these four requirements with unit upper radius are disjoint
+from each other and the chosen maximal mark, as checked
+below. Hence each remaining leading mark is used once.
+There are six assignments of two intervals [.995,1] and
+two [.960,.970]. The last four marks have unrestricted
+angles at the root.
+
+Run python3 -I -B convex1198.py i for i=0,...,5 with NumPy,
+SciPy and assertions. One turn is W=100800 ticks. Associate
+each mark to its nearest tick. Work in units of 1/D with
+D=10^7. The degree-16 table uses the cosine argument error
+and remainder of FIVE-SUPPORT, below two units including
+flooring. The nearest-tick displacement costs less than
+312 units. In computing powers each complex multiplication
+adds less than two units of Euclidean error and contracts
+previous errors, so four steps cost below eight. The 600
+units in the projection test cover this error in both the
+scalar product and squared norm and the angular rounding.
+The necessary projection is positive, so use the upper
+radius in this test. Disjointness is checked with the
+enlarged unit-radius sets, before narrowing.
+
+For a hinge use the centered projection on the tick less
+the disk allowance for the image, and the original tick
+projection for the subtracted term. The two positive parts
+are one-Lipschitz. Together the angular displacement costs
+below 624 units since |lambda0|<1. The input cosine costs
+below two units, the rotated cosine below five including
+the division, and the two radius products below two more.
+Thus 700 units per term per mark suffice, also for the
+signed linear terms. This applies at both radius endpoints
+so taking the lesser value is safe.
+
+The floating solver proposes nonnegative weights. Only
+integer evaluation over every tick of each current domain
+can close a nonempty leaf, with a strict excess above
+9 times 700 times the sum of weights. The weights have
+sum at most 2D and each term is bounded by 2D in absolute
+value. Projection tests with radii in thousandths use
+less than 4 times 1000 D^2. These bounds fit signed
+64-bit integers. The Taylor recurrence uses Python integers.
+If a domain splits, both halves are required. Solver
+status or hitting a budget cannot certify any leaf.
+
+In lexicographic assignment order the node counts were
+157,143,235,211,205,273. The box is an example of a
+strict gain over independently rephased scores and the
+power ratios combined. It does not show that either of
+the numerical half-widths is optimal. To cover more of a
+sector one can reuse a price on larger radius intervals,
+split only where that fails, or change the directions and
+thresholds of the convex tests.

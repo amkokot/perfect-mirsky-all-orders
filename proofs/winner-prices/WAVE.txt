@@ -1,0 +1,567 @@
+GOAT | How far does one Fourier wave go?
+=========================================
+Ordinary Perfect--Mirsky. Research proof for review, 15 December 2026.
+Issue 3, claim 7720941026. Exact finite part:
+
+    python -I -S -B notes/winner-prices/paid.py
+
+A long root is a primitive root of order h with n/2 < h <= n. Draw
+the chord joining its two neighbors among roots of orders up to n.
+For n>=7, in the outer THREE QUARTERS of the cap cut off by this
+chord, every doubly stochastic eigenvalue belongs to Pi_h. In fact
+one marking works for a stronger conclusion: ALL the scalars realized
+on that eigenvector belong to Pi_h. Depth is measured perpendicular
+to the chord, starting at the root. Section 3 gives the exact rule:
+often we can take the entire open cap. This is an explicit version
+of the local long-root conclusion (D1) in
+../optimal-ds-realization-doubling.md, not a use of PM.
+
+The proof needs just two scalar inequalities per profitable wave.
+No matrix prices, stored multipliers or cycle partitions. One internal
+arrow controls ALL internal arrows, mode by mode. The other test pays
+for one outside arrival. The same argument gives whole sectors, with
+a sharp asymptotic threshold in section 6.
+
+There is also a hard limit. At 6..28 this test alone handles exactly
+121 of 1,200 whole-sector incidences. At EVERY boundary change of
+FAREY.txt, at EVERY n>=6, it fails even locally at the first old
+bend. This is about the specified test, not a counterexample, not a
+barrier to Fourier methods with additional hypotheses, and not a
+reason to drop any of the lower terminal proofs in PAPER.txt.
+
+1. The two tests
+----------------
+Write e(t)=exp(2 pi i t), u.z=Re(conj(u) z), Pi_h=conv{e(k/h)}.
+Choose u nonzero and C>0. Give each root of each length j<=n cost
+
+               g(j,l) = C - u.e(l/j).
+
+Use the following test on EVERY negative entry g(h,k)=-alpha:
+
+ * Require h>n/2, gcd(h,k)=1. Put delta=pi/h, c=cos delta,
+   s=sin delta, w=e(1/h), G_l=g(h,k l mod h). All G_l for
+   l=2,...,h-1 and all costs for lengths <=n-h must be positive.
+   If h=n we do not need to divide by G_0. Throughout n>=6.
+
+ * For l=0,2,...,h-1 put z=w^(l-1) and
+
+     O_jl = 1+(w^l-1)(1+z+...+z^(j-1)),   I_jl = O_jl - w^(jl).
+
+   The sum at j=0 is empty. Require
+
+     alpha sum_{l=2}^{h-1} sin^2(l delta)/(s^2 c^2 G_l) <= 1;    (1)
+
+   and, only if h<n,
+
+     alpha [ max_{0<=j<h} sum_{l!=1} |O_jl|^2/G_l
+                 + h max_{1<=a<=n-h} (1/a) sum_b 1/g(a,b) ]
+          <= c^2.                                                (2)
+
+Conclusion. Suppose the tests pass. If Bx=lambda x with x nonzero
+and B doubly stochastic, and u.lambda>C, there is one such h for
+which every scalar realized on x in this order belongs to Pi_h.
+For B strictly positive and lambda!=1, >= suffices and lambda
+belongs to the interior of Pi_h.
+
+Proof. Use the winning permutation and tied shifts of UNIFIED.txt
+sections 2-3. Some permutation P satisfies
+
+              C||x||^2 - u.(x*Px) < 0.
+
+Indeed average using Birkhoff. At equality for positive B and
+lambda!=1, split off a positive amount of the uniform matrix J:
+x is centered, so J scores zero, strictly below C||x||^2.
+For lambda=1 strict excess is impossible by the length-one test.
+
+Diagonalize each cycle in successor order, with (Px)_i=x_{P(i)}.
+There is just one negative entry on this permutation. On its cycle
+rename successor index i as phase index ki mod h. Write
+
+     X_j=sum_l w^(jl) v_l,             v_1=1
+
+after dividing the entire marking by the nonzero first coefficient.
+On other cycles of length a use coefficients y_b with the same 1/a
+normalization. Parseval gives
+
+  sum_{l!=1} G_l |v_l|^2 + sum_cycles (a/h) sum_b g(a,b)|y_b|^2
+       < alpha.                                                  (3)
+
+Score the arrival at row i-p against S_i=exp(i delta) w^i, for
+any integer p. Only head rows score. At a realized scalar mu the
+sum is h Re(exp(-i(2p+1)delta) mu). Give columns prices satisfying
+L_{i+1}-L_i=S_i.(X_{i+1}-X_i); the sum of increments is zero by
+v_1=1. Give row i-p price S_i.X_i-L_i. Their combined total is hc.
+Pair each arrival from outside with a missing head column. As in (4)
+of UNIFIED, it suffices to dominate every arrow by its two prices,
+using the missing column price for a paired arrival.
+
+Rotate i to zero (and multiply all marks by w^(-i)). For an internal
+arrival j, price minus score is
+
+   beta_j + Re(exp(-i delta) sum_{l!=1} I_jl v_l),
+   beta_j=c-cos((2j-1)delta).
+
+The shifts j=0,1 tie identically. For an outside arrival Y missing
+j the expression is
+
+   c + Re(exp(-i delta) (sum_{l!=1} O_jl v_l - Y)).
+
+These follow by summing the displayed increments. Cauchy on (3) gives
+the exact squared dual norms: divide each squared coefficient by its
+rate and sum. For Y on an a-cycle this contributes (h/a) sum_b 1/g(a,b),
+irrespective of its position (PROOF.txt section 2). Never add these
+charges across arrivals. Centering costs nothing: both linear parts
+annihilate a common translation and all constant coefficients pay the
+same rate per label. Subtracting the global mean minimizes that part
+of the cost. For h=n the constant drops out identically.
+
+Thus (2) suffices outside. Inside we need alpha sum |I_jl|^2/G_l
+<= beta_j^2. Section 2 reduces this to j=2, precisely (1). Averaging
+over any realization on x gives the h side bounds. A positive one
+has the uniform summand, hence strict bounds. This proves the claim.
+If NO cost is zero we may also allow u.lambda=C for arbitrary B,
+for the closed polygon conclusion. Take a permutation of cost <=0.
+It still needs a nonzero negative mode. Then (3) and the resulting
+price bounds are weak, which suffices.
+
+2. Why adjacent is worst
+------------------------
+For 2<=j<h, beta_j=2 sin(j delta) sin((j-1)delta). We claim
+
+                |I_jl|/beta_j <= |I_2l|/beta_2.                (4)
+
+The constant mode is zero. Otherwise, writing H_a for the sum of
+all monomials of degree a in three variables, direct summation gives
+
+   I_jl=(w-1)(1-w^l) z H_{j-2}(1,z,wz).
+
+Indeed sum z^q(1-(wz)^(j-q)) for 1<=q<j and factor 1-wz.
+The three roots are distinct. Among triples of distinct h-th roots,
+|H_a| is largest on three consecutive roots for 0<=a<=h-3.
+
+Here is a short proof. Index by triples 0<=i_1<i_2<i_3<h and put
+i_4=i_1+h. From each triple move each i_b forward by t_b>=0,
+stopping strictly before its original successor, with sum t_b=a.
+Reorder modulo h. This gives a nonnegative matrix. On three distinct
+roots Z_c the vector det[Z_c^i_b] is an eigenvector of eigenvalue
+H_a(Z). Indeed the generating determinant for the moved triples is
+
+   det[(Z_c^i_b - T^(i_{b+1}-i_b) Z_c^i_{b+1})/(1-T Z_c)]
+       = (1-T^h) det[Z_c^i_b] / product_c (1-T Z_c).
+
+Cyclic reordering of three rows has positive sign. The vector is
+nonzero by Vandermonde. At w^(-1),1,w it is, up to a common factor,
+strictly positive: the product of the three positive half-gap sines.
+Divide by this vector and take a largest absolute component to get
+the asserted bound. Common rotation of the roots preserves modulus.
+For l=2 we have I_j2=-(w^j-1)(w^j-w), of modulus 2 beta_j. This
+evaluates the maximum and proves (4). Finally
+
+        |I_2l|^2/beta_2^2 = sin^2(l delta)/(s^2 c^2).
+
+3. A uniform cap around every long root
+---------------------------------------
+Fix xi=e(k/h) primitive, h>n/2. Write m=n-h and r=k^(-1) mod h,
+1<=r<h. The two neighbors of xi have denominators
+
+   L=r+h[r<=m],       R=h-r+h[h-r<=m].
+
+These are the largest representatives in the indicated residue classes;
+the adjacent determinants are one and the denominator sums exceed n.
+Put x=delta/L, y=delta/R. Use the normal of angle 2 pi k/h+y-x.
+The height at xi is B=cos(x-y); at both neighbors it is H=cos(x+y).
+Everything else has height <=H. Take C=B-p(B-H), where
+
+   h>=6, L+R=h:     p=cos^2(delta);
+   h>=6, L+R>h:     p=1;
+   h=4,5:           p=2/5 at n=6, 3/4 otherwise.                 (5)
+
+Only xi wins. The other two possible ties at p=1 do not occur on its
+cycle or tail since L,R>m and neither equals h. Thus the conclusion
+of section 1 holds with THIS h. For p<1 even equality works; for
+p=1 take the open cap (the two neighbors need not lie in Pi_h).
+In particular the three-quarter depth at n>=7 is included.
+On each incident chord, the first
+fraction p starting at xi is cut off. This is not a fraction of area.
+In the (t,s) diagram of ENTRY.txt it adds just one affine constraint:
+if xi is the left root, s >= (p-t)(B-H)/C for any exterior witness;
+use 1-t instead of t for the right root.
+
+Proof for the unextended neighbors L+R=h. At the full drop p=1
+the internal ratio in (1) is EXACTLY sec^2(delta). Indeed parameterize
+costs by physical frequency k+t, not phase frequency l. Then
+
+ G_l=2 sin(t delta+x) sin(t delta-y),  l=1+rt mod h.
+
+In the sum of sin^2((1+rt)delta) divided by the sine product, the
+terms t=0,...,h-1 add to zero! The summand is
+
+ (-1)^(t+1) D_L(t delta+x) D_R(t delta-y),  D_a(v)=sin(av)/sin v.
+
+Use continuous values for D. The product of the two geometric sums
+has frequencies from -(h-2) to h-2 in steps of two; multiplying by
+(-1)^t shifts them to nonzero even residues modulo 2h. At a vanishing
+denominator other than t=0 the constant mode is omitted and this
+product is zero (one of L,R is 1). Now subtract t=0 and use
+B-H=2 sin x sin y. Decreasing p to c^2 multiplies alpha by c^2
+and raises every paid rate, proving (1). This includes all h=n.
+
+Hereafter take h>=10; smaller h with m>0 are checked below.
+Use pi^2<10, c>.95, c^2>.90 and sinc^2(delta)>.96.
+For L+R>h we have LR>=3h^2/4: if just one residue was extended it
+was the smaller one. Bound the same sum at p=1 by Cauchy. For either
+a=L,R and v=x,-y respectively, expansion gives
+
+   sum_{t=0}^{h-1} D_a(t delta+v)^2 <= ha+2h max(a-h,0).
+
+Only frequencies 0,+/-2h survive. The t=0 term is at least
+a^2 sinc^2(delta), where sinc t=sin(t)/t. Thus after removing it
+the sum is <=r(h-r)+40/3 since a<2h and 1-sinc^2(delta)<=delta^2/3.
+The absolute product gives the required numerator as before. Hence
+the internal ratio is <=
+
+      (h^2/4+40/3)/(LR c^2 sinc^2(delta)) < 1.
+
+For (2), assume m>0, so A=min(L,R)>=2. Use the costs at p=1
+but keep the factor p in the profit. For t=1,...,h-1,
+
+        G_l >= 2(1-1/A) sin^2(t delta).
+
+Indeed after division by 2 sin^2(t delta) the product of sines
+above is concave quadratic in cot(t delta). At either endpoint
+t=1,h-1 only one factor loses, and by at most 1/A by concavity.
+
+Pair t and -t, writing q for the absolute least residue of rt mod h.
+By the geometric progression formula in section 7 the average of
+the two |O_jl|^2 is bounded by
+
+       c^2 + s^2 (cot(q delta) + csc(q delta))^2
+       <= 2c^2 + (1+2c)[q=1] <= 5.
+
+Indeed the first two sine ratios are c +/- s cot(q delta);
+the cosines in the cross terms have opposite signs. Use
+cot(v)+csc(v)=cot(v/2). The exception q=1 occurs at t=+/-k.
+Sum csc^2(t delta)=(h^2-1)/3 by differentiating the logarithmic
+derivative of the sine product and removing t=0. Thus the head
+contribution to (2) divided by c^2 is at most
+
+     p delta^2 / (c^2 LR (1-1/A)) times either of
+         5h^2/3,     2c^2 h^2/3 + 6 csc^2(k delta).             (6)
+
+For a tail length j<=m with normal angle psi, the mean reciprocal is
+
+   sin(j(x+y)) / [sin(x+y) (cos(j(x+y))-cos(j psi))].
+
+This follows by logarithmic differentiation in H of the product of
+H-cos(2 pi b/j-psi), proportional to cos(j arccos H)-cos(j psi)
+(factor using the j-th roots, with multiplicities). The numerator
+ratio is <=j. Let t be the absolute least residue of jk modulo h.
+The cosine difference is 2 sin(t delta-jx) sin(t delta+jy), swapping
+x and y for negative residue. If t>=2 the factors are >=s and
+>=2cs respectively, since jx,jy<delta. If t=1 then j=r or h-r,
+and the subtracted term is j delta/(h+j)<delta/2. The sine product
+is then >=s^2/2. Thus the tail contribution is at most
+
+     p h / (c^2 LR sinc^2(delta)) times
+          2 if t=1,    1/(2c) if t>=2,    1/(4c^2) if t>=3.    (7)
+
+For extended neighbors A>h/2 and LR>=3h^2/4. The first bound in
+(6) gives <.31 and (7) gives <.31. Otherwise p=c^2, m<A and
+t>=2. Since kA=+/-1 mod h and A>=2, sin(k delta)>=2(h-1)/(hA).
+The second bound in (6) gives
+
+        20 / ((A-1)(h-A)) times (1/3 + 3A^2/(4(h-1)^2)).
+
+If A=2, h is odd, h>=11, j=1 and t=(h-1)/2. This bound is <.81
+and (7) is <.18. If A>=3, use (A-1)(h-A)>=2(h-3) and
+A^2/((A-1)(h-A))<=h/(h-2) by monotonicity. The head is bounded
+by 10/(3(h-3))+15h/((h-2)(h-1)^2)<.71; (7) is <.27. This proves (2).
+
+For 4<=h<=9 and m>0 check (1),(2) directly, up to conjugation.
+Only m=r-1,h-r-1,h-1 need testing, omitting m=0 and n<6. Between
+changes L,R stay fixed, the allowed tail lengths only grow and p
+does not decrease. Here are strict upper bounds in thousandths:
+
+    h                 4    5    6    7    8    9
+    cases             2    5    2    8    5    8
+    (1)             185  548  239  985  992  995
+    (2) / c^2       994  858  800  760  628  626
+
+Only these 30 cases are needed. Section 7 replays them and checks
+800 redundant examples through h=43.
+
+4. The exact convex obstruction
+-------------------------------
+The test has a useful reverse direction. Construct a closed convex
+set K_n from roots alone. Include all roots of length <=n/2. For
+each primitive xi=e(k/h), h>n/2, take separately the following rows
+of pairs (D_i,Z_i):
+
+  * Internal: D_l=sin^2(l delta)/(s^2 c^2), Z_l=xi^l, 2<=l<h.
+  * Outside: for every j and tail length a<=n-h use
+    D_l=|O_jl|^2/c^2, Z_l=xi^l, l!=1; append all a pairs
+    D_b=h/(a c^2), Z_b=e(b/a).
+
+Omit zero coefficients. In each row take nonnegative weights t_i
+of sum 1. Set b_i=t_i^2/D_i, requiring b_i<=1 on the nonconstant
+head modes only. Include the point
+
+              (xi+sum b_i Z_i)/(1+sum b_i).                     (8)
+
+Take the closed convex hull. This is a test body, not a spectrum.
+
+The pair u,C passes section 1 if and only if u.z<=C throughout K_n.
+Indeed on an active wave each row says alpha sum D_i/g_i<=1, where
+g_i=C-u.Z_i. This gives alpha<=sum b_i g_i by Cauchy. On an
+inactive wave the only possible problem is another active mode on
+that head. But (1) for the other mode charges the present one at
+least its profit, since every nonconstant internal D_l>=1. There
+is at most one such mode and its b_i<=1. Short roots preclude
+nonprimitive profits, including those on a longer cycle.
+
+Conversely, for an active xi concentrate the weight on one internal
+entry at a time: g_i>=alpha D_i>=alpha. Every needed tail rate,
+including the constant if h<n, is likewise strictly positive. The
+minimum of sum b_i g_i without the caps is 1/(sum D_i/g_i), at
+t_i proportional to D_i/g_i. If this minimum were <alpha, every
+nonconstant head b_i would already be <1 since g_i>=alpha. This
+contradicts (8). This proves the equivalence, also for weak tests.
+
+In particular a convex target admits one weak selector (height >=C
+on the target) if and only if it misses int K_n, by separation
+(Pi_3 is included). Any exterior eigenvalue must lie in K_n, and
+one with a positive realization must be in its interior. We make
+no converse assertion about realizability.
+
+Two simple support points suffice for all our terminal obstructions.
+First, with r as in section 3, K_n contains
+
+                (1-2s^2/(r(h-r))) xi.                          (9)
+
+To see this, take C the support of K_n and B=u.xi>C; otherwise
+there is nothing to show. Pair physical frequencies k+t,k-t in (1).
+Their costs sum to 4B sin^2(t delta)-2 alpha. The sum of the square
+roots of their D's is at least 2|sin(rt delta)|/s by subtraction
+of the two signed sines. Give the constant mode D=0, omitting it
+from the quotient sum even at cost zero. By Cauchy,
+counting each pair with weight 1/2 in the full t sum, (1) implies
+
+    1 >= alpha/(2B s^2) sum_{t=1}^{h-1} sin^2(rt delta)/sin^2(t delta)
+       = alpha r(h-r)/(2B s^2)
+
+by the geometric sum. This proves (9). Second, for h<n use the
+outside row with j=floor((h+1)/2), a=1. Put half the weight on
+l=2 and split the rest between l=0 and the singleton as 1:h. This
+gives (xi+A+D xi^2)/(1+A+D), where
+
+   A=c^2/(4(h+1)),   D=c^2/(4(1+4c^2-4c cos((2j-1)delta))).
+
+5. No boundary change is solved by this test alone
+--------------------------------------------------
+Use the oriented turns X=e(a/d), Y=e(b/e) of FAREY.txt, bd-ae=1,
+d<e; here e as an integer denotes the larger denominator. The first
+old bend belongs to the retained contact chain in ENTRY.txt. We show
+it lies in int K_n at every S,M,C event. The cases 6<=n<=79 use
+just the two support points above and short roots (section 7).
+Here is the remaining order-independent argument.
+
+Write M=kd, k=floor(n/d). A root of order j>=7 with inverse residue
+v contributes by (9) its radial contraction by a divisor 1+P_j with
+
+          P_j < 2 pi^2 / (j^2 v(j-v)).
+
+Indeed (sin x/x)^2<1/(1+x^2/3) for 0<x<pi/2: integrate
+cot x<1/x-x/3, obtained by differentiating
+sin x-x cos x-(x^2/3)sin x. Use v(j-v)>=6. For j<=n/2 take P_j=0.
+Put A=H_e(1/d), B=H_M(k/e) with H from FAREY (4). In particular
+H_j(u)>=2 pi^2 u(1-u)/j^2. Without an old clip the bend is
+((1-t)X+tY)/(1+Bt), t=A/(A+B).
+
+If k>=2, X is uncontracted. Except when e=d+1,
+
+              P_e/B < kd/((e-d)(e-k)) <= 1.
+
+For k=2 use e>=d+2. For k>=3 the denominator is at least
+((k-2)d+1)(k-1)(d-1)>=kd. Thus the contracted chord from X to Y
+already lies strictly farther than the bend on its ray. For e=d+1
+we have n=2d. Use X and the root at turn 3/(d(d+3)) beyond X,
+of order d+3. Its contraction cost is less than
+H_{2d}(6/(d+3)), since 2d^2<3(d-3)(d+2). It still projects strictly
+beyond the facing 2d-line, and its ray is beyond Y. This suffices.
+
+Otherwise k=1, d>=40. We give details of a chord estimate to avoid
+asymptotic or numerical assumptions. At turns -a',b' relative to X
+take two roots with contraction costs P_-,P_+. Let U(w) be the excess
+at relative turn w of the linear functional equal to 1 at both
+contracted points. For 0<=w<=b' and a'+b'<=8/d^2,
+
+ U(w) <= 1.01 [ 2 pi^2 (a'+w)(b'-w)
+           + ((b'-w)P_-+(a'+w)P_+)/(a'+b') ].                   (10)
+
+Indeed use sine interpolation with denominator sin(2 pi(a'+b')).
+Without contraction the excess is
+2 sin(pi(a'+w)) sin(pi(b'-w))/cos(pi(a'+b')). Both secant and
+inverse sinc needed here are below 1.01.
+
+Let D=1/(de), r=e-d, q=d-r. For r>=2 the event is n=2d-1.
+Take the right root Y. Take the left root of denominator l=d+cq
+at turn -c/(dl), with c=1 unless q=1, when c=3. It is primitive
+with inverse residue q: its numerator is a+c(qa-1)/d. So a'=c/(dl),
+b'=D. It suffices that U(0)/A+U(D)/B<1 by interpolation at the bend.
+Divide this sum by 1.01. For c=1, (10) bounds the quotient by
+
+    (e/l + e^2/(3lq) + e/(3r))/(d-1) + d/(r(e-1)).
+
+For r<=d/2 this is <=(2+d/4)/(d-1)+1/2; otherwise it is at most
+(2+2d/3+4/3)/(d-1)+2/d. For c=3 the bound instead is
+
+    (3e/l + d e^2/(7l(l-1)) + 3e/(7r))/(d-1) + d/(r(e-1))
+    <= (6+4d/7+6d/(7(d-1)))/(d-1)+d/(2(d-1)^2).
+
+All three bounds are <1/1.01.
+
+Finally r=1, n=2d-2 or 2d-1. The first bend on the d-line has
+t>=2/5. Without a clip use A/B >= (d-1)/(1.01d). With a clip
+use t=U/(B+U-V) from ENTRY, U=H_n(1/d), V=H_n(3/e):
+U/B>.24, V/B>.69 from the bounds 1<=R_j<=sec(pi/j) in FAREY.
+Take the roots of orders d-1 and d+5 at a'=1/(d(d-1)),
+b'=5/(d(d+5)); the first is uncontracted. In units 2 pi^2/(de)^2,
+(10) gives U(0)<=1.01(5+d/6), U(D)<=1.01(8+d/3), whereas B>=d.
+Thus 1.5 U(0)+U(D)<B for d>=40. The chord is strictly outside
+the bend. In every case 0 is interior to K_n, proving the claim.
+
+6. The sharp transition before the consecutive clip
+----------------------------------------------------
+For e=d+1 and e<=n<=2d-2, the largest n at which this scalar method
+proves the whole sector is
+
+                2d - (2-sqrt(2)+o(1)) sqrt(d).
+
+Here is a proof; the finite table is not used. Reflect so the endpoint
+angles are 2 pi/e and 2 pi/d and let theta be their mean. Suppose
+(2d-n)/sqrt(d) tends to a finite a>=0. Test first with unit normal
+of angle theta-2 pi b/d^(3/2), b fixed. For large d this is between
+the incident normals, so take height C at the bend. By the formula
+of section 5 its chord parameter is 1/2+O(1/d), radial divisor
+1+pi^2/d^3+O(d^-4). Hence, with H^2=1/2+b^2,
+
+    1-C = (2 pi^2/d^3)(H^2+o(1)).
+
+Suppose H<1 and a+2b>2H. A profitable turn must be within
+(H+o(1))/d^(3/2) turns of the normal, so it is 1/h with
+h=d+t sqrt(d), |t-b|<=H+o(1), h>n/2. Indeed even 2/n is outside
+this interval since a/2>H-b. Uniformly for bounded t,
+
+          alpha d^3/(2 pi^2) = F(t)+o(1),  F(t)=H^2-(t-b)^2.
+
+For l!=1 the rates are (1+O(d^-1/2)) times 2 sin^2((l-1)pi/h):
+expand the angle displaced by O(d^-3/2), using sin(pi/h) as the
+smallest nonzero sine. The sum of sin^2(l delta)/sin^2((l-1)delta)
+over l!=1 is h+O(1), by pairing opposite offsets and summing csc^2.
+Thus (1) has value F(t)+o(1); the head part of (2) is O(1/d)
+by |O_jl|<=3.
+
+In units d^2/(2 pi^2) the largest tail mean reciprocal is at most
+
+         max(1, 1/((a+t+b)^2-H^2)) + o(1).
+
+Indeed pass to any sequence of maximizing lengths j<=n-h and take
+subsequences with t convergent. Bounded j contributes 1/j+o(1) in
+these units. For j tending to infinity all frequencies except 1
+contribute o(1) in total: the constant contributes O(1/j), and
+the other reciprocals sum to O(j^2) by inverse squared distances
+from the normal (j/d<=1+o(1)). The exceptional frequency contributes
+o(1) too if (d-j)/sqrt(d) tends to infinity: use the distance
+1/j-1/d+O(d^-3/2). Otherwise j=d+v sqrt(d), v<=-a-t+o(1),
+and its contribution is 1/((v-b)^2-H^2)+o(1). This proves the bound.
+It is multiplied in (2), after dividing by c^2, by F(t)+o(1).
+Both tests pass with slack: F(t)<=H^2<1 and
+
+       (a+t+b)^2-H^2-F(t) >= (a+2b)^2/2-2H^2 > 0.
+
+Conversely suppose any selector works at the bend. Normalize its
+height there to one (raising the height only helps). Write its
+complex multiplier in the theta frame as U+iV, so a turn displaced
+by angle u scores U cos u - V sin u. By (9), scores at either
+endpoint are <=1+O(d^-3). Their weighted average is the bend's
+radial divisor, so both are 1+O(d^-3). Thus U=1+O(d^-3). Apply
+the same upper bound at 1/(d+floor(sqrt d)) and 1/(d-floor(sqrt d))
+to obtain V=O(d^-3/2). Pass to a subsequence V d^(3/2)/(2 pi) -> b.
+The average now gives U=1+(pi^2+o(1))/d^3 and the same expansion
+F(t) holds for the score minus one in units 2 pi^2/d^3, for every
+fixed t (round h to an integer). By (9), F(t)<=1, so H<=1. The
+root with h=floor(n/2) cannot win, so F(-a/2)<=0, whence
+a>=2(H-b)>=2-sqrt(2). Every strict larger a admits b just below
+1/sqrt(2) in the sufficient argument. Smaller n only remove tests.
+This proves the transition.
+
+7. Exact finite checks and limitations
+--------------------------------------
+The scalar replay needs only paid.py, entry.py, farey.py,
+composition.py and verify.py. Standard-library Python 3.10+, assertions
+on; no search package or data file. The work below is separate from
+the general analytic arguments, and the only part of section 3 needing
+the checker is h<=9 with m>0.
+
+Whole sectors at 6..28: precisely d=7..27, e=d+1, e<=n<=N_d, with
+N_d=e for d<12, min(28,2d-4) otherwise. For the positive direction
+test at N_d and pad as in FAREY. In the upper orientation put weight
+70/100 for d<12, then 43/100 at 12, 45/100 at 13, 48/100 thereafter
+on the pi/d normal, the rest on 3 pi/e; take the same combination
+of heights. These 21 selectors have 102 profitable waves in total.
+
+For the negative direction the checker puts the first bend strictly
+inside a triangle with 0 and two necessary points. Of the 1,079
+negative incidences, 1,013 need only short roots and the two explicit
+points of section 4. The other 66 use (8) as well. The latter weights
+are just proposals, not a normal search used for exclusion: take a
+midpoint slope in coordinates Re((1+i t)P/Z), Z the bend. For any
+row take integer guesses v_i for scaled inverse costs, and integers
+d_i>=0 below N D_i. Set t_i=d_i v_i / sum d_j v_j. The checker uses
+b_i=N d_i v_i^2/(sum d_j v_j)^2, which overestimates t_i^2/D_i.
+This is still necessary by the same proof, since the required caps
+are checked. Zero d_i are omitted. Among the negative cases are all
+252 first-entry tests; the same two explicit points suffice for the
+1,880 further boundary changes through 79. No grid of normal angles
+establishes a negative result here.
+
+Arithmetic. N=10^14. Use verify.py's cosine with absolute error
+<10^-22, including sines by a shift. Grid means round to nearest
+integer after multiplication by N. Each rounded elementary coordinate,
+normal or height in the positive checks has error <1 grid unit
+(before rounding even (5) costs <10^-20). A rounded dot product
+costs <6 units including integer division. Thus subtracting 8 from
+the computed rate gives a lower end; add 16 for its upper end.
+Signs are verified before any division. Reciprocals round up.
+
+For (1) use 4(1-cos(2l delta))/(1-cos(4 delta)). In (2) use
+
+    |O_jl|^2/c^2 =
+    (a^2+s^2-2as cos((2j-1)(l-1)delta))/(c sin((l-1)delta))^2,
+    a=sin(l delta),
+
+by summing the geometric progression. Here 4<=h<=43, denominators
+>1/500, numerator errors <12 and denominator errors <5 in units
+10^-22. Bounding the quotient by 2001 gives error <10^-15; the
+tail coefficient h/(a c^2) is easier. One grid unit either way
+covers this and rounding. The largest certified ratios in the
+830 collar checks are below .999991 and .993564 respectively.
+
+For the triangles, nominal points (9) and the half-weight formula
+cost <10^-19 per coordinate before rounding: r(h-r)>=3, h<=79
+and the squared outside modulus exceeds one. The bend uses the
+lower parameters in ENTRY's enclosures of widths <1/(10N);
+the two coordinate derivatives in absolute value are <=2 and <=1.
+The extra points are rounded convex averages of rounded roots.
+Thus every component error is <1.1/N, including final rounding.
+Each determinant of two differences has error <20/N (vectors of
+length <=2, perturbations <3.2/N). Check both ray signs and the
+strict oriented area across the bend with this allowance. The
+choice of which two points to try need not itself be exact.
+
+The initial 201-normal floating scan found no complete terminal.
+Exploratory second-mode corrections, constant translations of the
+head scores and powered row tests did not give a general replacement.
+These are failed searches, NOT part of the obstruction theorem.
+That theorem does not test simultaneous selectors on the same
+marking, extra radius or phase constraints, or the full prices.

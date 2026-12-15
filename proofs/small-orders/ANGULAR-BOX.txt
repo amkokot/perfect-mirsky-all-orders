@@ -1,0 +1,178 @@
+Exact angular comparison on an entire box
+=========================================
+
+Private research proof for review. This concerns ordinary PM. It
+needs neither a physical prefix guard nor a lower bound of order
+1/h on the smallest radius. It uses no numerical claims.
+
+1. Endpoint theorem
+
+For h>=3 and a positive vector a set
+
+ H_a(T)=max sum_i a_i cos x_i,  x_i>=0,  sum x_i=T,  0<=T<=pi.
+
+Fix 0<=B<T<=pi and 0<r<1. Suppose the lower and upper bounds
+L_i<=U_i are positive and each list is nonincreasing. Then
+
+ max_{L<=a<=U} [H_a(T)-r H_a(B)]                                  (1)
+
+is attained on one of the h+1 vectors
+
+ U_1,...,U_k,L_(k+1),...,L_h       (0<=k<=h).
+
+Thus even though the objective is the difference of two support
+functions, the test needs only a linear number of profiles. The
+same conclusion holds with the order constraints on a imposed.
+Both the angles and the radii at a given rank may vary freely
+subject to the displayed conditions. In particular there can be
+a single very small coordinate carrying most of the turn.
+
+2. Proof
+
+At a positive total S<=pi, a maximizing angle list has either
+all angles positive, or one angle pi and the rest zero. Otherwise
+moving a small amount from an angle in (0,pi) to zero improves
+the sum. In either case a_i sin x_i is constant, say t. At most
+one angle can be >=pi/2, by positivity and h>=3. An angle >=pi/2
+can only occur on a strictly smallest radius, by the sine equation
+and the sum constraint (also by rearrangement in the pi case).
+For the pi case a tie at the minimum cannot be optimal. Split pi
+equally between two tied minima without changing the score, then
+improve by moving a small amount to a zero angle.
+
+For S<pi the maximizing angles are unique. The case S=0 is
+immediate. Write q for a smallest radius and
+
+ d_i(t)=asin(t/a_i),    0<=t<=a_q.
+
+The acute branch has total sum d_i(t), strictly increasing. The
+other possible total is
+
+ F(t)=pi-d_q(t)+sum_{i!=q} d_i(t).
+
+Where F(t)<pi it decreases strictly up to the endpoint, since
+
+ t F'(t)=-tan d_q(t)+sum_{i!=q} tan d_i(t)<0.
+
+Use superadditivity of tangent for a sum less than pi/2. Once
+below pi it stays below pi. This branch consequently has total
+at least F(a_q), which equals the maximum total on the acute
+branch. At equality the two angle lists agree. This proves
+uniqueness. It also shows that if the optimizer y at B has an
+angle >=pi/2, the sine constant t_x of any optimizer x at T>B
+satisfies t_x<=t_y. Indeed any larger constant would give
+F(t_x)<B and an acute total no larger than F(t_x). The case
+T=pi concentrated at one coordinate has t_x=0.
+
+Take a maximizer a of (1). By symmetry one can sort it. Sorting
+preserves the two lists of bounds by counting entries. Let x,y
+be as above. The derivative of H_a(B) in coordinate j is cos y_j,
+by uniqueness and compactness (bound a difference quotient by
+the old and new optimizing cosines). Holding x fixed gives a
+lower support of H_a(T) with slope cos x_j. Thus an interior
+coordinate j would require
+
+ cos x_j = r cos y_j.
+
+Squaring gives t_x^2=r^2 t_y^2+(1-r^2) a_j^2. The case
+t_y=a_j forces x_j=y_j=pi/2 with identical other angles, which
+would give T=B. Hence t_x>t_y and all y_i are acute by the
+preceding comparison, with zero allowed when B=0. In particular
+cos x_i<cos y_i for every i.
+
+For B=0 the derivative equality forces x_j=b with cos b=r.
+Moving angle from j to another component (or back) increases
+the fixed-x supporting value to second order under a change of
+a_j. Explicitly vary a_j by s and x by s v with v_j=-eta,
+v_l=eta for one l!=j and all other entries zero. The first
+derivative of the difference vanishes and the second is
+
+ 2 eta sin x_j - eta^2 (a_j cos x_j + a_l cos x_l)>0
+
+for small eta>0. All x_i are positive because t_x>0. This
+contradicts maximality.
+
+For B>0 the acute optimizer y varies smoothly with a_j by the
+strictly increasing acute sum, locally with positive derivative
+in the sine constant. Denote the derivative vector by v. Then
+sum v_i=0, v_j<0, and
+
+ D=sum a_i cos y_i v_i^2 = -sin y_j v_j >0.
+
+Indeed differentiate a_i sin y_i=t_y, multiply by v_i and sum.
+The sign also follows since v cannot vanish. The second derivative
+of H_a(B) in a_j is D. As a_j changes by s, use the competitor
+x+s v for H(T). Its second derivative is
+
+ -2 sin x_j v_j - sum a_i cos x_i v_i^2 > 2D-D = D.
+
+The first derivative again cancels. Since D>rD this contradicts
+maximality. There are no interior coordinates.
+
+Finally at a nonfixed upper endpoint cos x_i-r cos y_i must be
+nonnegative, and at a nonfixed lower endpoint nonpositive.
+If t_x<=t_y this difference is strictly positive wherever x_i
+is acute, hence only the smallest radius could need the lower
+endpoint. If t_x>t_y all y_i are acute. On acute x_i the sign
+is that of
+
+ (1-r^2) a_i^2 - t_x^2 + r^2 t_y^2.
+
+A nonacute x_i can occur only last and gives negative sign. Thus
+an earlier nonfixed lower endpoint and a later nonfixed upper
+endpoint could coexist only at equal radii and zero sign. The
+same second-derivative improvement then works one-sided at either
+endpoint. Fixed coordinates can be assigned either way. This
+proves (1).
+
+3. Application with a tail
+
+Use a prefix of h ordered positive moduli of a doubly stochastic
+eigenvector z, eigenvalue lambda of angle theta. Suppose
+|lambda|>=r, dist(h theta,2 pi Z)>=T-B. If the maximum in (1)
+is strictly negative, h cannot be full. In the proper case
+
+ a_h-a_(h+1) <= sum_i a_i - r H_a(B)
+              <= (1-r) sum_i a_i + r B^2/(2 sum_i 1/a_i).            (2)
+
+To see this, give the h rows angular tilts whose absolute values
+are the optimizing angles for H_a(B), all signs alike. In the
+draw score sum a_P(i) cos(phi_P(i)-phi_i-theta-tilt_i), choose
+the sign increasing the distance to the nearest turn. If that
+would pass pi, reduce the tilts proportionally, stopping at pi
+(or use no tilt if already at or beyond T). The expected score
+is at least r H_a(B) by the complex row equations. Here H_a(B)
+is positive by equal splitting. Every preserving permutation
+scores at most H_a(T), since the absolute principal arguments
+can be reduced to total T and the arriving radii are permuted.
+Every other permutation scores at most sum a_i minus the gap.
+This proves the first inequality of (2). For the second, try
+angles B/(a_i sum 1/a_j) and use 1-cos x<=x^2/2.
+
+For upper bounds on (2) insert all upper radii. One can also
+bin the last radius and intersect every earlier upper bound with
+the upper end of that bin plus the sum of intervening gap caps.
+The comparison uses the same witness throughout. The test angles
+are selected after its radii are given and before drawing P.
+
+4. Scalar verification
+
+At each endpoint vector bound the tilt cost by (2). Bound the
+loss sum a_i(1-cos x_i) at total T from below by isolating
+x_h=u. On the other coordinates take any 0<=s<=.7 a_(h-1).
+With Q=sum_{i<h} 1/a_i, y=(s/a_(h-1))^2 one lower bound is
+
+ a_h (1-cos u)+s(T-u)-s^2 Q (1+y/12+y^2/20)/2.
+
+This is the support inequality in BITONIC section 5. On each
+interval of u take one slope and the smaller endpoint value
+minus a_h times the squared interval length divided by eight.
+This follows by the second derivative upper bound a_h. Thus
+large last angles need no small-slope assumption. Subdivision
+may stop as soon as the lower bound beats the tilt budget.
+Failure to certify a particular comparison gives no converse.
+
+This reduces a continuous extremum to scalar angle checks. It
+does not show that the needed radii or gaps occur. In particular
+the crossing obstruction for a price shared across profiles
+continues to apply.

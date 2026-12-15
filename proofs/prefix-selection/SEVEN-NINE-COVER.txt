@@ -1,0 +1,88 @@
+Order 13, (7,9) across the remaining rectangles
+================================================
+
+Private computer-assisted ordinary PM proof candidate for
+independent review. This is the 27th sector out of 28 at
+order 13 on the route of NEGATIVE-PHASE-13. Only (5,9)
+remains. Neither the order nor general HJL is claimed.
+
+Use FIVE-PROFILES-13, BROKEN-PATHS, SHORTER-PROFILES section 3
+and the final order-13 paragraph of FOUR-SHORTER. At this
+point a_9 is in [.590,1] and we must check (a_10,a_12) in
+
+ [0,.475] x [0,.345]  or  [.475,.645] x [.145,.435],
+
+omitting a_10<=.365 with a_12>=.260 from the first.
+Always impose sorting. We may strengthen .590 to .646 by
+TILT-TIE section 5. We retain the weaker floor in the old
+data. This is independent of any order-12 conclusion.
+
+1. Reconstruct the cover
+
+Use check1262.py and cover1262.json. The reader generates
+the above two rectangles on three axes, keeping only cells
+with ordered interior. At ties between adjacent radial
+bounds the retained cells are closed. On the diagonal
+a_12=a_10 choose the cell with the upper tenth interval or
+the lower twelfth interval as necessary. Similarly at
+a_9=a_10. All upper endpoints of the two rectangles and
+the boundary at .365 are included by this or previous
+checks. There are 144 original cells.
+
+On 68 use the tenth-mark implications at .700, .780 or
+.870 in TILT-TIE or SHIFTED-STRIDE. On 59 use the original
+angular check. On 17 split the ordered eleventh radius
+between the lower twelfth and upper tenth bounds and then,
+where needed, the thirteenth between zero and the twelfth
+upper bound. Every split covers the full indicated interval.
+This adds 19 and 19 angular checks and 11 leaves covered
+by the seven saved pinned-path certificates, allowing
+containment. These counts are disjoint in the cover tree.
+
+2. Pinned paths
+
+Use exactly PINNED-PATHS, including the integer margins,
+with first-nine floors at least .646 wherever the old
+grid used .590. The required head sum 7.87 holds even
+before the improvement. The file names are in check1262.
+The two largest certificates were proposed by screening
+matchings first at perfect alignment, where their angular
+loss is dropped. There is no screening in the verifier.
+
+   g++ -std=c++17 -O2 -Wall -fsanitize=undefined -fno-sanitize-recover=all exact1248.cpp -o /tmp/pin-check
+   python3 -I -S -B check1262.py cover
+   python3 -I -S -B check1262.py pins /tmp/pin-check
+
+This passed the full tree and all seven files with
+7,501,428 vertex-matching checks and least integer margin
+42,860 in units of 10^-9. Also replay turn1253.py and
+turn1257.py as in their notes.
+
+3. Frozen angular prices
+
+Use the proof and settings of SHORTER-PROFILES including
+the slope rows there. The radii boxes are intersected with
+the floors by raising earlier ranks to any stated lower
+bound and reducing later ranks to any stated upper bound.
+For the subdivided runs also propagate the two gap caps
+forward for one step each. The same caps apply throughout.
+A known gap floor is just a lower endpoint minus the
+following upper endpoint if positive. The 97 records give
+the run family, local index, box, frozen price sequences
+after the three initial directions, original call count and
+source log digest. Replay always rebuilds the exact checks.
+The solver's alternative LP proposal when the usual LP
+fails still requires the same rational residual test.
+No optimizer output or failed LP itself proves an exclusion.
+
+   python3 -I -B check1262.py
+
+The numeric dependencies are those of guard1153. With
+indices appended this checks just those entries, zero
+based. The current record has all 97 successful original
+logs with 477297 calls, frozen inputs extracted after
+matching saved results, and new spot replays 65,63,34
+from the three families. A full fresh replay of this last
+step was queued under ce88b9c82adc42ac at handoff. Distinguish
+it from the completed original runs. The older checks in
+the first paragraph remain dependencies in their own right.

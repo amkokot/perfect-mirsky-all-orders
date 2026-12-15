@@ -1,0 +1,179 @@
+Short tails by row expansion and a single cycle parameter
+========================================================
+
+Private research proof for checking. Use PARTIAL-SUMS
+section 3, SEVEN-17 and ARC-SCORE. Here we develop a
+general bound for a substochastic principal block. We
+only need the matrix to have nonnegative entries and row
+sums at most one for the resolvent calculation.
+
+1. Project a determinant after removing the diagonal
+
+Write lambda=c+i s with s>0, modulus r. Conjugate first
+if necessary. Let B be the m by m tail and
+
+    x_i=B_ii,    t_i=(x_i-c)/s,    b=(1-c)/s,
+    w_i=(1-x_i)/(lambda-x_i)=(b-t_i)(-t_i-i)/(1+t_i^2).
+
+The last i in the formula denotes the imaginary unit.
+Divide row i of lambda I-B by lambda-x_i. This gives
+I-diag(w)P where P is substochastic with zero diagonal.
+At x_i=1 use a zero row. Fix x throughout the calculation.
+For the normalized determinant D and any entry N of the
+normalized adjugate both D and N are affine in each row
+of P separately.
+
+Fix a real number C and write L(D)=Re D-C Im D. To prove
+an entrywise bound 1/K on the original inverse, it suffices
+to prove L(D)>0 and
+
+          L(D) >= K |N_ij| / |lambda-x_j|                         (1)
+
+for every deterministic partial map, with one off-diagonal
+one or a zero row at each index. Indeed average over the
+independent row choices. The triangle inequality and then
+Cramer's rule prove the assertion. This argument needs the
+same projection for all the choices at fixed diagonal.
+
+At a deterministic choice the determinant is a product of
+1-W over cycles with W the product of their w_i. The entry
+N_ij vanishes unless following the map from i reaches j.
+Otherwise multiply the weights along that path up to but
+excluding j by all the factors 1-W from cycles missing the
+path. This follows by the permutation expansion of the
+minor, including the path of length zero. Equivalently
+solve the recurrence along the path and multiply by D.
+A path can meet at most one cycle.
+
+2. A scalar reduction
+
+Suppose c<=r^2. Then |w_i|<=1/r by squaring. For a cycle
+write alpha_i=arctan t_i. Then
+
+   w_i=(b cos alpha_i-sin alpha_i) exp(-i(pi/2+alpha_i)).
+
+The log of the nonnegative prefactor is concave wherever
+positive on this interval, since it is a translated cosine
+times a constant. For a given sum of angles the largest
+modulus uses all equal angles. The direction is fixed by
+the sum. Thus an upper bound on L(W) when positive results
+from a single variable t=tan(mean alpha_i), taking b at
+its upper bound. One may also leave a distinguished vertex
+separate and equalize the rest. Zero factors pose no issue.
+This works for any length. When a cycle is disjoint from
+the path its determinant factor must still be accounted for
+on the right hand side of (1).
+
+3. Three coordinates for (7,11)
+
+Take the reflected angle 2 pi(2/7-t/77), where t now denotes
+the chamber parameter. For .4<=t<=.8 and r>=.988 one has
+c<0, b<=1.25, and all t_i in [0,1.25]. Use C=5/2. For
+length two Re(1-W)>0 and Im(1-W)<=0. Indeed a positive
+real part of W requires one t_i>1, hence |w_i|<=.25 there.
+Also L(1-W)>=1 since
+1-t_1 t_2+C(t_1+t_2)>=0. Thus the projection dominates
+both one and the absolute determinant. At length three,
+guard350 verifies on [0,1.25]
+
+ (1.25-u)^3 [3u-u^3-C(1-3u^2)] <= .2 (1+u^2)^3.
+
+Hence L(1-W)>=.8. The only possible cycle lengths are
+two and three and there cannot be two cycles. A 3-cycle
+meets every nonempty path. The path factors cost at most
+r^-2 and the last denominator is at least r. Thus K=.76
+works by (1).
+
+For 556<=1024t<=614 and r>=.9904, guard369 gives b<=1.209
+and s>=.974. Use C=3. The length-two estimates persist.
+At length three distinguish j with x=t_j in the scalar
+description and put y=tan(mean of the other two angles).
+An upper bound on L(W) is
+
+ A=(1.209-x)(1.209-y)^2 [x+2y-xy^2-3(1-y^2-2xy)]_+
+                       /((1+x^2)(1+y^2)^2).
+
+The rectangle check proves A<1 and
+(1-A) .974 sqrt(1+x^2) (.9904)^2 > .86. Keeping the last
+denominator s sqrt(1+x^2) now allows K=.86.
+
+4. Four coordinates for (9,13)
+
+For theta=2 pi(2/9+t/117), 327<=1024t<=438 and r>=.992,
+use C=1. Here c<=r^2, s>=.978, b<=.875, t_i>=-.16.
+The checks in guard356 use the interval [-.16,.875].
+For length three the same polynomial as in section 3
+with C=1 and b=.875 gives L(1-W)>=.925. For length four
+the expression in square brackets becomes
+1-6u^2+u^4+4u-4u^3. The result is L(1-W)>=.402.
+
+For length two Re(1-W)>=1 since t_1 t_2<1. The argument
+of 1-W is between -.80 and .17 radians. Its negative
+tangent magnitude is at most r^-2<tan(.80) on the negative
+side. On the positive side it is at most
+.32/(r^2+1-.16^2)<.17, by expanding the two factors.
+Thus even for a product of two such determinants the
+argument is in [-1.60,.34], where cos u-sin u>.58.
+The projection dominates .58 times the modulus, which
+includes any off-path factors with other factors of modulus
+at least one. For a single 3-cycle use also
+.925/(1+r^-3)>.402 if the path misses it. A 4-cycle must
+meet the path. Altogether the projection is at least
+.402 times the absolute product of off-path factors.
+Since .402 s r^3>.38 this proves (1) with K=.38.
+
+5. Feed the estimate back into a radial cut
+
+Let h=n-m, z=a_(h+1), g=g_h. Let R be the expected
+missing radius minus incoming radius at this cut, p the
+breaking probability and q the expected number of crossings
+in one direction. For the input u to these m rows the
+entry bound gives K z<=||u||_1<=R+q z. Use precisely
+PARTIAL-SUMS (3) and its rectangular lower plane.
+
+A second inequality retains multiplicity. For a proper
+cut with both neighbors put J=g_(h-1)+g_(h+1). Then
+
+        R >= g q + J(q-p).
+
+Indeed for a draw crossing k>=1 times, after the first
+crossing there are k-1 further missing radii at least
+a_(h-1) and incoming radii at most a_(h+2), when the
+lists are paired from the cut outwards. For lower bounds
+l<=g, D<=J and z0<=z, all nonnegative with z0>0, deduce
+
+       (1+(l+D)/z0) R + D p >= K(l+D).
+
+This row uses D>=0 only when q>=p. The matrix in these
+applications is doubly stochastic, providing equality
+of the two crossing counts and the input upper bound.
+
+6. Current replay boundary
+
+Use the four outstanding shards of wing312.py in SEVEN-17.
+They report the following incomplete checks at order 17.
+All indices are left endpoints over 1024.
+
+ args       pair      paid    open
+ 3 8        9,13       105    327..437
+ 4 8        9,11       205    274..487
+ 5 8        7,11       206    490..613
+ 7 8        9,10       103    364..697
+
+For (7,11) use the first three-coordinate estimate in
+seven350 and rem355 with the first-arc profile refinement
+of ARC-SCORE. The former pays 74 of the 124, leaving
+559..607 and 610. The latter covers 36 panels in the
+larger range 556..613 and leaves 575..596. Combined they
+leave exactly these 22. Replays use python3 -I -S -B with
+the paired driver and arguments i 4 for seven350 and i 6
+for rem355, 0<=i below the second argument. Panel indices
+stride from the left endpoint plus i by the shard count.
+Check part as well as pair and source hashes. A nonempty
+residual fails the terminal assertion by design. Use
+python3 -I -B on guard350, guard356, guard369 (each .py)
+and check105.py followed by each driver filename.
+
+The improved three-coordinate and the four-coordinate
+estimates are included as mathematical lemmas. This note
+claims no new complete chamber pending further work.

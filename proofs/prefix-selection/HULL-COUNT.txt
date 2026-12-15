@@ -1,0 +1,141 @@
+Ordinary PM — locating the first usable prefix
+==============================================
+
+Use JOINT-FLUX and its dependencies. The following two observations
+apply to any order. They exploit the same polygon K that contains
+the orbit, in addition to the angular estimates on permutations.
+Here K is the convex hull of the eigenvector entries, normalized
+to contain the maximal mark 1. Its number of vertices is m.
+
+Orientation correction, 12 December
+------------------------------------
+
+Use the next argument in the traversal belonging to the selected
+lower derivative bound. Let f be the forward d-step slope bound.
+If the opposite (e-d)-step bound wins strictly over f, use the
+reflected log radius G(-x) and reflected orbit angles -l theta.
+Its derivative is bounded below by minus that winning bound and
+above by f. In this case take c=f. On an interval of parameters
+the left endpoint for the lifted reflected angle comes from the
+right parameter endpoint. Otherwise retain forward angles and
+use c=max(f,rev) as below, where rev comes from the e-step
+return. The orientation only affects the geometric argument.
+The permutation tests continue to use the original angles.
+
+The total negative and positive variation of a continuous periodic
+log support function agree. Hence either traversal suffices for
+the variation bound. Likewise the angular widths, vertex count
+and vertex radius floors are invariant under reflection.
+
+The original versions at b3758459 and d5c4e753 could use the
+reverse slope with forward orbit points. Their receipts are
+superseded. The replacement replays started from the roots.
+The receipt below uses repository basenames for the replayed
+file bytes. The local filenames were directed_hull for 28 and
+directed_orbit for 27.
+
+1. An angular coordinate controlled in both directions
+-------------------------------------------------------
+
+Let G be the periodic log radial function of PROOF section 1.
+In the forward case the d-step return gives G' >= -tau. The e-step return rotates in
+the opposite direction by theta=2 pi (1-t)/d. The identical
+supporting-line argument, with angles reversed, gives
+
+ G' <= (r^(-e) - cos theta)/sin theta <= rev.
+
+We use the Bernoulli and Taylor enclosure of PROOF with d,e
+interchanged and 1-t instead of t. This only uses e E<1.
+Set c=max(tau,rev) and introduce the increasing (possibly
+nonstrict) coordinate
+
+ F(x)=x-G(x)/c.
+
+It is continuous, F(x)>=x and F(0)=0, F(2 pi)=2 pi. Write
+eta0=atan(tau) and let eta be its outward bound. For consecutive
+vertex angles A,B and w=B-A the REFERENCE-CUT section 5 bound
+has the following strengthened tangent form
+
+ G(B)-G(A) >= tau(w-2 eta0)+(w-2 eta0)^2/2.
+
+Indeed log cos eta0 - log cos(w-eta0) has second derivative
+at least 1 and derivative tau at 2 eta0. Maximizing the
+resulting quadratic bounds the step in F by
+
+ W=2 eta + (c-tau)^2/(2c).
+
+Start at zero. Given an upper bound X on F(A), we first have
+F(B)<=X+W. Every orbit direction x>X gives another constraint.
+If it is the l-th iterate, put D=l E/(1-E), so G(x)>=-D.
+If B<=x, monotonicity gives F(B)<=x+D/c. Otherwise A<x<B
+and the entire interval lies on one facet. Put L=x-A, R=B-x.
+Since G''>=1 and G(A)<=0, interpolation implies
+
+ -G(B) <= (1+R/L)(D-R L/2),      R L<=2D.
+
+The latter follows because G(B)<=0. We can replace L by
+any positive lower bound, retaining both inequalities.
+Consequently
+
+ F(B) <= x + [D + (c+D/L-L/2)_+^2/2]/c.
+
+If D/L+L/2<=c the quadratic before maximization is increasing
+up through R=2D/L, so we may instead use x+2D/L. This also
+covers B<=x. The kernel uses L equal to the lower endpoint
+of the angular enclosure minus X, and the upper endpoint
+for the additive x. It may discard any constraint. Angles
+are lifted to the line, so an upper endpoint past a turn
+causes no problem.
+
+Iterate these bounds until the reach is at least 2 pi. After k
+steps, reach strictly below 2 pi implies m>=k+1, since vertex
+m is the starting vertex after one revolution. Thus we can
+increase the initial rank without making any assumption on
+which of the largest marks are vertices.
+
+2. Keep the vertex count in the variation estimate
+-------------------------------------------------
+
+In the minimum support bound (b) of PROOF section 1 there are
+exactly m normal cones. The total log drop used there is at most
+m tau^2/2. If m lies between s and u, use initial rank at least s
+and the floor
+
+ 1-(2d-2)E-max(u tau^2/(2d),delta_max^2/2).
+
+The code can use the best of this and all earlier floors. Every
+vertex has this floor. In the case of few vertices this improves
+the radius estimate. In the case of many vertices fewer gaps need
+to be crossed. For d<=6 we allow a replay with s=u for each
+remaining m. Success by that route requires every count to pass.
+All recursive conditional tests inherit the count. If any count
+fails, subsequent tests with the original full range discard
+all conditional gains.
+
+3. Order 28 receipt
+-------------------
+
+Computer-assisted ordinary PM proof candidate. Independent
+analytic and implementation review needed. No general HJL claim.
+Keep the height convention from JOINT-FLUX with .050 replacing
+.046 since 4 sin^2(pi/28)>.050 by the cubic lower sine estimate.
+The first complete test left 15 intervals of (5,24) unresolved
+at depth 13. Four more exact scalar rows at heights 24 and 25
+were added. The new replay starts from scratch. One first
+chord, 50 upper and 70 lower incidences. Both normalized
+branches in all 256 guard rows pass. The 2,927 terminal
+intervals exhaust the rest at depth at most 10.
+
+Run python3 -I -S -B hull_count.py with g++ available. Assertions
+and undefined-behavior checks enabled. Intermediate depth
+diagnostics omitted here.
+
+range 28 28
+guards 256 41 12755 4226
+hull_count.cpp 1a519c0cf01cc4f8e159bc62a9ccc72f057926aad5b5ba8bfd886353ff841de4
+hull_count.py 28c597e335b82ae81e73db165426f7a3dab01e1ba9d68c32f3775667b1bcb53a
+upper incidences 50
+50 507 0 0 22f38c7b8c20
+lower from 28
+70 2420 0 0 a58d5a0d2119
+complete 28 28

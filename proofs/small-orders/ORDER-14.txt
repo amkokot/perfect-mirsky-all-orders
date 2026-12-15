@@ -1,0 +1,137 @@
+Order 14 and the last two marks in the (3,13) chamber
+======================================================
+
+Private computer-assisted candidate for ordinary PM. Subject
+to review, D_14=U_14. The noninitial chambers are covered by
+
+ 22    ORDER-15 with DESCENT
+  2    FIVE-THIRTEEN-FOURTEEN   (5,13) (5,14)
+  2    GAP-SLOPE                (5,11) (5,12)
+  1    BOTH-NORMALS             (3,14)
+  1    CONSECUTIVE-DROPS        (4,11)
+  1    SEVEN-EIGHT-14           (7,8)
+  1    NEGATIVE-14              (2,13)
+  1    here                     (3,13).
+
+This gives 31/31. The nine direct computations used 3339
+successful angular leaves. Use the same initial stochastic
+chord, endpoints, reflection and real segment as ORDER-15.
+Circulants and identity padding give the reverse inclusion.
+This does not require the HJL replacement conjecture.
+
+1. Angular reduction for the last chamber
+
+Use the baseline of both767 with the changes in three934.
+The latter covers the entire sector in 420 leaves using
+three profile implications and the full-height .790 test
+of WEIGHTED-INTERPOLATION. The profiles are invoked only at
+1024t>=240, with angle conjugated to 2 pi(1/3-t/39).
+Write a_i for decreasing radii, g_i=a_i-a_(i+1), X_i=a_i^2,
+x=a_13 and y=a_14. In units of .001 the first nine floors
+in all profiles are
+
+      1000 982 965 941 924 908 887 871 856.
+
+The additional assumptions in the three profiles are
+
+  A    a_12>=720
+  B    a_11>=740 and g_11<=190
+  C    a_10>=766, a_11>=573, a_12>=458,
+       g_10<=195 and g_11<=180.
+
+On 170<=y<=790 use guard912 indices 3 through 8, splitting
+at 345. Its third test uses weaker floors 760,530,350 and
+ceilings 230,180. For y<=170 the first two profiles use
+guard914 indices 0 and 1. In B, a_12>=550 follows. In C,
+when y<=170 and g_12<=228 use guard954 at indices 0 through
+2 since x>=230. The endpoints for y are 0,48,100,170.
+
+2. A small tail with a large preceding gap
+
+The remaining applications of C may assume a_11<=740 and
+a_12<=720 by A and B. Use the following grid, still in
+thousandths, with b and k counting intervals from zero.
+
+     a_12    458    520    565    605    720
+     g_12    228    278    300    335   1000.
+
+Let j=4b+k. Use the lower endpoints l,d, and upper endpoints
+h,D. The box for x has endpoints max(0,l-D) and h-d. The
+first eleven radii are at least l. Retain the gap ceiling D,
+and the upper chord of (a_12-d)^2 as a function of X_12
+over the interval, converting back to unit scale. Use also
+the two coupled flux prices in TWO-TAIL-FLUX sections 2 and
+3 at the corresponding lower floor l. As there, (3) is
+needed only at positive c. Every tangent scale used is
+strictly positive.
+
+For eleven cells a list of rank prices now suffices. For
+the other five use the U column of FINAL-BLOCK section 2(a).
+The initial support lists are unchanged. Each later list
+can include its own nonnegative multiplier of U. The last
+eigenvector row controls this price for the very same
+permutation law. Each selected partition must pay the
+additional term on its last block. Its lower affine bounds
+on X are rounded down at scale 10^11. A constant is a
+coefficient on X_1. In pruning paths the separate minimum
+of each added term is a valid lower bound, even where an
+earlier block used the same coordinate.
+
+    j                             guard    indices    y
+    0,1,2,3,6,7,10,11,13,14,15    978      same       0..170
+    12                           1038      4          0..170
+    4,5,8,9                      1047      0,2,4,6    0..75
+    5,8                          1047      3,5       75..170
+    4                            1051      0,1,2     75..170
+    9                            1062      0,1,2     75..170
+
+The last two rows each split at 100 and 130. Only these
+positive verifications enter the proof. Other attempted
+indices, including 1047 indices 1 and 7, are unnecessary.
+
+3. Exact prices and replay
+
+Use the settings of TWO-TAIL-FLUX section 3. In the midpoint
+frame A0=(.982797,.014723), with L=7 pi/12 and R=9 pi/13.
+The cap .171 lies inside the cone. Since
+theta-L<=pi/12-2 pi(240/1024)/39<.225 and R-theta<=pi/13,
+the two exterior targets of THREE-SEVENS-13 have tangent
+components .225 and -.242 in the respective normal frames.
+The exact spectral tie filter of BOTH-NORMALS applies at L
+in guard912 and at both normals thereafter. Relative to the
+midpoint use shifts in [-.600,.171] in 912 and 914, down
+to -1.100 in 954 and 978, and in [-1.100,.800] with the
+final-block price. All prices are positive, with total
+twist below 40. Use the same trigonometric error proof as
+THREE-SEVENS-13. For the last three guards a side target
+also carries the corresponding weak sign inequality on
+the aggregate angle. This follows by assigning a target
+according to that angle, with a separate option identifier
+for each side. All listed tests use PROFILE-CLAUSES on
+common X. The GAP-SLOPE rows use reflected strides 3,3,3,4
+at lengths 10,11,12,13 from check105, joint861 and extra919.
+
+Keep the baseline dependencies and use Python with assertions
+and one BLAS thread. Run extra919.py, lift980.py and each
+guardNNN.py i with the indices specified in sections 1 and
+2, using python3 -I -B. For the angular calculation use
+
+  python3 -I -B check105.py three934.py
+  python3 -I -S -B three934.py 0 1
+
+The separate receipt check uses three934.py join with
+three934-receipts.txt. Run python3 -I -B check1069.py for
+the nine angular records, coverage and 35 indexed passes in
+records1069.json. These record checks do not replace replay.
+
+4. Transfer
+
+At 13, nineteen of the 28 sectors inherit, including five
+direct proofs from this order. The (3,13) prices use only
+Pi_12 and Pi_13, and the final-row argument holds at y=0.
+For all other inherited proofs use DESCENT and retain the
+padded singleton correction in ORDER-17. The new pairs are
+(2,13), (3,11), (5,9) and (7,e) for 8<=e<=13. The last
+four e values are covered by THREE-SEVENS-13 and SEVEN-TEN-13.
+The proposed order-14 conclusion does not depend on any
+unresolved order-13 case.

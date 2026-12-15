@@ -1,0 +1,198 @@
+A two-point bound for the angular price and the order-23 tests
+=============================================================
+
+Use CHAIN-ENERGY with the sector restrictions of ODD-BLOCKS.
+The following arguments are independent of order.
+
+1. The loss of a bad draw
+
+In COUPLED let h0 be the tested height, h>=h0 the actual one,
+s=pi/h0, beta=theta0-s>0 and rho the normalized radius floor.
+In a preserving draw with a large error take a principal absolute
+deviation t>=beta from the facet normal. On the other rows the
+absolute sum is at least pi-t. With w_i the products of original
+and arriving normalized radii, take Zr=Z1 or, at exact height,
+Zr=Z1-1/(h V1) since the deleted row has w_i<=V1. The average
+sum of reciprocals over the remaining rows (divided by h) is
+at most Zr by Cauchy. Put
+
+ r0=pi-beta,    L=leg(r0/(h0 Zr rho^2)).
+
+Check r0/(h0 Zr rho^2)<1/2. With the supporting slope
+(pi-t)/(h Zr L w_i) on the other rows, as in COUPLED, obtain
+for h^2 times the normalized squared displacement the lower bound
+
+  2 h0 rho^2(1-cos t) + (pi-t)^2/(Zr L).
+
+This increases for beta<=t<=pi provided
+h0 rho^2 sin(beta)>r0/Zr, because sin(t)/(pi-t) is increasing.
+Thus evaluate at beta. In the program one may replace r0 by the
+slightly smaller pi_lower-beta in the slope and the value. In
+that case replace pi-t by [pi_lower-t]_+ throughout the bound.
+The derivative test still suffices since sin t/(pi_lower-t)
+is increasing on that shorter interval. Use the same separate
+wrong-turn lower bound from COUPLED.
+
+2. A real shift in the complex resolvent
+
+When d=2, PREFIX bounds |Im lambda^2| below by the checked
+quantity r^2 sin(delta), delta=2 pi t/e. In particular both
+|1-lambda^2| and |1-lambda^2-b/2| are at least zz x, since
+the indicator coefficient b is real. In the two estimates
+of FLUX section 5 replace zz-G/2 by zz in this case. No sign
+assumption on Re lambda^2 is needed.
+
+3. Exact small heights
+
+For the auxiliary Fourier comparison replace 3.65 by 3.60 and
+2.65 by 2.60 together. The area factor still works since
+1/(2(1-1/3.60))<1/1.4 and the unused 3.3 check still passes.
+The shifted two-turn supporting slope cap can be chosen using
+the actual upper bound on 2 theta0+g. Use .817 through 2.80,
+.795 through 2.88 or .780 through 2.94. For the last two,
+at the endpoint U and cap B,
+
+  1-cos U > B U - B^2/2 - B^4/24.
+
+The respective slacks exceed .008 and .006 by alternating Taylor
+bounds through degree 18 with the next term. The conjugate proof
+in CHAIN-ENERGY therefore applies. Use the same cap in the
+two-turn and third moment estimates. The separate one-turn
+comparisons only require their slopes on [0,2 theta0].
+
+For class 1 one can also use (.850,2.67),
+(.840,2.71), (.830,2.75) for (B,U). By the same calculation
+all three slacks exceed .004. Retain the better two-turn
+estimate if the original slope cap .817 is preferable. The
+critical condition on each actual argument of leg is checked.
+Use HALF-PLANE with its sharp constant 1/2. This only requires the individual bounds on
+theta0+asin(e0/(r rho)) and 2 pi/h in that note. The older
+angle sum is no longer used as the input to a logarithm table.
+
+4. A two-point extremal distribution
+
+Here is a further option in the two-turn comparison of PROFILES
+section 6. It applies at arbitrary fixed height. Use normalized
+radii r_i with mean square one. Let U=1/rho^2, Z=Z1<U, and put
+
+ c=(U-Z)/(U-1),    p=(1-c)/(U-c).
+
+Let X take values 1/r_i^2 with probabilities r_i^2/h. Then
+0<X<=U, E X=1 and E X^2<=Z. For any function H with nonnegative
+second and third derivatives on [0,U],
+
+ E H(X) <= (1-p) H(c)+p H(U).                                        (1)
+
+Indeed take the quadratic matching value and derivative at c and
+value at U. Its leading coefficient is nonnegative by convexity.
+The interpolation remainder has the sign of (x-c)^2(x-U), by
+Rolle's theorem with multiplicities. Thus the quadratic bounds
+H above. It is enough to substitute E X^2=Z. The two-point law
+has exactly these moments and attains equality.
+
+For a proposed slope d<=2 satisfying g d U<=B, put
+
+ H(x)=x^2 leg(g d x)
+
+with leg the unrounded series majorant of CHAIN-ENERGY. It has
+the required signs by its nonnegative coefficients. For the
+pair products w_i=r_P(i) r_Q(i), the full quadratic penalty is
+
+ mean (1/w_i) leg(g d/w_i) <= E H(X).
+
+Indeed apply the arithmetic-geometric mean inequality to each
+odd inverse power of w_i. Both permutations preserve the prefix.
+Use the right side of (1) with leg rounded up at both points,
+giving cost in the program. The price in units of g^2 is thus
+at least 4d-d^2 cost for the translated sum 2g. This works
+also with reversed sign, as in SHIFT. The omitted-cycle saving
+in FLUX still subtracts the actual omitted portion of the
+penalty before bounding the full sum. Every retained alternative
+uses its own d in that subtraction. The guard tries
+d=min(1.86,B/(g U)) at exact heights in classes 1, 15 and 16 and can keep
+the better of this and its earlier estimates. The pair argument
+requires no inference of a common optimizing permutation.
+
+5. Paying for an incoming mark
+
+In the reverse-gap argument of REFERENCE-CUT section 1, every
+incoming squared radius is bounded above by
+
+ max(0,1-k0/((1+t) h)) = V_in
+
+in normalized units. Indeed the smallest prefix squared radius
+is at most one, and its difference from the largest exterior
+squared radius is at least k0/((1+t) h). Write Hv=(V1+V_in)/2.
+For each leaving label in the moment balance, the removed
+mark and the incoming one differ in complex squares by at most
+2 Hv and in value by at most 2 sqrt(Hv). Thus use Hv instead
+of V1 in the first-moment penalty and in BOTH leakage terms of
+the second-moment bound. This has no effect on the estimate for
+the Fourier mass of omitted cycles inside the prefix. This
+improvement is used at exact height in class 1 only.
+
+6. Parameter and path conventions
+
+Relative to CHAIN-ENERGY take h>=12, n=23, with exact heights
+through 15. Use .074 at h>=20 by 4 sin^2(pi/23)>.074 from the
+cubic lower sine bound. Keep .108 at intermediate heights.
+Extend the LAST-ANCHOR complement to exact height 12 and also
+to class 1 at its exact height. In class 1 use the actual gap
+bound 4 sin^2(pi/h) and the integer omitted counts. Use the
+mean constants eta=.05 and lam=56 there. In classes 1 and 12
+take t=.40, X=8, L=4.1 and zz=.373 n and .30 n respectively,
+with explicit entry checks. The stronger common test on L can
+also be imposed before the other d=2 classes. In class 14 use
+X=5.35 at h=13 and X=5.2 otherwise. The other entry conditions
+are retained. Classes 13 and 14 may now be used at height 12.
+
+In the normalized bins apply the direct smaller-root calculation
+from REFERENCE-CUT separately at each certified row. Its premise
+is checked with S bounded above by the bin ceiling and with the
+lower bound on the actual last radius from the same profile.
+In detail, if D bounds S K/h and z is this lower radius bound,
+then for z^2>(1-t)D the gap is at most
+
+ D/(z+sqrt(z^2-(1-t)D)).
+
+The squared radius bound rho2 in this loop is in the original
+units, before dividing by the bin ceiling. Take the smallest
+bound in each bin and the largest of those over the whole cover.
+Keep a direct bound if better. Any uncovered bin disables the
+entire additional bound. The narrower bins still include both
+endpoints. The scan step is one sixth of the usual step, rounded
+down to the internal grid, on certain difficult ranks.
+
+Use ONE-WINDING only at the tested inputs. The first estimate
+uses the global 13 E bound. The second uses the current carried
+bound after the earlier tilt estimates. The count split can start
+at rank 12. The additional rectangle test when d=5, split value
+3.25, and longer sweep at the last proper cut when d=2 change
+only the choice of sufficient conditions. The sweep still
+extends ordered thresholds, each with a certified preceding
+interval, never inferring monotonicity of a successful test.
+
+7. Terminal replay
+
+With turn23.cpp beside turn23.py and g++ on PATH, run
+
+ python3 -I -S -B turn23.py
+
+or split as in PAIR-REPLAY. The seven parts together gave
+
+range 23 23
+guards 313 59 125698 342
+turn23.cpp ff63dd037e523de28e7357be409a2406233428eac69ace08e4e0eb72189069c9
+turn23.py 4454681d2f3c2a453201e3c7de491789c57ece1bbf6fe5c0312ce7092d854ab3
+complete 23 85 2993 1fc0dd1c24e1d0e375e59ea6d7ad1aad268eb7b44ca8db90bd6bb4dd4d8f5814
+
+All 85 noninitial intervals passed through depth at most 13.
+Use the analytic first-chord argument for the remaining interval.
+To check the scalar guards, pins and census alone, run
+
+ python3 -I -S -B turn23.py join turn23-receipts.txt
+
+This last command trusts the leaf counts, digests and residuals
+in the receipts. Use the full replay to regenerate them.
+The ordinary PM conclusion at order 23 is a computer-assisted
+proof candidate for independent analytic and code review.

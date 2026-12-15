@@ -1,0 +1,101 @@
+Order 14, the sector adjacent to -1
+====================================
+
+Private ordinary PM proof candidate for (2,13). This gives
+30/31 with SEVEN-EIGHT-14. Only (3,13) remains at 14.
+Independent review is pending.
+
+Use both767 and TWO-TAIL-FLUX sections 1 and 4. In the
+latter notation h=12, x=a_13, y=a_14, g_i=a_i-a_(i+1).
+Take the first ten floors in thousandths
+
+  1000 978 956 936 915 896 877 860 841 824.
+
+In the following table the extra assumptions are cumulative
+within each line only. Use thousandths throughout.
+
+  guard926   a_12>=675     y>=400
+  guard957   x>=690
+  guard995   a_12>=716     x>=595     y<=41
+  guard996   a_12>=716     x>=400     g_12<=315    205<=y<=325   x<=690
+  guard956   a_12>=716     x>=400     g_12<=315    325<=y<=400
+
+1. The checks on the squared radii
+
+Use BOTH-NORMALS with the directions and A0 of TWO-TAIL-FLUX
+section 4. At each exact normal the test rejects a partition
+when every block length k satisfies dist(13 k,2 h Z)>=k,
+with h=14 for the lower normal and h=13 for the upper.
+Use all partitions at the other lists. The cap is .112.
+For the unweighted guards the shifts extend to -.600 with
+second target (cos(pi/14),.225) in the L frame, using the
+aggregate sign test. Indeed theta-L<=pi/14<.225 after
+conjugation. All twists are positive and at most 14 pi.
+The GAP-SLOPE rows use reflected strides 4,5,5,6 at
+10,11,12,13 from extra893 and check105.
+
+Use WEIGHTED-INTERPOLATION at y>=790. In guard926 use
+breakpoints 400,530,640,790. In guard957 use 0,125,260,400,
+with larger y covered by guard926. The guard995 test uses a
+single interval.
+
+The two remaining programs use ALTERNATING-PRICES with
+angles inside the cone. In guard996 split y/x at
+
+  0, .370, .415, .455, .510, .590, .700, 1.
+
+Square these inequalities in the common variables. If the
+upper ratio is b then the multiplier at the last rank may
+rise to the preceding multiplier divided by b. In guard956
+split g_13 at 100. At or above that gap floor use the
+upper chord of ALTERNATING-PRICES section 2 and allow a
+relative drop of .100 since x<=1. At or below it use the
+ordinary gap ceiling. These guards never use a conditional
+restriction on the particular winning permutation.
+
+2. The angular calculation
+
+The two998 driver uses the five implications above. After
+the indicated profiles have been excluded, in the region
+of guard996 with the y restriction removed it may cap y at
+205. This uses all the larger-y checks, including guard957
+if x>690. Likewise it may raise y to 41 under the first
+two hypotheses of guard995. It always retains the baseline
+and full-height test.
+
+In the joint linear program with start<=12 use (1) of
+TWO-TAIL-FLUX throughout. In the list of stops with index
+zero for the empty prefix and index one for start, the
+arcs from 12 to 13 and 12 to 14 correspond to the events
+t and w there. For each product with a probability use both
+lower planes of that note. Whenever the hypotheses of its
+section 4 hold, use also the two affine bounds on R, the
+lower thresholds on p, the gap bound at 12 and the three
+conditional lower thresholds on q. All are necessary for the
+same law. In particular the q tests require y>=40. Changing
+the search allowances only affects the ability to certify
+a box. No proof at a lower order follows since Pi_14 is used.
+
+3. Replay
+
+Use Python with assertions and one BLAS thread. Keep the
+baseline dependencies.
+
+  python3 -I -B extra893.py
+  python3 -I -B lift997.py
+  python3 -I -B lift995.py
+  python3 -I -B guard995.py 0
+  python3 -I -B guard926.py i     3,4,5
+  python3 -I -B guard957.py i     0,1,2
+  python3 -I -B guard996.py i     0 through 6
+  python3 -I -B guard956.py i     4,5
+  python3 -I -B check105.py two998.py
+  python3 -I -S -B two998.py 0 1
+
+All sixteen required profiles passed. records1018.json
+has fifteen queue records with 24685 calls in aggregate.
+guard995 index zero passed separately in 215 calls. Other
+indices in the exploratory guards are not needed and some
+failed. The full angular calculation passed with 624 leaves.
+The receipt check uses two998.py join two998-receipts.txt
+and is separate from replay.

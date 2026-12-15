@@ -1,0 +1,311 @@
+Shifted pair inequality and the descent to order 100
+====================================================
+
+Research proof candidate for PM at every order 100..149. This extends
+the 150..254 packet. It needs independent mathematical and code review.
+Scope is D_n = union_{j<=n} Pi_j for these n. In particular this is
+neither general HJL nor induction from a larger order.
+
+Use PROOF.txt sections 1--5 for notation and the underlying geometry,
+including the first chord, stopped returns, conditional radial budget,
+tilts, short tails, price and moment arguments. Use PREFIX.txt as the
+base proof of the physical implication and UPPER.txt for the reverse
+count and the two-cut argument. This note gives the changes. No
+large-order conclusion or numerical eigenvalue search enters the proof.
+
+1. Parameters and bad draws
+-----------------------------
+
+The rows in shift.py describe closed ranges n>=n0, h>=h0, a_h>=rho,
+Z<=Z1, V<=V1. Columns three through five are in thousandths. Class 1
+uses d=2 and (X,L,zz)=(8,5,.31 n). Classes 2 and 3 use d>=3 and
+(6,14,3.8 n^2/80), (6,3,3.8 n^2/80) respectively. These mean
+n^2 x<=X, n h x/|1-lambda|<=L and |1-lambda^2|/x>=zz as in PREFIX A.
+The class 3 check uses a direct chord lower bound 2(1-E)(u-u^3/6)
+where u lower bounds pi dist(alpha,Z) by panel endpoints. For the other
+entry tests use the chord bounds of PREFIX A with the new constants.
+There is no population hypothesis. The columns after class specify
+theta0/100, y/1000, t0/100, t1/100, M/10 (here M is a pair coefficient),
+full-only flag, diagnostic flag (always zero), k0,kz and dt/100.
+In formulas below the scaled quantities are used.
+
+Suppose h=n, or h(a_h^2-a_(h+1)^2)>=S K where
+K=k0+kz(Z-1). Full-only rows require h=n. We derive a contradiction
+to exteriority. In PREFIX B retain aa=asin(pi/(h0 rho)) and replace
+9.89 by cs=(1+tan^2(aa)/2)pi^2. The optimizing angles are small by
+the same one-term loss argument using rho>pi^2/(2h0). With w=(Z1-1)/4
+and q0=1-p0 use
+
+ p0=max(cs w/(k0+4 kz w-pi^2),
+        cs w/(2 h0 rho(1-cos(theta0-aa))-pi^2)).
+
+Drop the first entry at full-only rows. Indeed D/u<=w, S>=a_h u,
+Z-1>=4D/u and the first ratio increases in its argument. The second
+uses u<=1. All denominators are positive. As before compare the single
+expected slack to the smaller loss, so the bad probability p<=p0.
+
+2. A two-sided energy calculation
+----------------------------------
+
+Use PREFIX C notation after normalizing the prefix. Write e'=E'/a.
+Let J1 indicate |k|=1. Use TWO indicators
+
+ D'=E'-a|k|+200 J1 a |m1|^2,   Y'=D'/a,    I=J1 1_{Y'<y}.
+
+We will prove
+
+ D'>=0,    a(k^2-|k|)<=2D',    |B-IaM2|<=cb D',
+ T<=ct D'+M I a |M2|^2.                                               (1)
+
+Here are details of the new angular estimate. If |u|<=2.25 and
+0<=b<=B0<=.77 then
+
+ 1-cos u >= b u - b^2 L(B0)/2,
+ L(B0)=1+B0^2/(12(1-B0^2)^(3/2)).
+
+Indeed sin(2.25)>.77 by the Taylor polynomial through degree 11 with
+alternating remainder. Thus the maximum of b u+cos u-1 is at asin b.
+Its value as a function of b has zero value and derivative at zero,
+and second derivative 1/sqrt(1-b^2)<=1+b^2/(2(1-B0^2)^(3/2)).
+Integrate twice. Apply with b=D/w_i, w_i=|v_Q(i)v_P(i)|>=rho^2,
+and sum with weights 2w_i. If a set of indices has lifted sum hg l,
+l positive, and sum(1/w_i)/h<=Zc over that set, the resulting energy
+divided by h is at least 2Dg l-D^2 Zc L(B0). This applies also to
+angles translated by g, since 2theta0+g<=2.25. Below, constants for
+the L factors may always be frozen at h0.
+
+Take chi=1/L(g/rho^2), D=g chi/Z1 on the whole prefix. A single
+winding costs at least a chi/Z1 as a<=g^2. With
+chi2=1/L(2g/(Z1 rho^2)), D=2g chi2/Z1, two and three windings cost
+at least a p2 and 2a p2 respectively, p2=4chi2/Z1>=3. Reverse signs
+if needed. For |k|>=4 the original weighted Cauchy bound is
+e'>=ch k^2/Z1, ch=sinc^2(theta0), ch/Z1>=.625. Hence the second
+inequality of (1) holds for |k|>=2, and T<=many D' with
+many=(Z1/ch)p2/(p2-2) by the same weighted projection as in PREFIX C.
+The winding zero estimates are immediate.
+
+At k=1 define Tplus=||v_Q-exp(-ig)v_P||^2. The lifted angles u_i+g
+have mean 2g, so Tplus>=a p2. Exactly
+
+ T+Tplus=2 cos(g) E'+2a,
+ Tplus=cos(g) E'+a+2 sin(g) <Im(conj(v_P)v_Q)>.
+
+Consequently T/a<=2(e'+1)-p2, which gives coefficient
+far=2+(4-p2)/y when Y'>=y. There |B|/a<=e'<=1+Y'.
+For Y'<y the second identity gives signed area divided by g at least
+area=(p2-2-y)/2 since a>=g sin g. These same statements hold with
+reversed orientation at k=-1.
+
+3. The near winding
+--------------------
+
+In the near case e'<1+y. Applying the first supporting line separately
+with the sign of each winding cycle costs >=a chi/Z1 per nonzero cycle
+(the same inverse weight bound holds on a subset). Thus there is just
+one by 2chi/Z1>1+y. If its omitted fraction t were >=t0 then Zc=Z1-t0/V1
+would bound its inverse weight sum divided by h. Apply the supporting
+line there with D=g/(Zc L(g/(Zc rho^2))). The tested inequality
+(1+y)Zc L(g/(Zc rho^2))<1 contradicts e'<1+y.
+
+Put Qc=1-t. In the Parseval identity of PREFIX C replace 1000 by 200,
+use eta=.02 and
+
+ Qc|d_0|^2 <= ((1+eta)V1 t^2+(1+1/eta)|m1|^2)/Qc.
+ bb(t)=2-t-V1-(1+eta)V1 t/(1-t)-eps,
+ eps>=2-2gl cot gl,   gl=pi/((1-t0)h0).
+
+Then D' bounds the sum of four nonnegative charges
+
+ E_o,   Qc sum' (a_j-a_1)|d_j|^2,
+ a_1 t bb(t),   a(200-(1+1/eta)/Qc^3)|m1|^2.
+
+This proves positivity even though the near condition includes Y'<0
+a priori. As before, bb(t0)>0 and the endpoint tests on [t1,t0]
+when t1<t0 force t<t1 by concavity. Let qa=1-t1 and set
+
+ ca=(1+1/eta)/(qa(200-(1+1/eta)/qa^3)),  ct0=1/bb(t1),
+ R=V1(1+(1+eta)t1/qa),    ce=max(R ct0,ca,1/2.9).
+
+The omitted mass, constant mode mass and primed mass together are
+<=ce Y'. Indeed the t and |m1|^2 contributions of the constant mode
+are allocated to the third and fourth charges respectively, and the
+primed mass uses the second since a_j>=3.9a_1. It follows that
+|M2-2Qc d_1 d_(-1)|<=ce Y'. In B-aM2 all nonconstant multipliers
+a_j-a are nonnegative on every cycle. Their total absolute contribution
+plus that of the constant modes is at most E'-a plus twice a times
+the constant mass. Hence cb=max(1+1/y,1+2ce) works.
+
+The signed area argument of PREFIX C now gives
+
+ Qc|d_1|^2>=m0=[1-ce y+qa(area-(t1+1/1.4)y)]/2.
+
+For T the primed modes cost at most 3.1 times the second charge as
+before. On an omitted cycle of length j<=th (here th means t times h),
+a nonconstant Fourier chord has modulus at least 4/j. Translation
+by g adds at most 2pi/h to its modulus. Thus omitted cost is at most
+(1+pi t1/2)^2 E_o + a V_o. The positive first mode costs at most
+a t^2/(qa sinc(pi/h))^2. Include also a Qc|d_0|^2. Charging the same
+four terms gives a common coefficient
+
+ main=max(3.1,(1+pi t1/2)^2,ca,ct0(R+t1/(qa sinc(pi/h))^2)).
+
+The remaining negative first mode costs at most a cm |2Qc d_1 d_(-1)|^2
+where cm=(1+1/qa)^2/(4 sinc(pi/h)^2 m0). By Young with M>cm it costs
+at most M a |M2|^2 + cm M/(M-cm) ce^2 y D'. Thus
+
+ ct=max(many,far,main+cm M/(M-cm) ce^2 y).
+
+This proves all of (1).
+
+4. Return to the facet
+------------------------
+
+Use PREFIX D with G=2Z1/chi and J=q E_G D'/2. Put b1=q a E_G J1
+and b=q a E_G I. Then b<=b1<=G(x-Gamma) by the one-winding bound.
+The negative correction in the real variance identity is 100 b1 |m1|^2
+and the term involving M2 in the bilinear identity still uses b/2.
+The second inequality of (1) gives
+
+ |b_G-zeta|<=W/2+J/q.
+
+Use |(1-lambda)m1|<=2 sqrt(V) s_l, s_l<=h Gamma/K and
+Gamma(x-Gamma)<=x^2/4. This yields
+
+ 100 b1 |m1|^2 <= 100 G V1 (L/(n k0))^2 Gamma.
+
+In particular the factor four from squaring the mean estimate cancels
+the quarter in the product inequality exactly once. For the M2 term
+use the two resolvent estimates of PREFIX D with
+
+ F=M G (1+V1 n/(2 k0))/(zz(zz-G/2)).
+
+At a full-only row s_l=0 so drop the V1 n/(2 k0) term. The resulting
+bound on q E_G T is 2ct J+F(cb J+D+2V s_l). Use p0,q0 in e0, es, v0,
+m=r0 rho-e0 and the actual theta0 for the angle bound. The log integral,
+Taylor and facet steps are unchanged with these constants, except that
+dphase uses la(W/2+J/q). The absorption test becomes
+
+ S_test=sh(C(2ct+cb F)+la)<1.
+
+Use the row's dt, eps0=100 G V1 (L/(n k0))^2/c and Mc<kz. The final
+tests are rn and rl in shift.py. Indeed for a leaking draw multiply
+the coefficient of Gamma by K. Upper bound K eps0 by
+(k0+kz(Z1-1)) eps0, then cancel kz(Z-1) against Mc(Z-1).
+The term 2V1 h A/K becomes 2V1 h A. On a full-only row there is no
+leakage and only rn is needed. The coefficient of Y is positive.
+Thus even p=0 is contradictory, as in PREFIX D.
+
+The monotonicity checks of PREFIX E apply with the row parameters fixed.
+In particular the two L(B0) and the restriction to Zc improve with h,
+p0 does not increase, and eps is fixed at the h0 estimate. The tests
+use fractions, outward rounding and the Taylor bounds described there
+with arcsine input <=.80. In the nonleak denominator use an upper
+cosine. The guards in the final run are all independent of the actual
+rank within the certified range.
+
+5. Kernel changes
+-------------------
+
+Use the reverse count in UPPER section 1 for d>=8, with k=e-d. Also
+H>=1-k e E-psi_max^2/8 is available as a floor. Indeed psi>=2pi/e,
+so the orbit at multiples of k up to k e covers all directions to
+within psi/2. For the second floor in PROOF section 1 use the original
+tau before taking the better count.
+
+All panels first use the two-cut argument of UPPER section 3, with
+sin(pi dist(j alpha,Z)) bounded below by u-u^3/6 at the minimum
+endpoint distance times pi. Use j=1 for the chord and j=2 for the
+imaginary part (the pair check only for d>=3). The sine is increasing
+on this interval. At least one of the two gaps costs at most cheap
+in physical radius. Besides summing the linear caps we also use the
+squared caps. From a floor b before the two cuts, subtract cheap and
+any intervening linear cap first, then take sqrt(b_new^2-D) when
+positive, where D is the larger of the two squared caps K/h, or 1
+if unavailable. This is safe because sqrt(x^2-D) has derivative >=1
+where defined, so paying a linear cost before it gives a lower floor.
+Take the better certified floor and maintain a nonincreasing list.
+Use the short-tail rule only at d<16 where n is fixed.
+
+With step zero the kernel ends each iteration here. With positive step
+use also PROOF sections 2--5. At d<=8 keep the original price argument.
+At d>=9 the following variant can help. For a window of width two or
+three, cuts i through h, all floors >=.830, let
+
+ c=.830 min_{j=1,2} j(1-cos(2pi dist(j alpha,Z)/j)).
+
+Use a downward estimate via the minimum endpoint distances and
+1-cos x>=x^2/2-x^4/24 at these lower angles. Each intervening block
+between successive preserved cuts costs at least c. This is direct for
+one label, and for two follows from
+cos u+cos v<=2|cos((u+v)/2)|. Crucially all those labels are in
+(i,h], so
+
+ sum_{l=i}^h P_l <= 1+(U_h-U_i)/c <= 1+E(w_h-w_i)/c.
+
+For a fixed price l the running maximum discounts l E w_i/c, using
+the lower endpoint of the starting bin on the first extension. Add
+l+l E w_h/c at the end using the upper endpoint. The same .830 is used
+throughout, so the discount carried from width two remains valid at
+width three. An initial zero in a discounted maximum only enlarges the
+bound. Width one uses zero price. The reset argument of PROOF section 5
+holds also here since all subwindows cost at most this same total
+charge. At smaller floors keep just width one. The state-independent
+floor and the dynamic floor can both be used, clipping best by H minus
+the resulting floor. The discount uses E times a difference of states,
+not an unconditional charge for the entire prefix.
+
+Group d>=16 as in UPPER section 4. Every group member has n>=100, and
+the uniform row bounds hold there. Check class entry with the largest
+group order N. A full-only row is allowed only at h=N, which cannot
+be a proper cut at any member order. For d<16 use each n separately.
+For the individual first chord at each order use PROOF.txt as before.
+All group and individual covers bisect a failed closed interval into
+both closed halves until each leaf passes. The proof does not depend
+on the fineness of subdivisions at a numerical sample.
+
+6. Reproduction
+-----------------
+
+Run python3 -I -S -B shift.py with g++ on PATH. The script compiles its
+sibling kernel in a temporary directory, with assertions and undefined
+behavior checks. Any incomplete pass fails. The binary expects rows
+supplied by the Python guard. The proof uses the pair of files together.
+
+There are 50 first chords, 3550 small-denominator incidences and 116726
+larger-denominator incidences, for 120326 conjugate representatives.
+The 6672 larger-denominator groups took 14445 accepted leaves, and the
+small denominators took 33140. The final three guard minima in millionths
+are for 1-S_test, rn and rl, excluding full-only rows from rl. Each
+line below gives targets, accepted leaves, open leaves, open targets
+and a digest of accepted records in traversal order. Earlier exploratory
+runs included an arithmetic range refusal. The saved version compares
+products before dividing for two conditional caps, so an unhelpfully
+large quotient there is never required.
+
+range 100 149
+guards 67 619 7490 78555
+shift.cpp eba25484afc02ba7fba6209f0fe18dda6b77563040dedec5c82967f6dd6aa76e
+shift.py 1e555029cd013a1ea8d8afcb12ae2c30cbe610624fa4bf72c0af559d49af4dc5
+upper incidences 116726
+6672 14445 0 0 5ac2cb8120ebe31a2adc661da05a14f416f75198c7c4f2f60f055aed28725323
+lower from 100
+355 3671 0 0 7a9270ed20a5d619eb60249a7064931a39b1429f39eb7a4218488b6b29f742fc
+lower from 105
+355 3484 0 0 747cf236b290c202e20fb04dbc1204f006d753432a3a4bfd9ed565330abd455a
+lower from 110
+355 3472 0 0 67c46af4f58d324ba149748afde6d9b518cb990cbcd6eefbc5fe2d78f97f430a
+lower from 115
+355 3345 0 0 393ffcd365063ae735c8ed5cb233e1341c36628722cb6c20fb595d9b60c07f29
+lower from 120
+355 3268 0 0 24ec2da9011d3405bdeeb5a2eb866865937b7da2072e9761967d2fb94702ccc3
+lower from 125
+355 3231 0 0 0ba1de93490fa1c34c6cafe67eaa4af111045611574576bf65ae3970b88e5503
+lower from 130
+355 3218 0 0 f8e6c133d0836a890934568dced84c084f78bfc3f950a471174b3f76d9f9fadd
+lower from 135
+355 3177 0 0 d9ef1644397f792ca85a720d1aa672e9dab0e51532de1965443e30f9e7d9bdbb
+lower from 140
+355 3159 0 0 8581f0d9bc2add4273223f261d4b49fbc46e52343b7e8255d45e93841f5ea5b1
+lower from 145
+355 3115 0 0 9308330867c316ba9c0f5c5e1b8949e8acfdb8a7cdf86a179e11fe6ff8fee9db
+complete 100 149

@@ -1,0 +1,201 @@
+A single cycle for the angular score of every indecomposable block
+==================================================================
+
+Private research proof for review. Ordinary PM. This reduces an
+upper bound on a score. It does not replace a witness matrix by a
+single permutation with the given eigenvalue.
+
+1. The rearrangement
+
+Let the radii of the marks z_i be a_1>=...>=a_n. Fix arbitrary
+row directions psi_i. Score a permutation by
+
+ sum Re(exp(-i psi_i) conjugate(z_i) z_P(i)).
+
+Split the permutation at every preserved initial segment, including
+the empty and full segments. On each resulting interval J of length
+l the score is bounded above by that of a SINGLE cycle with exactly
+these radii, with new arguments allowed. The directions are unchanged.
+One may even prescribe the cycle, in local indices
+
+ 1,3,5,..., (largest odd), (largest even), ...,4,2, back to 1.
+
+Proof. Call this cycle Q. Form the symmetric counts for a permutation
+of the block,
+
+ C(k,t)=#{i<=k:P(i)<=t}+#{i<=t:P(i)<=k}.
+
+For 1<=k<=t<l the upper bounds are 2k-2 when t=k, 2k-1 when
+t=k+1, and 2k otherwise. Indeed the diagonal cut is broken. If
+both counts were k with t=k+1, no label from the first k would
+map beyond k+1 or conversely. The crossings at k would have to
+use the intervening label both ways, so k+1 would be preserved.
+The proposed cycle attains all bounds simultaneously. Each cut
+has exactly one edge crossing each way, no edge skips more than
+one label, and exactly one edge joins k to k+2 for k+2<=l.
+The boundary counts at l are fixed. These statements also give
+the assertion for l=2 and a singleton is immediate.
+
+Assume first that all radii on the block are positive. The vector
+of log products log(a_i a_Q(i)) majorizes that for P. Indeed their
+sums agree. For each real s the symmetric array
+
+ (log a_i+log a_j-s)_+
+
+has nonnegative adjacent mixed differences by convexity. Summing
+those differences over the counts C and dividing by two proves
+the claim in the positive-part characterization of majorization.
+This is the symmetric counterpart of the subword bound in BITONIC.
+
+For log weights x let
+
+ H(x)=max sum exp(x_i) cos t_i,
+       0<=t_i<=pi, sum t_i=T=dist(sum_J psi_i, 2 pi Z).
+
+This function increases under majorization. For a maximizing list
+one can put the cosines in the same order as the x_i. Hold that
+list fixed as x varies along a segment from a sorted vector to a
+sorted majorant. At the starting point the gradient entries
+exp(x_i) cos t_i are nonincreasing. Indeed all except possibly
+the last cosine are nonnegative, by the total angle condition.
+Thus the directional derivative of this fixed-list expression
+is nonnegative by summation by parts. This proves monotonicity
+at each point along the segment using a fresh optimizing list
+there. Formally H is Lipschitz on the segment, and its derivative
+is nonnegative wherever it exists. This also handles ties and
+a possible obtuse or concentrated optimum.
+
+The original principal errors on J have absolute sum at least T
+by telescoping modulo one turn. Reducing absolute values to sum T
+cannot decrease the score. For Q the maximizing list can actually
+be realized. Give every error the same sign so their sum cancels
+sum psi_i modulo a turn. Propagating the arguments around the
+cycle is then consistent. Take a limit for zero radii. This proves
+the claim without assuming positive, distinct or generic marks.
+
+2. A spectral bound, a point evaluation and a matrix test
+
+Put S=sum_J a_i^2, T0=sum_J psi_i. A diagonal unitary change of
+basis takes the row-twisted cycle to the ordinary cycle times
+exp(-i T0/l). Its Hermitian part has eigenvalues
+
+ c_k=cos((2 pi k-T0)/l),     k=0,...,l-1.
+
+Its Fourier eigenvectors have every entry of modulus 1/sqrt(l).
+Thus the score is at most c S where c=max c_k. If that maximum
+is simple and l>1, we may subtract
+
+ l [max_J a_i - sqrt(S/l)]^2 / sum_(c_k<c) 1/(c-c_k).              (1)
+
+At a maximal entry the leading mode contributes at most sqrt(S/l).
+Use weighted Cauchy on the other modes with weights c-c_k. Their
+weighted squared norm equals the deficit from c S. This gives
+(1), including its normalization.
+
+More generally, if the diagonal matrix diag(d_i) dominates the
+Hermitian part of this one twisted cycle in positive semidefinite
+order, the score on the block is at most sum d_i a_i^2. The
+relaxation to Gram matrices with prescribed diagonal is exact
+for that cycle. In a Gram representation normalize the vectors
+and absorb the successive phases along the cycle. The final unit
+vector differs from the first by the total phase factor. Their
+distance on the real unit sphere is T. The spherical triangle
+inequality forces the successive angular distances to sum to
+at least T. Reduce them to sum T and realize on the circle as
+above. This proves exactness also by continuity when some radius
+vanishes. In particular the optimal cycle score is concave in
+the squared radii in this fixed ordering. The matrix test is an
+option for further work. Only the elementary bounds are used below.
+
+3. Application to the remaining chamber at 21
+
+Suppose a witness exterior to the PM union at order 21 has
+reflected angle
+
+ theta=2 pi(1/11-t/132),  450/1024<=t<=520/1024.
+
+Then the simultaneous conditions
+
+ a_12>=.89 a_1     and     a_21>=.70 a_1                             (2)
+
+are impossible. In fact (2) need only hold after rescaling to
+sum_(1..11) a_i^2=11, with the right sides .89 and .70 respectively
+and with a_1<=1/.89. In this slightly weaker version the bound
+on a_1 is an additional hypothesis. The displayed version implies
+all three by sorting and normalization.
+
+Set b=pi/21, psi=3b and x=sum_(12..21) a_i^2/10 after rescaling.
+Then .49<=x<=1. Since the side with normal psi is violated,
+
+ Re(lambda exp(-i psi))>cos b,     Im(lambda exp(-i psi))>.096.
+
+For the imaginary bound use r>cos b and the lower angle at t=520/1024.
+Apply the score with direction Y=psi+y on the first eleven rows,
+Z=psi+w thereafter, where w=-11y/10 and y>=0 is chosen according
+to x. The total direction is unchanged. Choose y so
+11 sin y+10x sin w>=0. The expected score in the Birkhoff law
+then strictly exceeds
+
+ 11 G + 10x H,
+ G=cos b cos y+.096 sin y,   H=cos b cos w+.096 sin w.
+
+Take the block (i,j] containing rank 12. Let C be its largest
+cycle cosine. For the first i rows let B be the largest support
+at Y of any root of order through i, and for the last k=21-j
+rows take D analogously at Z. Empty groups can use zero. Write
+L,R for the sums of squared radii on these two outside groups.
+The actual score of this permutation is at most
+
+ (11+10x) C + (B-C) L + (D-C) R - bonus.
+
+Indeed the outer groups are permutations and the central block
+uses sections 1 and 2. Sorting gives
+
+ i<=L<=min(i/.89^2,11-(11-i)x),
+ max(.49 k,10x-(j-11))<=R<=k x.
+
+For j=21, i=10 or 11, x<=.80, use (1) with the lower bound
+
+ [.89 - sqrt((10x+(11-i) .89^2)/(21-i))]_+
+
+on the excess of the peak over the block root mean square.
+For i=11 this is immediate. For i=10 replace a_11 by .89 since
+u-sqrt((10x+u^2)/11) increases with u. Use zero bonus elsewhere.
+This specific correction matters for a split into 11 and 10
+or 10 and 11. The peak comes from the actual high ranks in the
+smaller block. No spacing assumption on their directions is needed.
+
+4. Exact verification
+
+Run python3 -I -S -B cycle_price.py. The phase choices in thousandths
+are 30,20,15,10,0 on the successive x intervals with endpoints
+
+ .49, .705, .76, .80, .85, 1.
+
+Each price and pair i,j gives a piecewise affine lower bound on
+the margin before the bonus. Test both ends and all changes of
+the mass bounds. Where using the bonus include the thousandth
+grid and lower the decreasing bonus at each endpoint by using
+x advanced one thousandth, clipped to the interval. This bounds
+the bonus throughout either adjacent subinterval. With y=0 the
+single whole cycle has exact margin zero before the strict
+inequality on the expectation, so is skipped. All other margins
+are strictly positive. The outer cosine supports are rounded up
+individually before multiplying by their nonnegative masses.
+
+Use P<pi<P+10^-15 as in the script (also immediate from the
+alternating arctangent series with Machin's formula). The actual
+cosine arguments have magnitude at most pi after reduction,
+and the arguments of the sines are below .13 in magnitude.
+The errors from using P, the series through degrees 30 and 17
+and the downward grid of step 10^-14 are together below 10^-13.
+For the reduced cosine one can take the least absolute angle
+before reduction over the finitely many candidate multiples,
+so a near tie costs no extra error. The printed lower margins
+in billionths on the five intervals are
+
+ 655051, 1074747, 867513, 531651, 673648.
+
+This is conditional progress on eigenvector selection. The new
+score bound is general, but this application does not discard
+a witness with a small last radius. No complete new order follows.

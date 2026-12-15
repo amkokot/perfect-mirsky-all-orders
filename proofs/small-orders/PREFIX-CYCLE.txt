@@ -1,0 +1,140 @@
+A partition certificate on a proper prefix
+=============================================
+
+Research proof candidate for checking. This gives (3,20)
+at order 20 and a second lemma for the still open (3,19).
+Use the TWENTY, BANDS and MULTIPLE-STRIDE proof dependencies.
+The replay instructions include an additional check of the
+normalization in TWO-WINNERS.
+
+1. General prefix test
+
+Let the leading h radii a_i be positive, decreasing, a_1=1.
+Use X_i=a_i^2. Suppose exteriority to the side of Pi_h with
+normal psi=k pi/h, k odd. Put c=cos(pi/h). Give just these h
+rows the quadratic score in CYCLE-PRICE at psi. Its expectation
+strictly exceeds c sum X_i on the prefix.
+
+If a draw breaks h, its score is at most
+
+ sum X_i - a_h g_h,      g_h=a_h-a_(h+1).
+
+Indeed among injective arrivals the dot product is maximized
+by sorting, and the last of the h best possible arrivals must
+be downgraded by at least g_h if any arrival is exterior.
+Consequently if a_h g_h >= h(1-c), a winning draw preserves h.
+
+For each interval (i,j] inside the prefix certify a lower bound
+D(i,j) on c times its squared mass minus the score of any
+indecomposable block there. The recursion
+
+ R(0)=0, R(j)=min_(0<=i<j) [R(i)+D(i,j)]
+
+gives a lower bound for all preserving permutations. In particular
+if R(h)>=0, then a_h g_h<h(1-c). This test uses h(h+1)/2 entries
+and does not enumerate the permutations or their partitions.
+
+2. Two price lists at h=18
+
+In thousandths of the maximum radius let
+
+ L=(1000,991,983,973,964,958,948,941,934,924,916,909,899,895,820),
+ K=(1000,991,983,973,964,958,948,941,934,924,916,909,899,820,820).
+
+Use the following hypotheses on sorted radii, with the indicated
+lower list on the first 15. The last three are at least .520.
+
+  k=13, L, a_18<=.735
+  k=11, K, no additional upper bound.
+
+In both cases R(18)>=0. To check this put b=pi/18. On a block
+of length l let r be the distance from k l to the nearest
+multiple of 36. Use D from (c-cos(rb/l)) times squared mass,
+with a lower mass bound for positive coefficient, upper for
+negative. At r=l the coefficient is exactly zero.
+
+Only the following final blocks need improvement. In units
+of 10^(-5) use these charges on squared mass in sorted order
+
+  k=13  l=5    9820,96,0,0,-4150
+  k=11  l=11   1400,753,119,236,1984,1850,0,0,0,0,0
+  k=11  l=4    16000,0,0,0.
+
+To verify a list q, check that diag(c-q) dominates the Hermitian
+cycle of CYCLE-PRICE on that interval. Use ORDER-21 section 4
+with consecutive diagonal entries 2(c-q) in cycle order, off
+diagonals of modulus 1, total twist of cosine cos(rb). Leading
+minors and the closing determinant are strictly positive. Thus
+each charge can be applied to its own radius bound with the
+appropriate sign. The entire computation is in proof and check
+of price81.py using rational inequalities. It gives
+
+ g_18 < .274/a_18
+
+in both cases. This uses only the one specified side at 18.
+
+3. Tilt normalization in TWO-WINNERS
+
+The first loss estimate there needs a justification beyond
+positivity of c-SY. For a tilt with tangent y the normalized
+target per unit of mass in the actual tilted direction is
+
+ (c+y s (2p-1))/sqrt(1+y^2).
+
+Here b=pi/h, s=sin b, c=cos b, S>=s. If p and 1-p are
+at least t>0 and |y|<=Y<=4 s t, this is at least c-SY.
+Indeed (c-SY) sqrt(1+y^2) <= c-SY+y^2/2, and the
+last term is covered by 2 s t |y|. This proves the claimed
+loss budget, including the radial loss of a broken prefix.
+
+price81.py verifies this extra condition for all 36 parameter
+choices in the full-height theorem of TWO-WINNERS. Y is chosen
+before the stride enters the computation, so one stride suffices
+for this extra check. It verifies the bound for .0114 in
+MULTIPLE-STRIDE and for all proper or full tests below as well.
+Include this normalization check with those earlier proofs.
+
+4. Application to (3,20)
+
+Write theta=2 pi(1/3+t/60). For .4<=t<=.48 and L as above,
+use also these implications, by TWO-WINNERS at stride 6.
+
+  h   floor on a_h  projection interval   consequence
+ 18       .735          [.115,.16]         g_18<=.300
+ 19       .720          [.44,.52]          g_19<=.310
+ 20       .720          [.79,.85]          impossible
+
+In guard the signed distance from the normal in turns of 1/h
+is h/3-13/2+h t/60. Use cos(pi/h)<|lambda|<=1 to bound the
+projection coordinate. At proper height a gap at least the
+indicated threshold prevents every winner from leaving the
+prefix by the normalized loss budget h(1-c+SY). The exterior
+assignment inequalities hold by the span argument of
+MULTIPLE-STRIDE section 3, tested by alt against the same
+threshold. There is no assumption of an eigenpair on a principal
+submatrix.
+
+The code uses the first cycle test when the current floor z on
+a_18 is in [.520,.735). If the actual radius exceeds .735 the
+first two-winner implication gives an even smaller gap than
+.274/z. At a floor >=.735 use that implication directly.
+
+5. Replay
+
+Use NumPy, SciPy and g++, with bridge51.py in this directory.
+
+ python3 -I -B price81.py
+ python3 -I -S -B prefix81.py
+
+The second code uses the implications already proved above.
+It is multi51 with the added tests specialized to this chamber
+in place of its 14-prefix test. The gap split at full height
+is unnecessary and only the 18-gap bands are subdivided.
+All 112 leaves pass. For aggregation of trusted output only use
+
+ python3 -I -S -B prefix81.py join prefix81-receipts.txt
+
+This gives 61 of 63 noninitial chambers at 20, plus the first
+chord. Only (2,19) and (3,19) remain. The count from THREE-PRICES
+becomes 336/565 at 9 through 22 and 95 direct tasks left on this
+route. No entire order or unrestricted HJL conclusion.

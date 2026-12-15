@@ -1,0 +1,144 @@
+Select a cycle on a prefix and bound the rest by one radius
+=========================================================
+
+Private ordinary PM research for independent review. This
+combines the assignment calculation of the earlier
+primitive-fifth-ear-independent-proof.md with a different
+selection argument. It applies across four complete angular
+intervals. There is a radius hypothesis in place of the old
+outer chord hypothesis. It does not settle the intervals
+for arbitrary witnesses.
+
+Use K for the convex hull of complex eigenvector entries
+and a_j for decreasing moduli with maximum one. For a
+nonreal eigenvalue lambda of a doubly stochastic matrix,
+lambda K is contained in K. Permit zero padding.
+Let t=2 pi a/5, p=pi/5, q=pi/e, v=2q/5. In orientation
+
+        arg lambda = t + s u,   0<=u<=v,
+
+suppose lambda lies outside Pi_5 and Pi_e. Then in ANY
+ambient order the following are strict lower bounds for
+a_2 through a_6 in thousandths. Reflect for conjugate rays.
+
+   e   a   s    a_2   a_3   a_4   a_5   a_6
+   6   1  -1    942   887   835   778   170
+   7   2  +1    954   910   868   828   240
+   8   2  -1    963   927   893   860   280
+   9   1  +1    970   940   912   885   170
+
+1. Initial ranks
+
+Write N_x(z)=Re(exp(-i x)z). The two exterior half-planes
+have normals t+s p and t+s(v-q), offsets cos p and cos q.
+Thus for 0<=x<=p,
+
+ N_(t+s x)(lambda) >
+ [cos p sin(x+q-v) + cos q sin(p-x)]/sin(p+q-v).
+
+Use twice, at x0 to bound the modulus from below by r,
+and at delta to get projection above A. Values in 1/10000
+except the angles in radians shown as decimals are
+
+   e    x0       r    delta     A
+   6    .090    9420   .340    9128
+   7    .068    9540   .215    9445
+   8    .054    9630   .120    9617
+   9    .043    9700   .024    9702
+
+Rotate so 1 is a mark. For 0<=k<=4 the point lambda^k
+lies in K. Project it onto direction k(t+s u), adding .15
+radians at k=4 for e=6 only. A maximizing mark in each
+direction has modulus at least r^k times the cosine of
+the added angle. The five maximizing labels are distinct.
+Indeed each belongs to an angular interval about its
+direction, with half-width the arccosine of the indicated
+lower projection. On j v/5<=u<=(j+1)v/5 improve r for
+these intervals to at least cos(q)/cos(q-v+j v/5) when
+larger, using the other polygon. The verifier checks for
+each pair that the cosine of their direction difference
+is less than cos(acos X+acos Y) for the corresponding
+lower projections X,Y. The maximum is at an endpoint as
+no difference crosses a multiple of 2 pi. Check by squaring
+after the sign test. These disjoint intervals give the
+first four asserted bounds, using the direct bound r
+for the second mark.
+
+2. A prefix selection principle
+
+Let psi=t+s delta, z the lower bound on a_5 from the
+power projections before rounding down to thousandths,
+and T the claimed bound on a_6. Suppose a_6<=T. On the
+five leading labels the expected quadratic score
+
+  sum_i N_psi(conj(x_i) x_(P(i)))
+
+exceeds A times their squared mass, by the eigenvector
+equations and a permutation decomposition. Here x_i are
+the complex marks and the sum uses only those five rows.
+A permutation breaking the prefix loses at least z(z-T)
+relative to this mass. Indeed the loss is bounded below
+by half the drop in squared mass plus half the sum of
+squared differences of departing and arriving moduli.
+One exit gives at least (z^2-T^2)/2 + (z-T)^2/2.
+This argument works at any prefix length.
+
+Here z(z-T)>5(1-A), so a winning draw preserves the
+five labels. Every root of order at most four projects
+below A. Hence by cyclic diagonalization the selected
+restriction is a single five-cycle. The same selection
+works at any height with the corresponding inequalities.
+It concerns the winning draw only.
+
+3. Test every partial injection on that cycle
+
+Relabel so the selected permutation sends j to j+a modulo
+five. Put omega=exp(2 pi i/5) and on the active block write
+
+ x_j = sum_(k=0)^4 b_k omega^(kj).
+
+The sole winning mode is 1. The quadratic score gives
+
+ sum_(k!=1) g_k |b_k|^2 < G |b_1|^2,
+ g_k=A-cos(k t-psi)>0,   G=cos(delta)-A.
+
+Consequently |b_1|^2 exceeds the mean squared mass of
+the first five power projections divided by
+1+G/min g_k. Call the verified lower bound on |b_1| S.
+The four S values for e=6,7,8,9 are .851,.882,.904,.921.
+
+Now take any permutation, keeping only pairs i -> j with
+both ends active. Let m be the number of escaping rows,
+and put C_k=sum omega^(k j-i)/5 over the kept pairs.
+The projection of the arrivals onto mode one, divided
+by b_1, is at distance at most
+
+      sqrt(G sum_(k!=1) |C_k|^2/g_k) + m T/(5 S)
+
+from C_1, by weighted Cauchy and the individual bound on
+all other marks. The error uses no estimate on total tail
+energy or the number of tail labels.
+
+For gamma=t+s p this radius is strictly less than
+cos p-N_gamma(C_1) for all 1544 nontight partial injections,
+including the empty one. For each of the two uniform full
+shifts a or a+s all other C_k vanish, giving equality at
+the facet. Thus every permutation satisfies that facet
+for the projected arrivals. Averaging gives lambda itself
+by the row equations, contradicting exteriority.
+
+4. Replay
+
+Run python3 -I -S -B five1164.py. Only standard-library
+integer and rational arithmetic is used. Reduce trig
+arguments to [-pi,pi] using P=3.141592653589793. The
+cosine series through degree 30 has error below
+3.142^32/32!, and the pi truncation contributes less than
+10^-13 even after reduction (arguments here have pi
+coefficient of modulus below 15). Use 10^-11 for each
+trig value and 20 times that for the projection sum.
+Round fixed bounds outward to billionths. Compute the
+squared Fourier moduli by summing cosines over ordered
+pairs, then check the signed comparison with the square
+of the remaining slack. The code counts the uniform shifts
+separately. All four rows passed here.

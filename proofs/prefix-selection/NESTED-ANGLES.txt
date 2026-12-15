@@ -1,0 +1,164 @@
+Nested angular lists and incompatible rotations
+==============================================
+
+Private research theorem for ordinary PM. The compatibility
+criterion and error estimate below are independent of any
+order cutoff. They require no genericity, no distinctness and
+no restrictions on the eigenvalue. The final sections show
+how to use them in CUT-PATH. A single bound on the angular
+configuration can constrain many different permutations.
+
+1. When can two rotations fit?
+
+Take h labels inside a list of H labels, 1<=h<H. Give every
+label an angle modulo 2 pi. Repetitions are allowed. Ask that
+the small multiset be invariant under rotation by 2 pi m/h
+and the whole multiset under 2 pi M/H. Write
+
+    d=h/gcd(m,h),    D=H/gcd(M,H),    L=lcm(d,D).
+
+There is such a configuration if and only if
+
+    L ceil(h/L) <= H.                                             (1)
+
+Proof. The rotations generate a cyclic group of order L.
+On one orbit of this group, lay out the positions by cosets
+of the two subgroups. There are L/d small-rotation orbits
+and L/D large-rotation orbits. Each orbit of either kind
+meets every orbit of the other kind, since the subgroups
+generate the group. Their intersection has size gcd(d,D).
+The small multiplicity is constant on each small-rotation
+orbit and the large multiplicity on each large-rotation orbit.
+Let k be the maximum small multiplicity here. Every large
+orbit needs multiplicity at least k by containment at the
+intersection. This part of the list therefore uses at least
+kL large labels and at most kL small labels. Summing over
+the finitely many occupied orbits proves necessity.
+
+Conversely, take ceil(h/L) copies of a regular L-gon.
+Select any h/d small-rotation orbits, counting copies. Fill
+the remaining H-L ceil(h/L) places by regular D-gons. This
+number is a nonnegative multiple of D, as required.
+
+In particular, nested lengths alone do not measure difficulty.
+At lengths 12 and 15 with strides 4 and 5, (1) holds. At 12
+and 14 with strides 4 and 5 the two periods are 3 and 14.
+One would need 42 places. At 14 and 15 with strides 5 and 5,
+one would again need 42 places.
+
+2. A forced error even away from exact rotations
+
+On each set choose any permutation and give each edge a real
+lift of its angular jump. Let e denote that lift minus the
+prescribed rotation for the set. If (1) fails, then
+
+    sum_small e^2 + sum_large e^2 >= (2 pi/L)^2 / H.              (2)
+
+Indeed superimpose the two directed graphs, keeping parallel
+edges and loops. If the prescribed angles sum to zero modulo
+one turn on every undirected cycle, signed by traversal, they
+are differences of vertex angles. Propagate from one root
+per component along a spanning tree and check the remaining
+edges by their fundamental cycles. The resulting angles give
+the impossible configuration in (1). Thus on some fundamental
+cycle of at most H edges the prescribed sum is a nonzero
+multiple of 2 pi/L modulo one turn. Actual jumps telescope
+modulo one turn. Apply Cauchy to the signed error sum. This
+argument applies to any lifts and does not assume that one
+permutation restricts to the other.
+
+3. Exact stronger constants by eliminating the angles
+
+For a fixed configuration order the angles increasingly,
+breaking ties compatibly with inclusion. On a list of k angles
+write phi_(i+k)=phi_i+2 pi and set
+
+    X(k,s)=sum_{0<=i<k} (phi_(i+s)-phi_i-2 pi s/k)^2.
+
+By the sorting argument of LOCAL-GRID and PARTIAL-SUMS,
+a permutation with lifted total jump 2 pi s has sum of
+centered squared errors at least X(k,s). Indeed uncross
+inverted adjacent arrivals on the periodic lift, preserving
+the signed total and decreasing the convex sum. The final
+increasing bijection has index shift s. Thus these X depend
+only on the configuration. They apply even to winners on
+different draws.
+
+For a positive combination of two X, rotate the numbering
+so one omitted label has index 0. Try all placements of
+the remaining H-h-1 omitted labels. At each placement both
+sums are quadratics in the same H angles, measured in turns.
+Drop monotonicity and minimize over all real angles. Each
+summand before scaling is the square of
+
+    u_j-u_i - (s/k - wrap),
+
+where j is the label s positions after i cyclically in its
+list, and wrap counts the seam crossing. In the matrix on
+(u,1) eliminate one variable at a time by completing the
+square. A zero pivot has zero remaining row by positivity,
+also verified explicitly. The last entry times 4 pi^2 is
+a lower bound. Free rotation and disconnected graphs cause
+no difficulty. This needs only binomial(H-1,h) elimination
+problems per choice of weights.
+
+With X=X(12,4), Y=X(14,5), Z=X(15,5), guard546.py verifies
+the following lower bounds in thousandths of radians squared.
+
+   p   q       pX+qY       pY+qZ
+   1   1         234         279
+   1   2         326         372
+   1   5         425         465
+   2   1         300         373
+   5   1         361         469
+
+This uses only thirteen relative placements for the first
+pair and one for the second. These numbers concern the whole
+configuration, without any requirement that the two cuts
+are preserved at the same time.
+
+4. Pricing every draw
+
+Use theta=2 pi(1/3+t/42), 409<=1024t<=610. On each of the
+three lists above write k for its length and s for its stride.
+Then |k theta-2 pi s|<2. Take a lower bound T on this absolute
+value and an established lower bound V for X(k,s). Given
+radius floors l_i and z=l_k>=.1, the cost on ANY draw
+preserving k is at least the minimum of
+
+   .20 z,
+   .48 z 4^2/k,
+   eta (V+T^2/k) + T^2/sum_i 1/(.48 l_i-eta),                   (3)
+
+for any 0<=eta<.48 z. Here cost is the sum of arriving
+radii times one minus the cosine of the jump minus theta.
+If a principal error has magnitude above .65 the first
+charge applies since 1-cos(.65)>.20. Otherwise the cosine
+loss dominates .48 times the squared error by Taylor.
+If the lifted winding is different, the magnitude of the
+sum of the errors exceeds 4 and Cauchy gives the second
+charge. At winding s the total squared error is at least
+V+T^2/k by centering and sorting. Set aside eta times
+that amount. Weighted Cauchy on the remainder gives the
+last term since the arrivals permute the radii.
+
+In three545 the Y intervals have endpoints 0,40,90,160,
+260,460,infinity in thousandths. At each upper endpoint
+use the table to bound X and Z below, taking zero at
+infinity. Use the lower endpoint for Y. Maximize (3) over
+the four tested eta, rounding outwards. When the solver
+uses this split it must prove every branch impossible.
+
+For a price q from (3) one has
+
+   R_k + q(1-p_k) <= E sum_{i<=k} a_i
+
+by the prefix angular identity. This also propagates bounds
+on p_k since R_k>=g_k p_k. Separately one can charge q on
+the first path arc (0,k] in each sum of contained arc costs.
+Use the larger of this and the previous charge on that arc.
+The same q is never charged twice in one inequality.
+
+This note supplies structural lemmas and the new angular
+terms in three545. See LAST-PAIR for the remaining terms.
+No coverage claim is made by the lemmas alone.

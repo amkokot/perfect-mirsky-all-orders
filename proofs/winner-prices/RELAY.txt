@@ -1,0 +1,166 @@
+GOAT | A forced second improvement test: (5,7) at eleven
+==========================================================
+14 December 2026. Ordinary PM, computer-assisted proof candidate.
+
+Between turns 2/5 and 3/7 the 7- and 10-gon normals are L=5 pi/7
+and R=9 pi/10. We exclude simultaneous strict excess over their
+supports, of heights cos(pi/7) and cos(pi/10), for any eigenvalue
+lambda of a real doubly stochastic matrix B of order 11. This
+also gives the interval at ten by identity padding, NOT at nine.
+
+1. Winner ledger
+----------------
+
+Use the triangle, common vector, Fourier convention and physical
+price test of RINGS-9.txt section 1, now with order 11 and t=.4
+on L. The chord applies by determinant one and denominator sum
+12>11. For clarity, let x be a nonzero centered right eigenvector,
+e(t)=exp(2 pi i t), C=.4 cos(pi/7)+.6 cos(pi/10) and
+u=.4 exp(-iL)+.6 exp(-iR). Some permutation P has negative cost
+C||x||^2-Re(u sum_i conj(x_i)x_{P(i)}) by Birkhoff. The only
+negative rates g(h,k)=C-Re(u e(k/h)) are (5,2), (7,3), (8,3),
+(9,4), (10,4); all other frequencies are strictly paid.
+
+Retain the full cost on the indicated cycles, numbering their
+marks in successor order from zero. Replace remaining cycles by
+lower bounds to obtain a still strictly negative form F.
+
+  retained     remaining                        charge       count
+      10       singleton                        1.7            1
+       9       partition of 2                    .11           2
+       8       partition of 3                    .089          3
+       7       4, 2+2, 2+1+1 or four singles     (1)           4
+     7+3       singleton                        1.7            1
+       5       6 or parts <=4                    .089         10
+     5+5       singleton                        1.7            1
+
+A scalar charge multiplies the total remaining squared norm. On
+the four remaining marks y in the first 7 row use
+
+  .4 ||y||^2 - (.4-.11)(|y_0-y_1|^2 + |y_2-y_3|^2)/2.          (1)
+
+Put any pairs in these paired positions. A 4-cycle is listed
+in successor order. Every mode costs >.4 except alternating
+pair or 4-cycle modes, all costing >.11. These exceptional
+modes belong to the subspace spanned by the two pair differences.
+Thus (1) is a lower bound. It is invariant under swaps of either
+pair of marks and interchange of the pairs, a transitive group.
+
+In each row of data we assume F and the additional forms are
+nonpositive on x=Xv, with the last row of X minus the sum of
+the first ten, which form an identity. Add nonnegative multiples
+of these forms separately to each edge and triangle-corner
+comparison of BALANCE-10 section 1. The resulting matrices are
+strictly positive definite. The actual entries of B and barycentric
+weights of lambda cancel all row/column prices on averaging, leaving
+Re((Wv)^*(lambda x-Bx))>0. In particular the 8 and 9 rows need only F.
+
+2. The decagon relay
+--------------------
+
+For the 10-cycle let w be its unitary frequency-four coefficient,
+nonzero because F<0. Use the active score and column reference
+
+  S_ij=Re(exp(-iR) conj(w e(2i/5)) x_j),  D_j=S_{j-1,j}.
+
+By Fourier orthogonality and Bx=lambda x, the actual sum on active
+rows exceeds sum_j D_j=sqrt(10) cos(pi/10)|w|^2. Fix a permutation
+achieving strict excess (not necessarily P). For each active
+row i whose arrival j is active give the edge
+
+  i mod 5 -> (j-1) mod 5    weight D_j-S_ij.                     (2)
+
+Pair any outside arrival at i with the missing active column j
+and give the same edge weight D_j-S_{i,10}. Every class has
+indegree and outdegree two, and the weight sum is negative.
+The five external tests and three of the four internal tests of
+RINGS-9 section 3 (here with frequency two per five marks) rule
+out every nonpositive weight except internal reference-class
+loops, identically zero, and a single type of internal edge:
+after rotation to receiving class 0 the exceptional column is
+j=4 modulo five. A rotation by five preserves the receiving
+class and can put the tested column in the first copy.
+
+Remove the zero loops. The remaining balanced multigraph decomposes
+into directed cycles, some cycle of strictly negative weight. On
+this cycle there is a negative edge with the sum of its weight and
+the NEXT weight strictly negative. Otherwise negative edges cannot
+be consecutive, and their distinct successors pay them in full.
+
+Normalize this negative internal edge as above. Write E=D_4-S_{0,4}.
+The next edge must depart from class 3. Its weight H is
+
+    D_j-S_{3,j}    j=0,...,9 except 4,9 (internal loops removed),
+    D_j-S_{3,10}   j=0,...,9 for a paired outside arrival.
+
+Test F,E,E+H, using BOTH copies of these columns because the
+five-step symmetry has already been spent. Including the impossible
+missing column 4 is harmless. These 18 tests and the earlier eight
+exclude the relaxed 10-cycle at charge 1.7 for every labeling.
+Nothing requires the second edge to be negative by itself.
+
+3. Remaining cases
+-------------------
+
+For the 7 rows project onto unitary mode three, the only profitable
+one, and use the directed test of RINGS-8 section 2 with normal L,
+shifts 1 and 3. These give residues 3 and 2 modulo seven and tie at
+the support. The two potential equations have a single difference
+orbit. Rotate the receiving row to zero. Either a wrong shift improves
+or an outside arrival improves against a missing active column; cover
+all seven choices of that column. By (1) one outside type suffices
+in its case; in the other take the first triple label or the singleton.
+This costs 12+19 rows.
+
+For the single 5 use (2) with the frequency-two coefficient of the
+five-cycle and all four wrong classes and five missing classes,
+nine rows. For 5+5 use RINGS-9 section 5 with the following exact
+choices. Order the frequency-two coefficients by modulus |w|>=|p|,
+so |w|>0. Include the negatives of the five equally cut concatenated
+10-cycle costs, with the SAME 1.7 charge, now justified by section 2.
+For |p/w|<=.73 use the quadratic cap and the single-five comparison,
+with two possible outside types (the other five or singleton).
+This costs 14 rows.
+
+Otherwise keep the order form and normalize arg(p/w) within pi/5.
+Use disks (6) of RINGS-9 with radial endpoints .73 and 1. For the
+central disk of half width .06 pi these constraints suffice. For
+centers delta .13 pi and half width .07 pi, delta=+1,-1, interlace
+at positions 4i and 4i+delta modulo ten. Use the PHYSICAL directed
+test with normal R and shifts 4 and 5 (not 4 and 3, which belong
+to the other decagon facet). Simultaneous rotations preserve the
+disk and reduce receiving rows to 0 and 1. For each parity and sign
+take eight wrong shifts and ten missing columns. The 14+1+72 rows
+cover both signs including all endpoints. No reflection is used.
+
+4. Replay
+---------
+
+From the tree root, standard-library Python 3.10 or later:
+
+    python -I -S -B notes/winner-prices/relay.py
+
+Inputs alongside: relay.json, rings.py, balance.py and verify.py.
+Expected: 22 winning partitions, 155 rows, 19220 strict comparisons.
+Optional untrusted NumPy/SciPy proposal from this directory:
+python -B fit.py --relay NEW.json
+
+Use RINGS-8 section 5 and RINGS-9 section 6 for the rigorous error
+budget. The determinant exceeds .55, disk half widths are <=.07 pi,
+and no walk needs more than nine steps. The new pair differences
+are exact and a relay adds two projected defects, each with entry
+error <10^-16. Thus the common bound 10^-15 per assumption entry
+still suffices. With at most nine nonnegative multipliers <=10^6,
+corner errors <10^-18 and component rounding to 10^-12, entry error
+is <2*10^-8. Dimension ten times this is below the 10^-5 diagonal
+reserve in the Gaussian-integer leading-minor tests.
+
+Numerical diagnostics only: 8,280 independent direct computations of
+the forms agreed to <6*10^-15. Controls refused 42 data, mode, rate
+and shift errors and disabled assertions. An initial ledger wrongly
+included the all-positive 11-cycle; the count failed and the explicit
+set of winning lengths corrected it. A single exceptional-edge test,
+a second ten-cycle shift ignoring duplicate classes, and a simple
+scalar tail rate on the 7-cycle were insufficient in the search.
+No impossibility follows from a failed price search. Independent
+mathematical and implementation review is still needed.

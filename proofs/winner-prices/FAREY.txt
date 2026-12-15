@@ -1,0 +1,215 @@
+GOAT | When does the union of regular root polygons change?
+===========================================================
+15 December 2026. A geometric reduction for ordinary Perfect--Mirsky.
+Issue 3, claim 7719089402. Written proof for review; no matrix
+exclusion or computational assumption is used in the theorem.
+
+Let Pi_m be the filled regular polygon on the m-th roots of unity,
+U_n the union for m<=n, and D_n the set of eigenvalues of doubly
+stochastic matrices of order n. Adjoining a fixed point gives
+D_n contained in D_{n+1}. This is useful only if we can get back
+from U_{n+1} to U_n. We give the exact exceptions, not merely a
+sufficient test depending on how a larger-order result was proved.
+
+Theorem (two sides, with one possible extra side)
+-------------------------------------------------
+Take n>=4. Between consecutive turns of roots of orders <=n, other
+than at the initial interval or its reflection, write d<e for the
+two reduced denominators. Put M=d floor(n/d). On this entire sector
+the radial boundary of U_n is that of Pi_M union Pi_e, except that
+one must include Pi_n in exactly the following cases:
+
+        e=d+1,  n=2d-1;              (d,e,n)=(3,5,7).             (1)
+
+Each listed extra side contributes on an open interval. In particular
+there is no extra side at any even order. At odd orders other than
+seven there is just one such sector up to reflection. On the first
+interval [0,1/n] the answer is Pi_n by the outer chord.
+
+Corollary (descent of conclusions). Suppose D_{n+1} is contained in
+U_{n+1}, or just that this holds on a particular old sector. There
+is nothing to prove for D_n there unless at least one of
+
+  S   d+e=n+1,                    a new root splits the interval;
+  M   d divides n+1,              the endpoint multiple increases;
+  C   (1) holds with n+1 for n,   a third side cuts the corner.     (2)
+
+These events are disjoint, and each really enlarges the union. In
+the exceptional sectors it suffices to exclude D_n in Pi_{n+1}
+outside U_n. Excluding the whole exterior there is also sufficient.
+Indeed, if there is no event the theorem gives identical unions on
+the sector, so the larger-order conclusion applies to the padded
+matrix itself. No hypothesis about padded eigenvectors, permutations,
+rank guards or the method used at n+1 is needed.
+
+To see sharpness, the Farey conditions are gcd(d,e)=1, e<=n<d+e.
+The mediant gives a new point of the unit circle in S. At M the new
+polygon goes strictly farther immediately next to the d-root: the
+incident chord gets flatter, and the finitely many polygons missing
+that root are strictly inside there. The e-multiple cannot change
+since n+1<2e. The strict assertion in the theorem handles C.
+
+Up to reflection there is one such interval per unordered pair:
+orient d first and solve bd-ae=1 with 0<a<d, then reflect if needed.
+Consequently the number of sectors to retain at n is precisely
+
+           n-1 - phi(n+1)/2 + [n even] + [n=6].                  (3)
+
+Indeed S contributes phi(n+1)/2-1. For each proper divisor d>=2 of
+n+1, the possible e in M are the coprime integers in (n+1-d,n+1),
+so M contributes n+1-1-phi(n+1) by the divisor sum for phi. The
+last two terms count C. The initial chord, real points, root rays
+and reflection require no sector proof for D_n: every permutation
+is normal and Birkhoff puts D_n in the convex hull of all the roots.
+
+Example. If the conclusion is available from 32, only 313 sectors
+at 6..31 remain, in place of 1,625 incidences. At eleven they are
+exactly (2,11), (3,10), (3,11), (4,9), (4,11), (5,7), (6,7), (6,11).
+In contrast (7,9) at eleven needs no proof there, and (7,8) at twelve
+cannot simply use the conclusion at thirteen. These distinctions
+follow BEFORE opening a single matrix certificate.
+
+Proof of the theorem
+--------------------
+1. Test only the crossing. Orient the turns as a/d < b/e with
+bd-ae=1. Write x,y for the corresponding unit vectors. For m>=3,
+divide the outward linear functional of the facing side of Pi_m by
+cos(pi/m), so the supporting line is L_m=1. On rays of the sector
+the polygon with SMALLEST L_m reaches farthest. Compare on the chord
+from x to y, which meets all the rays. If u is the fractional part
+of m times the turn, the excess on the unit circle is
+
+  H_m(u) = L_m-1 = 2 sin(pi u/m) sin(pi(1-u)/m) / cos(pi/m).
+
+On the chord the excess is affine. Of the polygons incident to x
+the largest, Pi_M, wins: at angular displacement v from x its
+functional on the circle is cos v + tan(pi/M) sin v. Only Pi_e is
+incident to y. Their excesses vanish at opposite endpoints. Test a
+third line just where they meet: it contributes a new piece iff
+
+    (L_m(x)-1)/H_e(1/d) + (L_m(y)-1)/H_M(k/e) < 1,  k=M/d.       (4)
+
+Indeed the two denominators are L_e(x)-1 and L_M(y)-1. Interpolate
+to the point of equal excess and divide by that excess. Either side
+of this point the comparison with the smaller line is affine and
+the endpoint is already safe. Nonincident polygons with m<e cannot
+pass (4): their first numerator is at least H_m(1/d)>H_e(1/d)
+by symmetry and monotonicity of H. Pi_1 and Pi_2 add no interior ray.
+
+2. Two integer coordinates. It suffices to test a nonincident m>e
+when it first appears, n=m, since the endpoint union only expands
+on this sector. Recheck any success when M changes. Until then put
+k=floor(m/d), q=e/d and p=floor(q). Write i/d and j/e for the
+fractional parts at x and y. There is no intervening m-root, so
+
+  m=jd-ie,   1<=i<=d-2,   j=ceil((i+1)q),   e-j=floor((d-i-1)q).
+
+Indeed e<m<e+d, so (i+1)q<j<(i+1)q+1 and j<e. Thus d>=3.
+
+Here is the useful cancellation. For z=pi/m, let
+
+  R_m(u) = sinc(uz) sinc((1-u)z) / cos z,   sinc(t)=sin(t)/t.
+
+This factor is between tan(z)/z and sec z. For the lower bound
+the product of the two sinc factors is smallest at the endpoints:
+log sinc has second derivative 1/t^2-1/sin^2(t)<0. It increases
+towards the midpoint. Also R_m(u) strictly decreases with m: write
+it as the product of tan(t)/t at t=uz,(1-u)z divided by
+1-tan(uz)tan((1-u)z), with limiting values at zero.
+
+Put I=i(d-i)/(d-1), J=j(e-j)/(e-k). On multiplying the left side
+of (4) by m^2 we get exactly
+
+       e^2 I R_m(i/d)/R_e(1/d) + k d^2 J R_m(j/e)/R_M(k/e).       (5)
+
+Since R>=1 and cos z>1-5/m^2, (4) fails whenever
+
+   B := (e^2-5) I + (k d^2-5/k) J - m^2 >= 0.                   (6)
+
+We give the details of the integer estimate. Only at the very first
+and last possible i can there be a close comparison.
+
+3. First, i=1. Here j=ceil(2q) is 2k or 2k+1 and m=jd-e.
+With k=1, j=3, the uncorrected difference e^2 I+k d^2 J-m^2 is
+6de(e-d-1)/(e-1). For e>=d+2 we have d>=5, so this exceeds the
+correction 5(I+J)<20. When e=d+1 it is ZERO and m=2d-1. Both
+ratios in (5) are strictly below one. For the second, use
+
+  R_m(3/e) <= sec(pi/m) < 1+(pi/d)^2/3 <= tan(pi/d)/(pi/d).
+
+The strict bound follows from sec z<=1+z^2/(2-z^2), m>=5 and
+d/m<=3/5; integrate 1+tan^2 t>=1+t^2 for the other bound.
+So this side contributes. At the only later order 2d, use k=2
+in (5)-(6). Now 2(e-3)/(e-2)>=1, so the uncorrected difference
+is at least 6d, and the correction is less than 5(1+3/2).
+
+For k>=2, (6) follows if
+
+  (k-5/(k d^2))(1-2/d) > j-2q + 5/(j d^2).                     (7)
+
+Indeed (e-j)/(e-k)>=1-2/d since 2e>=d(j-1)+1 and (d-2)k>=d-1.
+Use j>=4. For d>=5 the left side is at least (2-5/50)3/5 and
+the right side at most 1+5/100. At d=4 use j-2q<=3/4; at d=3
+and k>=3 use j-2q<=2/3. At d=3,k=2 only e=7,5 are possible.
+The former satisfies (7) with j-2q=1/3. For e=5, m=7, j=4, the
+uncorrected difference is again ZERO. Both ratios in (5) are less
+than one, since R_7(4/5)=R_7(1/5)<R_6(2/5). This is the isolated
+exception in (1), at the very last order in its interval.
+
+4. Last, i=d-2>=2. Here e-j=p, m=2e-pd, k>=p, J>=p. Thus
+
+        B >= 2de[2p(d-1)-e]/(d-1) - 15 + 10/(d-1).
+
+If the bracket is positive this suffices: 2d(d+1)>15d-25 for
+d>=4. Otherwise e<(p+1)d forces p=1 and e=2d-2 or 2d-1. Then
+k=2, J=1+1/(e-2), and the correction 5I+5J/2 is below 13. Hence
+
+        B > 2de[2(d-1)-e]/(d-1) + d^2 + 2d^2/(e-2) - 13.
+
+This is positive for e=2d-2, and for e=2d-1 at d>=6 it exceeds
+d^2-4d^2/(d-1)+d-13>0. In the two remaining comparisons these
+are strict lower bounds for the two summands in (4):
+
+       d   e   m        first     second
+       4   7  10       .62690     .37405
+       5   9  13       .70192     .33217
+
+To check by hand, in H use 3.1415926<pi<3.1415927, the sine
+polynomials through degrees 3 and 5 (lower and upper), and cosine
+through degrees 6 and 4 respectively, with endpoints chosen by
+monotonicity. Every argument here is between 0 and pi/7.
+
+5. Middle, 2<=i<=d-3. Now d>=5, j>=i+2, e-j>=d-i-1. If k>=2
+then J>=2 since j,e-j>=2. Using I>=3/2 and m<e+d gives
+
+   B/d^2 > (3/2)(q^2-1/5) + 2(2-1/10) - (q+1)^2
+         = (q-2)^2/2 + 1/2.
+
+For k=1, J>= (i+2)(d-i-1)/d by monotonicity of uv/(u+v-1).
+Use e>=d+1 and m<=2d-1. The resulting lower bound
+
+  ((d+1)^2-5) I + (d^2-5)(i+2)(d-i-1)/d - (2d-1)^2
+
+is concave in i. For d>=6 its endpoint values are at least 6d-25
+and d^2+2d-41, respectively. At d=5 only i=2 remains; use m=8
+if e=6, and e>=7 otherwise in (6). Both bounds are positive.
+This finishes the theorem.
+
+Checks and use
+--------------
+Run from the research tree root (Python 3.10+, standard library):
+
+    python -I -S -B notes/winner-prices/farey.py
+
+This is a redundant finite check, NOT the proof for arbitrary n.
+It compares the facing lines of every polygon of orders 3..n for
+4<=n<=32, including smaller incident multiples. It brackets cosine
+using verify.py's Machin/Taylor error 10^-22 and requires each sign
+to be strict. It checks the actual changes against (2) and (3).
+
+This strengthens the use of padding, not the numerical efficiency
+of every specialized method. For example DESCENT.txt in
+notes/stopped-angular-cuts groups by d,e,M and checks additional
+hypotheses inside a stopped-cut proof. Such stronger results may
+span C. From a sector conclusion alone we retain C; conversely,
+outside (2) there is no need to inspect any such internal hypothesis.

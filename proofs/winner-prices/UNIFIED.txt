@@ -1,0 +1,491 @@
+GOAT | One eigenvector, two permutations: Perfect--Mirsky at 6 through 9
+========================================================================
+14 December 2026. Computer-assisted proof for review. Issue 3, claims
+7708764103 and 7709965388 (scope 7710005467).
+
+Theorem proposed. Let D_n consist of the eigenvalues of real nonnegative
+n by n matrices with unit row and column sums. Write e(t)=exp(2 pi i t),
+Pi_m=conv{e(j/m): 0<=j<m} and U_n=the union of Pi_m for 1<=m<=n. Then
+
+                       D_n = U_n,    n=6,7,8,9.
+
+The difficulty is the UNION: averaging permutations immediately gives
+the convex hull of the roots, which is larger. We use the average twice.
+One permutation locates a Fourier coefficient of the eigenvector. Another
+must transport the marks of that very vector better than a reference
+shift. We need to name just one arrow where it improves. Linear prices
+then rule out the arrow, without enumerating either permutation in full.
+
+This uses the method of the older order 9-13 winner proofs, not their
+conclusions. Two integer tables use the same checker. For a first
+reading use sections 1-3 and the example in section 6. The main new
+step at nine is to switch which cycle is projected, not which
+permutation wins (section 5).
+
+1. The same witness throughout
+-----------------------------
+Mix powers of an m-cycle on its first Fourier vector and adjoin fixed
+points. This realizes Pi_m for every m<=n. Conversely, take Bx=lambda x,
+x nonzero, with lambda outside U_n. Birkhoff gives B=E P, with forward
+lookup (Px)_i=x_{P(i)}. Each P is normal with spectrum among the roots
+of orders <=n. Thus the Rayleigh quotient lambda is in their convex hull.
+This covers the first upper interval of turns [0,1/n] by Pi_n itself.
+Real points and rays of roots are covered up to the unit circle. Reflect
+in the real axis. Column balance gives sum x_i=0 since lambda is not 1.
+
+List the distinct turns j/m in (0,1/2] for m<=n. In a remaining open
+interval (l,r) of consecutive turns every m=3,...,n gives a necessary
+strict excess, since its facing side bounds Pi_m on each such ray:
+
+   Re(exp(-i psi_m) lambda) > c_m,      c_m=cos(pi/m),
+   psi_m=pi(2 floor(ml)+1)/m.                                      (1)
+
+Use a and b, the largest multiples <=n of the respective denominators
+of l and r. The chord joining e(l),e(r) supports the outer hull. Its
+outward angle pi(l+r) is strictly between psi_b and psi_a. Hence the
+chord bound and (1) for a,b put lambda in the closed triangle Z with
+those endpoints and the intersection of the a- and b-lines. In three
+rows marked * below, cut also by (1) for m=n: both endpoints have
+positive excess, the intersection negative (absolute margins >.001).
+Replace it by the a,n and n,b intersections. No assertion that these
+are the only sides of U_n is necessary. We use Z also for the list
+of vertices.
+
+For comparison, write x_j=A_j exp(i phi_j), lambda=rho exp(i theta).
+For any set I, taking the real parts of the row equations gives
+
+   (1-rho) sum_{i in I} A_i = sum_{i in I} (A_i-(BA)_i)
+        + sum_{i in I,j} B_ij A_j (1-cos(phi_j-phi_i-theta)).
+
+The first cost is nonnegative on a prefix sorted by decreasing A_i;
+this is the starting point of the large-order cut proofs. Here, rather
+than summing over a prefix, we test the rows against a Fourier projection.
+Both arguments require the same x at departure and arrival.
+
+2. The first permutation and the final contradiction
+----------------------------------------------------
+Use a convex combination of (1), weight t on a and 1-t on b (on n
+instead of b when clipped). Denote the combined multiplier by u and
+the combined height by C. Some P has
+
+       F = C ||x||^2 - Re(u x* P x) < 0.                          (2)
+
+Call it a winner. In successor order on a cycle of length h put
+
+   w_k = sum_{j=0}^{h-1} e(-kj/h) x_j / sqrt(h),
+   g(h,k) = C - Re(u e(k/h)).
+
+The cycle contributes sum_k g(h,k)|w_k|^2 to F, by orthogonality.
+Thus at least one mode of negative cost is present and nonzero. Keep
+the FULL cost, including every other cycle. Test every integer partition
+with a negative mode, once up to relabeling. A mode of zero cost cannot
+win on its own and we never divide by its cost.
+
+Here is the one terminal test. Write x=Xy, where X is I_{n-1} followed
+by a row of minus ones. The hypotheses of a case are Hermitian forms
+H_s in y, all nonpositive, starting with F. Write Her(M)=(M+M*)/2.
+A positive definite nonnegative combination of the first two forms
+already excludes the case (a pencil). Otherwise exhibit a complex
+matrix W of size X and Hermitian row and column prices A_i,D_j such
+that EACH matrix below becomes positive definite after adding its
+own nonnegative combination of the H_s:
+
+   A_i+D_j-Her(W_i* X_j)                            all i,j
+   Her(z W* X)-sum_i(A_i+D_i)                       all z in Z.  (3)
+
+Indeed on y even the unaugmented forms are positive. Sum the first
+line against B_ij, the second against convex weights of lambda in Z.
+Both sets of unit sums cancel the prices. What remains is the impossible
+strict inequality Re((Wy)* (lambda x-Bx))>0. In particular P need
+not act on x by lambda, and W need not respect the symmetries of P.
+
+3. The second permutation: one improving arrow
+----------------------------------------------
+First suppose there is just one negative mode. Put its h-cycle first
+and let w=w_k, necessarily nonzero. The following test works for any
+ordered active list of h labels and nonzero coefficient w. Put
+
+   q=h/gcd(h,k),   m=q floor(n/q),   Y_i=e(ki/h)w/sqrt(h),
+   S(i,j)=Re(exp(-i psi_m) conj(Y_i) x_j),   T=c_m |w|^2.
+
+Use the original eigenvector entries x_j, not projected arrivals.
+Summing on active rows against B gives Re(exp(-i psi_m) lambda)|w|^2
+by orthogonal projection. By (1) some permutation therefore scores
+strictly above T. Give the active rows and columns prices R_i,L_j
+totaling T. Pair each outside arrival with a distinct missing active
+column (there are equally many). One of these defects E must be negative:
+
+   R_i+L_j-S(i,j)        on an internal arrow,
+   R_i+L_j-S(i,v)        at outside arrival v, missing column j.  (4)
+
+There is no need to guess the other arrows or the pairing. Include E
+as the second nonpositive form. Here are two choices of prices.
+
+* Tied shifts, h=q=m. Shift s scores cos(2 pi ks/h-psi_m)|w|^2.
+  The two shifts attaining T differ by a unit modulo h since k is
+  invertible. Solve R_i+L_{i+s}=S(i,i+s) for both. Subtraction walks
+  once around the columns with zero total increment, so a solution
+  exists and the two shifts have zero defect. The code adds to each
+  shift score the common per-row correction (T-sum S(i,i+s))/h,
+  zero in exact trigonometry. Rotate to i=0. Test h-2 internal columns
+  and all h missing columns for each outside type.
+
+* Repeated phases or larger multiple. Here the checker verifies
+  cos(2 pi k/h-psi_m)=c_m. Set R_i=0 and L_j=S(j-1,j); their sum
+  is T. The receiving row matters only modulo q. Rotate it to residue
+  zero. A column of residue 1 has zero internal defect. Test the other
+  q-1 residues and all q missing residues. Rotation by q on a repeated
+  cycle puts the named column in the first copy without changing the
+  receiver's phase. For aligned equal cycles below interchange copies.
+
+Throughout, one outside arrival per distinct inactive cycle length
+suffices: rotate the cited cycle and interchange equal cycles. No
+reflection reversing the orientation of the winner is used.
+
+Two negative modes. The census gives only two equal cycles of length
+q=3 or 4, each at frequency one, with 2q<=n<3q. For their coefficients
+w,p let S=|w|^2+|p|^2>0. Maximize energy divided by weight over
+
+   |w|^2, |p|^2                                   weight .61,
+   |w+exp(-i pi j/q)p|^2/2,  0<=j<2q              weight .89.
+
+The maximum is at least S. Otherwise each individual share is between
+.39 and .61; the nearest phase is within pi/(2q), giving a combined
+share >=1/2+sqrt(.39*.61) cos(pi/6)>.89. Keep the winning lower bound
+and all comparisons with the winner as nonpositive quadratic forms.
+In particular its coefficient is nonzero. Independent rotations and
+interchange reduce to three choices:
+
+   individual    the first q-cycle alone, k=1;
+   even j        j=0, concatenate the two cycles, k=2;
+   odd j         j=1, interlace A_0,B_0,A_1,B_1,..., k=1.
+
+The active Fourier energies equal the selected energies by substitution.
+Each list admits the relabelings used in (4): on the interlacing a
+one-place rotation exchanges the cycles and advances one of them.
+It preserves the selected energy and permutes the competitors. The
+other cycle of an individual winner can still be rotated independently.
+Apply (4) and (3) exactly as before.
+
+Why pencils often suffice. With just one negative mode w and all
+remaining costs positive, write the centered residual coordinates as v.
+In these coordinates a projected defect and (2) have the form
+
+   E = beta |w|^2 + Re(conj(w) L v),   F = -alpha |w|^2 + v* G v,
+
+where G is positive definite and alpha>0. If beta>0 and
+beta^2>alpha L G^(-1) L*, completing the square gives
+E+(beta/(2 alpha)) F positive definite. The checker just tests the
+supplied combination directly. It never assumes invertibility in
+the presence of a neutral mode.
+
+4. Caps and disks
+-----------------
+We spell out all splits. For coefficients w nonzero and p write
+R=|p/w|. Caps R<=b and R>=b use opposite signs of |p|^2-b^2|w|^2.
+On a closed band l<=R<=r with arg(p/w) within pi eps of pi t use
+
+   |p|^2+lr|w|^2-(l+r) Re(exp(-i pi t) conj(w)p)/cos(pi eps) <= 0. (5)
+
+The left side is at most (|p|-l|w|)(|p|-r|w|). A free disk means
+use (5) at t=0 WITHOUT (4); rotations are then available afresh.
+
+Western sectors (2,7). At seven only, choose P minimizing F among ALL
+permutations. The average guarantees a negative minimum even if the
+minimizer is not in the decomposition. Comparing with a swap of
+successors gives for every i<j
+
+     -Re(u conj(x_i-x_j)(x_{P(i)}-x_{P(j)})) <= 0.
+
+Include these forms in all cases of this sector at seven. At seven
+and eight the pentagon with a transposition (and the remaining fixed
+point at eight) uses the following rule instead of (4). Take w=w_2
+of the pentagon, p the normalized difference on the transposition.
+Rotations and pair interchange give all tenth-root phases of p/w.
+Use the low cap, successive free disks with eps=1/10, and the high
+cap at the ends of this list:
+
+          .20, .25, .33, .45, .65, .90, 1.30, 1.88.
+
+On the high cap also use |p|^2<=.75 ||x||^2. To see this, B is a real
+contraction by Birkhoff. Applying |v^t v|<=v*v to v=(I-B^t B)^(1/2)x
+gives |1-lambda^2| |x^t x| <= (1-|lambda|^2) ||x||^2. For the even
+side m=6 or 8, (1) gives Im lambda>(1+Re lambda) cot(pi/m). Since
+1-|lambda|^2<=2(1+Re lambda) and
+
+   |1-lambda^2|^2=(1-|lambda|^2)^2+4(Im lambda)^2,
+
+we have |x^t x|<=sin(pi/m)||x||^2<=||x||^2/2. Rotate x to make p
+real and project Re x on the real unit pair character. This gives
+2|p|^2<=||x||^2+|x^t x|, as required. No circularity assumption.
+
+Sector (4,5) at seven. Only three partitions need changes:
+
+* 7: w=w_2, p=w_1. Use (4) with R<=.32. Then use consecutive free
+  disks cut at .32,.42,.52,.62,.74,.87 with eps=1/7. The frequency
+  difference is a unit modulo seven.
+* 5+1+1: only for an outside arrival with missing column 4 (number
+  from zero at the receiver), split (4) at R=.16, using both caps.
+  Here w=w_1 and p is the normalized difference of the fixed marks.
+* 4+3: w,p are the first coefficients of the square and triangle.
+  Keep the two internal tests. For each outside test keep (4) with
+  R<=.33, then with (5) on [.33,.45] and [.45,.65]. Both rotations
+  were spent naming the arrow. Cover the ENTIRE phase circle by the
+  consecutive endpoints below in units of pi, using the midpoint
+  and half length for t and eps:
+
+             (-16,-8,0,2,3,4,6,8,16)/16.
+
+  Finally use one free disk [.65,.96] with eps=1/12: independent
+  rotations now give all twelfth roots.
+
+For 7 and 4+3, respectively, g(7,2)+.87^2 g(7,1) and
+g(4,1)+.96^2 g(3,1) exceed .001. All other costs are nonnegative,
+so higher ratios violate (2). Every split includes its endpoints.
+
+5. Nine: switch the projection, not the permutation
+---------------------------------------------------
+Use sections 1-3 at the actual order. On either side of the third
+root select ONLY the facing ninth-root side. This makes the frequency
+1/3 neutral. Three triangles can no longer win. On the left the only
+negative modes (h,k) are (4,1),(7,2),(8,2); on the right they are
+(5,2),(7,3),(8,3). Over all thirteen sectors the only partitions
+with two negative modes are 4+4+1 in (3,7), (4,7) and (4,9), already
+covered by the two-wave rule. The following list gives ALL exceptions
+to the ordinary projection tests.
+
+Companion lemma. Suppose w is a nonzero mode of the winner and p is
+a Fourier coefficient on another cycle. At small |p/w| use (4) on w
+and the low cap. At large |p/w| use (4) ON p and the high cap. This
+is legitimate even at zero cost for p: section 3 requires just a
+nonzero projection and an available polygon side. In between, forget
+the arrow and rotate the two cycles independently to use (5).
+
+Apply this rule to the four rows below. The first two cycles have
+lengths h,r. Use the stated frequency for w and frequency one for p.
+The low and high projected lists each see ALL other cycles as possible
+sources of outside arrivals.
+
+    sector      cycles                k       low m     high m
+     3,7        4+3+2 or 4+3+1+1     1         8          9
+     3,8        5+3+1                2         5          9
+     5,7        5+3+1                2         5          9
+     5,6        5+4                  1         5          8
+
+Use the SAME low cap, six free disks and high cap in all cases, cut at
+
+             .525, .605, .70, .79, .89, .99, 1.10.
+
+Take eps=1/(hr), since h,r are coprime and k is a unit mod h.
+The only other refinement away from (2,9) is the full 9-cycle in
+(5,6). Use w=w_2, p=w_1 on it. Use (4) with R<=.32, then free
+disks cut at .32,.45,.59,.75 with eps=1/9 by the unit frequency
+difference. Higher ratios contradict g(9,2)+.75^2 g(9,1)>.0006
+and (2). This is the one-ring split of CLIPPED-9.txt.
+
+The last sector (2,9). Use the even side m=8. Among permutations
+minimizing F choose one with the fewest fixed points. Two fixed
+points i,j are impossible: joining them into a transposition changes
+F by Re(u)|x_i-x_j|^2<=0 and reduces their number. Only modes
+(5,2),(7,3),(9,4) are negative. Thus the eight eligible partitions
+reduce to the five below. Where specified use all 36 successor-swap
+comparisons of section 4. They concern the FIRST permutation only.
+
+* 9 (7 rows). The tied shifts on the projection w_4 are 1 and 8,
+  at psi_9=pi. Among the arrows of a given offending shift choose
+  the smallest defect in (4), then rotate to row zero. In addition
+  to the swaps, include E_0-E_i<=0 for i=1,...,8 on that shift.
+  A minimum over the whole orbit is negative if any member is;
+  the minimizing arrow need not itself carry mass in B.
+* 5+3+1 (13 rows). Ordinary projection only.
+* 7+2 (33 rows). Take w=w_3 and p the unitary alternating coefficient
+  of the pair. Use the companion lemma with the following cuts:
+
+          .25, .28, .31, .34, .38, .46, .54, .66, .80, .96.
+
+  On the nine bands include swaps. Rotations allow |arg(p/w)|<=pi/14;
+  split this interval in half (centers +/-pi/28, half width pi/28).
+  For the high cap on the pair use period two in (4), m=8. Indeed
+  the step is -1, a vertex on the facing eighth-root side.
+* 5+4 (7 rows). Take w=w_2 on the pentagon, p the alternating
+  coefficient on the four-cycle. Use just F and a low cap, then F
+  and free disks with eps=1/10, cut at .30,.60,.95,1.45. Above
+  that use the high cap and project p (again period two, m=8).
+* 5+2+2 (21 rows). Use the same w and cuts. Write p,z for the two
+  unitary pair differences, imposing |z|^2<=|p|^2 throughout. Keep
+  the low cap as before. On each band [l,r] use the disk for p/w
+  as before, with swaps. Since |z/w|<=r, add either the cap
+  |z/w|<=.30 or a disk for z/w on [.30,r]. Only its independent
+  sign is still free: take all four centers (-3,-1,1,3)pi/8 of
+  half width pi/8. For the high cap project p, testing the pentagon
+  AND the second pair as outside types. Include both inequalities
+  |p +/- z|^2/2<=.70 ||x||^2. These are real unit characters, so
+  section 4 applies with sin(pi/8)<.40. Pair sign changes permute
+  the two inequalities. No ordering of phases is used.
+
+6. Disjoint sector ledger
+-------------------------
+N is the dimension of the test. The orders column lists EXACTLY the
+incidences assigned to it; (d,e) sorts the endpoint denominators, NOT
+the orientation of t. The a,b column gives the polygons in turn order;
+* denotes clipping and selection on a,N. P counts retained winning
+partitions; rows include pencils. Initial chords are additional.
+
+  N  orders   d,e    l      r     a,b      t     P   rows  pencils
+  6    6      2,5   2/5    1/2    5,6    .000    1     8      1
+  6    6      3,4   1/4    1/3    4,6    .200    7    46     25
+  6    6      3,5   1/3    2/5    6,5    .610    5    34     15
+  6    6      4,5   1/5    1/4    5,4    .585    4    24      5
+  7    7      2,7   3/7    1/2    7,6    .000    3    22      1
+  7    7      3,5   1/3    2/5    6,5*   .000    8    67     30
+  7    7      4,5   1/5    1/4    5,4*   .210    7   124     18
+  7    7      4,7   1/4    2/7    4,7    .070    7    53     21
+  8    8      2,7   3/7    1/2    7,8    .000    4    37     12
+  8   7,8     3,7   2/7    1/3    7,6    .680   11   108     45
+  8    8      3,8   1/3    3/8    6,8    .180   11   108     49
+  8    8      4,5   1/5    1/4    5,8    .000    6    61      9
+  8  6,7,8    5,6   1/6    1/5    6,5    .590    6    61     30
+  9    9      2,9   4/9    1/2    9,8    .000    5    81      8
+  9    9      3,7   2/7    1/3    7,9    .000   10   149     40
+  9    9      3,8   1/3    3/8    9,8   1.000    8   102     35
+  9   8,9     4,7   1/4    2/7    8,7    .510   11   128     77
+  9    9      4,9   2/9    1/4    9,8    .720   11   128     89
+  9    9      5,6   1/6    1/5    6,5*   .100   12   147     60
+  9  7,8,9    5,7   2/5    3/7    5,7    .250    8   102     47
+  9   8,9     5,8   3/8    2/5    8,5    .750    9    95     60
+  9    9      5,9   1/5    2/9    5,9    .000   11   124     43
+  9  7,8,9    6,7   1/7    1/6    7,6    .400    7    81     40
+  9   8,9     7,8   1/8    1/7    8,7    .400    4    45     34
+  9    9      7,9   3/7    4/9    7,9    .420    3    31     22
+  9    9      8,9   1/9    1/8    9,8    .400    2    21     21
+                                                ---  ----    ---
+                                                181  1987    837
+
+Example: in the last row only (h,k)=(9,1),(8,1) are negative.
+On 9 the shifts are 1,2. This leaves seven internal columns. On 8+1
+the shifts are 0,1, leaving six internal and eight missing columns.
+All 21 tests close by pencils. For example on 9 with the loop at
+row zero, 26132268 F+22794410 E is positive definite. This illustrates
+why naming one arrow can cost much less than listing all permutations
+that might carry it.
+
+Transfer is local, not monotonicity of the theorem. Group intervals
+only when l,r,a,b and the clip agree. For n<N adjoin identity rows
+and columns and zero marks; take P from the padded Birkhoff law. All
+nontrivial cycles, hence every active list of h labels, lie on actual
+labels. In section 3 compute m at N. We need the projected side only
+for members with h<=n. The checker verifies m<=n there, with ONE
+exception: the high triangle in (5,7) uses m=9. But at every vertex
+of the common triangle Z the excess in (1) for psi_9=7 pi/9 exceeds
+.005, hence so it does throughout Z. We never assume exteriority to
+an unaffordable polygon. The selector and clip are available at every
+member. No swap comparisons are used on padded groups. The prices at
+N apply also to the padded vector.
+
+This accounts for 5/5, 8/8, 10/10 and 13/13 open noninitial sectors:
+36 incidences in 26 groups. By sections 1-5 and the strict checks
+below no exterior eigenpair exists. For a proof of 6-8 alone replace
+the last thirteen groups by the following five, NOT additional
+incidences. They are retained in the original packet and its replay.
+
+  N  orders   d,e    l      r     a,b      t     P   rows  pencils
+  8    8      4,7   1/4    2/7    8,7    .500    7    67     44
+  8   7,8     5,7   2/5    3/7    5,7    .400    5    47     31
+  8    8      5,8   3/8    2/5    8,5    .760    5    47     33
+  8   7,8     6,7   1/7    1/6    7,6    .400    4    38     23
+  8    8      7,8   1/8    1/7    8,7    .400    2    18     17
+
+7. Exact computation and scope
+------------------------------
+From the tree root, standard-library Python 3.10 or later:
+
+    python -I -S -B notes/winner-prices/unified.py
+    python -I -S -B notes/winner-prices/unified.py --nine
+
+                   groups     P    rows   pencils   prices   strict checks
+    6-8 alone        18      103    970     409       561       33351
+    9 alone          13      101   1234     576       658       55935
+    section 6        26      181   1987     837      1150       84515
+
+The last line is the union WITHOUT the five redundant groups (217 rows).
+Pencils check one matrix, prices N^2+|Z| each. The checker imports
+only adjacent rings.py, balance.py, verify.py and the standard library.
+It reconstructs the census, costs, ordered cases and forms. No input
+record decides which partition, improvement or band to omit. Files
+in command order (bytes and SHA256):
+
+    unified.json     5,373,972
+    a9b05985fc57919ee5083134d5244cb1c8c8e093deb1d53d643ea6ca5325191f
+    unified9.json   10,516,693
+    737f34a9eaa84f365dec19c14c9e9bb425becb44785e79cb292734ce3b5af41f
+
+Each record is a name and integers in units 10^-8 of decoded magnitude
+<=10^6. Two numbers encode a pencil. Otherwise read W by rows (real,
+imaginary), then the A and D upper triangles by rows (real diagonals,
+real then imaginary off-diagonal). Last come the nonnegative weights
+on the forms for each edge in row order, then each vertex in contour
+order. Forms follow (2), then (4) or the disk/cap replacing it, then
+any further restrictions. Each matrix uses its own weights.
+
+Error budget (entrywise absolute complex errors). The Machin series
+and degree 48 Taylor bounds in verify.py give cosine error <10^-22
+and phase error <delta=10^-21. Integer square roots give inverse-root
+error <10^-24. Angles before evaluation are rational multiples of pi.
+Zero costs are recognized by exact angle equality on every selected
+side; other costs use error 2*10^-22. Each crossing determinant exceeds
+.30 before the error allowance. Numerator and determinant errors are
+<6 delta each, and each quotient has magnitude <7, so vertex errors
+are <10^-18. These errors also suffice for the .001 clipping tests.
+
+X is exact with entries of modulus <=1. Each wave entry has modulus
+<4 and error <10^-20 by its at most nine summands. Multiplying by
+one more phase and inverse root costs <2*10^-20 in total. Thus S,T
+have entry errors <10^-18; each corrected shift score has error
+<3*10^-18. At most eight differences define a column price, costing
+<48*10^-18. A row price costs <51*10^-18. Thus (4) has error
+<10^-16 and even differences of rotated defects cost <2*10^-16.
+For (5) the cosine is >.70 and its quotient has magnitude
+<6 and error <20 delta. The two-wave sums have entries <8 with errors
+<4*10^-20, and reciprocal weights are <2. Expanding the products
+bounds disk, cap, energy, real-character, swap and cost errors by
+10^-16 too (the sum and difference energies use a factor 1/2).
+
+Allow even 10^-15 per form entry. At most 46 multipliers <=10^6
+contribute <4.6*10^-8. Nine W entries of modulus <=2*10^6 against
+a vertex and rounding both components to units 10^-12 bring this
+to <5*10^-8 per matrix entry. The operator error is at most eight
+times this, below the 10^-5 diagonal subtracted before testing.
+Fraction-free Gaussian-integer
+elimination checks exact divisions and strictly positive leading
+minors of every reserved Hermitian matrix. This is a strict test on
+the original forms, not a floating-point eigenvalue decision.
+
+Optional search from this directory (NumPy and SciPy), NOT replay:
+
+    python -B fit_unified.py NEW.json
+    python -B fit_unified.py --nine NEW9.json
+
+A pencil search and fit.py propose integers; the exact test accepts
+or rejects them. Early unweighted two-wave tests and a single uncut
+square test at seven were inconclusive. Normalizing a phase after
+fixing both ends of the outside arrow would not justify a narrower
+circle cover. At nine swaps alone did not settle the full western
+ring in search; nor did the coarser first band [.25,.31] in 7+2.
+Failed searches are not obstructions or parts of the proof.
+
+Implementation controls, not proof: numerical comparisons on 3,735
+forms at 6-8 and evaluations of all 5,095 forms at nine; 302 and
+335 damaged-input or guard tests respectively rejected, as were
+both optimized Python modes.
+
+This replaces, for this route only, the order-six citation, the
+order-seven catalogue and switches, and the order-eight contour and
+108,162 archive members in COMPOSITION.txt at cdae7400. At nine it
+replaces the four transfers in ORDER-9.txt, the profile and matching
+tests, 194,536 transition orbits and the three-triangle coefficient
+cover. It neither changes nor audits those arguments. Use the same
+price lemma for the later winner cases; the prefix alternative from
+32 is in notes/stopped-angular-cuts/SMALL-ORDERS.md at
+6cdefcf63211a3125c5985c0d45b5e833fb8390e (see also COMMON-WITNESS.md).
+Neither the intervening nor the upper orders are inputs here.
+Independent review is pending. No unrestricted HJL result is claimed.

@@ -1,0 +1,251 @@
+Coupled cuts and the two-turn reduction at orders 80 through 99
+===============================================================
+
+Computer-assisted ordinary PM proof candidate for independent review.
+Use the geometry, radial dynamics and angular tests in PROOF.txt with
+the reciprocal tilt correction 9abc073d, and the shifted pair argument
+in SHIFT.txt (including its references to PREFIX and UPPER). This
+note proves the new steps. No conclusion in a higher order is used.
+The changes also give several general tests on individual witnesses.
+
+1. An extended tilt links two ranks
+------------------------------------
+
+Write R_h=epsilon L_h-U_h, so R_h>=g_h(1-P_h) at a proper cut.
+Suppose either h is the full order or g_h>G, and i<h. For clarity all
+angles in this section except the D's are measured in turns. Suppose
+after orienting the circle h alpha has signed residual v in (0,1/2)
+from an integer. Pick 1/2<c<1. Increase the magnitude of the total
+deviation by c-v, with the same sign as the original sum of the D's
+modulo a full turn. Distribute this tilt across the h coordinates with
+weights 1/(Q_h a_j). As in corrected PROOF (4), the tilted angular cost
+in expectation, times Q_h/(2 pi^2), is at most
+
+ A+(c-v)^2-G Q_h (1-P_h)/(2 pi^2),     A>=E L_h Q_h/(2 pi^2).
+
+For a full prefix the last term vanishes. On simultaneous preservation
+of i and h, the two tilted total deviations, up to a common sign and
+modulo integers, are
+
+ v_i+(c-v) Q_i/Q_h,    v-v_i+(c-v)(1-Q_i/Q_h),                         (1)
+
+where v_i is a signed residual of i alpha. Assume both displayed lifts
+are in [-1/2,1/2]. Then the sum of absolute principal angles in turns
+is at least c. This statement remains true if one lift is negative.
+On preservation of h alone we always have at least 1-c.
+
+For either lower bound reduce the absolute angles to the required total,
+then minimize the cosine loss as in PROOF section 4. Use the larger total
+2 pi c in the small-angle tests, taking
+
+ y>=2 pi c/(h z),   sigma<=1-y^2/(12(1-y^2)),    2 pi^2 c^2<h z.
+
+Here z is a physical floor at h. The proof with equal allocation to
+start is valid also beyond a half turn since the absolute sum, rather
+than its residue, is constrained. Consequently the scaled expectation
+is at least
+
+ sigma[c^2 P_h-(2c-1)(1-P_i)].
+
+The union bound suffices, even if its lower bound for simultaneous
+preservation is negative. If G h>=2 pi^2 c^2, the terms involving
+1-P_h can be dropped, giving
+
+ 1-P_i >= [sigma c^2-A-(c-v)^2]/[sigma(2c-1)].                          (2)
+
+Thus a nearly tight terminal tilt can force leakage at earlier ranks
+even when their own polygon deficits would allow preservation.
+
+The kernel invokes this at h=3d-e>e, d>=16, h>=60. We have
+v=1/d+h t/(de) by pe=-1 mod d, and v_i=t/e at i=d or -(1-t)/d
+at i=e. Check v<1/2, use the lower panel value nu in c-v and upper
+endpoint in v-v_i. The first fraction in (1) is <=i/h by sorting.
+The second is <=(h-i)/(h-i+i z) by the floors. The lower endpoints
+of (1) exceed -1/2 since v_i>=-1/d and v-v_i>0. Take c=.645, G=.245.
+The code skips each unverified leakage bound separately.
+
+Here is the quantifier order in the recursive call. In a first pass
+all earlier floors are unconditional on exteriority. If rank h lacks a
+certificate, assume h is full or g_h>G. Use the first-pass floors only
+to prove (2), and rerun from the start with these lower bounds for the
+two leakage probabilities. This bounds the earlier gaps by E i/(1-P_i)
+using the lower bounds, or by B/(1-P_i) in a state. No later floors are
+fed back into (2). The second pass must certify the terminal rank h
+and, if h<N, give a physical gap cap <=G there. Thus the hypothesis
+is impossible. Return to the first pass with full rank excluded and
+cap G in the proper case. Depth is at most one. For a group of orders
+the conditional argument is needed only for actual orders >=h. At
+h=N only a full rank is possible. Earlier ranks are still individually
+tested in the original call.
+
+2. Two adjacent cuts that both break
+-------------------------------------
+
+Put x=g_(h-1), y=g_h. Lower bound the respective break probabilities
+by u,v from the bin tilt (4) and, when available, (2). Then
+
+ R_(h-1)+R_h >= u x+v y+(u+v-1)_+ min(x,y).                              (3)
+
+Indeed in each permutation each broken cut costs at least its gap in
+the missing-minus-incoming sum. If both break there must be a jump
+from the first h-1 labels beyond h or the reverse. Without either
+jump, breaking the first cut needs the middle label in both directions
+and leaves no way to break the second. A forward jump pays an extra y
+at the first cut, a reverse jump an extra x at the second. This proves
+(3) after taking expectations, with no reversibility hypothesis.
+
+For x>=y write a=u, b=v+(u+v-1)_+, B for the sum of the two state
+budgets. If b<a then x+y<=2B/(a+b). Otherwise for x<=L use
+x+y<=L+(B-aL)_+/b. Take the larger of this and the branch with
+roles interchanged, then intersect with the sum of the two separate caps.
+This is used only when u+v>1. For the preceding bin l and current j
+maximize over l<=j, adding the prefix maximum of best up to l from
+two steps before. The separate alternative lim[j] covers a reset at
+the first cut and zero covers a reset at the second. As in PROOF,
+a reset means a hull vertex was still outside the prefix, so its next
+radius already has floor H. Apply this additional test at d>=16 with
+panel denominator at least 64 and positive step.
+
+3. The other radial refinements
+--------------------------------
+
+For a short tail k=n-h<d at an individual order let s be a lower bound
+for the squared spectral distance of all permutation blocks of length
+<=k from lambda. Use the minimum of dist(j alpha,Z)/j over 1<=j<=k
+by endpoints, then the sine lower polynomial and the factor 4(1-E).
+Use ordinary squared norms and let m2 bound the tail squared norm below
+by (z-G)^2 for a current cap G<z. The tail has its own variance budget
+
+ P_h s ||v_tail||^2 <= E_P ||(Pv-lambda v)_tail||^2
+                      <= 2E ||v_tail||^2 + 2 R_h.
+
+On preservation use normality. On all draws sum the squared radii
+entering the tail minus those leaving. Their difference is at most
+twice the corresponding first-power difference since the missing
+prefix radii dominate the incoming ones and all are <=1. This proves
+the second inequality by the row equation. Thus with R_h<=B use
+
+ g_h <= B s m2 / ((s-2E)m2-2B)
+
+when the denominator is positive. Iterate the improvement four times.
+
+For local prices of SHIFT section 5 use the common .765 floor and
+the minimum over lengths 1 through span-1, span=min(7,e-d+1)
+at d>=16 and 3 at 9<=d<16. The angular bound for length j is still
+j(1-cos(2 pi dist(j alpha,Z)/j)) times the floor. To see it for
+general j, diagonalize the unitary cyclic shift on a vector of j unit
+phases whose successive phase ratios give the deviations, after
+subtracting their common mean lift. Equivalently choose the vector
+of prefix products after subtracting the mean, so it closes. The real
+part of the rotated shift has largest eigenvalue the cosine of the
+distance of the mean to the j-root grid. This gives exactly the bound
+and includes j=1. Use the same price window proof as before.
+At smaller floors keep width one. The smaller denominators d<=8
+use the original windows with a different finite list of trial prices.
+The minimum physical floor guard here is .15 with h z>=6, which still
+ensures the optimizer argument of PROOF (4).
+
+4. Only two adjacent turns need remain good
+--------------------------------------------
+
+Use the constants and notation of SHIFT, with four changes. First,
+rho can bound a_h/sqrt(S) from below. In the probability estimate
+normalize by sqrt(S) from the start. Then the mean radius is <=1,
+the harmonic-mean argument is homogeneous, and the assumed squared
+gap after normalization is K/h or larger. All the previous derivative
+and slack estimates still apply, using the mean <=1. In particular
+the common sine multiplier of the optimizer is <=pi/h since the
+harmonic mean is <=1. The angular moment bounds Z and V are unchanged.
+
+Second, class 4 has d>=3, X=3, L=7, zz as in class 2, checked directly
+at the actual h using the chord bound. The mean penalty for this class
+is 56 with eta=.05 in place of 200 and .02. In all real variance and
+eps0 terms replace 100 by 28 in this class. All other classes use the
+same constants as SHIFT. The lambda in the checker named lam is just
+this integer penalty.
+
+Third, fix the violated facet normal psi nearest to arg lambda. A good
+preserving draw must now have all angular deviations from arg lambda
+at most theta0 and its lifted total increase divided by h must be
+psi plus or minus pi/h. Use lifts around arg lambda throughout.
+For the additional bad draws satisfying the angular threshold but
+missing the two adjacent turns, the sum of deviations from psi has
+absolute value >=3pi. In the P0 score choose the optimizing offsets
+with sum h(arg lambda-psi) added to these deviations from arg lambda.
+The resulting lifted total is the same as for psi, and individual
+angles are bounded by theta0+aa. Weighted Cauchy, or just the minimum
+radius, gives an extra candidate denominator in SHIFT section 1
+
+ 9 pi^2 rho sinc^2((theta0+aa)/2) - pi^2.
+
+Use the minimum with the old nonleak denominator. The two good turns
+give b_G=zeta, W=0, |k|<=1 exactly. There is no many-winding estimate
+needed, and no la term in S_test. The phase difference between W_P
+and v is bounded by theta0+2 pi/h since each good grid angle differs
+from arg lambda by at most 2 pi/h. Thus replace 2theta0 by theta0+2 pi/h
+in the bound on angle for the logarithmic remainder. All grid and
+variance arguments otherwise persist, including the two indicators
+of SHIFT. The checker retains conservative small-angle sanity tests.
+
+Fourth, improve the minimum contribution to h^2 Y of a nonleaking bad
+draw. For a wrong turn within the angular threshold use
+
+ 9 pi^2 sinc^2((theta0+s)/2)/Z1
+
+by weighted Cauchy and the inverse product bound. Otherwise there is
+an absolute principal deviation from psi at least theta0-s. If one
+such deviation reaches tcap=1.32, use 4h rho^2 sin^2(tcap/2).
+If it does not, the remaining deviations have absolute sum at least
+rem=pi-tcap since the full sum is an odd half turn. Add to
+4h rho^2 sin^2((theta0-s)/2) the term
+
+ rem^2/(Z1 L(rem/(h Z1 rho^2))).
+
+This follows by the supporting line of SHIFT on absolute angles with
+D=rem/(h Z1 L). For this application the angles may reach pi.
+The line remains valid on [0,pi] for b<=.5 since the only other
+possible maximum of b u+cos u-1 is at pi and b pi-2<0. The checker
+verifies the smaller input. Use the minimum of the three contributions
+in rn. All fixed-height checks are again monotone in the required
+direction, with h0 and n0 used independently.
+
+5. Conditional normalization and receipt
+------------------------------------------
+
+The first test uses physical floors as conservative normalized floors
+since S<=1. If needed, partition S into intervals [low,high] of width
+at most .005, starting at the mean squared floor rounded down. Then
+
+ rho<=z/sqrt(high),   V<=1/low,   Z<=high mean(1/a_i^2).
+
+To bound the last mean, write d_i=1-a_i^2. The total d_i is at most
+h(1-low), and 1/a_i^2=1+d_i/a_i^2. Charge d_i at rate 1/l_i^2 up to
+capacity 1-l_i^2, taking the smallest floors first. This linear
+allocation is an upper bound and the original Z bound also applies.
+Every interval must pass some row. For the squared cap take the
+largest certified high K across the intervals. Full-only rows remain
+restricted to h=N.
+
+Run python3 -I -S -B coupled.py with g++ available. It checks every
+row with fractions and replays the complete adaptive cover in the
+sibling kernel with undefined behavior checks and assertions. The
+grouping convention and output columns are those of SHIFT section 6.
+There are 20 first chords, 1420 smaller-denominator representatives
+and 23272 larger-denominator representatives, total 24712. This is a
+finite proof candidate and does not establish unrestricted HJL.
+
+range 80 99
+guards 234 77 266187 405
+coupled.cpp 20ac43e031d567c7886d97df23180a0a34e5a703147a61247b64432acdad8d35
+coupled.py 1cb5119bb3c50cc85b01b5657c9ba75dd0fd9e7a1b227709c983b9c39a952782
+upper incidences 23272
+2266 6444 0 0 3c5d5eec0b3a19b218396bf7d83cd0d9f6fc8cb90e22b6a899912152c547c94c
+lower from 80
+355 3826 0 0 f0ba91721bbb9acd8574f78b4edd3d4fc9aee13d6cf3a359d2ec4872f101c84e
+lower from 85
+355 3492 0 0 3d58885897ea52a1df732d674e329f5a3b65834594a627f9b72b550636fb2aa8
+lower from 90
+355 3379 0 0 5830aef29cf78d25f358cd335fc950cb43d5598679fbc0bd7ac553801617d190
+lower from 95
+355 3265 0 0 cab65d538ab1aca43a9cf3bfeee15d60eaadf10527e9c55e0fbfe545bdeb4fe4
+complete 80 99

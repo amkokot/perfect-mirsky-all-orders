@@ -1,0 +1,34 @@
+Order 20, adjacent denominators 8 and 13
+========================================
+
+Research proof for independent replay. Use the same angle and
+endpoint convention as TWENTY. The interval is 3/8 to 5/13.
+The first regular polygon has M=16 sides, the other 13.
+The angle panels start over the full interval.
+
+Apply CUT-PATH with n=20. In the gap split, the first lower
+bound at index M is lev[a]/(1000 M), and the second at e is
+lev[c]/(1000 e). In particular the first one does not constrain
+the eighth drop. These are simultaneous lower bounds from the
+band hypotheses. Discarding an unavailable drop only weakens
+the test. The cut path, flux and one-deletion arguments and
+their proof dependencies are unchanged. The start of the path
+test is at least 11. The other tests are the angular and band
+tests used with CUT-PATH. This is a separate whole-interval
+check and does not rely on partial success of a previous run.
+
+Replay with g++ using python3 -I -S -B flow57.py. The receipt
+records 261 passed leaves, 0 remaining. There are 59 leaves
+before depth ten and 202 at depth ten. To check the aggregate
+from trusted terminal output, use
+python3 -I -S -B flow57.py join flow57-receipts.txt
+SHA256 of the receipt file
+1c2d1901b823886a343249410d1081df2c0b6877f754cb9360554025f07beb15.
+
+Both endpoint polygons still exist down to order 16. The
+positive-prefix restriction in CUT-PATH and DESCENT therefore
+gives five incidences through order 20. The running count from
+MULTIPLE-STRIDE becomes 334/565 at 9 through 22 and 97 direct
+tasks outstanding on this route. At 20 this is 59/63 plus the
+first chord. The remaining pairs are (2,19), (3,19), (3,20)
+and (10,11). No claim for the whole order.

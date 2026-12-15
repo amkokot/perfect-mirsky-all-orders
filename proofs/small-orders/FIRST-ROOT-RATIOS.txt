@@ -1,0 +1,99 @@
+Consecutive radii between first roots
+=======================================
+
+Private ordinary PM proof candidates. Four more smaller-order
+incidences pass. In (7,8) the starting profile follows directly
+from the eigenvector equations. No angular computation at a
+larger order is needed for it.
+
+1. An elementary ratio at the last cut
+
+Let 2 pi/(d+1) <= theta <= 2 pi/d and H=d or 2d. Suppose
+lambda is exterior to Pi_H and Pi_(d+1). The normals and offsets
+are L=2 pi/d-pi/H, R=3 pi/(d+1) and cos(pi/H), cos(pi/(d+1)).
+At L the closest root of order at most d is at 2 pi/d, allowing
+a tie with 1. Indeed all other positive arguments up to pi are
+larger and the remaining arc cannot come closer than 1. Thus
+REPHASING-BARRIER section 2 with p=1, A=cos(pi/H) gives
+
+                      a_(d+1) > cos(pi/H) a_d
+
+whenever a_d is positive. For j<d choose an interior price w.
+For all those j the ratio a_(j+1)/a_j exceeds r whenever
+
+ cos(pi/H) sin(R-w)+cos(pi/(d+1)) sin(w-L) > r sin(R-L)
+ and every root of order below d projects at most to r at w.
+
+Induct from a_1=1. Here are simultaneous choices, with b a
+rounded-down value of cos(pi/H).
+
+ d     H      w        r       b
+ 7     7     .830    .9770   .9009
+ 6    12     .970    .9780   .9659
+ 6     6     .980    .9648   .8660
+ 5    10    1.114    .9650   .9510
+ 5     5    1.166    .9420   .8090
+
+Run python3 -I -S -B ratios1204.py. Use the same degree-30
+cosine enclosure as PREFIX-FIFTH, with arguments reduced to
+the principal interval and 10^-11 error per value. The last
+four rows are necessary conditions only in this note.
+
+2. Apply the first row
+
+In (7,8) at any order at least eight, successive downward
+rounding gives floors in thousandths
+
+            1000 977 954 932 910 889 868 781.
+
+In particular the weaker first eight floors used by
+SHIFT-BEFORE-SORTING at height eight, stride one, all hold.
+That estimate gives g_8<=.609, hence a_9>=.171, when the
+ninth rank is present. Use the same price proof as DIRECT-12
+on the actual number of rows with this gap cap. The normals
+are pi/7 and 3 pi/8, the shifts in [-.750,.800], and
+the side parameters .449,.393. The interior target in the
+midpoint frame is (.976636,.032122). All directions are
+positive and within 1.4 of both normals, and twists below 48.
+Start the GAP-SLOPE rows at eight rather than seven. All
+strides are one and the rows for the proper heights from
+eight through eleven are (.800,.609), (.820,.547),
+(.820,.520), (.820,.496), as applicable. Use extra1020 and
+check105. At full height apply WEIGHTED-INTERPOLATION.
+
+3. Also (5,8) at ten
+
+Here use the angular part at order twelve only. As in
+FOUR-SHORTER apply DESCENT to the conditional computation.
+Both endpoint polygons Pi_10 and Pi_8 are available. The
+583 terminal checks use exactly the angular baseline of
+DIRECT-12 with the following profile guard
+
+            1000 975 950 925 900 760 760 760.
+
+For the price test on the original ten ranks use
+theta=2 pi(2/5-t/40), 0<=t<=1, L=7 pi/10 and R=7 pi/8.
+The interior target is (.974035,-.050061). The side parameters
+are .315 and .393. Use the same shift interval and argument
+bounds as above. The three GAP-SLOPE rows at 7,8,9 are
+(.820,.694), (.800,.609), (.800,.543), with strides 2,3,3.
+At seven use the corrected slope of FIVE-NINE-9. All actual
+sector interiors use the stated strides. Endpoints are root
+rays. The full-height test and final-block rule are unchanged.
+
+4. Replay with assertions and previous dependencies
+
+For (5,8) use python3 -I -B angle1204.py angle. It restores
+the exact sources from direct1197, verifies the pins and
+runs the table checker and sanitizer build. For the price
+tests use python3 -I -B step1199.py i.
+
+   pair       n     i     recursive calls
+  (5,8)      10     0          2851
+  (7,8)      10     2           222
+  (7,8)      11     3           535
+  (7,8)      12     4          7333
+
+See records1204.json and map1204.py. Other indices have no
+credit here. All four are shorter incidences, so the 25
+highest-order tasks do not change.

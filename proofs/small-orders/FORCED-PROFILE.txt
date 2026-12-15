@@ -1,0 +1,122 @@
+Forcing a profile from a partition that wins
+==============================================
+
+Private proof candidate for checking. This is a conditional
+exclusion for (9,10) at order 17. It uses CYCLE-PRICE,
+ORDER-18, TWO-WINNERS and PREFIX-CYCLE. Normalize the leading
+radius to one. In the following tables divide by 1000.
+
+Claim. For a putative exterior witness in
+theta=2 pi(1/9-t/90), 364<=1024t<=698, assume
+
+   lower a_1..a_12    1000 988 976 964 952 940 850 850 850 850 780 650
+   upper g_10..g_16     70 150 135 140 155 165 200.
+
+Then a_17 < .625. Without gap bounds and using only the first
+eleven floors, a_17 < .720.
+
+1. Scores with a common reference point
+
+Put B=3 pi/17 and c=cos(pi/17). In the B-frame write the two
+components of lambda as U,V. Since the angle lies in the indicated
+sectors of Pi_17 and Pi_10,
+
+   U>c,    U cos D + V sin D > cos(pi/10),    D=3 pi/10-B.
+
+For positive weights X_i=a_i^2 and shifts x_i in (-pi/2,D],
+if sum X_i sin x_i >= 0, the weighted target sum is strictly
+above sum X_i (c cos x_i + .108822 sin x_i). Indeed the sum
+of the normals lies in the closed cone on 0,D and is nonzero.
+The exact intersection has second coordinate above .108822.
+The direction of an individual row may be outside the cone.
+
+Take y=0,.035,.045,.050,.055, x_i=y on the first nine and
+x_i=-9y/8 elsewhere. The sine condition follows by ordering
+and decreasing sinc. For each y some draw must beat the target.
+Use CYCLE-PRICE with directions B+x_i. Its partition may change
+between tests, while the vector X stays fixed. A homogeneous
+subblock of length two or three may be split into singletons
+in this upper bound, since the total price lies in (0,pi)
+and the spectral bound is the singleton bound. At zero tilt
+a single block of length seventeen cannot win by its spectral
+bound. Use the exact value c for this last exclusion.
+
+2. When a 16-block and singleton win at zero tilt
+
+The projection parameter in TWO-WINNERS is in [.74,.84]
+by price81.guard with stride one and deviation
+17/9-3/2-17t/90. Supply the parameter endpoints in reverse
+order for this decreasing function. Use the full-height test
+with a_17>=.720 to prove the weaker conclusion first.
+
+Now suppose a_17>=.625. In this box, a winning partition
+(16,1) forces the following lower bounds simultaneously
+
+   a_10..a_16     872 856 840 825 812 799 789.
+
+Test each alleged violation separately with this ONE partition.
+Use the diagonal test of CYCLE-PRICE on the first block and
+the exact singleton price rounded up. As in ORDER-18 impose
+the order constraints on X and at four positive tangent points
+z per gap use
+
+  X_i <= (1+G/z) X_(i+1) + G (z+G) X_1,    G an upper gap,
+
+by 2 sqrt(X_(i+1)) <= X_(i+1)/z + z. The seven infeasibility
+checks in guard438 prove the displayed bounds. Raise all
+earlier floors by ordering. With these improved floors the
+full-height TWO-WINNERS test now succeeds at .625. This rules
+out the split. No assertion that this draw is an eigenmatrix
+is used.
+
+3. The other partitions
+
+Apply the same infeasibility checks to individual winners and
+then pairs of winners at different directions. Delete a choice
+if another direction has no surviving choice compatible with
+it. This preserves any actual selection. A group empties.
+
+Run python3 -I -B guard438.py using NumPy and SciPy and the
+listed dependencies. The counts before pairwise elimination
+are 1,3,4,6,5. The rational error allowance 10^-13 covers the
+Taylor evaluations, the use of pi shortened at 15 decimal
+places and phase reduction. As in ORDER-18 a diagonal proposal
+must pass the integer continuant test. A nonnegative combination
+of the resulting integer inequalities must have positive
+minimum over the squared-radius box. No floating optimum is
+assumed exact.
+
+4. Inserting a related score into CUT-PATH
+
+One can also use the target in section 1 before selecting a
+winner. Here is the rule used in last439 for the same chamber.
+Take y>=0 on the first h>=9, -z=-hy/(17-h) elsewhere, with
+y<=.056, z<=.064 in the table. Use the preceding argument
+or the direct bound (1-E) cos(theta-B-x_i) rounded down.
+Let c0<=c and d_i be the row target minus c0. Choose any
+b_i, here 0,d_i/2 or d_i. Charge sum b_i X_i outside the
+expectation. For b_i>=0 minorize the square at the midpoint
+of the current interval. For negative b_i use the chord.
+Ranks without LP variables use the appropriate endpoint.
+
+For each path arc (i,j] of length l take the price
+
+  sum_(i<k<=j) [d_k-b_k+c0-cos(T/l)] X_k,
+
+where T is the distance of its total direction to 2 pi Z.
+Round down with the current box. At length 17 use zero for
+c0-cos(T/l), with the exact c in the derivation of the d_k
+for this special term. Equivalently round the d_k down
+directly as differences from c. In pass zero, although the
+integer subtraction uses floor(10^12 c), the direct cosine
+minorant has much more slack than 10^-12. The absolute angle
+is in [.039,.21] and the omitted quartic less the sixth
+term exceeds 10^-8 even after multiplying by 1-E>.98.
+In pass one the shift correction uses c<=1 on the loss.
+The first arc may contain
+hidden preserved cuts below start, so minimize over those
+partitions by dynamic programming. Other arcs have no such
+cuts. The shared charge plus the sum of these arc prices
+weighted by their path probabilities must be nonpositive.
+This is a row of the existing dual system. The check of
+smallest radius in the claim is a separate implication.

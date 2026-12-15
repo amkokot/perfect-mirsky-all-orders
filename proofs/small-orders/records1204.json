@@ -1,0 +1,50 @@
+{
+  "angle": {
+    "pair": [
+      12,
+      5,
+      8
+    ],
+    "pin": [
+      "20870c6c68aaf7f2e3f9b71ea312b7828bc9ca2b38b568cc26e3cf9a54a6a8f7",
+      "af80ef6099c120c70594cfaccc14ae10d4d66cb0b4e4ce019a4a08a74cc06dba"
+    ],
+    "paid": 583,
+    "digest": "af24af15d513158afbc37c472f0be8ce2501c357d00833d30bd1258c39d78ca5",
+    "residual": []
+  },
+  "profile": [
+    {
+      "shard": 0,
+      "sha256": "4d0dc3f0feb3819cbe2ecde84bff848fdc0deb35eb20f1b40da8e4b9db3b8285",
+      "exit_code": 0,
+      "paid": true,
+      "output": "PASS 0 790 2851",
+      "log": "check-0.log"
+    },
+    {
+      "shard": 2,
+      "sha256": "4d0dc3f0feb3819cbe2ecde84bff848fdc0deb35eb20f1b40da8e4b9db3b8285",
+      "exit_code": 0,
+      "paid": true,
+      "output": "PASS 0 790 222",
+      "log": "check-2.log"
+    },
+    {
+      "shard": 3,
+      "sha256": "4d0dc3f0feb3819cbe2ecde84bff848fdc0deb35eb20f1b40da8e4b9db3b8285",
+      "exit_code": 0,
+      "paid": true,
+      "output": "PASS 0 790 535",
+      "log": "check-3.log"
+    },
+    {
+      "shard": 4,
+      "sha256": "4d0dc3f0feb3819cbe2ecde84bff848fdc0deb35eb20f1b40da8e4b9db3b8285",
+      "exit_code": 0,
+      "paid": true,
+      "output": "PASS 0 790 7333",
+      "log": "check-4.log"
+    }
+  ]
+}

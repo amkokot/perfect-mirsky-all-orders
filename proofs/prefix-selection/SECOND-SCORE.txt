@@ -1,0 +1,156 @@
+Retaining angular information after a cycle comparison
+=======================================================
+
+Private research theorem for independent review. This arises
+in (3,17) at 19. Only a conditional cut bound is claimed.
+The key is to subtract a nonnegative error from the usual
+cycle price before applying CYCLE-PRICE. The resulting score
+is still a twisted score. Thus we get information on the
+actual winning permutation, even if the maximizing comparison
+cycle has different phases.
+
+1. Statement
+
+Use maximum normalization and decreasing radii as usual.
+Suppose the first 18 have the following floors in thousandths
+
+ 1000 990 980 970 960 950 940 930 920 910 900 890
+ 810 810 810 520 520 520.
+
+Suppose Re(exp(-13 pi i/18) lambda)>c=cos(pi/18) and
+
+ 13(1-Re(exp(-9 pi i/13) lambda)) <= .130.
+
+Then at proper height 18 one has a_18 g_18 < .274. At full
+height 18 the hypotheses are impossible.
+
+2. A winning partition
+
+As in PREFIX-CYCLE, if the conclusion fails there is a
+permutation preserving the first 18 with negative charge
+
+ D = sum (c a_i^2 - Re(exp(-i psi) conjugate(v_i) v_P(i))),
+ psi=13 pi/18.
+
+This uses 18(1-c)<.274. Cut this permutation at all preserved
+prefixes. The only possible composition is 13+5. To see it
+run partition in guard146.py. As in PREFIX-CYCLE use the
+spectral charge in each block. Improve the last blocks of
+length 5 and 10 by the listed diagonal charges. Each prefix
+needs just its two least costs with multiplicities since all
+extensions depend only on the prefix length. At 18 the least
+is 13+5 and the second is nonnegative.
+
+3. A sharpened price on that partition
+
+Let X_i=a_i^2. For m=1,2,3 put
+
+ H_m=sum_(14-m to 13) X_i - sum_(14 to 13+m) X_i.
+
+On the first block define
+
+ J = sum_(1 to 13) (X_i - Re(exp(-i alpha) conjugate(v_i) v_P(i))),
+ alpha=10 pi/13.
+
+J is nonnegative by rearrangement. The diagonal certificates
+in test in guard146.py imply the following lower bounds
+
+ m     s      eta      lower bound on (D-s J+eta H_m)/(2 eta)
+ 1     0      .047                  .018
+ 2     0      .026                  .059
+ 3     0      .017                  .130
+ 1    .38     .025                 -.052
+ 2    .38     .013                 -.076
+
+For clarity, the first block of D-s J has reference c-s and
+complex multiplier exp(-i psi)-s exp(-i alpha). Factor out its
+modulus and apply CYCLE-PRICE with the new direction. This
+uses indecomposability on the first block of the original
+permutation, with no assumption that the permutation acts
+as one cycle there. The second block is unchanged.
+
+In the checker major tests the charges with the eta terms
+removed. The first block has squared off-diagonal modulus
+(after doubling the matrix)
+
+ t=1+s^2-2s cos(delta),   delta=alpha-psi=11 pi/(18*13).
+
+The real corner product is Re((exp(i delta)-s)^13) since
+13 alpha is an integral turn. Expand by the binomial theorem.
+Use the cosine lower or upper polynomial as required by the
+sign. The continuants use an upper bound on t throughout.
+For precision about that rounding, test the matrix with this
+larger modulus and the same upper bound on the real product.
+The leading path minors through length 12 are positive and
+the closing determinant positive. At smaller t the path
+minors remain positive by the continued fraction recursion
+for successive ratios. The closing determinant at fixed real
+product is also decreasing in t throughout this interval.
+Indeed the matching polynomial of the cycle (the determinant
+before subtracting the two corner products) differentiates
+to minus the sum of the path determinants after deleting the
+two endpoints of each edge. These are positive at the upper
+t by positive definiteness of the full test matrix, hence
+also for smaller t. For the upper-t test take the actual real product,
+automatically realizable at the larger modulus. Its final
+determinant is at least the one checked with the upper
+product. At s=0 this is the usual unit-modulus test. Thus all five diagonal inequalities apply
+to the same X, with rational rounding toward weaker bounds.
+
+4. Testing every draw against the same marks
+
+At angle 9 pi/13, the expected linear radial plus angular
+loss on the first 13 is at most .130 by hypothesis. Take
+a draw with loss at most that. It can differ from P.
+For m exits its radial loss is at least H_m/2 for m<=3,
+by comparing the lightest m of the prefix to the heaviest
+m outside, and using a_i+a_j<=2. For m>=3 use H_3/2.
+This excludes m>=3 by D<0 and the third row of the table.
+For m=0 use the angular charge 13(.81) f(pi/13)>.130.
+
+For m=1 or 2 the table gives radial loss above .018 or
+.059 respectively. It also gives
+
+ J < 2 eta (.130+q)/.38
+
+with q=.052 or .076 and eta from the last two rows. Indeed
+H_m/2<=.130. Write d_i for the signed principal deviations
+from alpha on the first block of P. By rearrangement
+
+ J >= (.81)^2 sum f(d_i).
+
+The checker gives |d_i|<.4 for every i and then ||d||_2 < X=.274 or .211 respectively.
+The absolute sum is less than 2 pi, so the signed sum is
+zero. By SORTED, ||D_5 w||_2<=X on the actual first 13
+marks with centered grid offsets w.
+
+Apply the increasing lifted matching of PARTIAL-ASSIGNMENT
+to the retained 13-m matches of our second draw. Rotate so
+a missing source comes last. Each destination is low (index
+at most i+4) or high (at least i+5). In a consecutive run of
+retained sources one cannot go from high to low since the
+destinations are strictly increasing. At a low row the
+absolute error is at least pi/13-(w_(i+4)-w_i), at a high
+row at least pi/13+(w_(i+5)-w_i). Express both differences
+by forward paths along stride 5. The norms of the centered
+coefficient vectors are below W=3.79 and 5.07 respectively,
+checked by enumerating the missing source locations and
+the suffix choices on each run. Hence the original sum of
+absolute errors is at least L=(13-m) pi/13-W X>0.
+By PARTIAL-ASSIGNMENT (3) the angular loss is at least
+
+ .49(.81) L^2/(13-m).
+
+Adding the corresponding radial floor exceeds .130 in
+both cases, a contradiction.
+
+Replay with NumPy and SciPy available, alongside bridge51.py
+
+ python3 -I -B guard146.py
+
+This conclusion uses two scores on the very same eigenvector
+and does not assert that a tight permutation preserves the
+eigenpair. The 13+5 case illustrates the general rule that
+a second phase score can be subtracted from a first one on
+any indecomposable block, with diagonal charges for the
+same radial profile. Its change of multiplier is exact.

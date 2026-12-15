@@ -1,0 +1,177 @@
+Forward and backward constraints on the same ordered radii
+===========================================================
+
+Private research proof for checking. This sharpens VERTEX-LOSS
+and extends the interlacing in DROPS. It requires only an
+invariant polygon. No choice of a winning assignment enters.
+
+Let K be the convex hull of finitely many complex marks, of
+maximum modulus one, containing 0 in its interior. Normalize a
+maximal mark to 1. Suppose lambda K is contained in K, with
+lambda=r exp(i theta), 0<r<=1. Let d>=2, d theta equal delta
+modulo 2 pi with 0<delta<pi. Assume the d angles j theta,
+0<=j<d, have minimum circular gap at least delta and maximum
+gap at most the minimum plus delta. Assume further that their
+angular order is the one at theta0=theta-delta/d, a primitive
+d-th root angle, with no wrap through zero as theta0 increases
+to theta. Put
+
+ Q >= (r^(-d)-cos delta)/sin delta,   F=sqrt(1+Q^2).
+
+Each outgoing facet normal lies at signed angle alpha from
+its initial vertex with tan alpha<=Q, by applying the facet
+inequality to the image of that vertex under lambda^d.
+Thus on any edge the radial function rho can fall by at most
+a factor F from its starting radius to any point of the edge.
+Indeed rho at offset x is proportional to sec(x-alpha). If
+alpha<0 it only increases. Also on a normal cone the support
+function u is the vertex radius times the cosine of the offset
+from that vertex, with maximal offset alpha. Its log has
+negative variation at most log F.
+
+1. Clip the variation at the rank in question
+
+Let a_i be all mark radii in decreasing order, including
+multiplicities. For every k up to the number h of vertices,
+
+    a_k >= r^(d-1) min(F^(-(k-1)/d), cos delta).             (1)
+
+In fact, if cos delta>0 and a=a_k<r^(d-1) cos delta, then
+
+    d log(r^(d-1)/a) <= sum_(i<k) min(log F,log(a_i/a)).    (2)
+
+To see this take beta minimizing u, so u(beta)<=a because
+the centered disk of radius min u lies in K and at least k
+marks are vertices. If beta is within delta of some j theta,
+project lambda^j directly. Otherwise unwrap beta after the
+preceding orbit point l theta with gap s. In the orbit order
+the forward gap after any j theta is one of two numbers
+differing by delta, the shorter following a wrap of the
+indices modulo d. Hence s is at most the shortest gap.
+Start at each j theta and move forward s if j<=l and
+s-delta otherwise. These disjoint arcs end at beta-p theta
+where p=l-j modulo d in 0,...,d-1. Support at the start is
+at least r^j and at the end at most a/r^p by invariance.
+The latter bound still holds for max(u,a). Summing the log
+drops gives at least the left side in (2) since both j and
+p run through all d indices. On a cone with vertex radius
+v the negative variation of log max(u,a) is bounded by
+min(log F,log(v/a)) if v>a and vanishes otherwise. This
+proves (2) and (1). In particular there is no restriction
+to the last d vertices, even with arbitrarily many small
+additional marks.
+
+2. Backward propagation gives upper bounds as well
+
+Suppose the first h marks are precisely the vertices.
+Let a=a_h be the smallest vertex radius and let beta be
+its angle. Assume
+
+ a < r^(2d-1) cos(delta/2),      a F^(b-1) < r^(2d-2)       (3)
+
+for a positive integer b. Then there are d disjoint lists
+of b further vertices, indexed by p=0,...,d-1, whose j-th
+radii (j=1,...,b) are at most
+
+                         a F^j / r^p.                      (4)
+
+Indeed the chord from lambda^i to lambda^(i+d) has radius
+at least r^(2d-1) cos(delta/2) in the entire swept interval
+for i<d. So beta cannot be within delta forward of an orbit
+point. Write beta=l theta+s modulo a turn as before. Let t in 1,...,d-1 satisfy t theta0=2 pi/d
+modulo a turn. The gap after index j is (2 pi+t delta)/d
+if j<d-t and shorter by delta otherwise, since the next
+index is j+t modulo d. If the gap after l is long then all
+gaps after j<=l are long too. If it is short then s is below
+the shortest gap. Thus s fits after every j<=l and s-delta
+fits after every j>l in both cases. These displacements
+give exactly the d low points beta-p theta, one strictly
+between every two consecutive high points.
+
+Whenever the sets interlace strictly, the radial value at
+each low point is at most a/r^p by forward transport to beta.
+Between consecutive lows there is a high point with radius
+at least r^(d-1). The maximum on that interval is attained
+at an interior vertex since the endpoints are strictly lower
+and rho is convex along each angular edge. Trace backwards
+from the terminal low along that interval to this maximum,
+counting the initial vertices of traversed edges. At the
+j-th such vertex the bound (4) follows by the edge estimate.
+The maximum cannot be reached in fewer than b steps by (3).
+All counted vertices are strictly inside the intervals, so
+they are disjoint and exclude beta. When F>=r^(-(d-1)) the
+bounds (4) are already ordered by j and then by p. Hence
+
+    a_(h-d(j-1)-p-1) <= a F^j / r^p.                       (5)
+
+3. The (3,11) sector
+
+Take 1/3 < theta/(2 pi) < 4/11. Assume strict exteriority
+at L=7 pi/11 for Pi_11 and R=9 pi/12 for Pi_12, in the unit
+disk. For d=3, delta=3 theta-2 pi in (0,2 pi/11), one has
+
+ r>.9784,   Q=.379 works,   h>=11.                          (6)
+
+Here are details of the small rational replay hull1236.py.
+Write x=delta. Then 1/r is below both
+
+ R(x)=cos(pi/12-x/3)/cos(pi/12),
+ L(x)=cos(pi/33+x/3)/cos(pi/11).
+
+Use increasing R up to .3055 and decreasing L thereafter.
+For W either function, cos x+q sin x-W(x)^3 is concave
+on the entire interval for q>=0. Indeed (W^3)'' is at least
+-W^3/3 and cos x>.84, W<=1/.95. Check the endpoints of
+each part with q=.379, using equality at zero for R.
+Up to .150 the same argument gives q=.323<tan(pi/10).
+The outgoing angle bound implies h>=pi/atan Q by summing
+the log increments on the edges as in HULL-RETURN. Thus
+h>=11 up to .150.
+
+For the rest apply Theorem 4.3 of Kirkland, Laffey and
+Smigoc, The Karpelevic Region Revisited,
+https://arxiv.org/pdf/2005.02452, as in CHAIN-ENERGY (3).
+If h<=10, the images of the vertices give a row stochastic
+witness padded to ten. The order-ten Farey neighbors are
+1/3 and 3/8 with multiplicity three. For B=(2 pi-8x)/9
+we would need
+
+       r^(8/3) sin x + r^3 sin B <= sin(x+B).
+
+On each interval [a,b] use v=max(.9784,1/R(b),1/L(a))
+with the reciprocal evaluations rounded down. Use sin a,
+sin B(b) and sin(b+B(b)) respectively as lower, lower and
+upper bounds by monotonicity. A positive lower estimate for
+v^(8/3) is checked by cubing. All 72 leaves contradict the
+inequality. Trig calls use cosine through degree 22 on
+arguments of magnitude below two, with 10^-12 allowance
+covering the next term and pi rounding. The bisection
+endpoints track the same rational multiples of true pi,
+so the input errors are below 10^-14. Use the same allowance
+for sine via the complementary angle.
+
+Consequently (1) gives a_11>.765 and a_10>.782 at EVERY
+ambient order. At order 13, if a_12<=.490 then h=11
+since even the weakest bound at k=h<=13 is above .710.
+All eleven leading marks must be distinct vertices.
+For a_11<=.847 use (5) with b=2 and for a_11<=.801 use
+b=3. In (3) and (5) use r0=.9784 in place of r. Thus
+
+  X_(10-3(j-1)-p) <= (1+.379^2)^j X_11 / .9784^(2p)
+
+for squared radii X, j=1,...,b and p=0,1,2. Since Q is
+an upper bound it is legitimate to take this fixed F in
+the ordering check. The same .765 floor and the .446 gap
+of SHIFT-BEFORE-SORTING imply a_12>.319 under the floors
+of FIVE-PROFILES-13.
+
+4. Scope
+
+Run python3 -I -S -B hull1236.py. The above results remove
+21 of the 27 remaining (3,11) subboxes in the desktop 1223
+grid, including the four already removed by FIXED-TWO-ROWS.
+The six indices left are 0,9,10,18,24,33. The new price
+search tests subdivisions of those six. No conclusion
+about their coverage follows just from this note. None
+of these arguments grants a doubly stochastic witness on
+the vertices alone.

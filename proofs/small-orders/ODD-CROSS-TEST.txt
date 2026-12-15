@@ -1,0 +1,134 @@
+Two permutations on the same vector near the negative ray
+===========================================================
+
+Private research candidate, assertions required, ordinary PM.
+This test works before any sorting of the maximizing cycles.
+There is no need to identify the two permutations with each
+other, nor to assume that either acts by lambda.
+
+For n=10 or 12 let x be a right eigenvector of a doubly
+stochastic matrix, decreasing radii a_1=1>=...>=a_n. Suppose
+
+ Re(exp(-i L) lambda)>c,   -Re lambda>d,
+ L=pi-pi/n, c=cos(pi/n), d=cos(pi/(n-1)).
+
+These inequalities are necessary for the upper open sector
+(2,n-1) outside the two endpoint polygons. Then
+
+ n=12    a_11>=.570 implies a_12<.440
+ n=10    a_9 >=.590 implies a_10<.460.
+
+Also, at order 12 no permutation of type 7+5 beats c on x
+in the L direction, with no hypothesis at all on the radii.
+
+1. Choose a winning cycle
+
+By Birkhoff averaging take P with
+Re(exp(-i L) x*P x)>c ||x||^2. On each cycle of length h
+use the orthonormal columns u_k(y)=exp(2 pi i k y/h)/sqrt(h)
+with P acting by forward lookup. The costs are
+
+                  c-cos(2 pi k/h-L).
+
+Only an odd length i>n/2 can have a negative cost. Indeed
+even lengths have their nearest angle at pi or tied with
+it. For odd lengths the best angle is pi-pi/i, which beats
+pi only when i>n/2. There is only one winning cycle, with
+a unique negative cost -a at r=(i-1)/2. Write u=u_r,
+extended by zero. Rotate x so A=u*x>0. The coefficient is
+nonzero by strict winning. A^2<=i.
+
+For any odd cycle of length j in the complement let B be
+its squared mass. Its best cost b=c-cos(pi/j-pi/n) is
+positive. Thus B/A^2<a/b. The complement must contain
+such a cycle by parity. When i+j=n we improve to B/A^2<t
+in the table below. The zero means impossibility.
+
+     n   i   j     t
+    12   7   5     0
+    12   9   3    .092
+    12  11   1    .017
+    10   7   3    .127
+    10   9   1    .0235
+
+The last-radius claims now follow. Under the contrary
+assumption B is at least the proposed last floor squared
+plus j-1 times the penultimate floor squared. This is at
+least i times the applicable bound, including a/b when
+i+j<n. This last comparison uses all possible odd j.
+
+2. Test the same x on another permutation
+
+Assume B>=t A^2. Write G_k and H_k for the exact costs
+on the i and j cycles. With 0<=z<=b subtract z B in the
+winning inequality. For the other coefficients of x/A we
+have a squared norm with weights G_k (k!=r) and H_k-z,
+strictly below a-zt. Because u*D x=lambda A for the
+original matrix D, some Q satisfies -Re(u*Q x)>d A.
+
+Let C_k=u*Q u_k on the first cycle, D_k the analogous
+coefficients on the second, and p=-Re C_r. Cauchy gives
+
+ d < p + sqrt((a-zt) Y),
+ Y=sum_(k!=r) |C_k|^2/G_k + sum_k |D_k|^2/(H_k-z).             (1)
+
+Use z=b only if no row of the first cycle uses the second
+in Q, in which case omit the second sum. This is the new
+coupling. The second test charges each arriving coordinate
+at the actual Fourier costs left over from the first test.
+
+3. Two or more defects
+
+Let m be the number of escaping rows among the i, h=1-m/i,
+and l the number of retained shifts other than +1 or -1.
+These two shifts are exactly tight at the negative support
+of the r character. Suppose m+l>=2. With s=max(0,2-m),
+
+ p <= f=(h-s/i) cos(pi/i)+(s/i) cos(3 pi/i).
+
+Parseval gives sum |C|^2=h, sum |D|^2=1-h and every
+|D_k|^2<=q=m^2/(ij). Let g=min_(k!=r) G_k, w the second
+smallest H_k. Thus
+
+ Y <= (h-p^2)/g + q/(b-z) + (1-h-q)/(w-z).
+
+For j=1 omit the final term. The difference between
+(d-p)^2 and (a-zt) times this last bound is convex in p.
+It suffices to check positive value and negative derivative
+at f, with d>f. The program uses lower cost bounds, upper a,
+lower d, upper f and z equal to a specified fraction of
+the lower b. All comparisons are in this conservative model.
+
+4. One or zero defects
+
+If m+l=0, injectivity forces a uniform shift since i is odd.
+Then p=cos(pi/i)<=d and all error coefficients vanish.
+Otherwise rotate the unique defective row to zero. Read
+the other rows as 2y mod i for 1<=y<=i-1. Shift +1 cannot
+be followed by -1 since the two would collide. Thus for
+some 0<=v<i the images are
+
+            J(2y)=2y+1-2 [y<=v] mod i.
+
+If m=0 complete uniquely by the unused column. Otherwise
+each |D_k|^2=1/(ij). Use (1) with the actual coefficients
+
+ C_k=(1/i) sum_retained exp(2 pi i (k J(x)-r x)/i).
+
+Simultaneous rotation changes no magnitude or C_r. This
+requires only i possibilities per hole type. The program
+expands squared magnitudes in cosines of differences.
+
+5. Replay
+
+Run python3 -I -S -B cross1208.py. Use pi between
+3.141592653589793 and the next multiple of 10^-15.
+Cosines are reduced in units of pi before evaluation.
+Degree 30 with 10^-13 downward rounding and 10^-11
+allowance covers truncation, rounding and pi error.
+
+The estimates alone do not cover the sectors, or prove
+any same-order replacement theorem. An appealing extension
+is to test the character against the support of its own
+polygon for more general winning cycles. The difficulty
+is that zero-cost complementary modes can then occur.

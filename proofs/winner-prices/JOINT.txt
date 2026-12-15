@@ -1,0 +1,269 @@
+GOAT | One assignment for a winning Fourier wave
+================================================
+15 December 2026. Ordinary Perfect--Mirsky, research proof for review.
+Issue 3, claim 7721759408. Not an unrestricted HJL assertion.
+
+A regular wave can realize the boundary exactly. Do not try to prove
+strict separation there. Make the prices agree with the score on
+the wave, and check strict positivity only on the remaining modes.
+This works also when several labels have the same phase. One price
+then treats ALL improving arrows, every ordering of the unused
+cycles, and every partition of the unused labels in a stated class.
+
+1. What one arrival can cost
+----------------------------
+Use PAPER section 3, so Bx=lambda x, x is centered, and P is a
+permutation of negative cost. Write e(t)=exp(2 pi i t). Take rational
+lower bounds
+
+        g(j,b) <= C-Re(u e(b/j)),             g(j,0)=g0>0.
+
+On one h-cycle just mode k has negative cost; assume all other
+nonconstant modes have positive bounds. The remaining m=n-h labels
+lie on cycles of lengths in L, all of whose modes have positive
+bounds. There is NO lower bound h>n/2 in this argument.
+
+Number the head cyclically so the successor advances by s. Usually
+s=1; any unit s mod h works. Put w=e(1/h) and expand the head as
+
+       x_i=sum_l w^(il) y_l,          G_l=g(h,sl mod h).
+
+Let a be the active character, sa=k mod h, G_a=-alpha<0. When m=0
+drop character 0. Otherwise the mean of the tail is -h y_0/m.
+Subtract this mean and call the residual vector f. Because every
+constant mode has cost g0, after dividing the winning cost by h
+the two means together cost (n/m) g0 |y_0|^2. Replace G_0 by
+(n/m)g0. Write F for the diagonal form with entries G_l. Then
+
+          F(y) + E(f)/h < 0,                                   (1)
+
+where E charges each UNITARY tail coefficient its g. In particular
+F(y)<0 and y_a is nonzero. A single tail arrival has value
+
+     -h y_0/m + t,       F(y) + |t|^2/(hD) < 0,
+     D = max_{j in L} (sum_b 1/g(j,b))/j - 1/(m g0).           (2)
+
+For m=1 use t=0 and no extra coordinate. Indeed on a j-cycle each
+coordinate functional has squared dual norm (sum_b 1/g(j,b))/j
+for E. Restricting to sum zero subtracts exactly 1/(m g0), the
+contribution of the global unit constant in the orthogonal
+decomposition. Now apply Cauchy and (1). We never sum the separate
+lower bounds on E over arrivals.
+
+2. A cyclic assignment lemma
+----------------------------
+Let Z_i=diag(w^(il)), indexed by the retained characters. Use complex
+numbers W_l and two Hermitian forms A,B' on these characters. At row
+i score an arrival X by
+
+        Re(sum_l W_l conj((Z_i y)_l) X).
+
+The other rows score zero. Charge head row i the price A(Z_i y)
+and head column j the price B'(Z_j y). Write
+
+    M_j=A+Z_j* B' Z_j,     T_l=(A+B')_ll,    R_l(z)=Re(W_l z)-T_l.
+
+The following tests suffice. All matrix comparisons are Hermitian.
+
+  Internal, at shift j. Form the matrix K_j of the score at row 0
+  on arrival x_j, namely
+
+      (K_j)_lb = (W_l w^(jb) + conj(W_b) w^(-jl))/2.
+
+  Require M_j-K_j+vF >= 0 for some v>=0.
+
+  External, when m>0. Replace x_j in the score by (2), append a zero
+  price coordinate for t if m>1, and replace F by the augmented
+  form in (2). Require the same comparison for every j. Here j is
+  the shift to a MISSING head column, not the arriving tail label.
+  Each comparison may choose its own v.
+
+  Target. Enclose lambda in the convex hull of a list V. Require
+  R_a(lambda)>0. For l other than a with (W_l,T_l) not both zero,
+  require, for every z in V,
+
+                G_l R_a(z) + alpha R_l(z) >= 0.                (3)
+
+Proof. Rotate y to Z_i y to use either arrow comparison at row i.
+The winner form and tail mean do not change. On any permutation pair
+the outside arrivals bijectively with the missing head columns.
+By (1),(2) each score is bounded by its two prices. Summing uses
+each head row and column once; character orthogonality cancels all
+off-diagonal terms. Thus the total is at most h sum_l T_l |y_l|^2.
+But averaging against B gives h sum_l Re(W_l lambda) |y_l|^2.
+Their difference divided by h is strictly positive: add
+(R_a(lambda)/alpha) F(y) to sum_l R_l(lambda)|y_l|^2. The active
+term cancels, and every remaining coefficient is nonnegative by
+affinity and (3). The added quantity was strictly negative.
+
+Positive contact version. R_a(lambda)>=0 suffices for a strictly
+positive B if even ONE internal comparison is positive definite
+after adding vF. Indeed the target difference is now nonnegative.
+The shift using that arrow extends to a permutation occurring with
+positive probability in some decomposition of B (subtract a small
+multiple, then use Birkhoff). Its score is strictly below the price
+sum. Likewise Re(u lambda)>=C suffices to find a strict winner:
+the identity can occur and has strictly positive cost. These two
+uses need not employ the same decomposition. For the applications
+below we use the original strict exterior, not a smaller contact set.
+
+3. Two prices and exact equality
+---------------------------------
+Only store U=M_p and V'=M_(p+1), with common diagonal T. For l!=b
+put z=w^(b-l), d=(j-p) mod h. Then
+
+      (M_j)_lb = U_lb + (1+z+...+z^(d-1))(V'_lb-U_lb).          (4)
+
+The sum is empty at d=0. Indeed the desired entry is A_lb+z^j B'_lb;
+z!=1 gives a unique solution for the two entries, compatible with
+conjugation. Split the diagonal arbitrarily. Thus no division by a
+root difference is needed in verification.
+
+Let r=gcd(h,k), q=h/r, b0=q floor(n/q). Take the facing b0-gon
+normal psi=pi(2 floor(b0 x)+1)/b0, x the LEFT endpoint in turns.
+The other endpoint y' is at most (floor(b0 x)+1)/b0. When b0 is
+one of the two incident polygon sizes, fix
+
+           W_a=exp(-i psi),           T_a=cos(pi/b0).
+
+This gives strict active excess by exteriority, without asserting
+strictness at the vertices. Otherwise the packet supplies W_a,T_a
+and we check strict active excess at every vertex. In this latter
+case all blocks are strict and no character is frozen.
+
+For fixed active prices the following rules give exact kernels.
+On every frozen character other than a set W_l=T_l=0. At a tied
+shift take v=0. Only the complementary principal block is tested.
+
+  Two shifts (q=b0). Then h=q, use phase order s=k, a=1,
+  p=floor(h x). Shifts p,p+1 tie. Freeze a; we may also freeze
+  other characters (here those sending one of the shifts to either
+  endpoint root). At BOTH shifts prescribe every off-diagonal entry
+  incident to a frozen character to be the score entry. Diagonal
+  equality holds by the facing angles for a and by zero otherwise.
+  Thus all omitted rows and columns of the slack vanish identically.
+
+  One class (q<b0). Take s=p=1, a=k. Check that w^k is a facing
+  b0-gon vertex. Freeze a and every l not divisible by r. At p
+  prescribe the same incident entries by the score. At p+1 prescribe
+
+         V'_lb = w^(b-l) U_lb      if l!=b mod r.                (5)
+
+  Leave entries WITHIN a residue class free at p+1, even for
+  repeated phases. This is important: equalities are imposed on
+  the reference class only. To see the saving, (5) says precisely
+  that A has no entries between different residue classes. Hence
+
+                     M_(j+q) = Z_q* M_j Z_q.
+
+  Since every nonzero W_l has r|l, the scores transform in exactly
+  the same way, including the outside score (extend Z_q by 1 on t).
+  The diagonal forms are unchanged. Therefore just q shifts suffice,
+  and all shifts 1 mod q inherit the exact kernel at shift 1. This
+  includes the short primitive case r=1. All r>1 packets here use
+  this fixed construction.
+
+Neither a small pivot nor a truncated eigenvalue certifies a zero.
+The block tests are strict AFTER the identities above. In particular
+the method retains an assignment at a boundary equality without
+first having to select which arrow improves.
+
+4. Where this replaces earlier arguments
+-----------------------------------------
+The selectors and enclosing vertices are unchanged. Use joint.py's
+EARLY and LATE as the short table: h maps to allowed tail lengths L,
+not a particular tail partition. Use actual Fourier costs BEFORE any
+relaxation in the old branch. At 6..9 use the complete partitions
+of UNIFIED (including its minimizing choice at 9). At ten in long10
+the rule covers every partition of n-h; no discounted slot is needed.
+Else require a unique profitable mode and cover the retained parts
+besides h AND every length up to the free size that can pay the
+pooled rate. This includes every freed part, not just fixed points.
+These rules replace 59 whole templates representing 74 partitions.
+For example at nine (5,9), h=6,7,8 alone replace 74 rows, including
+62 physical prices, by three assignments.
+
+Here is the entire upper join. The weights in LATE multiply the
+normal from the RIGHT endpoint (the field L in rings.Sector).
+Entries after h: are permitted part sizes, written as digits.
+Use only the listed direct families in the named original ledger.
+
+  n   cell    h:tail              source and retained cycles      parts
+ 11   3,10    3:1245 9:12         THIRDS  3,3+5,9                  13
+      3,11    3:12457 9:12        THIRDS  3,3+5,3+7,9              14
+      4,9     4:1236              FOURTHS 4                          9
+      4,11    4:1236 9:12         FOURTHS 4,9                       11
+      5,7     5:12346 8:123 9:12  RELAY 5,8,9                       15
+      6,7     6:1234 10:1         SIXTHS-7 6,6+4,10                  7
+      6,11    6:1234 7:1234       SIXTHS-11 6,7                     11
+ 12   5,8     5:1247              RINGS-8 5,5+7                      7
+ 13   5,9     5:1237              PENTAGONS-13 5,5+7                11
+
+For instance THIRDS with a lone triangle has leftover parts 1,2,4;
+with a pentagon it has three labels in ones and twos. These all
+fit the first line; the next line also permits 7+1. At twelve the
+pentagon's 7 leftover labels here may NOT contain a triple. The
+display covers 98 partitions. The code restricts each name prefix
+to its own packet, regenerates every original case and consumes
+each original name once. Omitted price integers are not used.
+
+Keep the old six-cycle tests in THIRDS, eight-cycle tests in FOURTHS
+and ten-cycle tests for paired pentagons. Their RELAXED costs are
+negated in later arguments for arbitrary labelings. Excluding just
+the actual cycles there would not suffice. No mixed, pair, triple,
+matching or harmonic prerequisite is being inferred from this lemma.
+
+5. Exact replay and arithmetic
+-------------------------------
+From the tree root with standard-library Python 3.10 or later:
+
+    python -I -S -B notes/winner-prices/joint.py
+    python -I -S -B notes/winner-prices/paper.py
+
+First: 50 assignments, 26 with fixed prices, six with repeated
+phases. There are 493 full and 32 complementary strict matrix tests,
+and 744 strict target comparisons. Second: the integration and all
+remaining Fourier tests. The 50 replace 385 physical rows and 318
+pencils across 29 of the 35 terminals. They use 3,734 integers in
+place of 824,538. The old packets remain intact for provenance.
+
+Each joint.json record gives n-d-e-h and integers in units 10^-10.
+Use the active character, remaining nonzero characters in increasing
+order, then zero if present. Read (Re W, Im W, T) on live characters,
+then the free strict upper entries of U,V' in row order (real then
+imaginary). Finally read a nonnegative v per strict full test in
+shift order 0..q-1, internal before external, omitting tied internal
+tests. Never read a rounded value for an entry prescribed by equality.
+
+Use the atoms and error lemma of PAPER Appendix B. The mode fees
+are exact rational LOWER endpoints (subtract twice ERR); for the
+negative sign use the upper endpoint as well. Equation (2) is then
+rational, with positive denominators checked. There is no error
+propagation through an uncertain inverse fee. Stored components are
+bounded by 10^4. Each W and each entry of U,V' has mass <=2*10^4
+and degree <=3, including (5). In (4) there are at most 12 phases,
+each a single atom, so the mass is <=25*2*10^4. The score adds at
+most 13*2*10^4, the rational diagonal charge no uncertainty. For a
+target, vertex mass <=40 gives mass <10^6 per R_l, and |G_l|<40
+gives <10^8 in (3). Degree is at most four throughout. Thus the same
+10^-12 error bound applies, against a 10^-10 strict scalar margin
+and verify.positive's 10^-5 matrix reserve. The equalities in section
+3 are exact identities in the true phases, not numerical tests.
+
+Discovery only. With y_l=sqrt(alpha/|G_l|) v_l and, when present,
+t=sqrt(alpha hD) v_*, the cost divided by alpha is diag(-1,1,...).
+Maximize a common slack on the strict blocks and linear targets,
+keeping the frozen entries symbolic. Undo this congruence and divide
+cone multipliers by alpha before rounding. Other searches using
+real-linear scores, grouped deficiency directions, swaps or cyclic
+cuts did not give a general replacement; no negative search here
+proves impossibility. No optimizer or floating-point check is an input.
+
+Controls, not extra premises. A separate partition expansion matched
+74+98 cases and reconstructed the first cost of all 181 omitted
+upper rows exactly. Solving for A,B' directly and checking even the
+omitted rotations gave numerical agreement on 579 blocks, including
+41 anchors. The physical tests used 14,694 internal and 11,985 outside
+scores. The controls rejected 354 damaged inputs and 167 perturbations
+of masks, phases, diagonals, tail lengths or charges. These checks
+are not an independent audit of the complete ordinary PM candidate.

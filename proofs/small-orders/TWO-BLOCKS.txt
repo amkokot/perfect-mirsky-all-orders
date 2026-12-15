@@ -1,0 +1,64 @@
+Sharing a half turn between two blocks
+======================================
+
+This is a second use of BLOCK-TILT (1), with the INTERVAL-PRICE
+argument and all its dependencies retained. The test below runs
+at full rank in two_blocks.cpp.
+
+In the notation of BLOCK-TILT section 2, orient the unshifted
+turns so the first block has a positive reduced turn u strictly
+between 0 and the whole reduced turn v<=1/2. Then the second
+block has turn w=v-u. The orientation need only work throughout
+the panel under test. The kernel checks the sign and absence of
+a wrap of the whole turn. The oriented first turn on the panel
+is enclosed by [turn0,turn1] by unwrapping from its lower oriented
+endpoint, and the test requires turn0>0 and turn1<nu<=v. The
+variable turn0 local to the new test recalculates the lower
+bound directly by endpoint distances.
+
+Choose S>=u, T=1/2-S>=0. Move the two turns to S,T by reciprocal
+shifts of respective totals S-u and T-w, allowing a negative
+shift on the second block. The price on the first is c=1+b,
+on the second 1. Conditional on preservation of cut i, both
+target distances are available. Otherwise the new whole turn
+still has distance 1/2. With the notation and tangent factors
+of BLOCK-TILT, for p the break probability at i we have
+
+ b p g_i <= E(c L1+L2) - 2 pi^2 [
+    c ((1-p)s1 S^2-(1-E)(S-u)^2)/Q1
+      +((1-p)s2 T^2-(1-E)(T-w)^2)/Q2
+      +p sb/(4 Qb) ].
+
+Indeed inserting the two shift costs in (1) gives this formula.
+Using E in place of eps is allowed even on a short second block:
+c i+j >= 2 pi^2 (c/(4i)+1/(4j)) since i>=12 and j>=1.
+For the first block use the debit for a half turn, for the
+second the debit at T, and for the whole the half-turn debit.
+Upper-bound |T-w| from both endpoints of the distance enclosure.
+
+Apply the same two-endpoint test with one detail. If the second
+coefficient is negative at a tested probability, replace 1/Q2
+in that term by its upper bound 1/j BEFORE the convex suffix
+scan. This only increases the endpoint upper bound. Interpolate
+the actual affine expression in p using the two resulting upper
+bounds. No independence or knowledge of the actual p is needed.
+
+This argument also works at a proper h under g_h>G provided
+G>=2 pi^2(c S^2/i+T^2/j). Indeed this pays both possibilities on
+failure of h since (S+T)^2/(i/c+j)<=c S^2/i+T^2/j. The proper
+extension is not needed for this replay.
+
+One first chord, 90 upper regions and 71 lower regions. Run
+python3 -I -S -B two_blocks.py with g++ available. Computer-assisted
+ordinary PM proof candidate for order 32, pending independent
+argument and implementation review. No general HJL conclusion.
+
+range 32 32
+guards 203 35 58627 135769
+two_blocks.cpp c7995c1206f3f3ad5b1b4a499b326d035f67015ad8d65e0184ed047f6b31d58a
+two_blocks.py be9cf4be7dc66dfea86cb0c72cdf1989039d2e64b51f134b7d632205cbd452a9
+upper incidences 90
+90 919 0 0 1f1239e4f47d
+lower from 32
+71 1684 0 0 174a5b4abe63
+complete 32 32

@@ -1,0 +1,57 @@
+Both exact normals and the (3,14) cover at order 14
+=====================================================
+
+Private ordinary PM proof candidate pending review.
+With GAP-SLOPE this gives 27/31. The new driver needs
+only two common profile implications besides the full
+height .790 rule and the angular baseline of both767.
+
+The argument of lambda is 2 pi(1/3+t/42). Use Pi_14 and
+Pi_12 at the respective normals L=9 pi/14 and R=9 pi/12.
+Use FIVE-THIRTEEN-FOURTEEN for the pricing method with
+A=(.984334,-.026871) in the midpoint frame, cap .168,
+and shifts down to -.600. Since theta-L<=pi/14<.225,
+the second target is (cos(pi/14),.225) in the L frame.
+The indicated directions of the two exact normals are
+used without any shift rounding.
+
+For each of the two exact lists omit a partition if every
+block of length k has dist(9 k,2 h Z)>=k at that list,
+with h=14 for L and h=12 for R. This uses strict violation
+of the relevant supporting line, hence also excludes ties.
+Every other list admits every partition. The two lists may
+have different winners. Each must work on the same squared
+radii by RANK-PRICES and PROFILE-CLAUSES. All twists are
+positive and below 34, so the former period and error bounds
+suffice.
+
+Use the first nine floors in thousandths
+
+  1000 983 967 945 930 915 894 880 867.
+
+The further conditions for exclusion are either
+
+  a_12>=.720, or
+  a_11>=.760 and g_11<=.215.
+
+In the second case a_12>=.545. The three closed ranges
+for a_14 have endpoints 0,.170,.345,.790. Use
+WEIGHTED-INTERPOLATION at full height above this.
+The GAP-SLOPE rows in data use reflected strides 3,3,4,4
+at lengths 10,11,12,13, with the original 147 grid entries,
+joint861 and extra919. The latter uses exactly the same
+test as joint861 for four additional entries, of which
+only the one at length 13 and stride 4 is needed here.
+
+Run Python with assertions and one BLAS thread, retaining
+the earlier dependencies.
+
+  python3 -I -B extra919.py
+  python3 -I -B guard918.py i       0 through 5
+  python3 -I -B check105.py three918.py
+  python3 -I -S -B three918.py 0 1
+
+All six profiles passed. See records918.json. The angular
+driver checked the entire interval with 356 terminal leaves.
+Use three918.py join three918-receipts.txt for the separate
+receipt check. This chamber does not descend below 14.

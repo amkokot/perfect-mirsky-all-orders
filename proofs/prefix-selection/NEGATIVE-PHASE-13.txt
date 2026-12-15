@@ -1,0 +1,176 @@
+Order 13 at the negative real ray
+==================================
+
+Private ordinary PM proof candidate for (2,13) with the
+angular reduction of FIVE-PROFILES-13. Together with
+FIXED-TAIL-PHASE and the earlier sectors this gives 26/28
+at order thirteen. The remaining two are (5,9) and (7,9).
+Independent verification of this package is requested.
+
+1. Forcing exactly eleven vertices when the twelfth mark
+is small
+
+Write theta=pi-x/2, 0<x<2 pi/13, r=|lambda|. The exterior
+projections at L=11 pi/12 and R=pi give
+
+  1/r < cos(pi/12-x/2)/cos(pi/12),
+  1/r < cos(x/2)/cos(pi/13).
+
+Use the first bound until .2225 and the second thereafter.
+This gives r>.9769. For the polygon geometry reflect to
+theta'=pi+x/2. With t=tan(x/2) the two resulting bounds on
+the d=2 return quantity (r^(-2)-cos x)/sin x are
+
+  tan(pi/12)+t/(2 cos(pi/12)^2),     (tan(pi/13)^2/t+t)/2.
+
+The first increases and the second decreases. The same split
+gives Q=.328 throughout. Outside [.20,.24] the bounds are
+below tan(pi/10) and the vertex count h is at least eleven.
+
+On [.20,.24] a row stochastic witness on at most ten vertices
+would again contradict Theorem 4.3 of Kirkland, Laffey and
+Smigoc, https://arxiv.org/pdf/2005.02452. As in section 3 of
+CLIPPED-VARIATION the order-ten neighbors in this orientation
+are 1/2 and 5/9. Use A=x, B=(2 pi-9x)/10 and multiplicity
+five. In hull1244.py the 25 leaves give, with v a lower
+bound on r over the current interval,
+
+        v^(9/5) sin A + v^2 sin B > sin(A+B).
+
+As before, sin A increases, sin B decreases and sin(A+B)
+increases. The lower bound on the fractional power is checked
+by raising to the fifth power. The code uses the same Taylor
+arithmetic and error convention as hull1236.py.
+
+Let u=a_11, z=a_12, y=a_13. If z<=.710 then h=11.
+Indeed (1) of CLIPPED-VARIATION at rank twelve would force
+z>.710 if h>=12. The two orbit gaps are pi plus or minus
+x/2. The rank-eleven bound also exceeds .710. More precisely
+the same argument applies to the ordered radii of the vertices
+alone, so all eleven leading marks must be distinct vertices.
+
+2. A two-drop obstruction
+
+Under z<=.710 we claim u>.800. Suppose u<=.800 and apply
+the interlacing argument of CLIPPED-VARIATION at the angle
+beta of this smallest vertex. The inverse images of its ray
+at steps zero and one have radial values at most u and u/r.
+They interlace the peak rays at 0 and theta' with values
+at least 1,r. The chord test r^3 cos(x/2)>.875 suffices.
+
+Pick a maximizing vertex between each pair of low rays.
+Keep beta as a trough and take the minimum between the other
+pair of consecutive peaks through the other low ray. Thus the
+two logarithmic drops have total at least 2 log(r/u), and
+at most one trough is interior to an edge. Apply DROPS (1)
+with b=1, Z discarded, h=11 and
+
+   eta=.317 > atan Q,    f=.0511 > log(1+Q^2)/2,
+   D=4(w+w^3/3),         w=(.9769-.800)/(.9769+.800).
+
+Here D<2 log(r/u) by the series for atanh. If k edges
+contribute to the falling paths, k<=10 and k f>=D.
+For C(t)=acos(exp(-t)) we must have
+
+  2 pi <= 11 eta+k C(f-D/k)+(12-k) C(((11-k)f+D)/(12-k)).
+
+Indeed each unsplit edge contributes at most eta plus C
+applied to f plus its signed log change. An extra piece
+after an interior trough contributes just C of its change.
+Apply concavity on the two paths of each type together.
+Replacing the total drop by D increases the upper bound as
+the first mean is smaller than the second (D>f suffices).
+Increasing f and eta also increases it. Only k=8,9,10
+remain. The largest right hand side is below 2 pi by
+more than .013. The checker bounds each C from above by
+comparing cosine with the degree-nine lower exponential.
+This proves the claim without any restriction on the tail
+argument or on the angle ordering of the top eleven radii.
+
+3. Keeping the same head sum in the reciprocal budget
+
+Return to the original theta. Use the profile assumptions
+of FIVE-PROFILES-13. The remaining two-tail test is for
+
+          .535<=z<=.625,   0<=y<=.210.
+
+For .800<=u<=.875, the head sum S satisfies
+
+  S <= S0 = 10.185+(.580/.075)(u-.800).
+
+Use (5) of CLIPPED-VARIATION with b=3 through u=.861 and
+b=2 thereafter. The checker uses F rounded up and verifies
+the intercept and slope on both pieces as before. Above
+u=.875 take S0=11, using the lower bound .875 in (2) of
+FIXED-TAIL-PHASE. The floors here start with the ten of
+FIVE-PROFILES-13 strengthened to .800 at rank ten, then
+.800 at eleven. In particular S>=9.709.
+
+Apply the fixed-phase proof with Z in the B=(L+R)/2 frame
+given by (.976787,.019214). Angles alpha range from 2.970
+to 3.051. The oriented sine margin times 9.709 exceeds
+.835 at both ends, enough even for z+y=.835. For the true
+marks replace lambda by Z before interpolation as there.
+
+Use the following refinement of (4). Cap s at .18 in every
+test. For an ordinary head weight a>=.800 the quadratic
+coefficient .525 may be replaced by .505, since
+.5+(.18/.800)^2/16<.505. Furthermore
+
+   sum_head 1/a <= 11+(11-S)/.800.
+
+For one crossing subtract one on the right for the omitted
+head weight, and treat its reduced copy as a separate edge
+of weight at least .800 b_i. The coefficient on this edge
+and the arriving tail edge remains .525. For fixed s the
+coefficient of S in (1) plus the resulting lower bound (2)
+is at most
+
+    Re(exp(-i alpha) Z)-1+.525 s^2/.800 < 0.
+
+Thus replace S by S0 simultaneously in both places. The
+ordinary reciprocal bound at S0 is now at most 12.02 or
+11.02 respectively. Equivalently multiply just these two
+numbers by 101/105 in (4). This replacement is valid even
+if the actual sum of reciprocals exceeds 12.02. The chosen
+s is independent of u. Check both endpoints of the affine
+piece, then the separate high piece. Other matching, angular
+and interpolation checks are exactly as in FIXED-TAIL-PHASE.
+The rational replay passed 61 and 26 leaves.
+
+4. Coverage and remaining price lists
+
+Use the 1221 grid and the conditional profile with the
+.790 full-height bound. The 90 nonempty-interior boxes
+give 20 immediate exclusions by section 2. For z<.625 the
+profile enforces u-z<=.265, so z>.535. This excludes 13
+more boxes and justifies section 3 in six. At z=.625
+always use a box on the HIGH side of this grid boundary.
+That side includes equality and does not require the gap.
+For ties one can take limits inside the ordered radius
+domain as in FIXED-TAIL-PHASE, keeping the chosen side.
+The lower bound .800 and gap in this count are applied to
+the original radii before the phase test.
+
+The other 51 use guard1153 with the exact same price and
+dual proof as in FIXED-TAIL-PHASE section 5. Take L,R as
+above, shifts in [-.750,.800] with side constants .262 and
+.242 since theta-L<=pi/12 and R-theta<=pi/13. The GAP-SLOPE
+rows at heights 8 through 12 are (.800,.609), (.840,.543),
+(.820,.490), (.840,.447), (.820,.409) for strides 3,4,4,5,5
+from extra1020 and check105. Use kappa=2. When z is below
+the .625 boundary include the .265 ceiling at eleven.
+The original runs used 39,967 recursive calls on these
+51 boxes. The fresh compact replay is separately queued.
+
+5. Commands with assertions
+
+  python3 -I -S -B hull1244.py
+  python3 -I -S -B phase1245.py
+  python3 -I -B check1245.py cover
+  python3 -I -B check1245.py
+
+The second reads cover1245.json and high1245.json. The last
+uses NumPy, SciPy, the pinned guard and old1245.json. Optional
+zero-based indices select a subset. This is a containment
+proof candidate for one sector only.

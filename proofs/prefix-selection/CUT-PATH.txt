@@ -1,0 +1,297 @@
+Preserved cuts as one path
+==========================
+
+Private research proof for review. Ordinary PM. These two pairs
+use BANDS for the already certified portions, and path17.cpp
+with path17.py for all remaining panels of (11,14) and (11,15)
+at n=21. No other orders or pairs are needed as inputs. Use the
+proof dependencies of BANDS, including PARTIAL-ASSIGNMENT and
+the corrected HULL-COUNT convention.
+
+1. Draw the path before averaging
+
+Let A v = lambda v with A doubly stochastic and write P for a
+permutation drawn from its Birkhoff law. Write a_i for the sorted
+moduli, phi_i for the arguments, theta for arg lambda and E for
+the upper bound on 1-|lambda|. Let R_i denote the expected sum
+missing minus incoming on the first i labels, p_i the probability
+of breaking cut i, and g_i=a_i-a_(i+1). At 0 and n put p=R=0.
+
+Retain 0, the cuts start,...,n-1 and n. On each draw, mark every
+retained cut which the permutation preserves. This produces a
+path from 0 to n. Let q_ij be the probability that i,j are
+consecutive marked cuts. Thus the outgoing and incoming masses
+at i both equal 1-p_i where defined. In particular
+
+ B_i = p_i+p_(i+1)-1+q_(i,i+1)
+
+is exactly the probability of breaking both adjacent cuts.
+There are O(n^2) edge variables even if the number of paths is
+exponential.
+
+Choose 0<=x_i<=B_i as the mass charged in the first of the two
+directions in FLUX (1). Namely when both cuts break, either a
+label from the first i rows arrives at index >=i+2, or a label
+from beyond i+1 arrives at an index <=i. If neither happens the
+two crossings use only the middle label on both sides and cut
+i+1 cannot break (in particular the row i+1 must return to the
+first i). If both happen choose just one. Then simultaneously
+
+ R_i >= g_i p_i + g_(i+1) x_i + g_(i-1) (B_(i-1)-x_(i-1)).          (1)
+
+Omit unavailable terms at the ends. Indeed the extra charges at
+a cut apply to different sides of its missing-minus-incoming
+sum. In bounding either secondary factor x_i,B_i-x_i above we
+may use min(p_i,p_(i+1)). The LP can relax any of these bounds.
+
+2. Simultaneous angular costs
+
+For an interval J=(i,j] choose any row tilts y_l. The expected
+sum there of a_P(l) f(phi_P(l)-phi_l-theta-y_l), f=1-cos, is
+
+ R_i-R_j + sum_J a_l (1-|lambda| cos y_l)
+ <= R_i-R_j + E sum_J a_l + sum_J a_l y_l^2/2.                      (2)
+
+This holds also for zero radii. Use arbitrary phases on zeros.
+For every path edge (s,t) wholly inside J, all arrivals on
+(s,t] permute that block. Thus the angular cost in (2) is at
+least the sum of q_st C_st over those edges. Here C_st is any
+lower bound on the loss in that block when the absolute angles
+sum to at least
+
+ dist((t-s) theta + sum_(s,t] y_l, 2 pi Z).
+
+The edges of ONE path are disjoint, which justifies addition.
+This is generally stronger than taking separate tests with
+the probability lower bound 1-p_s-p_t.
+
+For zero tilts use this inequality for all J. With nonzero
+tilts the code uses either the coarser 1-p_i-p_j test on J
+itself (requiring only that both ends be marked), or the edge
+sum. Choose absolute tilts proportional to reciprocal radius,
+total x, oriented to raise the whole turn from a certified lower
+bound D to D+x<=pi. As in ANGULAR-BOX reduce the total if needed.
+With Q0 a lower bound on sum_J 1/a_l the bill is <=x^2/(2Q0).
+An internal edge other than J itself can lose at most x Q'/Q0
+in turn, where Q' bounds the reciprocal sum on the edge above.
+
+For length l, minimum radius z, total angle >=T in [0,pi], use
+l z f(T/l) by averaging angles (LAST-ANCHOR), or use the support
+inequality of BITONIC with Q bounding the reciprocal sum above,
+
+ s T - s^2 Q (1+y/12+y^2/20)/2,   y=(s/z)^2,   0<=s<=.7z.           (3)
+
+The first bound includes l=1 and z=0. In the first bound replace
+T/l by a lower rounded angle before evaluating the polynomial
+lower bound through degree four. Monotonicity is needed only for
+f itself. For the second bound the trial s need not be optimal.
+
+One further test weights the first i rows of a prefix j by c>=1,
+the rest by one. The radial term is then -(c-1)R_i-R_j. Use (3)
+on preservation of j with reciprocal sum at most
+
+ (sum_1^i 1/a_l)/c + sum_(i,j] 1/a_l.
+
+Indeed the arriving radii may be permuted but this is the largest
+weighted reciprocal sum by rearrangement. On the source side use
+the same expression with a lower bound to price shifts chosen
+in reciprocal proportion to the weighted source radii. This is
+the c loop in joint.
+
+3. A last radius that can vanish
+
+For a fixed shift A on the last row alone, choose a nonnegative
+price B and use the objective loss minus B a_n on the last edge.
+Keep other edges at zero tilt. Hold the earlier radii at their
+lower bounds, which only lowers loss. Its minimum over angles
+of a specified total turn is concave in the last radius, as a
+minimum of affine functions. Subtracting B a_n preserves this.
+So for each last edge it suffices to take the cheaper of the
+two endpoint bounds after this subtraction. To evaluate loss
+at either endpoint, endprice uses equal splitting with the
+minimum radius or isolates the last angle as in ANGULAR-BOX,
+with 16 interpolation intervals and (3) on the rest. A terminal
+singleton uses f directly with its polynomial lower bound.
+The signed angle residue at the left endpoint is shifted by A.
+Distance on the circle is Lipschitz, so subtract the full panel
+variation and five fixed-point units for rounding (one floor,
+two pi-bound errors each below two units).
+
+On J=(i,n], the last edge is included unless it starts before
+i, which requires i to break. Hence to the expected lower
+bound using these discounted prices add
+
+ B a_n - B U_n p_i,
+
+where U_n is the current last upper radius. Charge A^2 a_n/2
+in (2). The correction avoids treating the last arrival as
+independently small in every event.
+
+4. Linear relaxations and exact acceptance
+
+The variables of joint are the radii at start through n, p_i,
+R_i, x_i and q_ij. For omitted early radii use one on the
+right of (2). Every product of a gap g in [l,u] and a probability
+P in [0,w] in (1) is bounded below by either lP or
+
+ uP+w g-u w.
+
+Use all combinations of these linear inequalities, expanding
+each gap as a difference. All bounds are non-strict. The
+relaxation is allowed to be infeasible only if no witness in
+the box exists.
+
+Dual::prove stores inequalities as affine forms <=0 on the
+current box. A floating simplex tableau is used only to suggest
+nonnegative multipliers. Only strictly positive multipliers
+less than two are taken and converted to nonnegative integers
+after scaling by 10^10. The verifier combines the original
+fixed-point forms with these integers, without tableau entries,
+and takes the minimum by coefficient signs over the entire box.
+Acceptance requires a strictly positive integer lower bound.
+A negative tableau objective alone has no proof significance.
+A single row can also pass the same box test directly. There
+are at most 107 variables here. Use signed 128-bit accumulators,
+assertions and the undefined-behavior sanitizer as in the driver.
+Changing optimization or machine may change the proposed trials
+and the ability to finish, without changing the acceptance rule.
+
+5. Box propagation
+
+Enter only with the full lists of lower radii and intervening
+gap caps. At a missing penultimate comparison one may append
+a zero floor with cap one. Intersect the actual gap hypotheses
+at d and e with the prior bounds. In check and sharpen, if
+raising a last radius floor to a trial level contradicts the
+full comparison in ANGULAR-BOX, that level becomes a ceiling.
+At h<n a trial level above the next ceiling by margin M is
+excluded if (2) of ANGULAR-BOX gives a gap strictly below M.
+Equality of the outward budget with M also suffices to obtain
+a non-strict ceiling by excluding values strictly above the
+trial level. Only original upper and lower bounds on earlier
+coordinates are used in each test, tightened by the gap caps.
+
+The solve loop intersects ordinary interval bounds on gaps,
+radii, fluxes and probabilities. Iterate both directions in
+(2) with the lower bound C(1-p_i-p_j)_+ and the upper tilt
+and radial budget H. Use R_j>=g_j p_j also to obtain
+
+ C(1-p_i)+(g_j-C)p_j <= R_i+H.
+
+When the constant on the left exceeds the right upper bound,
+divide the excess by an upper bound on p_j to reduce the gap
+ceiling. When g_j>C use the gap floor to get a probability cap.
+For adjacent i,j, use B_i >= [b_i+b_j-1]_+ with probability
+floors b. After paying g_i p_i, what remains of the R_i cap
+divided by the g_j floor bounds x_i above if that floor is
+positive. Thus (1) gives a lower bound on R_j and an upper
+bound on g_i if the opposite mass is positive. Exchange sides
+for the other inequality. Adding the two charges costs at least
+B_i min(g_i,g_j), also used with lower bounds.
+
+For clarity, unitcost is a further elementary propagation.
+On any window of adjacent cuts let m_i be the smaller of the
+neighboring gap floors at i,i+1 if b_i+b_(i+1)>1, zero otherwise.
+Set m to zero across both window endpoints and put e_i=m_(i-1)+m_i.
+Then (1) implies
+
+ sum R_i >= sum p_i (g_i+e_i) - sum m_i.
+
+For a positive trial lambda L (here simply denoted L), bound
+L times the sum of gaps by sum m_i plus the sum of upper bounds on
+
+ R_i + L g_i - p_i(g_i+e_i).
+
+Use either the R_i cap and independent gap and probability
+intervals or each prefix inequality R_i <= H-C(1-p_i).
+In the latter case the maximum over p_i is the larger of two
+affine functions of g_i. Both endpoints suffice, and the code
+may also try the kink. Divide by L for a bound on the window
+drop. Updating the two endpoint radii preserves every witness.
+At an unresolved box split any nontrivial gap interval into
+two closed intervals and require both children. Running out of
+depth or nodes means no proof on that branch.
+
+6. A sharper estimate for one exit
+
+This independent change to arcs in PARTIAL-ASSIGNMENT matters
+in combination with the path argument. In the bound D(s) on
+the linear term, one can replace the factor (1-z)sqrt(h)/2
+by an upper bound on the Euclidean norm of the radii minus
+their mean. With decreasing floors and upper bounds one, write
+w_i=1-a_i. Then maximize
+
+ sum w_i^2 - (sum w_i)^2/h
+
+on the box using just the suffixes at full allowed deficit,
+all earlier deficits zero. Indeed sort the deficits increasingly,
+which preserves the bounds. At a maximum of this separately
+strictly convex expression every coordinate is an endpoint.
+A positive deficit followed by a zero one is impossible.
+The lower mean in excluding the opposite winding can also use
+the average of the floors.
+
+For one missing arrival in (3) of PARTIAL-ASSIGNMENT write
+D=[L_j-w_j x]_+ and Q' for the actual reciprocal sum on retained
+arrivals. Put u=(b+y)/z. For h>=11, z>=.6, y<=b/2,
+
+ sum a f(error) >= (1/2-u^2/24) D^2/Q'.                             (4)
+
+Here the sum uses just the h-1 retained arrivals. Importantly,
+using unequal tangency points directly in a Cauchy estimate
+would not give a common slope. We instead bound the largest
+angle at an actual minimum.
+
+Reduce the absolute principal errors to sum D, then minimize.
+We have D<=(h-1)(b+y). Equal splitting costs at most
+(h-1)(1.5 pi/h)^2/2 < .92. Thus every angle is <2.2, since
+.6 f(2.2)>.95. For D positive all angles are positive by
+first variation and the values a sin t are equal. A largest
+angle t in [pi/2,2.2] would force every other angle to be at
+least .6 sin(2.2)>.48, impossible since D<1.5 pi. The decimal
+trig comparisons follow by alternating Taylor bounds through
+degree 12 for cosine and 11 for sine. All angles are acute.
+The largest angle t therefore satisfies
+
+ t+(h-2) asin(z sin t) <= D.
+
+At u the left side is at least (h-1) z u. Indeed on [0,u]
+
+ z - (asin(z sin x))' <= z (1-z^2) tan^2(x)/2,
+
+by rationalizing the difference. Its integral is at most
+z (1-z^2) (.43 u^3)/2. Here u<=1.5 pi/(11*.6)<.715 and
+tan u <= u(1+.43u^2) follows by bounding cos below through
+degree six and sin above through degree five. Also
+
+ (h-2) z (1+z) .43 u^2 / 2 < 1
+
+by u<=1.5 pi/(h z), with worst bound at h=11,z=.6.
+This proves the assertion at u. By monotonicity t<=u. Use
+f(x)>=(1/2-u^2/24)x^2 up to u and weighted Cauchy to obtain
+(4). The verifier replaces Q' by the reciprocal sum of all
+floors minus one. The missing arrival has reciprocal at least
+one. The other steps of the one-exit argument are unchanged.
+
+7. Replay and scope
+
+Run python3 -I -S -B path17.py with g++ and path17.cpp beside
+it. Optional arguments i 11 select one shard, i=0,...,10.
+The intervals start at depth ten and allow depth eleven. The
+five shards for e=15 cover [408,451]/1024 in 43 leaves. The
+six for e=14 cover [404,464]/1024 in 60 leaves. No subdivision
+was needed. All eleven terminal receipts have empty residuals.
+Their concatenation sorted by pair is path17-receipts.txt,
+SHA256 77a71d9dcb5e98f5da523490808c80374311daa8fcfe3a760d8fdd1ba7a27aa7.
+For the remaining angles use BANDS, including its nonzero exit
+convention. This paired implementation is the proof candidate.
+
+Both chambers transfer through DESCENT. The new path comparisons
+use only the row equations, column masses and elementary geometry.
+At a zero floor no formula with a reciprocal of zero is used.
+The one-exit improvement invokes Pi_h only at a positive prefix.
+Consequently these are 8+7=15 new chamber incidences. From TWENTY
+this gives 288/565 noninitial incidences from 9 through 22 by
+this route and 107 outstanding direct proof tasks. At order 21
+there are 66/69 plus the initial chord. At 20 there are 50/63
+plus that chord. This is not a proof of either order.

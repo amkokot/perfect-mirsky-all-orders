@@ -1,0 +1,135 @@
+Rotated vertices and adaptive angular prices
+============================================
+
+Private ordinary PM research. The first two tests concern
+the number and shape of hull vertices. The third concerns
+all the labels. None gives a smaller doubly stochastic
+witness. No coverage for a full order is asserted here.
+
+1. Keep the two powers in the stochastic boundary formula
+
+Use CHAIN-ENERGY section 5 and the source cited there, Kirkland,
+Laffey and Šmigoc, The Karpelevič Region Revisited, Theorems
+4.2 and 4.3, https://arxiv.org/pdf/2005.02452. This is a
+sharpening of our implementation of a known theorem.
+
+With its A,B,D,q,s, the exact exclusion test for a proposed
+vertex ceiling and a certified lower radius r0 is
+
+  4 sin(A/2) sin(B/2) sin((A+B)/2)
+       > (1-r0^(s/D)) sin A + (1-r0^q) sin B.                  (1)
+
+This follows from the sine addition formula and monotonicity
+in R of the left side of CHAIN-ENERGY (3). One can lower
+bound r0^(s/D) by powering and bisection. The identity keeps
+both actual sine factors on the right, which can matter for
+small denominators.
+
+For example at n=13 and theta=2 pi(1/7+t/91), on the entire
+panel 370<=1024t<=371, the Pi_13 chord gives r0=.9902.
+If there were at most eleven vertices, the stochastic matrix
+on the vertices could be padded to size eleven. The adjacent
+fractions at eleven are 1/7 and 1/6. Reflect, so q=6,s=7,D=1,
+A=2 pi(1-6t/13)/7 and B=2 pi t/13. The strict margin in
+(1) exceeds .001. Thus we need at least twelve vertices.
+Run guard735.py with assertions. It uses Taylor polynomials on
+[-1,1] and absolute error 10^-13 including the pi rounding.
+
+2. A product version that also keeps track of the shape
+
+Use the oriented angles, h,L,tau,eta,V,T,d_i,Z of FIRST-EXIT.
+Write theta in that same orientation. For any power l>=1
+and cyclic offset j between 0 and h-1, choose a representative
+
+    b = l theta + j L - eta (mod 2 pi).
+    m = min(j,h-j).
+
+Take c<pi/2 with |b| + sqrt(2T j(h-j)/h) + Z <= c.
+Then
+
+ h log(r^l cos b / cos eta)
+       <= m^2 sec^2(c) V + (tan c + tau) Z.                    (2)
+
+Indeed project lambda^l times vertex i+j onto the outgoing
+normal at vertex i. With radii v_i and spacings w_i this gives
+
+ r^l v_(i+j) cos(b + X_i + d_i) <= v_i cos(eta-d_i),
+ X_i = sum_(k=0 to j-1) (w_(i+k)-L).
+
+The sum of X_i vanishes, and |X_i| is bounded by the centered
+indicator estimate in ANGLE-EXIT. Writing each sum on the
+shorter arc, with the opposite sign if necessary, gives
+sum X_i^2 <= 2 m^2 V by Cauchy. All cosines are positive.
+Multiply around the polygon and take logs. The terms in log v
+cancel. In log cos(b+X_i+d_i)-log cos(eta-d_i) the derivative
+in d_i is at least -tan c - tau since eta-d_i<=eta and the
+normal angle is in (-pi/2,pi/2). At zero use the second
+derivative bound -sec^2(c) for log cos on the specified range.
+This proves (2). The offset and power are freely chosen.
+
+A potential use, even where (1) is inconclusive, is to combine
+several instances of (2) with V+sum w_i d_i<=T before bounding
+the exit deficit. No interval is credited from (2) here.
+
+3. Search over angular prices with feedback from the profile
+
+Use CYCLE-PRICE, RANK-PRICES sections 1 and 2, and TWO-16.
+Here n=15 and theta=2 pi(1/8-t/72). Put B=3 pi/15.
+The three normals to use are pi/8, B and pi/3, from Pi_8,
+Pi_15 and Pi_9. For -.235<=x<=.418 the projection at B+x
+strictly exceeds
+
+    cos(pi/15) cos x + s sin x,
+    s=.116695 for x<0 and .113366 otherwise.
+
+Indeed these are outward bounds on the second coordinates
+at the two intersections in the B frame, checked by guard735.
+The individual direction lies in the cone of the corresponding
+two normals. All total prices are below 16 radians. The
+nearest multiple of 2 pi is among multiples zero through three.
+Compress runs of blocks of length at most three as in TWO-16
+since the largest individual price is below pi/3. At zero
+shifts omit a single genuine 15-block by its exact spectral
+bound. No other partition gets this exemption.
+
+The driver guard733.py tries the hypotheses, in thousandths,
+
+   a_1..a_9  >= 1000 983 966 949 932 820 820 820 820
+   g_9..g_14 <= 300 210 190 205 225 1000.
+
+The last radius is split at 0,190,315,390,450,505,555,605,
+650,690,720. For 300<=1024t<=680 the larger radii can be
+handled by TWO-WINNERS with stride one, deviation 3/8-15t/72
+and projection interval [.715,.825]. Use guard737.py for
+that calculation. The separate large-gap case, guarding the
+input profiles and interval coverage are still needed.
+
+Here is the adaptive part. For any finite family of rank price
+lists, each list must have at least one winning partition, all
+at the same squared-radius vector. Search for such a vector.
+Use the dynamic program, diagonal majorants and integer
+infeasibility test of RANK-PRICES. A partial choice of winners
+is impossible if certified linear inequalities contradict
+each other, or if for one remaining list every possible next
+winner is impossible. Cache those conclusions. They stay valid
+as new lists are added because every earlier list still needs
+a winner. Search order and provisional profiles cannot exclude
+a branch. In particular returning a provisional vector early
+can only cause the next price proposal or an OPEN result.
+
+Given a provisional profile, the proposal routine maximizes
+the least margin over partitions. Use the actual rearranged
+cycle at the trial profile to estimate each interval score.
+The principal error magnitudes have a common weighted sine
+at a smooth interior optimum, with a possible obtuse angle
+on the lightest edge. Bisection suggests such a score, then
+a shortest path suggests a new partition. Constrained
+optimization updates the list against the suggested paths.
+Round the list to milliradians. Even if every proposal step
+is inaccurate, only sorted integer lists within the prescribed
+range proceed, and the proof starts over at the verified
+cycle bounds. No claim about convergence is needed.
+
+Run python3 -I -B guard733.py i for 0<=i<10 separately. Only
+a PASS with assertions enabled gives the indicated conditional
+profile exclusion. An OPEN or timed-out box is unproved.

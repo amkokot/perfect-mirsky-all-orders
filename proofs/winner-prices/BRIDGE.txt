@@ -1,0 +1,447 @@
+GOAT | One forward proof from 90
+================================
+15 December 2026. Ordinary Perfect--Mirsky, issue 3, claims 7724369879
+and 7725474882. For the earlier proof and replay from 98 see
+a87c39ecebfd6dc6771607f70b3b896a815101f7.
+Research proof for review. T denotes PM-FROM-40.md, in
+notes/stopped-angular-cuts at 0bdcfc0953a61464d492d0b83e1157a2e6f17018.
+Use A1--A3 and the ideas of A5. The original standalone driver
+uses B2--B4 as specified in HALFTURN.txt. For the earlier upper
+route at 671a7f80, clock.py used the AXIS substitution in section 3.
+The current upper proof uses FLOW instead of this note. The
+standalone route at ffdf47a3 remains reproducible.
+
+Claim. An exterior witness is impossible in every block of true
+last order n>=90. For 90..449 the same test works for EVERY pair
+of denominators. Below 90 we specify exactly where it still works.
+For n>=450 use the two uniform estimates in section 7.
+
+The proof follows the decreasing sequence of radii. A single cut
+can be expensive. But to preserve two cuts one must turn the block
+between them; to break two adjacent cuts one must skip a label.
+Both effects give bounds on the SUM of several drops. Use such a
+bound as a single step, starting at the scale of its first cut.
+There is no angle subdivision, vertex-count split, conditional
+bin, backward pass or guessed radius profile.
+
+1. One crossing
+---------------
+Use the notation of PAPER, sections 1--3. Pad an exterior witness
+to n with fixed zero marks. Sort by modulus 1=a_1>=...>=a_n.
+Always n=min(M,e)+d-1, M=d floor(n/d), 2<=d<e<=n, gcd(d,e)=1.
+Initially we use only the original polygons Pi_d, Pi_M, Pi_e.
+Use Pi_h only after a_h>0: a padded zero could not be at that
+rank. This includes the test BEFORE any last-order clip.
+
+Write lambda=r exp(2 pi i alpha), alpha=p/d+t/(de), pe=-1 mod d,
+0<t<1. In the finite proof (40<=n<450) put
+
+   I=2 pi^2, P=9.87, J=2P, D=de, c=1-P/(2 min(M,e)^2), A0=D/M,
+   X(t)=min{t(A0-t),(1-t)(d-1+t)}/(c D^2),
+   x=(d-1)/(d-2+A0),   X=X(x),   E=J X.
+
+By A1, 1-r<=I X(t). The two losses have the SAME quadratic term,
+so they cross at x. The first increases to x (2x<=A0), the second
+decreases thereafter. In particular 1-r<=I X<=E.
+
+Use pi T as the derivative bound of A2, where
+
+   T0 = [x/e+(A0-x)/(D c(1-dE))]/[1-J/(3e^2)],
+   T  = T0, reduced when d>=8 by taking the minimum with
+        [1/d+b e/(19.7392(1-b))]/[1-J/(3d^2)],  b=(e-d)E.
+
+Indeed, in the forward return at d, bound r^(-d)-1 by
+d I X(t)/(1-dE). Bound (1-cos u)/sin u by u/[2(1-u^2/6)].
+Thus T0 is the maximum of the expression with numerator
+
+    t/e + min{A0-t,(d-1)/t+2-d-t}/(D c(1-dE)).
+
+It increases to x and then decreases, since d c(1-dE)>1.
+For the reflected return at e-d, the angle is between 2 pi/e
+and 2 pi/d. Use its lower bound for the radial term and its
+upper bound for the cosine term, with 19.7392<I.
+
+By A2 there are at least k vertices and every vertex has radius
+at least H, with
+
+  k = ceil(1/[T(1-9.8696 T^2/4)]), raised to d+1 if e=d+1
+      and this is larger,
+  H = 1-(d-1)E - min{max(n P T^2/(2d), J/e^2),
+                     max(J T0/e, P T0(sqrt(n T0-1)/d+T0/2))}.
+
+Here pi T<.5 so the stated arctangent bound applies. Both heights
+use n, not an assumed count. The square root uses the FORWARD
+bound. In a prefix containing all vertices the forward half-gaps
+b_i between rays satisfy sum b_i=pi and sum b_i^2<=pi^2 T: adding
+rays subdivides gaps, and reflection leaves the squared sum fixed.
+
+2. How to advance by one or many ranks
+--------------------------------------
+On a prefix ending at h write mu=mean a_i, s_h^2=mean a_i^2,
+V=1/s_h^2, Z=s_h^2 mean a_i^(-2). The two moments are taken over
+the SAME prefix. Put
+
+  t_i=min(a_i,H),  G_i=(t_i-t_{i+1})/s_i.
+
+This t_i denotes a radius, not the angular parameter t. Whenever
+G_i>0, all vertices have appeared. Start with f_1=...=f_k=H,
+sigma_k=1. Maintain
+
+     t_h>=f_h>0,        s_h f_h/t_h <= sigma_h.                 (1)
+
+Thus rho=a_h/s_h>=f_h/sigma_h. Bound V above by 1/mean f_i^2.
+For u=.98,.90,.80 take the least of the three upper bounds
+
+  Z <= (1+mean max{(1-u)^2,(f_i^2-u)^2/f_i^2}/(2u))^2.
+
+This is AM-GM applied to mean a_i^2 and u^2 mean a_i^(-2),
+then convexity of y+u^2/y on [f_i^2,1]. Below, V,Z in an upper
+bound or test may always be replaced by these upper estimates.
+
+An edge from b to h+1 is a bound sum_{i=b}^h G_i<=q, b>=k.
+Since s_i<=s_b, it proposes the next floor f_b-sigma_b q:
+
+     t_{h+1} >= t_b-s_b q >= (t_b/f_b)(f_b-sigma_b q).
+
+Choose the largest proposal and cap it above by f_h. Keep its
+starting rank b. For the resulting positive f=f_{h+1}, set
+
+ sigma_{h+1}^2 =
+   [b sigma_b^2+(h-b)(f_b/H)^2+(f/H)^2]/(h+1).               (2)
+
+Indeed f/t_{h+1}<=f_b/t_b. For the first b squares use (1);
+for the skipped ones use a_i<=a_b<=t_b/H, and for the last
+use a_{h+1}<=t_{h+1}/H. This proves (1) by induction. A single
+drop is just the edge b=h. No compatibility of extremizers for
+different bounds is assumed. All bounds hold on the same witness.
+
+3. Two ways to rule out a full prefix
+--------------------------------------
+At each rank h=k,...,n use the chord or the tilt below. If neither
+applies we report a miss. If either applies then h<n. At a proper
+cut use the least of all available caps on G_h, including the
+trivial cap 1, and continue. Reaching n with a test is a contradiction.
+
+Chord. Use HALFTURN section 1. Put r0=1-E,
+
+  l=2(3.14159) r0(1-1/e)(1-P/(6d^2))/d,
+  z=4 r0^2(1-2/e)/(2dE)                                      (d>=3),
+  z=(1-2E)(1-J/(3e^2))(3.14159) D M c/(e J)                    (d=2).
+
+Then |1-lambda|>=l and |1-lambda^2|/(1-r^2)>=z. Use the distances
+of alpha and 2 alpha to the integers, respectively >=(1-1/e)/d
+and (for d>=3) >=(1-2/e)/d. At d=2 divide r0^2 sin(2 pi t/e)
+by the upper bound 2Jt/(DMc) for 1-r^2 BEFORE taking t to zero.
+
+Require z>2, 0<q=3.6(1+Vh/18)/(z(z-1.2))<=1/11, allowing
+upper rounding of q. With u=f_h/sigma_h take h u^2 as a lower
+bound for h rho^2 in HALFTURN. Use its hand check (2) whenever
+h>=40, V<=1.25, Z<=1.11 and h u^2>=27. Otherwise test its
+rational inequalities directly with H=h, R=h u^2 and f=q
+(H here is the head-length bound of HALFTURN, not vertex height).
+
+If the test passes, (1) there gives
+
+  K=10+22(Z-1)+7.3(2hE/l)^2+(2+.56h) q/(1-q),
+  G_h <= K/[h(u+sqrt(u^2-.54 K/h))].                          (3)
+
+Check h u^2>.54 K. Indeed the actual drop divided by s_h is
+delta<=rho, and delta(2rho-.54 delta) increases on that interval.
+The smaller root at K/h decreases with rho>=u. Truncating the
+two radii at the common vertex height only decreases the drop.
+
+AXIS substitution (clock.py at 671a7f80, 90..191). Keep l,z,q and u above.
+Instead of the HALFTURN tests require h>=45, V<=1.305, Z<=17/15,
+q<=1/30 and h u^2>=24+128(V-1.18)_+. Use AXIS (2) with f=q:
+
+  K=10+11(Z-1)+7.3(2hE/l)^2+.4 h q,
+  G_h <= K/[h(u+sqrt(u^2-.1 K/h))].
+
+Check h u^2>.1 K. This is the same smaller-root argument; the
+rest of the trial is identical. Do NOT use this stricter guard
+on the lower ledger. Of 1,399 original successes at 40..89 it
+keeps only 806. For example at (50,13,38), h=38, the tilt margin
+is negative and h<45. This loses a test, not a sector result.
+
+Tilt. Assume h f_h>=5. Set
+
+  v(t)=(hp mod d)/d+h t/D,   nu=min(v,1-v),
+  eta=(1-P/[6((h f_h)^2-P)])/(1+(Z-1)/4).
+
+Here 0<=v(0)<v(1)<=1: (d-(hp mod d)) e is congruent to h mod d
+and h<d+e. Thus nu is the actual distance to an integer and is
+positive at every interior angle. Write p_h for the probability
+of PRESERVING the first h labels. For a tilt by y turns toward
+a half turn, 0<=y<=1/2-nu, A3 gives
+
+  (G_h-D_y)(1-p_h)+W_y p_h<=0,
+  D_y=I(h X(t)+y^2/h),  W_y=I(eta nu(nu+2y)/h-h X(t)).       (4)
+
+Indeed in (W) of T use unit weights and divide by mu. The actual
+gap divided by mu dominates G_h. For Q=sum 1/a_i one has
+1<=mu Q/h<=1+(Z-1)/4 by summing the pairwise inequality
+z^2+z^(-2)-2 >= 4(z+1/z-2). The minimizing cost C(y) is at most
+I y^2/Q. Its derivative is 2 pi times the common slope of the
+minimizing arcsines, whose arguments are at most pi/(h f_h)<.70.
+As in A3, use sin u/u>=1-u^2/6 and arcsin(b)<=b/sqrt(1-b^2).
+Thus [C(nu+y)-C(y)]/mu>=I eta nu(nu+2y)/h. Subtraction FIRST is
+important near the ends. At full rank read p_h=1, G_h=0.
+
+At y=1/2-nu the sign of W_y is that of
+
+  F(t)=v(t)(1-v(t))-h^2 X(t)/eta.
+
+Its quadratic coefficient on BOTH sides of x is the small
+difference (1/(c eta)-1)(h/D)^2. Put
+
+  w=F(x)-(1/(c eta)-1)(h max(x,1-x)/D)^2.                    (5)
+
+F lies above the broken line through F(0),w,F(1) at 0,x,1.
+Indeed in local coordinates from either outer endpoint to x the
+deficit below the chord is the quadratic coefficient times the
+squared interval length times u(1-u), and u(1-u)<=u. If w>0,
+the full tilt has STRICT positive margin throughout the open
+interval. This is the tilt test, and forces p_h<1.
+
+Two caps follow when w>0. First, use (4) at the least shift with
+W_y>=0. Write xi=h^2 X(t)/eta. If xi<=nu^2 this costs at most
+I h X. Otherwise y=(xi/nu-nu)/2 and
+
+     4h D_y/I=4 eta xi+(xi/nu-nu)^2 <= (1-F(t)/nu)^2.
+
+Choose the affine function l(t)=v(t) or 1-v(t) which equals nu
+at x. Then nu<=l. Replace F by its lower broken line and nu by
+l in 1-F/nu. The resulting ratio has its maximum at a node.
+A node with l=0 also has zero numerator in F/l and is omitted
+by taking the affine limit. Thus with nu_* = nu(x) use the cap
+
+  max{J h X, J max(l(0),l(1),1-w/nu_*)^2/(4h)}.               (6)
+
+Use just J h X if min(v(0),1-v(1))^2>=h^2 X/eta. In particular
+there is no need to split the interval at a half turn.
+
+4. What the return pays on a break
+----------------------------------
+Take the stopped-return inequality of PAPER section 3, normalized
+by s_h. Put z_i=a_i/s_h, so z_{h+1}<=1, and cap the forward
+half-gaps at s=pi(3-z_{h+1})/h. The extra price per exit is
+
+    z_{h+1}(sec s-1) <= A=4P/(2h^2-9P),
+
+since z(3-z)^2<=4 for 0<=z<=1. When G_h>0 put v_i=h b_i/pi.
+Even for z_i>1 the WINDOW tangent gives
+
+  z_i min(v_i,3-z_{h+1}) >=
+         z_i+(v_i-1)-(v_i-1)^2/4-(1-z_i)^2.
+
+Before capping this is a square; after capping the right side is
+at most z_i(3-z_i). Since mean (z_i-1/z_i)^2=Z-1, use
+
+  epsilon=(Z-1)/(1+sqrt(mean f_i^2))^2 >= mean(1-z_i)^2,
+  mean z_i>=1-epsilon/2.
+
+Indeed 1/z_i>=s_h. Set
+
+  C=(1-dE)(1-J/(3e^2))
+       [1-((h T-1)_+/4+epsilon)/(1-epsilon/2)]_+ ,
+
+using zero if epsilon>=1. The squared half-gap bound in section 1
+gives mean (v_i-1)^2<=h T-1. Using tan u>=u, sin(2 pi t/e)>=
+(2 pi t/e)(1-J/(3e^2)), the stopped lower bound in units of mu
+is at least I(Ct/e-h t^2/e^2)/d. The denominator of the positive
+part there is at most d.
+
+Subtract this from the total budget. Each exit costs at least
+G_h s_h in radial debit; the expected exit count is >=1-p_h.
+For G_h>A use mu/s_h<=1. We obtain, also trivially for G_h<=A,
+
+  (G_h-A)(1-p_h)<=I B(t),
+  B(t)=[h X(t)-(C t/e-h t^2/e^2)/d]_+.                        (7)
+
+Each branch is convex since dc>1. Its maximum is at 0,x or 1,
+with B(0)=0. Write B=J max(B(x),B(1)).
+
+Second tilt cap. When w>0 take the full shift in (4). One has
+D_y+W_y<=I/(4h). For G_h>A, (4) gives
+W_y/(1-p_h)<=D_y+W_y-G_h. Multiply by (7), retaining W_y.
+Solving for G_h gives the cap
+
+  A+[J/(4h)-A]_+ max{B(x)/(B(x)+eta w/h),
+                     B(1)/(B(1)+eta F(1)/h)}.                (8)
+
+Use zero for a vanishing numerator. Indeed replace B(t) by its
+upper chords and F(t) by its lower broken line. The ratio is at
+most the largest node ratio by cross multiplication, even when
+both terms vanish at an outer endpoint.
+
+5. Preserved intervals, including the unknown tail
+---------------------------------------------------
+Use a single convex potential on the complex plane. For radius b>0
+let R be projection to the closed b-disk and set
+
+    Phi(z) = (2<Rz,z>-|Rz|^2)/(2b),  <u,v>=Re(conj(u)v).
+
+This is quadratic inside, linear in radius outside. Its gradient
+is Rz/b and
+
+ Phi(u)-Phi(v)-<Rv,u-v>/b >= |Ru-Rv|^2/(2b).
+
+The difference is <u-Ru,Ru-Rv>/b>=0 by projection. Sum over the
+first h rows with u the arriving mark and v the original mark
+rotated by alpha, plus an extra shift delta on j of those rows
+(angles in turns). The Phi terms sum to <=0 because the prefix
+has largest radii. By the row equations the expected sum of the
+right sides is at most I(h X+j delta^2): the linear term costs
+a_i min(a_i/b,1)(1-r cos(2 pi delta_i)) in row i.
+
+On an invariant cycle of length l with common rotation and one
+mark of modulus >=b, telescope from that mark. Projection commutes
+with rotation. If the return is at least u turns from an integer,
+the sum of squared displacements is >=4b^2 sin^2(pi u)/l by
+Cauchy. Thus the cycle costs at least
+
+    I b u^2 max(.4,1-P u^2/3)/l.                              (9)
+
+Use sin(pi u)>=2u and the cubic lower bound for 0<=u<=1/2.
+Crucially the other marks on that cycle may be ZERO.
+
+Let D_h be the current individual cap on G_h. Put
+q=max(.4,1-P/(3d^2)). Any length <=j<d has return distance at
+least (1-j/e)/d by coprimality. We use (9) in three ways:
+
+* Suffix. If j=n-h<d and b=f_h-sigma_h D_h>0, (1) already gives
+  a_{h+1}>=b. Apply the potential to all n rows with no shift.
+  On preservation use the cycle of h+1 in the invariant suffix.
+  Then p_h<=T=n X j d^2/[q b(1-j/e)^2]. If T<1 reduce D_h to
+  the minimum with A+B/(1-T) by (7). No later floor was used.
+
+* Ordinary window. Take the last j+1 cuts ending at h, where
+  j=min(d-1,h-k)>0. For a draw preserving m of them, there are
+  (m-1)_+ disjoint invariant intervening blocks. In each choose a
+  cycle. Take b=f_h and no shift. The lengths sum to at most j,
+  so by Cauchy the expected square of (m-1)_+ is at most
+       T = h X j d^2/[q f_h(1-j/e)^2].
+  Thus sum p_i<=1+min(T,sqrt(T)), by integrality and Cauchy.
+
+* Incident window. At h=max(M,e) also try j=|M-e| if 3j<d
+  and h-j>=k. On rows h-j+1,...,h shift to p/d-sign(e-M)/(dj),
+  at a cost using |delta|<=(1/j+1/e)/d. Every cycle of length
+  l<=j there has mismatch >=2/d. Indeed put s=sign(e-M).
+  For any integer m, u=s(lp-md) satisfies ju=-l mod d.
+  So u cannot be 0,1,2, and u=-1 requires l=j. In every case
+  |u-l/j|>=2. Use the same window rule with
+       T = [h X+j((1/j+1/e)/d)^2] j d^2/[4 f_h(1-4P/(3d^2))].
+
+The edge price for a window is the sum of the bases min(D_i,A_i+B_i)
+plus an excess. Only cuts with D_i>A_i+B_i need contribute excess.
+On these take separate maxima U of B_i and W of D_i-A_i-B_i.
+Each excess is at most min(W,U p_i/(1-p_i)) by (7), using W
+at p_i=1. If W=0 pay nothing extra. Otherwise spend the probability
+allowance in portions W/(U+W), paying W per whole portion up to
+the number of cuts and U v/(1-v) for a remainder v if any cuts
+remain. This is WINDOW section 4: convexity up to the cap puts all
+but at most one entry at an endpoint. It includes U=0.
+
+6. Adjacent breaks
+------------------
+Write R_i,U_i for the unnormalized expected radial and angular
+debits of PAPER section 3. Use a consecutive interval [b,h] of
+priced cuts. For one permutation put g_i=t_i-t_{i+1}, let x_i
+be g_i on a break and zero otherwise, and r_i its missing minus
+incoming radius. For any positive weights c_i,
+
+   sum c_i g_i r_i >= sum c_i x_i^2
+                       + sum min(c_i,c_{i+1}) x_i x_{i+1}.
+
+This is the skip argument of A5. If both cuts break some jump
+skips label i+1, since otherwise the first cut would use that
+label in both directions. A jump from the left to the right
+adds at least g_{i+1} in incoming deficit at cut i. The reverse
+adds at least g_i in missing surplus at cut i+1. At one cut the
+two possible extras are on opposite sides and add. All actual
+gaps dominate the g_i used here.
+
+Take c_i=1/(i s_i^2), decreasing since its denominator is a
+partial sum. In variables u_i=x_i/s_i the coefficients on the
+right are 1/i on squares and at least 1/(i+1) on adjacent products.
+Thus the right side dominates
+
+     sum_{i=b}^h (u_{i-1}+u_i)^2/(2i) + u_h^2/(2h),  u_{b-1}=0.
+
+Put E0=I X. Use y^2/(2i)>=E0 y-i E0^2/2 and take expectations.
+Since R_i/(i s_i E0)<=1-U_i/(i mu_i E0) (the right side is
+nonnegative and mu_i<=s_i), we obtain
+
+  sum G_i <= E0(sum i+h)/2 + sum G_i(2p_i-U_i/(i mu_i E0)).
+
+The untilted cost on preservation from section 3 gives
+U_i/(i mu_i E0)>=r p_i for r=eta_i min(v_i(0),1-v_i(1))^2/(i^2 X),
+where v_i is the affine winding for rank i. This left side is <=1.
+Thus the following is an edge price:
+
+     sum_{i=b}^h [i J X/2 + D_i (2-r)_+/max(1,r)] + h J X/2.
+
+Keep just one such interval. Subtract the new bracket times
+sigma_b from the saved proposal (before the last endpoint fee),
+or restart at h, whichever gives more. Keep that start and pay
+its sigma times the endpoint fee when comparing to the other
+edges. Optimality among all intervals is unnecessary.
+
+7. Replay and limits
+--------------------
+Run python -I -S -B notes/winner-prices/bridge.py from the root.
+Use --tail for only the uniform bounds, --emit residual for the
+remaining native triples in lexicographic order. No saved profiles.
+
+All constants in the finite test are rational after bounding pi
+by verify.py. Use integer units 10^(-12). Floor H, f_h, rho, eta,
+C and positive winding margins; round sigma and costs up. Apply
+the rational pair test to the rounded bounds. In (3) round K up,
+floor the square root and round the quotient up. In (5) with
+u=(max(x,1-x)/D)^2, subtract h^2[(X+u/c)/eta-u], rounding
+X+u/c up and u down. Compute (7) at x and 1 before multiplying
+by J. Use those upper values separately in (8). In section 5
+form the excess from the CHOSEN rounded cap and base; the
+divmod in window_cost just clears the denominators of the
+convex allocation. Proposals round down after choosing a start.
+
+  n            groups    ranks visited    full chord  full tilt  miss
+  40..89        2180          65578             637        762    781
+  90..193      10093         699655           10022         71      0
+  194..319     22336        2745483           22336          0      0
+  320..449     34654        6337265           34654          0      0
+
+The rows are counters, NOT changes of method. Prefer chord if both
+tests apply at n. On descending from 90 the first miss is (89,45,47)
+at h=88: w lower bound -0.000314128330, R=35.557708978353,
+V=1.328888225719, Z=1.157930092136. In HALFTURN (3) the margin at
+1/7 exceeds .00129, but at T0 between .23735 and .23736 the left
+side is negative and the right exceeds .031. Neither test is
+certified. Two misses, (53,27,31) and (53,27,34), stop already at
+h f_h<5 (h=50,51); the other 779 fail chord and tilt.
+
+All 781 misses (4,114 incidences) still use T's finite proof. The
+same test at the previous cutoff 98 covers 1,907 of 2,688 groups,
+retaining all 1,406 previous successes. SHA-256 of the residual
+list, one space between integers and LF after each row:
+3dfd4194c5b9be21423cfde38449a1b3e3fb62301246a0cc250fcfbd96d4db9f.
+
+For n>=450 use HALFTURN (2) and discard just the extra .46 delta^2
+in its conclusion. Scaling back to a_1=1 can only reduce the
+squared gap. Here are the substitutions for the old chord bounds:
+
+  d>=25: APEX sections 1,2,4 (16 trapezoids). Its (2) suffices,
+  since h>=.66 a>=.66(225). As 1.25/18<1.4/20 the old upper
+  estimates of f,F stand. For K use
+  10+22(.105)+7.3(.132)^2+.61(.35)(.176)^2 < 12.5.
+
+  d=2..24: WINDOW sections 1--5 with L=450 instead of 320.
+  The 23 x 64 cell checks give h a_h^2>=69.268, V<=1.101, Z<=1.092
+  already with the provisional floors. In WINDOW section 1 take
+  u=3.6(1/450+1.15/18), nF<=u/[b(b-1.2/450)-u/450] for b=.314
+  or 30. Thus f<=1/11 and 7.3 L_chord^2+(2+.56h)F is below 1.384
+  or .002 respectively. This retains both K0 values of (4).
+
+This replaces the finite APEX and WINDOW routes in PAPER, not
+their uniform arguments. The earlier estimates remain alternatives.
+No claim of an independent audit of T or of a new whole order.

@@ -1,0 +1,187 @@
+Why one common row test cannot work at a crossing
+=================================================
+
+This is a limitation on a proof method, independent of the
+large stopped-cut kernels. It applies even with centering.
+The obstruction is local in the complex plane and holds
+strictly outside the polygon union in a neighborhood of
+certain actual order-21 crossings. It gives no eigenvalue
+counterexample.
+
+1. The test class
+
+For a putative eigenvalue lambda, write z_i=a_i exp(i phi_i)
+in decreasing order of radius with a_1=1. Let P act by
+(Pz)_i=z_{P(i)}. Form the vector of row errors after removing
+the phase of the source row,
+
+ X_i(P,z;lambda)=exp(-i phi_i)(Pz)_i-lambda a_i.
+
+If a doubly stochastic eigenpair exists then for that SAME z
+some law of permutations has E X=0. One sufficient exclusion
+is to find complex prices u_i with
+
+ Re sum_i u_i X_i(P,z;lambda) < 0                                    (1)
+
+for every draw and every configuration under consideration.
+The u_i may depend on lambda. They are common across the
+configurations being tested. Arbitrary complex prices are
+allowed, including prices on individual labelled ranks with
+no monotonicity restriction. Only the demodulation above is
+prescribed. Prices selected after seeing the phases, radii,
+or particular strata of the witness are different questions.
+
+In BITONIC a fixed list of tests gives such prices
+u_i=sum_{I containing i} w exp(-i(theta+y)). Indeed (1)
+follows if the lower bound on the path is positive. Optimizing
+the upper bound on the assignment more accurately cannot
+remove an obstruction to (1) itself.
+
+2. Two flat profiles
+
+Suppose d<e, d>=3, e>=5, n>=e. Let lambda_0 lie in the
+relative interiors of edges of both Pi_d and Pi_e with distinct
+outward unit normals. Suppose neither endpoint of the Pi_e
+edge is 1. For each k=d,e allow just the following family.
+
+ * The first k radii are 1 and every other radius is zero.
+ * The first k phases may have any labelling with
+   sum exp(i phi_j)=0. Thus the whole vector is centered.
+ * The permutation acts on the first k indices and fixes all
+   remaining indices.
+
+At lambda_0 the only prices giving even the non-strict version
+of (1) on both families vanish on the first e indices.
+Consequently in an open neighborhood of lambda_0 there are
+no prices giving (1) on both families, even if they can vary
+arbitrarily with lambda. It suffices to use the first e
+coordinates throughout, since all other errors are zero.
+
+Proof. First take k=e. Assign the regular e-gon to the ranks
+in any order. Each vertex of Pi_e arises by a shift of the
+regular polygon. The two shifts corresponding to the endpoints
+of the given edge attain equality, since a strict convex
+combination of their error vectors is zero and both scores
+are nonpositive. This is true for every labelling.
+
+Fix one such shift by q positions in the regular cyclic order,
+omega=exp(2 pi i q/e). Perturb the phases while retaining
+centering and the same permutation. Every real vector x with
+
+ sum_j x_j exp(2 pi i j/e)=0
+
+in cyclic order is an allowed first derivative. Indeed the
+differential of the two centering equations has rank two at
+the regular polygon, so the implicit function theorem applies.
+The radius ties allow the labels to be kept fixed. Since the
+score is maximal there, its derivative vanishes. Writing
+b_j=Im(omega u_j) in cyclic order gives
+
+ sum_j b_j (x_{j+q}-x_j)=0                                           (2)
+
+for all such x. The space of b satisfying (2) is a proper
+linear subspace. The cyclic difference has kernel dimension
+gcd(e,q)<=e/2, less than e-2, the dimension of the allowed
+derivatives. The subspace contains all constant vectors.
+
+Every permutation of the numbers b_j belongs to that same
+subspace, by varying the original labelling. If two entries
+differ, subtract the labellings interchanging them, then
+vary their positions. All coordinate differences would be
+in the subspace. Together with the constants they would span
+the full space, a contradiction. Thus Im(omega u_j) is constant.
+Do this for both endpoints. Their quotient is nonreal, so
+the first e prices all equal a single complex u.
+
+Using the regular d-gon as well now gives
+
+ Re(u (w-lambda_0)) <= 0    for every w in Pi_d union Pi_e.
+
+A nonzero u would give a single outward normal at both edge
+interiors. This contradicts the hypothesis. Thus u=0.
+
+Finally restrict prices to the unit sphere on the first e
+coordinates. For each such price there is a strictly positive
+score at lambda_0. The maximum over the two compact families
+is continuous in the price and lambda, and its minimum over
+that sphere is strictly positive. This proves the neighborhood
+claim. Equivalently zero lies in the real interior of the convex
+hull of these row-error vectors in C^e and continues to do so
+under small perturbations of lambda.
+
+The quantifier is essential. The convex hull here can use a
+different phase configuration or profile for different draws.
+A true doubly stochastic eigenpair must use one vector on all
+draws. No realization of an exterior eigenvalue follows.
+
+Even the ties and zeros can be removed. Suppose (1) is required
+for every centered configuration with strictly decreasing
+positive radii, maximum one, and for every permutation. Work
+at any lambda in the neighborhood just proved. A non-strict
+bound passes to each of the regular configurations above and
+to all sufficiently small centered phase perturbations used
+in the proof. More precisely, the proof by compactness can
+from the outset restrict each family to small closed centered
+patches around the finitely many labelled regular polygons,
+with the centering differential still of rank two throughout.
+Shrink the neighborhood to that given by these compact patches.
+Every point of a patch is a limit of strictly ordered positive
+profiles with centered phases. Prescribe slightly decreasing
+positive radii tending to the profile, keep the first radius
+one, and choose arbitrary phases on the vanishing tail.
+Adjust two active phases by the implicit function theorem.
+Thus the neighborhood obstruction forces all first e prices
+to vanish even for this version of the test. For any further
+rank, swap it with one regular vertex, fixing the rest. In
+the limit its demodulated arrival can be any unit number
+by the choice of its tail phase. All other tail errors tend
+to zero. A nonzero price there would give a positive score.
+Hence every price vanishes. The argument works in arbitrarily
+small neighborhoods of the two flat families, provided the
+labelled patches and the free limiting tail phases are allowed.
+
+3. Three genuine crossings at order 21
+
+Take d=11 and write the angle in turns as
+alpha=(p+t/e)/11. The table brackets the crossing parameter
+by r/100000 < t < (r+1)/100000. The last column is a rounded
+down lower bound for the radial margin to all other polygons
+in millionths throughout this small interval, using the smaller
+of the two indicated polygon radii.
+
+ e     p      r     closest other    margin
+13     5    45247         20           846
+14     7    43203         19          1776
+15     8    41339         18          1900
+
+The first ray is p/11 and the second is ((pe+1)/11)/e.
+The active edges have outward normal arguments in turns
+(p+1/2)/11 and (((pe+1)/11)-1/2)/e, respectively. Their difference
+is ((e+11)/2-1)/(11e)>0.
+Neither right edge meets 1. The left polygon radius decreases
+strictly and the right one increases strictly on each bracket.
+Thus these are interior crossings on the boundary of the actual
+union. Points immediately radially outside supply examples for
+the neighborhood assertion. No assumption of ordinary PM is
+used. At (11,12) a third polygon can intervene, and this table
+makes no claim about that pair.
+
+Run python3 -I -S -B crossings.py. Machin's formula and the
+alternating arctangent series enclose pi. On one edge the
+radial function is cos(pi/k)/cos(2 pi (k alpha-j-1/2)/k)
+where j=floor(k alpha). Each bracket stays in a single edge
+for every tested polygon. Bound the absolute difference from
+the edge midpoint by the interval endpoints, using zero as the
+minimum if the midpoint is inside. Alternating cosine sums of
+ten and eleven terms enclose the values. Orders 1 and 2 have
+no positive radius on these nonreal rays.
+
+4. Consequence for proof selection
+
+The result forbids one common separating row price over these
+two families. It does not impose factorial case work. Already
+one scalar statistic such as sum a_i^2 distinguishes the two
+flat families. It is natural to select a price using a certified
+range of that statistic or a small number of gaps, then apply
+the two-arm path test on the selected set. A general theorem
+giving a small sufficient collection of such sets is open.

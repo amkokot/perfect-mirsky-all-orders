@@ -1,0 +1,38 @@
+{
+  "ratio1210": [
+    {
+      "shard": 0,
+      "sha256": "473df19a227d90ca9694a4095ba911fac1c0eda8de7a1366c8eefb56dccd08f9",
+      "exit_code": 0,
+      "paid": true,
+      "output": "PASS 0 120 27907",
+      "log": "check-0.log"
+    },
+    {
+      "shard": 1,
+      "sha256": "473df19a227d90ca9694a4095ba911fac1c0eda8de7a1366c8eefb56dccd08f9",
+      "exit_code": 0,
+      "paid": true,
+      "output": "PASS 120 240 28160",
+      "log": "check-1.log"
+    },
+    {
+      "shard": 2,
+      "sha256": "473df19a227d90ca9694a4095ba911fac1c0eda8de7a1366c8eefb56dccd08f9",
+      "exit_code": 0,
+      "paid": true,
+      "output": "PASS 240 410 15225",
+      "log": "check-2.log"
+    }
+  ],
+  "ratio1203": [
+    {
+      "shard": 8,
+      "sha256": "f20fb4b4231f3c7b62c852d266a3441719d40505af29165dea9909f07c613f57",
+      "exit_code": 0,
+      "paid": true,
+      "output": "PASS 410 790 3011",
+      "log": "check-8.log"
+    }
+  ]
+}

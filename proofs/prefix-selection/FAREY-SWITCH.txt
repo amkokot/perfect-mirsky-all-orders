@@ -1,0 +1,162 @@
+A forced Farey switch for any strict ordinary PM failure
+==========================================================
+
+Private research theorem for independent review. This is
+a general reduction for the strict ordinary PM problem.
+There is no general position assumption on a hypothetical
+original witness. The reduction changes witnesses. It does
+not apply to the boundary question in HJL.
+
+Take an order n>=4 and a noninitial Farey interval with
+endpoints x=a/u < y=b/v in (0,1/2], so bu-av=1 and
+u+v>n. The argument divided by 2 pi is in the open
+interval. Put U=u floor(n/u), V=v floor(n/v), and
+
+      L=2 pi y-pi/V,    R=2 pi x+pi/U.
+
+Use intervals where L<R. This is automatic for the tasks
+in map1215. Indeed 1/U+1/V>2/(uv) as uv>n when u,v>=2.
+Suppose there is a doubly stochastic eigenvalue outside
+the closed polygon union at this order, in this interval.
+Then there is also a witness with a pair of support cycles
+of the following kind.
+
+* At a single direction psi strictly between L and R, two
+  maximizing cycles in ORDERED-SWITCH have lifted rotations
+  p/h and q/k satisfying
+
+      y-1/V < p/h <= x < y <= q/k < x+1/U,    h q-k p=1.      (1)
+
+* They split at a single tied row and have a common path
+  after merging, possibly just the split vertex. The two
+  arrivals at the split are the endpoints of an exposed
+  edge of the full convex hull of marks.
+* For each union size t there is at most one graph on the
+  union up to rotation of its angular labels. In particular
+  there are at most min(h,k) graphs for a fixed pair (1).
+
+1. Why a simple switch suffices
+
+First mix the given matrix with a small positive amount
+of the uniform matrix J/n. A nonreal right eigenvector z
+is centered by the column equations, so the new eigenvalue
+is a positive scaling of the old one and stays exterior
+for sufficiently small mixing. The matrix is positive.
+
+The real and imaginary parts of z are independent in the
+real centered space. We may move them to any sufficiently
+nearby pair there by a real transformation S close to the
+identity, fixing the ones vector and preserving its
+orthogonal complement. For instance complete to a basis
+and leave the other vectors fixed. Conjugation by S then
+preserves the new eigenvalue and both mass constraints,
+and positivity persists. Thus an open set of centered
+configurations is available.
+
+Choose all marks nonzero, no two on a common line through
+zero, and avoid simultaneous ties. More explicitly, apart
+from identical triples (allowing exchange of j,k), the
+arguments modulo pi of
+
+                     (z_j-z_k)/z_i,        j different from k,
+
+are pairwise distinct. These exclusions remove only
+finitely many proper real algebraic sets. On the complex
+centered space, the coordinate forms and the pairwise
+difference forms up to sign are mutually nonproportional
+for n>=4. This follows by comparing coefficients modulo
+the all-ones vector. Unique factorization makes the
+quotient of any two distinct displayed rational functions
+nonconstant. A nonconstant holomorphic rational function
+cannot be real on an open set. Clearing denominators
+proves the assertion. This argument allows the input i
+to be one of j,k. Thus as the direction varies there is
+at most one tied row and pair at any one angle.
+
+2. A jump enclosing the required Farey edge
+
+The exterior inequalities hold at L for Pi_V and R for
+Pi_U. The angle lies on the indicated facet sectors since
+1/(uv) is smaller than both 1/U and 1/V. Throughout the
+interval the projection is positive, by positive linear
+combination. Use all labels in ORDERED-SWITCH. Just to
+the right of L the rotation lies in (y-1/V,y), and just
+to the left of R it lies in (x,x+1/U), by the strict
+endpoint inequalities and finiteness. All denominators
+are at most n, so no such rotation is strictly between
+x and y. Monotonicity forces an interior jump from a
+rotation at most x to one at least y. The determinant
+bound of ORDERED-SWITCH gives 0<h q-k p<=1. This proves
+(1). The two limiting cycles both pass the sole split
+row. From any other shared vertex the path is common
+until that row. Neither cycle can repeat a vertex.
+Genericity and maximization prove the exposed-edge claim.
+
+The two new fractions form a unimodular basis. The
+integer vectors (a,u),(b,v) are nonnegative integer
+combinations of (p,h),(q,k). The former uses the left
+vector at least once and the latter the right at least
+once. Thus h<=u and k<=v. In particular when x=1/(d+1)
+and y=1/d the only possible switch has exactly these
+endpoints. Indeed p>=1 forces equality on the left,
+and q(d+1)-k=1 forces equality on the right. This is
+why searching only for long cycles at L was unnecessary.
+
+3. The graph on the union
+
+Label just the t distinct vertices in angular order by
+0,...,t-1 with the split row at 0. Keep lifts so adding
+t to a label adds a turn. Every label receives an edge
+from at least one of the cycles. The left and right
+images at the split are consecutive in this list by
+the order property and surjectivity. Write them g,g+1,
+respectively. Between g+1 at row zero and g+t at row t
+the successive outputs cannot skip a label. Thus exactly
+one of the t increments vanishes and all others are one.
+If the zero is at step r, the common images at rows
+1<=i<t are
+
+                 i+g+[i<r],        1<=r<=t.                    (2)
+
+The lifted displacement on the left cycle averages tp/h
+and on the right averages tq/k. Thus g=floor(tp/h), with
+tq/k<=g+1. For fixed g the two maps are monotone in r.
+The upper map at r has the same rotation as the lower
+map at r+1 for r<t, by shifting all indices by one.
+Indeed the positions of displacement g+1 change from
+0,...,r-1 to 1,...,r. Hence the open jump intervals at
+different r are disjoint. At most one can give (1) with
+the specified endpoints. The allowed union sizes are
+
+            max(h,k) <= t <= min(n,h+k-1).
+
+The list of graphs concerns the union only. Unused labels
+can intervene in angular order. No assertion identifies
+a cycle with a permutation in a decomposition of the matrix.
+
+4. Reproducible count and a possible route
+
+Run python3 -I -S -B fan1217.py with map1215.py. The
+program reconstructs endpoints in the upper half, lists
+the fractions (1) with h<=u,k<=v and tests (2) by following
+the split row on each side. It finds 53 candidate pairs
+and 148 candidate union graphs across the 23 direct tasks,
+at most nine graphs for a task. These are counts of
+discrete alternatives before any feasibility test, not
+counts of completed proofs or necessarily realizable
+configurations. For example (5,6) at nine has only the
+switch 1/6 to 1/5, with t=6,7,8,9.
+
+At a fixed psi and eigenvalue every displayed maximizing
+comparison, including against labels outside the union,
+is a Hermitian quadratic inequality on the same marks.
+There is an equality at the split. Every selected arrival
+also beats or equals the actual projection of lambda by
+the row equation. The shared-price strategy of CYCLIC-PRICES
+can use such inequalities. In seeking a certificate one
+may average over simultaneous permutations of the labels
+outside the union, since the hypotheses are invariant
+under these relabelings when no extra order is imposed.
+It remains to obtain sufficient prices or another exclusion
+uniformly in the angles, radii and exterior labels. Neither
+the count nor the reduction establishes such an exclusion.

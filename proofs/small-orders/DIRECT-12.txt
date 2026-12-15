@@ -1,0 +1,72 @@
+New direct angular covers at order 12
+======================================
+
+Private computer-assisted ordinary PM candidates, pending review.
+The two inputs of a direct calculation must match. In particular
+a price check on a smaller region is insufficient. Here are the
+matching inputs. The general machinery is unchanged.
+
+1. Angular calculation
+
+Use THREE-SEVENS-13 with the height threshold .610 and the
+conditional guard logic of FIVE-PROFILES-13. The minimum
+allowed start stays seven and the .790 full-height test now
+applies at twelve. At the profile guard require the following
+floors, in thousandths.
+
+  (3,10)    1000 975 950 925 900 850 790 710 710 710
+  (4,9)     1000 977 954 931 750 750 750 750 750
+
+The kernel is first1044.cpp with the conditional exits at
+13 replaced by those at 12 and the listed profile for the
+corresponding d. Only the specified pair is invoked in its
+respective shard. There are no additional gap caps or final
+probability assumptions. The two angular calculations give
+597 and 563 terminal checks respectively.
+
+2. Full profile exclusions
+
+Use FIVE-NINE-9 section 1 for the gap slopes at ranks seven
+and eight from extra1020. At ranks nine through eleven take
+the subsequent GAP-SLOPE rows from the table audited by
+check105. Here are the reflected strides and rows, in
+thousandths. The parameter t goes from zero to one.
+
+ (3,10)  theta=2 pi(1/3-t/30)
+         L=7 pi/12, R=7 pi/10    midpoint target .974811,-.040797
+         strides 2 2 2 3 3   extra rows 800/543 820/490 800/459
+
+ (4,9)   theta=2 pi(1/4-t/36)
+         L=5 pi/12, R=5 pi/9     midpoint target .975939,-.060602
+         strides 1 1 2 2 2   extra rows 800/543 800/490 800/446
+
+Only the open intervals need the indicated strides. Root rays
+are immediate. With H=12 and J=10 or 9 the respective normal
+distances theta-L and R-theta are between zero and pi/H and
+pi/J respectively. Use BOTH-NORMALS with the spectral tie
+filters on those normals, then SHORTER-PROFILES section 2
+including the rise alternatives, both side targets and the
+last-block columns with kappa=2. Setup checks the interior
+target. The price shifts about the midpoint are in
+[-.750,.800]. Every direction is positive and within 1.4
+of both normals, and total twists are less than 48.
+
+3. Exact inputs and replay
+
+To avoid keeping near-identical copies of the large solver,
+direct1197.py reconstructs each run from first1044.cpp,
+first1044.py and nine1177.py in a temporary directory.
+It requires the original SHA256 values before execution.
+The original runs used the corresponding files directly.
+With the earlier dependencies, for d in 3,4 run
+
+  python3 -I -B direct1197.py d pins
+  python3 -I -B direct1197.py d angle
+  python3 -I -B direct1197.py d price
+
+The angle command includes check105 and the sanitizer build.
+Use assertions throughout. The price checks used 6806 and
+21066 recursive calls. Run metadata is in records1197.json.
+See map1197.py for the amended work list. Neither calculation
+descends to order 11 because the proof uses Pi_12. No whole
+order or general boundary-replacement conclusion is made.

@@ -1,0 +1,93 @@
+Variance at the interpolating direction
+========================================
+
+Private ordinary PM research. Use INTERPOLATION and its
+dependencies. A right eigenvector of a doubly stochastic
+matrix of size h between 8 and 15 with smallest modulus
+at least .79 times the largest has eigenvalue in Pi_h.
+There is also a proper-prefix version with an additional
+gap hypothesis. Only the full-height statement can use
+the separate negative-real-side exception below.
+
+1. The weighted estimate
+
+Use the angles t_i=b+d_i=asin(K/a_i) of INTERPOLATION,
+with b=pi/h, s=sin b, c=cos b and 0<s<z<=a_i<=1.
+Set mu=mean(a_i), V=sum (a_i-mu)^2/a_i. Assume
+
+             s^2 / (2z(1-(s/z)^2)) <= 1.
+
+Then
+
+    sum a_i d_i^2 <= s^2 V / (1-(s mu/z)^2).                     (1)
+
+Indeed sum a_i sin d_i=0. Taking imaginary parts after
+rotation by b gives
+
+    K=s(mu-delta),     delta=mean(a_i(1-cos d_i)).
+
+The weighted cosine sum is maximized at the center b
+since the sine sum vanishes and the cosine sum is
+positive. Compare to the center asin(K/mu) and use
+1-cos x<=x^2/2. The Lipschitz bound on arcsine gives
+
+    h delta <= (K/mu)^2 V / (2(1-(K/z)^2)).
+
+Consequently delta sum 1/a_i <= V <= V/mu. As
+mu sum 1/a_i-h=V/mu, expanding the square gives
+
+    sum (K-s a_i)^2/a_i
+      =s^2(V-2 delta V/mu+delta^2 sum 1/a_i) <= s^2 V.
+
+Apply the same arcsine bound to asin(K/a_i)-asin s
+to obtain (1). In the constant case both sides vanish.
+
+2. Changing the budget in INTERPOLATION
+
+Work on a closed interval l<=mu<=u inside [z,1]. We
+may use
+
+  V <= h u (1-l)(u-z)/z,
+  R = s u (1/z-1)/sqrt(1-(s u/z)^2),
+  Y = s^2 h u (1-l)(u-z)/(z(1-(s u/z)^2)).
+
+The variance bound follows from the chord bound for
+1/a_i between z and one in V=mu^2 sum 1/a_i-h mu.
+The width of the d_i is at most R by differentiation
+in 1/a_i. The maximum absolute value is also at most R
+by the sine identity. In INTERPOLATION (1) retain the
+weights throughout. Explicitly,
+
+  K sum d_i
+    = sum a_i [(sin(b+d_i)-s)d_i+s(d_i-sin d_i)]
+    <= (1+s R/6) sum a_i d_i^2 <= (1+s R/6)Y.
+
+Thus the concatenated norm in its equation (2) is at
+most sqrt(2(1+s R/6)Y/(z J)). Use this number in place
+of L in equation (3), with the width R of this same
+interval. The Taylor bound T=b+R may use the global
+width at u=1. The verifier takes 48 equal intervals on
+[z,1] and the maximum of the resulting support bounds
+before the rotation and column comparisons. Each use
+of a price works on the whole indicated radius domain.
+
+3. Application
+
+Run python3 -I -B joint861.py with bridge51.py and
+local_grid.py. It checks all the inequalities of
+INTERPOLATION at z=.79 in the stated orders, using
+conjugation and the standard numerical range argument
+at the sides incident to one. For a missing negative
+real side at odd h use LOCAL-GRID with z=.75 at full
+height. For h=8 the assignment comparisons require
+h>=7 and all needed interpolation checks are explicit.
+The same small-angle enclosures and rational residual
+check apply. joint861-run.txt also lists 27 certified
+proper-prefix ceilings, each line giving h, reflected
+stride, floor and gap ceiling in thousandths. Each says
+that if the leading h radii are at least the indicated
+floor then the gap to rank h+1 is at most the ceiling
+when the corresponding Pi_h facet is strictly violated.
+The ceiling is measured in units of the largest radius.
+Only those proper-prefix prices with h present and
+positive h-th radius may be used for descent.

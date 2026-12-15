@@ -1,0 +1,138 @@
+Change the correction continuously and rule out the tie
+========================================================
+
+Private research proof candidate. Use SHIFTED-STRIDE and its
+notation. The new implications, again independent of ambient
+order, are
+
+  p=-4  (7,9)   a_9>=.700  implies  a_10>.420
+  p=-2  (5,9)   a_9>=.765  implies  a_10>.490.
+
+1. The continuation principle
+
+Use t=b-y in place of b when constructing d_i, for each
+y in a closed interval [y0,.22]. Thus t_i=t+d_i=asin(K/a_i)
+and sum a_i sin d_i=0. This K is unique and continuous,
+because the equation is strictly increasing in K on
+[z sin t,sin t] with opposite weak signs at the ends. For
+each y score the head at q_i+2pb+t with q_i=arg z_i+d_i.
+All permutation scores are continuous even through a change
+of order in q.
+
+As before the expected loss is strictly less than
+
+    B=S(1-cos t)+Y cos(t)/2+H,   H=S A sin y.
+
+At .22 every maximizing draw preserves the head by B<z-x
+under the contrary assumption a_10<=x. If a breaking draw
+ever maximizes, there is a y with both a preserving and a
+breaking maximizer, by continuity of the two finite maxima.
+This is the only point where the two types need to be
+compared. In particular we need no transfer of sorted grid
+errors across different values of y.
+
+At such a tie both draws have loss below B. The two
+possible sums of principal errors on the preserving draw
+are -sum t_i and 2pi-sum t_i, just as in SHIFTED-STRIDE.
+For the second use the tangent at t_j. This winding is
+excluded by
+
+   18 K y > H + 2(cos(t)+sin(t) R/3)Y.
+
+For the first expand at -t_j. The derivative after weighting
+is exactly -K. Hence J0 N^2 <= H for e=w+t_j and N as in
+SHIFTED-STRIDE. Use its Taylor iteration with T in place
+of T-y. The e are the lifted corrected stride errors.
+
+2. Keep the weights after sorting
+
+By SORTED the vector of stride differences of the centered
+q offsets is a doubly stochastic average of permutations
+of e. On any coefficient row take its centered entries in
+order of increasing absolute value and put
+
+    W(row)^2 = sum row_i^2 / a_i.
+
+The linear form is bounded by W(row) N by Cauchy and
+rearrangement. This replaces w_j X by W(row_j) N in
+the one-deletion inequality of SHIFTED-STRIDE. The row
+before centering is precisely that in PARTIAL-ASSIGNMENT
+(2). Use the same estimate with the interval rows to
+replace P X by a weighted bound in its exterior check.
+
+For a missing modulus a one has d_missing >=
+(K/a-sin t)/cos t by concavity of sine. Use its positive
+part squared times a to reduce Y in the angular loss.
+For L0 and Q of SHIFTED-STRIDE use m=.97 L0/Q. Let
+lambda0 bound m/z from above by at most .6. The loss is
+at least
+
+   [.97-.97^2(.5+lambda0^2/16)] L0^2 / Q
+
+by the same integral proof. With the radial loss included
+this exceeds B. Multiple crossings already lose by 2(z-x).
+So there can be no tie and the preserving estimate is
+available at y0.
+
+3. A fractional linear exterior estimate
+
+At y0 use the assignment proof of SHIFTED-STRIDE with
+the following two refinements to its equation (3).
+The trigonometric constants in ASSIGNMENT itself are still
+c and s at b. In the term using sin d_i subtract 1/2
+from g by the sine identity. This kills the coefficient at
+the half-weight endpoint j. Hence that term costs at most
+
+    sqrt((S-a_j)(Y-a_j(K/a_j-sin t)_+^2))/2.
+
+For the term sum (g_i-tau) a_i v_i, another bound is P0 X.
+Here P0 is the maximum centered stride coefficient norm
+for the zero-sum row (g_i-tau) a_i, where tau=sum a_i g_i/S.
+It suffices to check a_i in {z,1}. Indeed after multiplying
+by S each coordinate of the row is separately affine since
+the diagonal quadratic cancels. In one variable the row
+itself therefore lies on the segment between its endpoint
+rows, with weights proportional to the positive denominators.
+Taking stride primitives and centering are linear. Apply
+convexity of the norm in each variable in turn. Use
+complementation and reversal to check just 0..4 full ones.
+Reversal exchanges the stride with its inverse direction,
+which only permutes and negates centered primitives.
+
+4. Execution
+
+Run python3 -I -S -B turn1257.py with turn1253.py beside it.
+For each fixed S the weighted norm squared in section 2 is
+a symmetric convex function of the radii, being the maximum
+of the weighted reciprocal sums over permutations. So the
+same majorizing vector as in SHIFTED-STRIDE maximizes it.
+Use the lower moving entry on a mean interval. The sum of
+reciprocals uses this vector too. Missing and exterior radii
+are divided in increments of .010. For tilt intervals use
+t at the upper end of its range to bound T,Y and the loss,
+the lower end for K and an upper estimate of cos t. Upper
+sine and cosine bounds use degrees five and four, the loss
+1-cos uses degree six. Bisection only proposes y0. The
+entire interval from y0 to .22 is checked recursively,
+including both ends. All arithmetic is as in SHIFTED-STRIDE.
+
+ p     mean intervals   tilt leaves    upper P0
+ -4          52            1778       1.147112570
+ -2          62            1850       1.105541598
+
+5. A cheap eighth-prefix observation for the low branch
+
+In (7,9) in the original orientation take the argument of
+Z from PINNED-PATHS, between 2.73 and 2.74. The projection
+in this direction exceeds |Z|>.981 by the two facets.
+On the first eight rows with unit prices in their own
+frames at this angle the expected loss is below .019 S8.
+Any preserving draw has absolute principal errors summing
+to more than 2.9 by the total angle. Its loss is at least
+.795 times 2/π^2 times 2.9^2/8, which exceeds .152.
+Thus a breaking draw has loss below .019 S8. Consequently
+
+     a_9 > a_8-.019(7+a_8) >= .795-.019(7+.795) > .646.
+
+This observation uses the eighth floor of SHIFTED-STRIDE.
+It does not require the tilt calculation in sections 1–4.

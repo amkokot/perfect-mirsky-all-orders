@@ -1,0 +1,57 @@
+Five applications of endpoint interpolation at 19
+==================================================
+
+Research proof for checking. Use INTERPOLATION with the earlier
+stopped-cut argument as in FLOW-20, including its endpoint,
+onward and one-deletion inequalities. Here we can dispense with
+the large scalar comparison tables and the final LP path test.
+No class from the former bank is active in mix105.cpp.
+
+Use 9<=h<=19. On a given panel only call the new test if the
+entire angle range projects from the origin into one sector
+between successive h-th roots. The index r is the integer part of
+h times the left angle in turns, with the upper endpoint tested
+separately. Conjugate to min(r,h-1-r). At a given radius floor
+use the smallest verified gap among entries at or below it.
+Require the whole leading prefix to have the listed floor.
+A verified gap changes the upper bound on the gap after h.
+At full height it suffices to have a table entry or the uniform
+.82 bound of INTERPOLATION. The whole table of 147 inequalities
+is checked by check105.py, reading the actual input string.
+
+The previous early stops on initial hull count and radius floor
+are relaxed to 10 and .720. These remain exits without a proof.
+The two height comparisons of PARTIAL-ASSIGNMENT in BLOCK-TILT
+and TWO-BLOCKS remain valid since 100>pi^2/2 and
+10c+1>2 pi^2(c/40+1/4) for c>=1. The separate one-deletion
+routine retains h>=11, and no small-height Fourier table is used.
+
+Run with NumPy and SciPy installed, with joint101.py, bridge51.py,
+local_grid.py, check105.py, mix105.cpp and mix105.py together.
+
+ python3 -I -B check105.py mix105.py
+
+Then use g++ for the interval proofs, with i from 0 to 5
+
+ python3 -I -S -B mix105.py i 6
+
+ i   pair      paid   remaining
+ 0   4,19        71       0
+ 1   5,16        87       0
+ 2   5,17        57       0
+ 3   5,18        65      10
+ 4   5,19        43       0
+ 5  10,19        29       0
+
+The third zero-based shard (i=3) intentionally gives a nonzero
+exit after its receipt. Its residual is [450,460]/1024. Do not
+use a full join as an assertion of success across all six.
+mix105-receipts.txt contains all six terminal records. Only
+the five empty residuals, 287 leaves in all, are counted here.
+
+By DESCENT the five new chambers add ten incidences, giving
+349/565 across orders 9 through 22 and 88 direct tasks still
+open on this route. At order 19 this is 45 inherited plus 5
+new, hence 50/59 noninitial chambers. The others are (2,19),
+(3,17), (4,17), (5,18), (7,13), (9,11), (10,11), (10,13)
+and (10,17).

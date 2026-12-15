@@ -1,0 +1,208 @@
+GOAT | Projected tied shifts: (5,8) at order twelve
+====================================================
+14 December 2026. Ordinary PM, computer-assisted proof candidate.
+Use the price lemma of BALANCE-10.txt section 1 and the directed
+defect and disk arguments of RINGS-9.txt (e53c4c85). The numerical
+inequalities here have their own data, not a dependency on (5,9).
+
+Claim. No eigenvalue lambda of a real doubly stochastic matrix of
+order 12 can satisfy both
+
+  Re(exp(-iL) lambda)>c,     Re(exp(-iR) lambda)>D,               (1)
+  L=7 pi/10, R=7 pi/8, c=cos(pi/10), D=cos(pi/8).
+
+These are necessary on the open sector between turns 3/8 and 2/5
+for exteriority to Pi_10 and Pi_8 respectively. The two roots are
+consecutive through order twelve (determinant one, sum 13). The
+permutation numerical-range chord and (1) again give the closed
+triangle with those endpoints and the intersection of the lines
+in (1). In particular, at psi=9 pi/11 the entire triangle satisfies
+
+   Re(exp(-i psi) lambda) > cos(pi/11)+.004.                     (2)
+
+Indeed the computed margin at all three vertices exceeds .005;
+see the error bounds below. This uses no additional polygon.
+
+1. The selector and complete inventory
+--------------------------------------
+
+Use RINGS-9 section 1 with t=.68. With u=t exp(-iL)+(1-t) exp(-iR)
+and C=tc+(1-t)D some forward permutation P has
+
+    C ||x||^2 - Re(u x^* P x) < 0
+
+on the same nonzero centered eigenvector x. The verifier checks
+all costs C-Re(u exp(2 pi i k/h)) for 1<=h<=12. The negative
+(h,k) are precisely (5,2),(8,3),(10,4),(11,4); there are no
+zeros. Keep entire costs on the listed cycles in successor order.
+For all other cycles use the per-unit-mass rates below, valid in
+total by Fourier diagonalization. Denote the resulting lower bound
+by F, still strictly negative. Each row below is a disjoint class
+of partitions; unrestricted paid parts mean only 1,2,4.
+
+    retained     other parts          rate    partitions   price rows
+      11           1                  1.63         1           20
+      10           paid               .246         2            9
+       8           paid               .246         4           14
+       8+3         1                  1.63         1           27
+       5           paid               .246         6            9
+       5+7         none                 -          1            9
+       5+6         1                  1.63         1           14
+       5+3         paid               .246         4           16
+       5+3+3       1                  1.63         1           21
+       5+5         paid               .246         2           87
+                                                 ----         ----
+                                                   23          226
+
+The total over other parts plus the retained cycles is the only
+winner cost used. For each case and its additional nonpositive
+forms apply the physical price test stated in RINGS-9 section 1
+with X=[I;-1^t]. Thus each case uses all 144 edges of the actual
+matrix and all three corners of the triangle. The Hermitian price
+comparisons are unconditional in the free complex coordinates of
+x after adding the indicated nonnegative multiples. They exclude
+the assumed event; they do not assert B=P.
+
+2. Tied shifts after orthogonal projection
+------------------------------------------
+
+In the notation of RINGS-9 section 2 take one active h-cycle, its
+unitary Fourier coefficient w at k, and
+
+    W_a=w exp(2 pi i k a/h)/sqrt(h),
+    S_aj=Re(exp(-i psi) conj(W_a) x_j),
+    H=cos(pi/h) |w|^2.
+
+Since sum conj(W_a)x_a=|w|^2, the active B score is strictly greater than
+H if w is nonzero and Re(exp(-i psi) lambda)>cos(pi/h). The total
+for a cyclic shift v is exactly cos(2 pi k v/h-psi)|w|^2. Use
+
+        h   k    psi/pi     r   s
+       11   4      9/11     1   4
+        8   3      7/8      1   4.
+
+Both shifts attain H: the two angular differences are +/-pi/h
+modulo 2 pi. In particular (3) of RINGS-9 holds with both G zero
+in exact trigonometry. Projection avoids charging the perturbed
+physical score of another frequency. In both cases gcd(3,h)=1.
+Thus balance the potentials as before and use (4) of RINGS-9.
+The winning mode forces w nonzero here, and (2) supplies the
+projection for the nonendpoint 11-cycle. Rotate to receiving row
+zero. For h=11 there are nine internal tests and eleven possible
+missing columns at an external arrival. For h=8 with paid tail
+there are six internal tests and eight external tests, because
+the relaxed tail permits any permutation of its labels.
+
+For 8+3+1 let p be the triple's frequency-one coefficient. For
+|p/w|<=.36 add the corresponding quadratic cap and use six
+internal tests and eight missing columns EACH for the triple and
+the singleton. The triple can be independently rotated to use
+its first mark; the cap is invariant. Above this range we no
+longer impose a defect. Independent cycle rotations give all
+24th-root phases of p/w. Use (6) of RINGS-9, center zero and
+half width pi/24, on four successive closed intervals cut at
+
+           .36, .50, .67, .92, 1.10.
+
+Add the direct high branch |p/w|>=1.10, giving 22+4+1 rows.
+Throughout, a cap |p/w|<=r means |p|^2-r^2 |w|^2<=0 and a
+high branch uses the negative of this form.
+
+3. The two-fifths wave
+-----------------------
+
+For h=5 or 10 use (5) of RINGS-9 with the following substitutions.
+Take w at frequency 2h/5, use L in place of R and score with
+conj(w exp(2 pi i 2a/5)) at row a. The reference for column j is still
+its score at j-1. The sum of the references is
+sqrt(h) cos(4 pi/5-L) |w|^2=sqrt(h) c |w|^2. The proof with the
+repeated phase classes is unchanged. Four internal comparisons
+and five per outside type exclude the 10-cycle, then the 5 with
+paid tail, 5+7, and 5+6 with a singleton. The last of these has
+two outside types, the others one each. Only the retained five
+wave (or its repeated version) can be profitable in these cases.
+
+For 5+3 and 5+3+3 use w as above and p, or p and q, at frequency
+one on the triples. In each case impose the quadratic cap .54
+on ALL triple ratios for the low branch. No phase or ordering is
+imposed. The fourteen comparisons now use as outside types one
+triple and the remaining paid labels (a singleton with two
+triples). Either triple may be named first, and either can be
+rotated. Otherwise let p be the larger if there are two, and in
+that case keep |q|^2-|p|^2<=0. In both cases test |p/w|>=1.10.
+
+For the remaining ratios, rotations of the five and first triple
+give all 15th-root phases of p/w, since 2 is prime to 5. With
+just one triple use the disk at zero of half width pi/15 on
+[.54,1.10]. With two, use that same angular bound separately on
+[.54,.80] and [.80,1.10]. Let r be the upper endpoint. The
+second ratio has modulus <=r. For it use the cap .28 or one of
+two disks on [.28,r], centers +/-pi/6 and half width pi/6. Its
+own third roots suffice to get into [-pi/3,pi/3]; the five-cycle
+rotation is no longer free. This gives 14+1+6 rows with two
+triples. No disk requires a phase for a zero coefficient.
+
+4. Two profitable fives
+------------------------
+
+Order by decreasing moduli |w|>=|p| and use RINGS-9 section 5.
+The negative costs of the five aligned merges are valid because
+the relaxed 10-cycle has already been excluded with the identical
+.246 tail. Use the projected tests of section 3 up to ratio .78.
+At larger ratios use the ordering form, the disk on [.78,1]
+and normalize the angle within pi/5. For the aligned row take
+center zero and half width .06 pi. On each remaining arc use
+center delta .13 pi, half width .07 pi, delta=+1 or -1.
+
+Put A_j at 4j, B_j at 4j+delta modulo ten. Use the PHYSICAL
+form (3) of RINGS-9, not the projection in section 2, with psi=L,
+r=4, s=3. Simultaneous cycle rotations generate all shifts by
+even steps, preserving the disk. Use rows 0,1 and every possible
+missing column for an external arrival. As before this costs
+14+1+72 rows. All interval ends and angular boundaries are included.
+
+5. Arithmetic, replay and transfer
+----------------------------------
+
+From the tree root, Python 3.10 or later, standard library only:
+
+    python -I -S -B notes/winner-prices/rings8.py
+
+Expected: 23 winner partitions, 226 rows, 33222 strict checks.
+Inputs beside it: rings.py, balance.py, verify.py and rings8.json.
+Encoding and positive-definiteness checks are those of RINGS-9
+section 6. Optional proposal only, with NumPy and SciPy from this
+directory: python -B fit.py --fifth 8 NEW_OUTPUT.json
+
+The determinant sin(R-L) exceeds .52. Use the same absolute errors
+for unit phases (<10^-21), corners (<10^-18) and inverse square
+roots (<10^-24) as in RINGS-9. These suffice also for (2). The
+largest disk half width now has cosine sqrt(3)/2>.86; the cross
+coefficient remains <4 with error <10^-19. For the new projected
+score a Fourier coefficient row has entries bounded by 4 with
+error <2*10^-20. Each W entry is bounded by 2 with error <4*10^-20,
+so each score entry has error <10^-19. The projected H has entry
+error <10^-18. Thus each adjusted target in (3) has error <2*10^-18
+including the recomputed nominally zero gap. Two potentials and
+the score then cost <10^-15 per entry using at most ten steps of
+the difference recurrence. Other forms retain the previous bounds.
+Even nine multipliers of 10^6, the W price against the corners and
+component rounding to 10^-12 together cost <2*10^-8 per entry,
+so operator error is below the 10^-5 diagonal reserve.
+
+Diagnostics: 10107 direct evaluations of the assumptions, using
+FFT and independent least-squares potentials, agreed within
+5*10^-15. Nineteen damaged-input and disabled-guard controls were
+refused. The earlier (5,9) replay still passes. Failed explorations
+included unprojected 11-cycle defects, the attempted common harmonic
+arrival for 5+6 and 5+7, and treating the second triple by a single
+wide angular disk. None supplies proof credit.
+
+Only (1) is required, with polygons of sizes 8 and 10. Append
+identity rows and zero marks to a hypothetical order-11 or order-10
+witness. All inequalities above still apply to the padded eigenpair.
+Thus the result also covers (5,8) at eleven and recovers the earlier
+ten incidence, not nine. Relative to e53c4c85 this removes two
+incidences and one direct task from the f9024eb7 route. No conclusion
+about other sectors, the minimal cutoff or unrestricted HJL follows
+from this sector alone.

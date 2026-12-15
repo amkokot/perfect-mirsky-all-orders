@@ -1,0 +1,215 @@
+Coupling a preserved cut to a broken cut on the same angles
+===========================================================
+
+Private research proof for checking. Ordinary PM. These bounds
+are useful even when there is no individual tight permutation
+preserving the eigenpair. They require no regularity or selection
+of an eigenvector. The two order-16 applications below are tests.
+Credit only the intervals of successful replays.
+
+1. An interpolation principle
+
+Write the doubly stochastic matrix as a law on permutations,
+with arrival P(i) on row i. Take a head of h labels in decreasing
+radius order, g_i=a_i-a_(i+1). Let p be its break probability,
+R the expected head radius minus arriving radius, M the head
+radius sum. At a fixed direction psi, the expected head loss
+(sum of arriving radii times 1-cos of jump minus psi) is
+
+             M b - R,        b=1-r cos(theta-psi).
+
+On the complementary list it is M_tail b + R. These are row
+identities. Reflecting all angles and directions is allowed.
+
+Choose one draw B preserving the head and one draw D breaking
+it, distributed according to the two conditional laws. Couple
+them arbitrarily. If a conditional law is unused, fill it with
+an arbitrary draw of its type. Put m=#head rows going outside
+on D. The realized flux on D satisfies
+
+    R_D >= d_m = m g_h + (m-1) g_(h+1) + (m-2)_+ g_(h+2),
+
+using only the largest possible incoming radii and smallest
+possible outgoing ones. Omit terms beyond the list. We have
+R=p E[R_D]. For ANY fixed pair and fixed angles and radii,
+
+    M b - (1-p) loss_B - p loss_D                               (1)
+
+is affine in p. Bound (1) at both ends of a probability band
+by U_m, with the SAME psi on both ends. The supporting slopes
+proving each bound can differ. The interpolated bound holds
+throughout, still conditional on m. For 0<=z<=1 this gives
+
+    (1-z) R <= max_m (U_m - z p d_m).                           (2)
+
+Indeed subtract z p R_D before averaging. Lower bounds on the
+gaps suffice. In particular with z=1 both endpoint maxima
+negative exclude the band. With the high endpoint negative,
+linear interpolation of the maxima bounds p from above. For
+z<1 we upper bound R-l p by both endpoints after division by
+1-z, take the best z per band, then maximize over surviving
+bands. The implementation uses l=0,.04,...,.28. Taking the
+best z separately at the two endpoints would not suffice.
+
+2. Dualizing the common angles
+
+Work with a sorted periodic lift phi_(i+h)=phi_i+2 pi and
+write phi_i=2 pi i/h+w_i, with |w_i|<=2 pi after rotation.
+Use principal errors x on B and on the h-m internal edges of
+D. Discard external angular losses. By periodic uncrossing
+(PARTIAL-SUMS and NESTED-ANGLES), each vector of actual errors
+majorizes the errors of the increasing lifted matching. This
+also holds on the internal edges alone. Repeat the two lists
+of retained labels periodically. An adjacent inversion swap
+preserves the sum and contracts the two errors. With ties,
+sort by lifted indices. Termination follows by measuring the
+strict decrease of the sum of squared displacement in integer
+ranks on the two retained lists. The periodic adjacent swap
+across the seam has the same effect. A single retained edge
+per period is already sorted.
+
+For a vector s of slopes on the sorted errors y, the loss on
+the actual draw is at least
+
+    s.y - sum_j H(|s|^down_j,a^up_j),
+    H(s,a)=s^2/(2a) [1+(s/a)^2/12+(s/a)^4/20].                  (3)
+
+Use |s|<=.7 times the least radius. Indeed a permutation of
+the slopes on the original errors has dot product at least
+s.y by majorization. Apply the cosine support inequality of
+BITONIC to each original error. The displayed penalty bounds
+the interior maximum by the power series there, or integrate
+(1-u^2)^(-1/2) twice. Beyond the quartic term the coefficient
+at degree six is 1/80 and the higher ratios are below one,
+so the entire remainder is at most u^6/40 for u<=.7.
+Each power pairs worst with the smallest available radius.
+Pad by zeros for missing targets. The same ordered list of
+radii works in (3) on both draws. With the bill added, maximize
+each combined penalty plus linear bill over the two endpoints
+of the rank box by convexity.
+
+Set psi=2 pi k/h+t. Suppose B has winding k. Its sorted errors
+are A w-t, with row A_i=e_(i+k)-e_i, indices modulo h. Rotate
+so source h-1 is omitted by D. On each consecutive run of
+retained sources, the increasing target index j has j-i
+nondecreasing. Thus j<=i+k on a prefix and j>=i+k+1 on the
+remaining suffix. Use a slope s_i<=0 on the prefix, s_i>=0
+on the suffix. By monotonicity of the lift we may replace j
+by i+k+f_i, with f=0,1 respectively, for a lower bound. Let
+C_i=e_(i+k+f_i)-e_i. With slopes u on B, the combined linear
+term is at least
+
+  -(1-p)t sum u + p sum s_i(2 pi f_i/h-t)
+           - 7 ||(1-p) A^T u + p C^T s||_1.                     (4)
+
+Thus one need only enumerate omitted sources and the change
+point on each run. There is no enumeration of the destinations,
+windings of D, or angular configurations. The numerical inverse
+chooses trial slopes, including balancing the two parity classes
+when h=12. The integer residual in (4) checks the choices even
+for singular systems. For B with another winding use (3) with
+a common signed slope and absolute sum at least 2 pi-h t.
+For m>=4 use B alone. The code takes the worse winding bound.
+
+3. Application to (6,11), order 16
+
+Use theta=2 pi(1/6+v/66), 417<=1024v<=667. For h=11 reflect
+and take k=-2, delta=2 pi(1-v)/66. For h=12 take k=2 and
+delta=2 pi v/66. In both frames the eigenvalue angle is
+2 pi k/h+delta. With E<=.0121 and the radius floors checked
+by the code, guard608.py and guard613.py give the two tables
+of bounds on (1). Each row lists low and high percentages,
+t in thousandths, and four prices in hundred-thousandths at
+each end, for m=1,2,3,>=4. The last band [.90,1] instead uses
+the original direction and h E. The common trial bill is
+
+        .0121 + .9879 (t-delta0)^2/2
+
+with delta0=.0445 and .0505 respectively. At 12 adjust by
+the difference to the panel upper bill E+(1-E)(t-delta_min)^2/2
+times 12 for an increase or 10 for a saving, since M>=10.
+At 11 take a saving in the same way. The trial bill is itself
+valid at 11. For delta>=delta0 use E and t>delta. Otherwise
+exteriority to Pi_11 gives, writing b0=pi/11,
+
+  r cos(t-delta) > cos(b0) cos(t-delta)/cos(b0-delta).
+
+This decreases in delta since t<=b0. At delta0 the multiplier
+cos(b0)/cos(b0-delta0) exceeds .9879 by guard611.py.
+
+The two Python guards use integer arrays at scale 10^8 after
+proposing slopes. They check signs, absolute slope bound and
+the entire residual. Products in the debit routine involve
+ratios at most .7 and factors below 1.1 at this scale. Before
+filtering, the slope magnitudes are checked below 5. All
+products, sums and residual charges fit signed 64 bits.
+Round each debit up and signed linear term down. The floor
+of 2 pi/h occurs only with nonnegative high slopes. Retain
+assertions. The C++ routine uses scale 10^12 as elsewhere.
+
+4. Complementary five rows
+
+For the tail at h=11 use psi=2 pi/5-t with t=.49,.53,.55.
+At a probability endpoint P<=.57 put V=1-P, z a floor on
+the least radius, S=.7z rounded down and s in {.28,.38,.46}
+times z rounded down with P s<=V S. On a preserving draw of
+winding one the sorted errors are t+w_(i+1)-w_i. Call a
+retained partial edge high when its sorted lifted target is
+at least i+1. Use slope s there and -s elsewhere. On B use
+S-Ps/V on the L high rows and S elsewhere. The combined
+linear term in (3) is at least
+
+       V 5 S t + P (5-m-L) s psi.
+
+This cancels w exactly. Round S-Ps/V up only in its penalty.
+The code variable low counts high rows, which have the lower
+preserving slope. The partial slope magnitudes occupy the
+smallest 5-m radii. For every other preserving winding the
+absolute sum is at least 5 psi. Use a constant slope or the
+equal-angle bound with minimum weight, discarding the partial
+angular cost. For that equal-angle bound, reduce magnitudes
+to sum 5 psi. Any entry above pi/2 either pairs with one
+whose sum with it is below pi, allowing strict averaging,
+or the cost is at least 2 from that pair alone. The required
+5(1-cos psi) is below 2. Jensen handles the remaining range.
+
+Add P times kappa d_m to the angular cost, then subtract
+the tail bill. This bounds (1+kappa)R from below on averaging.
+Here kappa is any chosen nonnegative value and the code drops
+the last term in d_m. Interpolate the lower bounds at the
+probability endpoints, for each fixed tilt, as in section 1.
+
+5. Other rows of lifts616
+
+Use STEP-TILT on 11 and 12. For the full set one may charge
+the first j rows at multiplier 1+c and the rest at 1. Add
+c R_j on the loss side of the full row identity. Choose any
+row directions. On each path arc use its total prescribed
+angle modulo one turn and the reciprocal-weight slope bound.
+In the penalties for actual weights multiplier_i times
+a_(arrival) the worst pairing joins the largest reciprocals
+of the multipliers with the largest reciprocal radii, term
+by term. This gives the ordered products used by the code.
+Together with the bill, endpoint maximization is again by
+convexity. The equal-angle alternative uses the least product.
+The choice of directions allocates the excess over 5 pi
+approximately in inverse proportion to weight. Only the
+resulting actual directions matter. For the cosine bill use
+1-cos x <= x^2/2-x^4/24+x^6/720 with outward rounding.
+The fixed directions have argument sum on each arc between
+0 and 5 pi up to the rounding of the first allocation rule.
+The subtraction of 40 units covers pi truncation.
+
+For NESTED-ANGLES use X(12,2) with cuts at 30,70,120,180,280
+thousandths. Use guard611.py for X(11,2), X(13,2), X(16,3)
+against it. The final length is preserved with probability
+one. LAST-PAIR section 3 uses 1+cos theta>=1.40 and
+1+r cos(2 theta)<=.46 for E<=.015. Use FIVE-16 for the
+general last-radius row.
+
+Run guard608.py and guard613.py with NumPy and compare their
+outputs to the integer rows in lifts616.cpp. Run guard611.py
+and check105.py lifts616.py, then lifts616.py i 20 for
+0<=i<20. Use the interpreter flags in STEP-TILT. Indices
+417+i+20j below 667 each cover one unit of 1/1024. This note
+does not assert that all panels pass.

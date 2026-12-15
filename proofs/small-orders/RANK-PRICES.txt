@@ -1,0 +1,152 @@
+One price per rank, one profile for all the winners
+===================================================
+
+Private computer-assisted proof candidate. This completes
+(9,10) at order 17 for ordinary PM. The order now stands at
+46/47. Only (9,11) is missing.
+
+Use SEVEN-17, CYCLE-PRICE, ORDER-18 and FORCED-PROFILE for
+the setup and earlier checkers. This proof replaces the
+specific profile computation in FORCED-PROFILE. The interval
+driver uses only forward bounds and the two profile guards.
+It has no cut-path LP. The guards themselves use LP proposals
+with integer verification.
+
+1. Angular prices need not be constant in either group
+
+Conjugate so theta=2 pi(1/9-t/90). Set B=3 pi/17,
+c=cos(pi/17). For the still open range 364<=1024t<=698,
+exteriority to Pi_9, Pi_17 and Pi_10 gives three strict
+inequalities. The respective normals have arguments pi/9,
+B,3 pi/10. Intersect the middle support line with the left
+and right lines separately. The second coordinates in
+the B-frame are below .111000 on the left and above .108822
+on the right. The guards check these signs.
+
+For any individual shift -.200<=x<=.225 we therefore have
+
+  Re(exp(-i(B+x)) lambda) > c cos x + s(x) sin x,
+
+with s=.111000 at negative x and .108822 otherwise. Indeed
+the normal lies in the cone of the corresponding adjacent
+normals. The negative sine reverses the necessary rounding.
+Multiply by X_i=a_i^2 on row i. For EACH price list some
+partition has to win in CYCLE-PRICE. Different partitions
+may win for different lists, but all winners must use the
+same ordered X. The list is indexed by decreasing radius.
+It need not be constant across the leading or trailing group.
+
+2. Compress runs of short blocks
+
+All directions psi_i=B+x_i are positive, decreasing weakly,
+and below pi/4. In an indecomposable block of length at
+most four, CYCLE-PRICE gives an upper bound of cos(mean psi)
+times the squared mass. For a maximal consecutive run of
+such blocks this SAME bound holds with the mean on the
+entire run. Indeed the cosines of block means are increasing
+while the mean squared masses are decreasing. Apply the
+reverse Chebyshev sum inequality weighted by lengths, then
+Jensen for cosine on [0,pi/2]. This is why a long artificial
+run uses the unreduced mean, with no phase reduction and no
+diagonal refinement. It need not be a single actual cycle.
+
+The generator lists runs of any positive length without
+adjacent runs, interspersed with individual long blocks of
+length at least five. On the long blocks allow the spectral
+bound and verified diagonal majorants. At zero shift on all
+rows exclude a genuine 17-block by the exact spectral bound
+as in FORCED-PROFILE. The all-short run remains available.
+A lower bound for each block comes from minimizing each
+linear coefficient separately on its squared-radius box.
+The dynamic program computes lower bounds for preceding
+portions even allowing adjacent runs. In the backward
+search prune only when this plus the chosen suffix is
+strictly positive.
+
+As in ORDER-18, for each partition keep the inequality
+that target minus upper score is nonpositive. Candidate
+diagonals are checked by integer continuants. The guard
+can retain earlier such constraints for the same price and
+partition. The linear infeasibility test uses a nonnegative
+integer combination with strictly positive minimum over
+the original box. Individual deletions, pairwise deletions
+and a search over all surviving tuples are all valid by
+the common-X requirement. No conclusion relies on an
+optimizer reporting infeasibility. The optimum angle lists
+are not needed, only the stated integer milliradian lists.
+The shortened pi and analytic error allowance are as in
+FORCED-PROFILE. Total prices are below 17 pi/4 < 15 and
+the nearest turn is covered by the phase routine.
+
+3. The two guards, in thousandths
+
+Normalize a_1=1. In guard484 the common lower profile and
+the gap ceilings are
+
+   a_1..a_10    1000 988 976 964 952 940 850 850 850 850
+   g_10..g_16    300 165 155 160 165 180 1000.
+
+The first line alone rules out a_17>=720 by TWO-WINNERS
+at stride one with projection interval [.74,.84]. Use
+the reversed endpoints for the decreasing deviation as in
+FORCED-PROFILE. Divide the remaining range at 390 and 625.
+On [625,720] first test the zero-price-shift partition
+consisting of a 16-block followed by a singleton run. If
+it wins it forces the seven lower bounds
+
+   a_10..a_16    865 853 839 825 812 799 789.
+
+Each follows by testing the opposite weak inequality.
+Apply ordering and the full-height TWO-WINNERS test at
+625. This rules out that choice for the unshifted price
+in this range only. The remaining lists for the three
+ranges are handled as in sections 1 and 2. In particular
+there are no extra positive floors on the last seven
+coordinates in the lowest range.
+
+In guard462 use instead
+
+   a_1..a_10    1000 988 977 966 956 945 858 858 858 858
+   a_11..a_17    533 472 405 333 255 174 89
+   g_10..g_16    325  64  73  82  91 100 110
+   g_10 >= 300.
+
+Then a_11<=700 and X_10-X_11>=.300(.858+.533)=.4173.
+Use the weaker lower bound .417. The same partition proof
+excludes this entire box without TWO-WINNERS. In both guards
+the caps use the tangent bounds for squared radii given in
+FORCED-PROFILE.
+
+4. Coverage
+
+The remaining left indices from wing312 are 364..697 over
+1024. In direct486, apply the same forward pass and band
+coverage as in SEVEN-17 and MISSING-MASS. At the final
+sieve the lower gap at ten comes directly from the band
+when start<=10. Unavailable radius floors are zero, missing
+gap ceilings are one, and any gap ceiling can be lowered
+to one minus the next radius floor. No extra inference
+comes from trying several sets of bands. Each successful
+cover must work for all of its children. The constants for
+the two profile guards are tested before invocation. All
+334 indices pass.
+
+Run with assertions enabled in the directory containing the
+listed dependencies.
+
+  python3 -I -B guard484.py
+  python3 -I -B guard462.py
+  python3 -I -B check105.py direct486.py middle429.py
+  python3 -I -S -B direct486.py 0 1
+  python3 -I -B check487.py
+
+The last command checks pins and coverage including a
+separate update for (9,11). Use ANGLE-EXIT section 6 on
+407..430 inclusive and replay middle429.py with arguments
+i 12 for each 0<=i<12. All 24 panels pass. That leaves
+431..485 through this checkpoint. The two checks in this
+note are independent.
+
+By DESCENT the complete (9,10) chamber also transfers down
+to order ten. This adds eight chamber incidences. As always,
+independent proof review and replay are requested.

@@ -1,0 +1,72 @@
+Four more shorter profiles
+===========================
+
+Private ordinary PM candidates for review. Extend SHORTER-PROFILES
+sections 1 and 2, using its same proof and dependencies. Keep the
+actual order for the last step. The new incidences are
+
+ order   pair       program and index                       calls
+   11    (7,9)      small1157.py 3                           2311
+   11    (5,9)      small1157.py 6                           8171
+   12    (3,11)     lift1171.py                               329
+   12    (7,9)      split1172.py and split1174.py         40476.
+
+Apply the conditional order-13 angular calculation first1044 on
+the padded vector. The needed polygon sizes for the smaller
+denominator are respectively 7,10,12,7, all available. As before,
+this forces the indicated profile without invoking PM at 13.
+At the actual order apply the .790 full-height exclusion and
+ALTERNATING-PRICES with the rise alternatives, both side targets
+and FINAL-BLOCK section 2(b) as in SHORTER-PROFILES.
+
+For (7,9) and (5,9) keep the geometry and all earlier floors
+and caps. At height ten use the additional GAP-SLOPE rows
+(.820,.490) for reflected stride four and (.800,.490) for
+stride two respectively. At eleven in (7,9) use (.780,.485)
+for stride four. These are check105 rows.
+
+For (3,11) take theta=2 pi(1/3+t/33), 0<=t<=1. Use L=7 pi/11
+and R=9 pi/12, shifts in [-.750,.800] from the midpoint,
+with side constants .286 and .262. As in THREE-SEVENS-13,
+theta-L is in [0,pi/11] and R-theta in [0,pi/12]. Both
+distances of the test prices from the normals are below 1.4
+and all twists are positive and below 48. Setup checks the
+interior target. Keep the eleven floors of FIVE-PROFILES-13.
+The SHIFT-BEFORE-SORTING ceiling g_11<=.475 gives a_12>=.235
+immediately. At heights 8 through 11 use the GAP-SLOPE rows
+(.800,.609), (.800,.543), (.800,.490), (.800,.459) for strides
+2,3,3,3. Use extra1020 and check105, and specifically the
+(.790,.490) row of joint861 at (10,3) restricted to .800.
+The original search at a_12>=.300 is superseded by lift1171.
+
+At 12 in (7,9) split a_10 at .395,.620 and a_12 at
+.125,.235,.365,.530. In split1172 use index 5i+j for the
+zero-based interval numbers of a_10 and a_12. Index 4 is
+empty by ordering. Replace index 0 with split1174 on
+
+  a_9  in [.590,.790,1],  a_10 in [0,.260,.395],
+  a_12 in [0,.060,.125],
+
+using the successive intervals with index 4i+2j+k in that
+order. In the refinement g_9 is at least the ninth lower
+endpoint minus the tenth upper endpoint. Thus the chord over
+the squared ninth radius from that lower endpoint squared
+to one bounds the convex function (sqrt(X)-g_min)^2 above.
+All boxes include their endpoints.
+
+Use python3 -I -B with each indicated program and index
+(no index for lift1171). The small1158 receipts for 0 and 3
+are exactly the index shift by three of small1157. Its index
+2 is the obsolete stronger-input search only. The 21 boxes at 12 in (7,9) account for 40476 calls.
+Records in records1175.json are
+run metadata. Replay uses assertions throughout.
+
+One further partial result at order 13 in (7,9) uses guard1153
+indices 2 and 5, with 37207 and 27521 calls. These apply to
+a_10<=.365, .260<=a_12<=.345. Split a_9 at .775 and use the
+same chord argument. Subtract this rectangle from the first
+rectangle in SHORTER-PROFILES section 3.
+
+See map1175.py for the amended counts on this proof route.
+The 28 highest-order tasks of DIRECT-WORK remain. No whole
+order or general boundary replacement is claimed.

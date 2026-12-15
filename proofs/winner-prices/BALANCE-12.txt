@@ -1,0 +1,204 @@
+GOAT | Different discounts and ordered cycle mergers: (2,11) at twelve
+=======================================================================
+14 December 2026. Ordinary PM, computer-assisted research candidate.
+Uses the price lemma of BALANCE-10.txt and the 12-7 and 12-9 rows
+of PROOF.txt. The result at order ten is not a hypothesis.
+
+Claim. No doubly stochastic B of order 12 has an eigenpair lambda,x
+with
+
+    Re(exp(-iL) lambda)>c,    -Re lambda>D,                       (1)
+    L=pi-pi/12,  c=cos(pi/12),  s=sin(pi/12),  D=cos(pi/11).
+
+This is the full upper sector between 5/11 and 1/2 outside Pi_11
+and Pi_12, with conjugation for the lower half. As in BALANCE-10,
+the chord joining exp(10 pi i/11) to -1 supports all permutation
+numerical ranges (Farey determinant one, denominator sum 13).
+The corners to test are therefore
+
+      -D+i sin(pi/11),     -D+i (1-D)c/s,     -1.
+
+Use centered physical marks x=Xy and the row, column and corner
+inequalities (3) of BALANCE-10. A price row excludes the conjunction
+of ALL its nonpositive forms, using the same x and B. In particular,
+write F(P)=c||x||^2+Re(exp(i pi/12) x*P x), with forward lookup.
+Fix ANY winner P, i.e. F(P)<0; some such P exists by (1).
+
+1. Ledger and proof order
+--------------------------
+
+The unique profitable frequency has k/j in (5/12,1/2). It lies on
+the unique large odd cycle of length h=7,9 or 11. The verifier
+enumerates partitions; the complete list and its disposition are:
+
+  9+3, 9+1+1+1                 PROOF.txt, row 12-9
+  7+5, 7+3+1+1, 7+1+1+1+1+1  PROOF.txt, row 12-7
+  11+1                          section 2
+  7+3+2, 7+4+1                  single disks, no mergers
+  9+2+1                         single disks, using 11+1
+  7+2+2+1                       two pairs, using 7+4+1 and 9+2+1
+  7+2+1+1+1                     pair two fixed points.
+
+In the last line a transposition of two fixed labels i,j changes
+F by -c |x_i-x_j|^2, so would give a 7+2+2+1 winner. These are
+exclusions for every winner, not just the best draw or a chosen
+decomposition. That quantifier is needed for section 4.
+
+2. One odd ring and a singleton
+-------------------------------
+
+Label the ring modulo 11, singleton 11. As in BALANCE-10 put
+
+   S_ij=Re(conj(x_i) x_j),     G=D ||x||^2 + sum_i S_{i,P(i)}>=0,
+   a_i=(1/2) sum_{k=0}^{10} (-1)^k S_{i+k,i+k+1},   a_11=S_11,11/2,
+   E_ij=S_ij-a_i-a_j.
+
+The last definition of a uses the diagonal entry at the singleton.
+The inequality for G follows by diagonalizing P. Adjacent edges
+in either direction and the singleton loop have E=0. Averaging,
+
+            G + sum_{ij} B_ij E_ij = (D+Re lambda)||x||^2 < 0.     (2)
+
+The price rows with F(P) and E_0j+d_j G show E_0j > -d_j G, where
+
+       j    0   2    3    4   5    11
+       d    0   0   3/8   0   0   3/25.
+
+Rotate the ring and use E_ij=E_ji. It remains important to bound
+how many different edges can lose. A length-three edge has
+
+   E_{i,i+3} = Re(conj(x_i-x_{i+2}) (x_{i+3}-x_{i+1})),
+
+by cancelling three consecutive adjacent equalities. Five more
+price rows exclude F(P)<0 with E_03<=0 and E_{k,k+3}<=0 for
+k=1,...,5. Every two distinct unoriented length-three edges are
+covered: label each by its initial index in the +3 direction, order
+the two indices to make the forward difference at most five,
+then rotate. Hence at most one such edge can lose. Its two entries
+of B total at most two, and all entries incident to the singleton
+total at most two. Thus the left side of (2) is at least
+
+      (1-2*(3/8)-2*(3/25))G = G/100 >= 0.
+
+This excludes 11+1 including zero singleton. A common discount
+G/12 on all edges did not suffice in the initial numerical search.
+
+3. A radius bound independent of the number of neutral modes
+------------------------------------------------------------
+
+We next treat the four single- or double-block rows of the ledger.
+Let b be the unitary profitable coefficient of the h-cycle, and let
+E be the set of all labels on the even cycles (t=|E|<=4). A neutral
+coefficient of an even k-cycle is p=sum_j (-1)^j x_j/sqrt(k) in
+forward order. Only b has negative cost. Set
+
+   g_j=c-cos(2 pi j/h-L),   r=(h-1)/2,    a=-g_r>0.
+
+Then b is nonzero and the total positive cost is <a|b|^2. Every
+mark outside E is bounded by A |b| with
+
+      h      A
+      7     .530
+      9     .564.
+
+Indeed use (1+sqrt(a sum_{j!=r} 1/g_j))/sqrt(h) on the ring by
+Cauchy. On any remaining odd cycle of length l=1 or 3 use
+sqrt(a/B_l) with the harmonic charge B_l of PROOF.txt (4).
+The verifier bounds the rates downwards and a upwards.
+
+For every nonzero mark x_i there is some arrival x_j with
+Re(exp(-iL) conj(x_i) x_j)>c |x_i|^2 by the actual row equation.
+Thus |x_j|>c |x_i|. Starting from a largest mark, if in E, follow
+such arrows until leaving E. A repetition within E would give a
+strictly profitable simple cycle of length <=4 by summing its row
+inequalities, impossible by the frequency test. Hence the path
+leaves in at most t steps. This does NOT assert that P follows
+the selected arrows. It gives
+
+     max_i |x_i| <= A |b|/c^t,   |p/b| <= sqrt(k) A/c^t.          (3)
+
+For h=7,k=4 use 1.24 as upper bound; for h=7,k=2 the same works
+with one pair, and .87 works even with two pairs. For h=9,k=2
+use .87. No assumption about how many radii are large.
+
+4. Ordered merges and disk coverage
+------------------------------------
+
+If exchanging the successors of i and j on different cycles gives
+Q of an already excluded type, use the nonpositive form
+
+  -F(Q) = -F(P) + Re(exp(i pi/12) conj(x_i-x_j)
+                                  (x_{P(i)}-x_{P(j)})).         (4)
+
+Those two cycles merge, without changing the other cycles. The sign
+is essential: Q is NOT a winner. The tests on 9+2+1 use the 18
+exchanges between the ring and pair. Those on 7+2+2+1 use the 28
+ring/pair exchanges and four pair/pair exchanges. No implication
+in the reverse direction is used. In early searches, even fixing
+a narrow interval for the first pair at nine labels was insufficient
+without these exclusions.
+
+Rotate the h-cycle and independently shift the even cycle by one
+to arrange |arg(p/b)|<=pi/(2h) as in BALANCE-10. Use the disk form
+
+    |p|^2+l r |b|^2-(l+r)/cos(eps) Re(conj(b) exp(-i theta)p)
+
+on |p/b| in [l,r] and phase within eps of theta. It is nonpositive
+there, including p=0 when l=0. Take theta=0, eps=pi/(2h).
+All boundaries below are closed and given in hundredths.
+
+  7+2+3, 7+4+1     0, 35, 72, 124
+  9+2+1            0, 18, 26, 33, 41, 54, 70, 87.
+
+This gives 13 price rows. For two pairs take p to be the larger
+neutral coefficient and q the other, using |q|^2-|p|^2<=0 on every
+row. Partition each modulus ratio at 0, 30, 55, 87. If p is in
+the first interval no further condition is needed. Otherwise include
+each q interval up to and including the interval for p. On the first
+use only |q|^2-.30^2 |b|^2<=0. On each other one use four disks:
+the sign of q can still be chosen independently, so centers
+(-3,-1,1,3) pi/8 with half width pi/8 cover the half-circle.
+This is 1+(1+4)+(1+4+4)=15 rows. Every row also uses F(P).
+
+5. Arithmetic, scope and replay
+-------------------------------
+
+From the pinned tree root with Python >=3.10, standard library only:
+
+    python -I -S -B notes/winner-prices/order12.py
+
+Expected: 11 endpoint + 13 single + 15 double rows, 5733 strict
+comparisons, plus both earlier price rows. Files needed in this
+directory: order12.py, balance.py, edge12.json, verify.py, prices.json.
+Optional untrusted search from here, with NumPy and SciPy:
+
+    python -B fit.py --order 12 NEW_OUTPUT.json
+
+The format of edge12.json is that of BALANCE-10 with one nonnegative
+multiplier per assumption, in the order yielded by cases12. Every
+encoded scalar has magnitude <=10^6. A zero multiplier is omitted
+from the exact sum only after it has been read and checked.
+
+As in BALANCE-10, phase errors are <10^-21 in modulus, inverse
+square root errors <10^-24, and the physical label matrix is exact.
+All disk vectors have entries bounded by 12 and errors <3*10^-20;
+cos(eps)>.9 and the scalar multiplying the mixed term is <4 with
+error <10^-19. Expanding the products bounds disk entry errors
+by 10^-16. F, G, (4), order and edge forms also satisfy this bound
+(at most 12 unit phase terms for F and differences bounded by two
+in the extra product). Corners have errors <10^-19 by s>.25.
+Even with 36 forms, 12 complex scores of magnitude <=2*10^6
+and final component rounding at 10^-12, entry error is <4*10^-9.
+Multiplication by 11 still costs less than the subtracted 10^-5
+reserve. Positivity is checked by exact leading determinants.
+
+Controls: 5,744 numerical form comparisons with direct successor
+swaps, physical scores, solved potentials and unitary transforms
+agreed within 10^-9 (diagnostics, not proof). Negative multipliers,
+swapped disks, a deleted discount or second defect, reversed merger
+signs, zeroed second-disk charges, extra or missing entries and -O
+were rejected. The order-ten replay still passes with zero
+multipliers skipped.
+
+This argument uses the 12-gon. It does not cover (2,11) at 11,
+any other chamber, a whole order or unrestricted HJL.

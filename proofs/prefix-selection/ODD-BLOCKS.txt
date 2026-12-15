@@ -1,0 +1,160 @@
+Odd blocks near the negative real axis
+=======================================
+
+This argument applies in all dimensions. It gives a cost on
+permutations which break a cut by examining a single permutation
+which preserves it. It does not assert that a tight permutation
+preserves the eigenpair. Use the same random permutation, angles
+and decreasing radii as in PROOF. The proof below also explains
+the constants used in the two finite tests.
+
+1. The circle of directions modulo pi
+-------------------------------------
+
+Let k>=3 be odd. Work with the first k marks, all nonzero. Put
+b=pi/k, f(t)=1-cos(t), c=k f(b), mu=mean of their radii.
+Reduce their directions modulo pi and write y_1,...,y_k for
+the sorted circular spacings, including any zeros. They sum to pi.
+
+For a permutation preserving the block take on each row the signed
+principal error from an antipodal jump,
+
+ delta_i = principal(phi_P(i)-phi_i-pi).
+
+There are numbers 0<=e_i<=|delta_i| of sum pi satisfying
+
+ sum (y_i-b)^2 <= sum (e_i-b)^2.                                      (1)
+
+Indeed the permutation has an odd cycle. On that cycle the signed
+errors sum to an odd multiple of pi. Walking along the indicated
+arcs modulo pi therefore covers the projective circle. Each
+positive open spacing is covered in full by at least one arc,
+because the endpoints of every arc are marks. Assign it to one
+such arc. Let e_i be the sum of the lengths assigned to that row,
+zero on unused rows. Grouping nonnegative lengths increases their
+sum of squares, while preserving their sum. This proves (1).
+
+Suppose now that the right side is at most x^2 for some preserving
+permutation. Consider ANY other permutation and any r of its rows
+which stay inside the block. The absolute antipodal error on such
+a row is at least the smaller of the two spacings incident to its
+source. For identical projective directions of distinct marks
+one of those spacings is zero. A fixed point has error pi.
+For each chosen row take the smaller incident spacing capped at b.
+The sum of these r quantities is at least
+
+ D_r = [r b - sqrt(2r-r^2/k) x]_+.                                    (2)
+
+Indeed the loss from r b is a sum of j<=r deficits b-y_l with
+nonnegative integer multiplicities at most two. The multiplicity
+vector has squared norm at most 2j. Subtract its mean and use
+Cauchy with (1), noting that 2j-j^2/k increases up to k.
+If Q_r bounds the sum of the r reciprocal arriving radii above,
+the corresponding angular loss is at least
+
+ [f(b)/b^2] D_r^2/Q_r.                                                (3)
+
+Use monotonicity of f through pi, the decreasing ratio f(t)/t^2
+through b, and weighted Cauchy. No rotation ordering of the
+other permutation is needed.
+
+2. Closing the inequalities
+---------------------------
+
+Let R be the prefix radial flux at k and P the break probability.
+Suppose the gap at k is at least G>0 and the smallest radius
+at least z>0. Write L(Perm) for the angular loss on the k rows
+with weights a_P(i) and errors delta_i. Assume
+
+ 1+Re(lambda) <= f(b).
+
+This holds for an exterior point on the negative-real side of
+Pi_k. In particular both k=13 and k=15 have that side throughout
+the sector [6/13,7/15] in turns. The kernel applies these rules
+only for the denominator pair (13,15). The row equations give
+
+ R + E_Perm L(Perm) = (1+Re(lambda)) k mu <= c mu <= C.                (4)
+
+Every draw sending l rows out pays at least l G in radial flux.
+Let J initially be zero. At each step we know that a breaking
+draw pays at least G+J in combined radial and angular losses.
+We also have R<=R0<G, hence P<=R0/G<1, so a preserving draw
+exists. Its minimum angular loss over the preserving support
+is at most
+
+ c mu + [C-G-J]_+ R0/(G-R0) = c mu + d.                              (5)
+
+Fix a minimizing draw and apply (1). If z f(T)>=C+d, with
+b<=T<=pi, then all its reduced e_i are <=T. Write
+x^2=sum(e_i-b)^2. For B>=sin(b) sqrt(sum (a_i-mu)^2) and
+
+ 0<A<=z [1/2-(T^2+2bT+3b^2)/24],
+
+Taylor's integral remainder gives
+
+ L(Perm) >= c mu - B x + A x^2.                                      (6)
+
+Indeed f''(t)=cos t>=1-t^2/2. Integrate along the line from b
+to e_i. Subtract mu in the linear term as sum(e_i-b)=0. The
+arriving radii are a permutation of the block radii.
+Thus x <= (B+sqrt(B^2+4 A d))/(2 A). This upper bound also
+allows T to be reduced to b plus the bound. The minimizing
+draw can stay fixed through all these steps.
+
+Evaluate (3) at r=k-1. On a single exit this is an extra payment,
+and two or more exits pay at least another G in radial flux.
+Increase J to the larger of its old value and the smaller of
+G and (3). Iterate any finite number of times.
+
+Finally (6) bounds the loss of EVERY preserving draw below by
+c mu - D with D=B^2/(4 A), by minimality of the chosen draw.
+If G+J>C then (4) gives
+
+ P <= D/(G+J-C+D),     R <= C P + D.                                 (7)
+
+For the second inequality simply omit all angular loss on
+breaking draws. In particular the extra payment J is never
+charged twice. The variance for B can be bounded by checking
+all suffixes of lower radii after a prefix of ones. At fixed
+sum, concentrating deficits at the end maximizes the sum of
+squares. With one varying radius the variance is convex.
+Equivalently compute it on the deficits from one.
+
+3. Exact applications
+----------------------
+
+At k=13 require z>=.925, G>=.250, R0<=.046 (use 13 E).
+Take C=.378, B=.033, A=.39. The variance bound k(1-z)^2/4
+suffices. The initial c mu + d is below .407, while
+.925 f(1)>.425, so T=1 suffices throughout. In (3) use
+f(b)/b^2>=.497, Q_12<=12/.925, and the weaker bound
+
+ D_12/sqrt(12) >= 3.464 (.2416) - 1.415 x.
+
+The following entries follow by substitution into (5),(6),(3).
+In each row .39 x^2-.033 x exceeds the upper bound on d at the
+listed trial x, hence the minimizing draw has smaller x.
+
+ old J     trial x     new J at least
+  .000       .321            .065
+  .065       .241            .110
+  .110       .155            .160
+  .160       .085            .230
+
+Now D<.0007, P<.007 and R<.004. This explains the cap on
+carried at cut 13 in both kernels.
+
+At k=15 in the order-25 kernel require z>=.720, G>=.140
+and 15 E<=.055. Use the current upper bound on R for R0.
+Take C=.328 times the upper bound on mu from earlier ceilings.
+Start at T=1.2 and require C+d<=.630 z before updating, as
+f(1.2)>.630. For B use sin(b)<=.208. In A use 2b<=.420 and
+3b^2<=.133. In (3) take f(b)/b^2>=.497, 14 b>=2.932 and
+sqrt(28-196/15)<=3.865. Use the sum of reciprocal floors less
+one as Q_14. At each successful step update T by taking the
+smaller of its old value and .210 plus the upper bound for x.
+Use at most 96 iterations and keep the best upper bound from
+(7). Stopping early only forgoes additional trials. The decimal
+trigonometric bounds in both applications follow from Taylor
+through degree 12 with next-term error and the pi bounds of
+the paired driver.

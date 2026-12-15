@@ -1,0 +1,91 @@
+An odd-cycle obstruction and three chambers at order 19
+========================================================
+
+Private research proof for checking. Use the framework and
+dependencies of MIXED-19 and add the CUT-PATH and PROFILE-CHORD
+tests. The following argument also gives an odd-order constraint
+independent of the path test.
+
+1. An odd tail must be light
+
+Let n be odd and c=cos(pi/n). Suppose Re lambda < -c.
+Write the eigenvector radii as 1=a_1>=...>=a_n. Then at least
+one odd j<n satisfies
+
+ (c-cos(pi/j)) sum_(i=n-j+1)^n a_i^2 < (n-j)(1-c).
+
+Indeed, averaging over permutations gives a draw with score
+-Re sum conjugate(v_i) v_P(i) > c sum a_i^2. It has an odd
+cycle. Every odd cycle of length j has score at most cos(pi/j)
+times its mass (sum of squared moduli), by diagonalizing the
+cycle, including for j=1. Thus the cycle cannot have j=n.
+On its complement use the bound by mass and then n-j.
+The mass on this cycle dominates the lightest j-term tail.
+This proves the claim without any ordering hypothesis on P.
+
+At (2,19), theta=pi+pi t/19. The negative real side is
+violated by exteriority to Pi_19 in this chamber. Assume
+a_19>=.352 and supplement every known lower bound by .352,
+also on entries not reached yet. If every odd tail through
+17 reaches its threshold, we have a contradiction. Function
+odd uses thresholds in millionths rounded up, verified in
+threshold113.py. On success we may impose a_19<=.352.
+
+2. Proper prefix tests
+
+Use TWO-WINNERS with PREFIX-CYCLE section 4 including the tilt
+normalization. A guard for height 18 requires the indicated
+lower list in threshold113.py. The quantity in the fourth
+column below is the signed deviation 18 theta/(2 pi)-r-1/2.
+
+ pair     r    t interval     deviation     projection    gap cap
+ 5,18    10    [.43,.46]      .3+t/5        [.87,.92]     .305
+ 9,11     8    [.36,.80]     -.5+2t/11      [.06,.16]     .320
+
+For (2,19), r=9 and the deviation is -.5+9t/19. Use the
+fourteen leading floors in the script and require a_18>=z.
+
+ t interval     z         projection     gap cap
+ [.375,.75]    .730       [.17,.5]        z-.352
+ [.290,.75]    .750       [.13,.5]        z-.352
+ [.205,.75]    .780       [.09,.5]        z-.352
+
+When odd succeeds, a_19<.352 strictly. Thus under the other
+hypotheses a_18>=z is impossible and we may impose a_18<=z
+as well. The interval projection and gap checks, including
+the normalization, are the guard calls in threshold113.py.
+
+3. Path test and replay
+
+Use the simultaneous probability constraints of CUT-PATH and
+the common profile in PROFILE-CHORD on each remaining band.
+The special d=3 price there is inactive. A test on a larger
+band uses lower bounds valid across the whole band. Failure
+can lead to subdivision. At start>=10 and n=19 the linear
+program uses at most 4(19-10)+1+55=92 coordinates. The
+dual still checks its proposed certificate with integers.
+
+Run in the common directory with the dependencies of MIXED-19,
+price81.py and g++ available.
+
+ python3 -I -B threshold113.py
+ python3 -I -B check105.py grid110.py odd112.py
+ python3 -I -S -B grid110.py i 4
+ python3 -I -S -B odd112.py
+
+Use i from 0 to 3 separately. Shards 1 and 2 intentionally
+exit nonzero after recording partial results. The two receipt
+files record the terminal checks and all unproved intervals.
+
+ driver   i    pair      paid   remaining
+ grid110  0    5,18        75       0
+ grid110  1    7,13       251      39
+ grid110  2    9,11       176      85
+ grid110  3   10,17        96       0
+ odd112   0    2,19       148       0
+
+Count only the three complete chambers. This gives 53/59 at
+19, plus the initial chord. DESCENT adds 2+3+1 incidences,
+giving 355/565 across orders 9 through 22 and 85 direct
+tasks remaining. Still open at 19 are (3,17), (4,17), (7,13),
+(9,11), (10,11) and (10,13).

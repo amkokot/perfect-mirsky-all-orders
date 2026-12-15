@@ -1,0 +1,106 @@
+Seven direct chambers at 17
+===========================
+
+Private research proof for checking. Use ORDER-18 and its
+dependencies, in particular MIXED-19, CUT-PATH, PROFILE-CHORD,
+PARTIAL-ASSIGNMENT, PARTIAL-SUMS and CYCLE-PRICE.
+
+1. Common range
+
+The early exit now permits start=9. The two comparisons in
+MIXED-19 hold since 81>pi^2/2 and
+9c+1>2 pi^2(c/40+1/4) for c>=1. The radius gate remains
+.720. Use the actual entry heights of the interpolation
+table. There is no small-height Fourier table. At n=17
+and start>=9 the path LP uses at most 4(17-9)+1+45=78
+coordinates besides the constant.
+
+Use PARTIAL-SUMS (3) in the left half-plane for panels on
+one side of the real axis. If A is a lower bound for
+distance to pi in radians, in [0,pi/2], one may use
+
+     K=(1-E)^2 (A-A^3/6).
+
+Take the affine bound on the current rectangle as there.
+All steps use only the principal two-dimensional tail of
+the original matrix. As in PARTIAL-SUMS use the exact
+polygon for the full tilt at M or e.
+
+2. A full-height two-price test for (3,17)
+
+For 458<=1024t<=549 take theta=2 pi/3+2 pi t/51.
+In the frame B=11 pi/17 the offset is pi(1+2t)/51.
+The real part strictly exceeds cos(pi/17) and the imaginary
+part is in [.113,.128]. Assume the first fourteen floors
+
+   1000 988 977 961 950 940 927 916 906 894 884 874 765 765
+
+in thousandths. Then a_17<.450. Indeed TWO-WINNERS with
+the normalization check and projection in [.78,.86]
+rules out a_17>=.700. For each of the five remaining
+intervals of width .050 starting at .450 use ORDER-18
+section 2 at full height with the following changes.
+Set the shifts to +.010 radians on the first fifteen rows
+and -.065 on the last two. Use the lower endpoint as floor
+on the last three coordinates and the upper endpoint as
+ceiling on the last one. Every draw preserves the full
+set, so only the partition recurrence is needed. The
+five nonnegative terminal bounds are checked in guard301.
+
+3. A proper-prefix test for (6,13)
+
+On 470<=1024t<=493 take h=12, stride two, gcd two.
+Use PARTIAL-SUMS sections 1 and 2, E<=.0095, and
+u=2 pi (470/1024)/78. The largest possible offset
+2 pi (493/1024)/78 is less than pi/12-.211. With floors
+
+   1000 990 981 971 962 953 935 849 849 849 849 849
+
+guard314 gives the following radial bounds, in thousandths.
+
+   lower g_12       300   340   400
+   upper R_12        65    35    29
+
+Use the entry at the lower end of each qualifying band.
+
+4. Small heights for the one-deletion argument
+
+Only nine323 extends arcs down to h=9. PARTIAL-ASSIGNMENT
+(3) already works there because b+y<=3 pi/(2h)<=pi/6.
+The weighted reciprocal improvement uses tangency up to
+.8, valid since 1-cos(.8)+(pi-.8) sin(.8)<2 and the
+derivative of this endpoint expression is nonnegative
+through .8. The inequality follows, for example, by the
+alternating Taylor bounds through degrees 6 and 5 for
+cosine and sine and pi<22/7. The preserving cap and total
+loss checks are explicit. ASSIGNMENT requires h>=7.
+The sorted argument still requires coprime stride.
+
+5. Exact cover
+
+With the dependencies here run python3 -I -B on guard301.py,
+guard314.py and then check105.py followed by all five driver
+filenames below. For the actual proofs use python3 -I -S -B
+with each driver, its paired .cpp file and the indicated
+arguments. Keep assertions and the overflow sanitizer on.
+Compare the receipt lines with the files here. A partial
+shard fails the last assertion after printing its receipt.
+
+  driver         args     pair       paid    open left indices /1024
+  price290.py    0 4      6,17         71    none
+                 1 4      5,13        227    none
+                 2 4      3,17        111    458 through 548
+                 3 4      6,13        168    470 through 492
+  three301.py    none     3,17        139    none (from scratch)
+  rem314.py      none     6,13         23    none (remaining panels)
+  wing312.py     0 8      9,17         89    none
+                 1 8      9,16        122    345 through 351
+                 2 8      9,14        162    366 through 391
+  nine323.py     0 2      9,16          7    none (remaining panels)
+                 1 2      9,14         26    none (remaining panels)
+
+Only these first three wing312 shards are credited here.
+At 17 there are 34 inherited noninitial chambers, so these
+seven give 41 of 47. Via DESCENT they add 17 incidences
+(1+3+1+5+1+2+4) across orders 9 through 22. This brings
+that count to 420 of 565. No full order-17 claim.

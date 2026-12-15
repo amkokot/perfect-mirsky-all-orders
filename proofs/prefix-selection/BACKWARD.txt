@@ -1,0 +1,175 @@
+Two future gaps bound the loss at every earlier cut
+===================================================
+
+1. A backward restriction
+
+Use PROOF sections 2 and 3. This argument is valid in arbitrary
+order. Write U_i for cumulative angular loss, R_i for radial
+loss, mu_i for mean radius and w_i=U_i/(E mu_i). The w_i
+are nondecreasing. Suppose two proper cuts i<j have gaps
+at least X,Y>0. Suppose also that on any draw preserving
+both cuts, the intervening block incurs angular loss at least Y.
+Then for every l<=i,
+
+ w_l <= (iY+jX-XY/E)/(X+Y).                                          (1)
+
+Indeed at least one of the following occurs on every draw.
+The first cut breaks, the second breaks, or both are preserved.
+The probability of the last event is at most (U_j-U_i)/Y.
+Consequently
+
+ 1 <= R_i/X + R_j/Y + (U_j-U_i)/Y
+    = (epsilon L_i-U_i)/X + (epsilon L_j-U_i)/Y
+   <= E [(i-w_i)/X+(j-w_i)/Y].
+
+The last step uses mu_j<=mu_i<=1 after factoring out mu_i.
+The cancellation of U_j is important. There is no separate
+loss of a full angular budget for the intervening block.
+This proves (1).
+
+In particular, when j=i+1 and Re lambda<=0, the intervening
+label is fixed on simultaneous preservation, costing
+
+ a_j(1-cos(arg lambda)) >= a_j >= Y.
+
+More generally, for m=j-i the loss on the intervening block
+is at least m a_j (1-cos(2 pi dist(m alpha,Z)/m)), with
+alpha in turns. This follows by the equal-angle lower bound
+in COUPLED section 3. If this lower bound, or any better
+block price, is only known to be at least Y' with 0<Y'<Y,
+one may always replace Y throughout by Y'.
+
+In reverse22 take i=e and j=M, with M=d floor(n/d).
+For (3,20) and (4,19) at n=22 one has M=e+1<n. The program
+checks the sign of the real part from the whole input interval.
+For each rectangle take X,Y equal to its positive rounded lower
+thresholds. A negative numerator is immediately impossible.
+Otherwise stopW is rounded up, using E(iY+jX)-XY in the
+numerator and E(X+Y) in the denominator. The test only removes
+bins with lower endpoint strictly above this cap, at ranks
+through e. These bins cannot contain the true state. Dummy
+zeros for local prices in unreachable bins do not restrict any
+maximum over reachable bins. The bound also applies in all
+conditional calls on that same rectangle.
+
+2. A sharper estimate for the good mean
+
+Here are two improvements to the physical tests of ROTATION,
+also independent of order. Use PREFIX D in the normalized
+prefix, with q=1-p the good probability and V1 the upper
+bound on the largest squared radius. Every arriving mark,
+including one from outside, has modulus <=sqrt(V1). Thus
+
+ |q mu_G,i-lambda v_i| <= p sqrt(V1).
+
+For the ray comparison of HALF-PLANE one may therefore use
+
+ m=max(r0 rho-e0, (r0 rho-p sqrt(V1))/q)
+
+as a lower bound for |mu_G,i/b_G|. The argument error of
+mu_G,i relative to lambda v_i is at most
+
+ asin(min(e0,p sqrt(V1))/(r0 rho)).
+
+This uses the positive real multiplier q only for the second
+disk. The new lower bound decreases as p increases since
+sqrt(V1)>=r0 rho. Use the same upper bound for p as before.
+The separate Taylor estimate at z_G is unchanged.
+
+3. A saving on the omitted cycles
+
+Use ROTATION with exact height and the intermediate range of
+omitted counts of FLUX. The active cycle carries the winding.
+Let t be the fraction omitted and W the mean squared radius
+on the omitted labels, W<=V1. For the auxiliary translation u
+and its supporting slope D, dropping those labels from the
+linear term costs 2 D u t. The full quadratic penalty includes
+at least t D^2/W from these labels by the reciprocal bound
+of FLUX (5). On each omitted cycle the translated energy is
+at least 4 sin^2(u/2) times the squared mass. Indeed the
+cycle is shorter than h/2 and 0<u<=2 pi/h, so the closest
+frequency is zero. Therefore increase the lower bound V in
+ROTATION by t times
+
+ D^2/W + B^2 W - 2D u >= 2D(B-u)+(D-B V1)_+^2/V1,
+
+where B is any nonnegative lower bound on 2 sin(u/2).
+This follows by completing the square and W<=V1.
+Only positive savings are used. Thus reduce rest before
+taking the positive part by at least
+
+ t sin(g) saving / (a sin(u)).
+
+For a range of t use its lower endpoint. This computation
+uses its own matching slope and rotation throughout, and
+the usual far bound remains an option. In these packets the
+auxiliary comparison is also used in class 1 at its exact
+height. Integer omitted counts and two-point tests retain
+their previous exact-height conditions.
+
+4. Order and branch rules
+
+The negative22 calculation is for (2,21) at order 22.
+It retains the hull-count splits and can end a panel with
+failure for subdivision before the final rectangle search.
+Its physical rows are classes 1 and 12, including full-only
+tests. The other two drivers use one identical C++ source.
+As in REFERENCE-CUT the splits are on e and M. Both are
+proper ranks on (3,20), (4,19), (5,18) in this order.
+
+An upper threshold on the gap is available on entry to the
+cut, including inside the conditional calls. Thus a small-gap
+branch may proceed directly with this cap.
+The lower threshold can be used to restart a conditional proof
+at either e or M as in PROFILES section 1. On a branch with
+gap at least the split threshold, a conditional proof for
+that threshold applies to the actual witness. Its improved
+floors up to and including the tested cut are therefore
+available for a fresh call on the same branch. The prior
+array is read only up to the number of ranks it contains.
+Only one such restart is made per path. Reverse22 additionally
+uses (1). The test in (1) is inactive for (5,18).
+
+5. Terminal replays
+
+With g++ on PATH and matching .cpp files beside these drivers, run
+
+ python3 -I -S -B negative22.py
+ python3 -I -S -B reverse22.py
+ python3 -I -S -B fifth22.py
+
+Depth caps 15, 12 and 13 respectively. To check just guards
+and receipt aggregation, append join NAME-receipts.txt for
+the corresponding NAME. This shorter check trusts the receipts.
+
+range 22 22
+guards 81 319 40091 1346057
+negative22.cpp 35616dcfc060a760067527eb4d47f727eeedee1fac69811b8a017854caf2091d
+negative22.py e98062efd131446eadc5aa0d6f7184f0d2df54f333b9e1c1e7765441000a0b2a
+requested pairs 1
+requested-pass 22 1 162 5f90490e8166b16bede1e5f95e832cdec5d3c5125e80018c2022cb1afcd3ed75
+
+range 22 22
+guards 203 25 2282 3586
+reverse22.cpp ed9f2782289f508243c7dccb9f5111b3fa9be7f58c01c77903b540622bfd99fb
+reverse22.py 2da80a5567585322d5e4514696fc89c5f2531a5d4e60362a645cd3f0867fb5a4
+requested pairs 2
+requested-pass 22 2 335 285caca8621819ceaaa9d07a68cf913af7d0d8fdbff4be8f38c93c30a20bdce2
+
+range 22 22
+guards 203 25 2282 3586
+fifth22.cpp ed9f2782289f508243c7dccb9f5111b3fa9be7f58c01c77903b540622bfd99fb
+fifth22.py e02fad62282a87c276d30fd21b357d5058e2ff88b2fa24ada2421aa8bdc32733
+requested pairs 1
+requested-pass 22 1 123 5ab11ba854591a1a1b7ffb620db26123affc7dcf599d110047fa112854226bc0
+
+Together with DESCENT (64 transferred, 2 direct), ROTATION
+(4 direct) and the analytic first chord, these cover order 22.
+The ten direct intervals took 169+714+162+335+123=1503
+terminal pieces. The latest four contribute 1+2+3+3 further
+incidences under DESCENT, giving 242 of 565 incidences from
+orders 9 through 22 by the order 23 and 22 packets alone.
+There remain 121 new tasks in the successive transfer count,
+including 15 at order 21. These are counts for this method,
+not lower bounds on the work required. Independent review of
+the mathematical and computational arguments is outstanding.

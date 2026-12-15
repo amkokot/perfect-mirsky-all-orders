@@ -1,0 +1,146 @@
+Descending the order using the same proof tree
+==============================================
+
+This is the grouping principle of UPPER section 4, revisited
+for the later adaptive tests, including small denominators.
+It is a property of the proof and its inputs. Ordinary PM
+at one order alone does not logically give this transfer.
+
+Let a noninitial denominator pair (d,e), d<e, be certified
+at order N by the accompanying stopped-cut argument. It covers
+that angular interval at every order m satisfying
+
+  max(e,d floor(N/d)) <= m <= N < d+e.                                (1)
+
+Here m is at least 3. Use exactly the larger proof, including
+its original scalar constants, radii normalizations and horizon.
+The only polygon inputs are listed below.
+
+ * Pi_M and Pi_e for the two radial chord estimates, where
+   M=d floor(N/d). Both and their root rays are available.
+   If e=d+1, the initial count also uses Pi_d, available since
+   d<e. Any test using an initial Farey interval at a lower
+   hull count is a stochastic-matrix exclusion, independent of
+   ordinary PM.
+ * Pi_h in a physical prefix test or a special facet price
+   at height h. Such a test is needed only for a prefix of h
+   positive radii. All angular identities, break and gap prices,
+   and all tests of powers or products are otherwise conditional
+   inequalities for the actual eigenpair.
+
+Indeed, append an identity block and zeros to an alleged
+order-m counterexample and its eigenvector. The result is a
+genuine order-N doubly stochastic eigenpair at the same value.
+Use the padded permutation law with the final labels fixed.
+The hull is unchanged since zero already lies in the hull.
+A unit-modulus eigenvalue is treated on the original m labels.
+When r<1, (1) gives the same Farey interval and M at both
+orders. The chord bounds are therefore unchanged.
+
+Now follow the proof at N on this padded witness. Every tested
+physical prefix with positive last radius has h<=m. If the
+rank count, a new certified floor, or a conditional assumption
+requires any later radius to be positive, the corresponding
+path is already impossible. In particular a branch requiring
+a positive gap beyond m is empty. The odd-block and single-
+winding tests also check positivity explicitly. Zero radii in
+later rows cause no difficulty since no angle of a zero is
+required for a positive-weight term. Take arbitrary phases on
+zeros. A reciprocal or normalized physical test is never taken
+on a prefix ending with a zero. The fallback using a new floor
+either needs positive radii too, or reports failure if the next
+input is nonpositive.
+
+A restart conditioned on a large gap at a later rank is
+subject to the same observation on that branch. Computations
+with hypothetical upper profiles maximize over supersets of
+the true profiles, so a fictitious later rank does not require
+exteriority to an unavailable polygon. A successful path
+therefore gives a contradiction without using exteriority to
+a polygon of order greater than m. The parameters are those
+of the pinned order-N packet on a padded N-dimensional pair. In particular no extrapolation below
+the lower limit of a scalar guard is needed.
+
+Work count
+----------
+
+To go from n+1 to n, the only noninitial pairs not transferred
+by (1) satisfy
+
+  d+e=n+1  or  d divides n+1.
+
+The first alternative creates a new interval and the second
+can change the chord M. The two alternatives cannot both hold
+for coprime d,e and d>=2. For each d dividing n+1 with
+2<=d<(n+1)/2 the admissible e are exactly the integers in
+(n+1-d,n+1) coprime to d, giving phi(d) of them. When
+d=(n+1)/2 the same count is valid. Larger proper divisors
+do not occur. For the first alternative there are
+phi(n+1)/2-1 pairs. Thus the number of new noninitial pairs is
+
+  phi(n+1)/2-1 + (n+1)-1-phi(n+1) = n-1-phi(n+1)/2,
+
+by the divisor sum for phi. First chords remain analytic.
+This count is for the route that uses (1) successively.
+It is conditional on obtaining transferable proofs of the
+new pairs at each intervening order. It estimates distinct
+angular tasks and does not predict subdivisions or compute time.
+
+ n   all noninitial   new in descent   directly from 23
+22        74              10                 64
+21        69              15                 46
+20        63              13                 33
+19        59              14                 26
+18        50               8                 16
+17        47              13                 12
+16        39               7                  6
+15        35              10                  4
+14        31               9                  2
+13        28               9                  1
+12        22               5                  0
+11        20               8                  0
+10        15               4                  0
+ 9        13               6                  0
+
+There are 565 noninitial incidences from 9 through 22. Of
+these 210 can use order 23 directly, conditional on its full
+proof. For the successive route only 131 new pairs would have
+to be solved. Other routes, including direct results already
+covering smaller angular regions, may reduce that count further.
+No conclusion for a full lower order follows just from the table.
+
+At order 22 the new pairs are (d,23-d), d=2,...,11. In
+particular, (12,13) through (21,22) and the other unchanged
+intervals need no separate verification. The count 64+10=74
+excludes the initial chord.
+
+
+Two additional direct checks at order 22
+----------------------------------------
+
+Use TWO-POINT with n=22. At h>=20 use .081 from
+4 sin^2(pi/22)>.081, by sin x >= x-x^3/6. There is no
+(12,13) input on this two-interval list. Use the same exact
+height rules, now with the order-22 guards. Run
+
+ python3 -I -S -B two22.py
+
+with two22.cpp beside it and g++ on PATH. The two parts
+for (6,17) and (7,16) joined as follows through depth at most 11.
+
+range 22 22
+guards 201 433 185079 458
+two22.cpp 5dd2b356a5da100b9f063e3109ec21e556a689f07ff601bbdfa256ad6f7e48ba
+two22.py 410b37e7c3cac0e58e2f26e3bec5d65eb748a9425ced0414e2a4558454c75da9
+two requested pairs 2
+two-pairs-pass 22 2 169 6d7c03e27b5fdb93c661ee26bee244167ae6d0406c29b2338a049c1267fa8bc4
+
+For the scalar and census check only, use
+
+ python3 -I -S -B two22.py join two22-receipts.txt
+
+This leaves eight new intervals for order 22. Formula (1)
+also covers (6,17) through order 18 and (7,16) through order 21
+in descending order. This adds seven incidences and leaves
+129 new tasks under the same successive-transfer hypothesis.
+All these conclusions are for review.

@@ -1,0 +1,69 @@
+Order 15, (8,9), with a separate downward proof
+================================================
+
+Private computer-assisted candidate for review. Ordinary PM.
+Use ORDER-16, FIVE-COVERS and PROFILE-CLAUSES with their
+dependencies. This makes 33/35. The open cases are (7,9)
+and (8,11) at this checkpoint.
+
+1. Complete cover
+
+The 460 angular leaves of direct750 use the two profile
+conditions of PROFILE-CLAUSES section 4. Replay those
+guards with assertions. For the ordinary profile use
+guard733 indices 0 and 3 through 9 and guard779 indices
+0 through 3. For the larger gap use guard746 indices
+1 through 3 and guard825 index 0. Keep guard735 and
+guard749. All of these passed. In particular neither
+guard746 index 0 nor guard810 is a dependency.
+
+records826.json contains the successful indexed records
+for 733, 779 and 746 with file pins. guard825-run.txt
+is the special run for the remaining closed range [0,.220].
+Run python3 -I -B guard825.py 0. The domain, projection
+targets and rank-box inequalities are those of guard746.
+Instead of compressing short runs, allow every interval
+as a genuine block. There is no longer any restriction
+on sorting the directions. Every individual direction
+belongs to the appropriate cone in ROTATED-VERTICES.
+For the first all-zero shift list only, discard a genuine
+15-block by its exact spectral bound. For all lists include
+every other possibility as in RANK-PRICES. The conflict
+proof is PROFILE-CLAUSES section 1. The seed directions
+are checked like all others. The successful run used 2859
+recursive calls. No optimality claim about the suggestions
+is required. The warning about clipping trial values concerns
+only proposal generation.
+
+2. Orders 9 through 14
+
+Under DESCENT pad up to 15 with fixed labels. Take the last
+added zero last among all labels, including any ties at zero.
+Keep the same forward estimates. The high last-radius condition
+is impossible. However the two profile guards at zero use
+Pi_15 in their targets, so they must be replaced.
+
+Drop just the final fixed label in these two tests. The
+first fourteen form an actual doubly stochastic eigenpair.
+Keep all the stated restrictions through rank 14, dropping
+the final gap. Write B=pi/5. In this frame
+
+  (.977628, .114532)
+
+lies strictly inside the supporting half-planes for Pi_8
+at pi/8 and Pi_9 at pi/3, by guard824. The two exterior
+inequalities therefore suffice for every shift in
+[-.235,.418]. Use the projection of this point as the
+target, directly for each individual row. Admit all
+partitions including a genuine 14-block. Use the same
+conflict proof and integer tests as in section 1, now
+on fourteen labels. The total price is below 15 and
+the nearest turn is covered. No additional polygon is
+needed. Run python3 -I -B guard824.py. Both profiles
+passed, with output in guard824-run.txt.
+
+This transfers the (8,9) result for all indicated orders
+independently of the full-height profile checks at 15.
+Only the angular driver and the other forward estimates
+are shared with the proof at 15. It is not a general
+eigenvalue replacement rule.

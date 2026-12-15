@@ -1,0 +1,205 @@
+GOAT | A forced pair exit and opposite matchings: (2,11) at eleven
+==================================================================
+14 December 2026. Computer-assisted ordinary PM candidate for review.
+No descent from twelve: that argument uses an unavailable polygon.
+
+Claim. No doubly stochastic matrix B of order 11 has an eigenpair
+lambda,x with
+
+  Re(exp(-iL) lambda)>c,     -Re lambda>D,                        (1)
+  L=pi-pi/10,    c=cos(pi/10),   s=sin(pi/10),   D=cos(pi/11).
+
+These are the tests for Pi_10 and Pi_11 between 5/11 and 1/2; use
+conjugation below the real axis. The endpoint fractions have
+determinant one and denominator sum 13>11. The permutation chord
+argument in BALANCE-10 section 1 gives the triangle with vertices
+-D+i sin(pi/11), -D+i(1-D)c/s and -1. Use that section's physical
+price lemma with x=Xy centered (X the ten-row identity followed by
+a row of -1s). For each case, all 121 physical edges and the three
+corners are tested on the same vector with separate nonnegative
+assumption multipliers. No optimizing permutation is assumed.
+
+Write u=exp(i pi/10). By Birkhoff some forward permutation P has
+
+         F(P)=c ||x||^2+Re(u x*P x)<0.
+
+We exclude every such winner. The only profitable modes have
+frequency strictly between 2/5 and 1/2 of a turn. Thus a winner
+has one large odd ring of length h=7,9 or 11 with the only
+profitable frequency (h-1)/2. Relabel its indices 0,...,h-1
+in forward order, and let b be its unitary Fourier coefficient.
+It is nonzero. The complete partition ledger is
+
+   11                     full-ring matchings
+   9+2                    high disk or low matchings, using 11
+   7+4                    single disks, using 11
+   7+2+2                  double disks, using 9+2 and 7+4
+   9+1+1, 7+2+1+1,
+   7+1+1+1+1              pair fixed points
+   7+3+1                  row 10-7 of PROOF.txt.
+
+Pairing fixed labels i,j changes F by -c|x_i-x_j|^2. The last
+row uses the checked harmonic charges and the same M=10 with
+the stronger opposite lower bound cos(pi/11)>cos(pi/9). Only
+that single old price row is a dependency, not the sector at ten.
+
+1. Matching reduction at eleven
+-------------------------------
+
+Use BALANCE-9 section 1 at n=11: the real support in (1) forces
+a nonempty matching S with
+
+ G=D||x||^2+2 sum_{ij in S}Re(conj(x_i)x_j)
+             -C sum_{i in U}|x_i|^2 + (1+C)/l |sum_{i in U} x_i|^2 < 0.
+
+Here U is the set of unused labels, l=|U| odd, C=cos(pi/l).
+Indeed replace each even cycle of an opposite winner by its
+cheaper alternating pairing; the union of odd cycles has real
+part >=-C on the orthogonal complement of its constant vector.
+No compatibility between the two winning permutations is needed
+except that they see the same x. Reduce by ring rotations and,
+for 9+2, the swap of the two extra labels, not by reflections.
+
+For the full ring use K=G. For 9+2 set p=(x_9-x_10)/sqrt(2).
+The high branch .82<=|p/b|<=1 is handled in section 3. In the
+low branch add T=|p|^2-.82^2|b|^2<=0 to the available forms.
+Take K=G+(1.0001-D)T if S contains (9,10), K=G otherwise.
+For each representative check t F+(100-t)K positive definite
+for a stored integer 1<=t<=99, or at t=0 require physical prices.
+
+  number of pairs               1     2     3      4      5
+  all labelled matchings       55   990  6930  17325  10395
+  11 orbits                     5    90   630   1575    945
+     to pricing                 2     6     8      4     12
+  9+2 orbits                    6    78   478   1087    630
+     to pricing                 4     8    14      8     16
+
+Thus 5442 of 5524 pass the single spectral comparison. All 32
+full-ring exceptions pass with F,G. Now any exchange of successors
+between the ring and pair in 9+2 gives an excluded 11-cycle P',
+so -F(P')<=0. Include all 18 forms, as in BALANCE-12 (4), on
+every 9+2 price check. Of the 50 low exceptions, 46 pass with
+these, F,G,T. The remaining four are as follows.
+
+2. One exit and three sign-only splits
+-------------------------------------
+
+If S={(9,10)}, the ring rotation AND the swap of 9 and 10 are
+still free. After these relabelings one may assume
+
+              J=Re(u conj(p) (x_0-x_10))<=0.                    (2)
+
+For p=0 this holds automatically. Otherwise the eigenvector
+equations on 9 and 10 and (1) give
+
+  Re(u conj(p) (((Bx)_9-x_10)-((Bx)_10-x_9)))
+          = sqrt(2) (Re(u lambda)+c) |p|^2 < 0.
+
+One of the two signed terms is negative. Swap 9 and 10 if
+necessary (also changing p to -p) to take the first. Some
+arrival j on that row has Re(u conj(p)(x_j-x_10))<0. This
+cannot be 10 or 9: the two values are zero and sqrt(2)c|p|^2.
+Rotate the ring to put j at zero. A single price row uses (2).
+The disk-only approach to this case did not separate in the
+initial search. No arrow of P was required to be a row winner.
+
+For each matching below, swapping 9 and 10 preserves S but
+rotation of the ring has been spent. In a modulus band [l,r],
+k means k disks for arg(p/b) with centers (2j+1-k)pi/(2k),
+j=0,...,k-1, and half width pi/(2k). This covers a half-circle;
+the available sign of p supplies the other half.
+
+   S                                       [l,r]        k
+   (0,1)                                  [0,.40]      4
+                                          [.40,.82]    2
+   (0,1),(9,10)                           [0,.82]      2
+   (0,1),(2,3),(4,5),(6,7),(9,10)         [0,.82]      4
+
+As always use the nonpositive disk form
+
+    |p|^2+l r |b|^2 - (l+r)/cos(eps) Re(conj(b) exp(-i theta)p),
+
+where theta is the center and eps the half width. This is bounded
+above by (|p|-l|b|)(|p|-r|b|)<=0. Intervals are closed; zero
+allows any phase. There are 46+1+12=59 low price rows.
+
+3. Remaining disks and strict bounds
+------------------------------------
+
+With no matching fixed, rotate the ring and shift the even block
+to arrange |arg(p/b)|<=pi/(2h), since the profitable character
+is primitive and the alternating coefficient p can be negated.
+Here p is the alternating sum divided by the square root of the
+length j of the block. Use the directed-path bound of BALANCE-12
+section 3, as in BALANCE-9: the ring modulus is at most A |b|
+by Cauchy on all its paid frequencies. A path of individual strict
+L-row arrivals from a maximal mark reaches the ring in <=11-h
+steps (a strict winning cycle of length <=4 is impossible). Thus
+|p/b|<=sqrt(j) A/c^(11-h). The verifier checks
+
+    h    A       j   upper bound      disk boundaries
+    9   .627     2      1.00          .82,1 (high)
+    7   .611     4      1.55          0,.32,.63,.88,1.55
+    7   .611     2      1.07          as below.
+
+The 7+4 rows include the 28 ring/block exchanges giving 11.
+For 7+2+2 label the larger pair by p and the smaller by q, so
+|q|^2-|p|^2<=0. Each row uses this inequality and all 28 ring/pair
+and four pair/pair exchanges. The former produce 9+2 and the
+latter 7+4. The sign of q can still be chosen independently.
+
+Here are all subdivisions for q, in hundredths. Each w:k means
+from the previous endpoint (initially zero) through w, with k
+sign-only disks as in section 2. At k=0 use just the magnitude
+bound |q|^2<=(w/100)^2 |b|^2. Each list ends at the upper
+endpoint of its p band; the first band uses the order alone.
+
+     |p/b| x 100         |q/b| x 100                     rows
+       0 to  29          -                                 1
+      29 to  45          20:0  26:4  45:6                 11
+      45 to  61          20:0  26:4  45:6  61:6           17
+      61 to  77          23:0  45:5  77:5                 11
+      77 to 107          23:0  55:4 107:4                  9
+
+These 49 rows complete the ledger. In particular, no orientation
+of q was set by a second independent rotation of the ring.
+
+4. Replay
+---------
+
+From the pinned tree root with Python >=3.10, standard library only:
+
+    python -I -S -B notes/winner-prices/order11.py
+
+Keep order11.py, odd.py, order12.py, balance.py, verify.py, prices.json
+and edge11.json together. No previous edge shard needed. Expected:
+5442 spectral tests, (32+59+1+4+49)*124=17980 strict price tests
+and the 10-7 row. The shard uses the same integer price and mixing
+formats as BALANCE-9. Optional proposal only, from this directory:
+
+    python -B fit.py --order 11 NEW_OUTPUT.json
+
+As in BALANCE-9 and BALANCE-12 the common phase errors are <10^-21,
+inverse square root errors <10^-24, and corners have errors <10^-19.
+The physical matrices in (2) use only a difference bounded by two
+and a unitary two-label row, giving entry error <10^-19. For disks
+the coefficient of the mixed term is <4 with error <10^-19 even
+at half width pi/4. Rows are bounded by 11 with errors <3*10^-20.
+Thus entry errors for individual forms are <10^-16, and for
+spectral tests <10^-13. With at most 36 forms, multipliers <=10^6,
+complex score entries <=2*10^6 and final component rounding at
+10^-12, entry error in a price test is <4*10^-9. Even ten times
+this is below the subtracted 10^-5 reserve. Strict leading minors
+are checked by Gaussian-integer elimination, not numerical fitting.
+
+Controls: expanding both orbit lists gave all 35,695 nonempty
+labelled matchings each. Direct numerical comparisons on physical
+vectors (14,530 checks of winners, exits and actual successor
+swaps) agreed within 10^-10. Thirteen refusal checks included the
+reversed exit, missing exit multipliers, reversed exchanges, a
+swapped q phase, malformed data and -O. Diagnostics are not proof.
+
+This changes only (11,2,11) on the f9024eb7 direct map after the
+branch results at nine, ten and twelve. It leaves 12/20 at eleven,
+27 open incidences and 19 direct tasks. No whole order, independent
+audit of the other sectors or HJL conclusion.

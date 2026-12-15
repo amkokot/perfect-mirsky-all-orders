@@ -1,0 +1,158 @@
+An angular penalty for two cycles sharing a directed path
+=========================================================
+
+Private deduction for independent review. This removes 11 of the
+148 discrete alternatives in FAREY-SWITCH and restricts directions
+for 70 more. Every one of the 23 open direct tasks still has a
+surviving alternative. This concerns strict ordinary PM failure
+and gives no boundary replacement for HJL.
+
+1. Eliminate all shared increments at once
+
+Use x=a/u < y=b/v, U=u floor(n/u), V=v floor(n/v),
+L=2 pi y-pi/V, R=2 pi x+pi/U, c_L=cos(pi/V), c_R=cos(pi/U).
+Write Z(f)=exp(2 pi i f) and N_f(z)=Re(exp(-i f) z), so the
+argument of Z is in turns and that of N in radians. A strict
+failure in the sector satisfies
+
+      N_L(lambda)>c_L,   N_R(lambda)>c_R.                   (1)
+
+Use the perturbed failure and switch supplied by FAREY-SWITCH.
+At L<psi<R the two maximizing cycles have rotations
+alpha=p/h <= x < y <= beta=q/k, with hq-kp=1. They have t
+vertices in their union, h+k-t shared vertices and
+
+                 s=h+k-t-1
+
+common directed edges. There is one divergent outgoing pair.
+In particular 0<=s<min(h,k). The lifts of the angular increments
+on the common path are the same in both cycles. They lie in
+(psi-pi/2,psi+pi/2), since each selected arrival has projection
+at least A=N_psi(lambda)>0 after division by the source mark.
+The mean increments are H=2 pi alpha and K=2 pi beta.
+
+Write V_h for the sum of squared deviations from H on the
+first cycle. Multiplying the normalized projections around
+the cycle cancels the mark radii, so the product of cosines
+of increments minus psi is at least A^h. Since the second
+derivative of log cosine is at most -1, this gives
+
+   N_psi(Z(alpha)) >= A exp(V_h/(2h)) >= A(1+V_h/(2h)).
+
+The second cycle gives the corresponding bound with V_k and K.
+For s>0 let sigma be the mean increment on the common path.
+The h-s remaining deviations sum to -s(sigma-H). Applying
+Cauchy separately to the two parts gives
+
+   V_h/h >= s(sigma-H)^2/(h-s),
+   V_k/k >= s(sigma-K)^2/(k-s).
+
+Weight the two projection bounds by w and 1-w and minimize
+the resulting quadratic in the ONE shared sigma. For 0<=w<=1,
+
+   D(w) = (K-H)^2 s w(1-w) / (2((h-s)(1-w)+(k-s)w)),
+   T(w) = (w Z(alpha)+(1-w) Z(beta))/(1+D(w)),
+   N_psi(T(w)) >= N_psi(lambda).                             (2)
+
+For s=0 this holds directly with D=0. As 0<R-L<pi, N_psi is
+a strictly positive combination of N_L and N_R. Thus a single
+w with N_L(T)<=c_L and N_R(T)<=c_R rules out this entire graph
+by (1), independently of the marks, psi and any outside labels.
+
+2. Direction bounds when one projection still passes
+
+Parametrize the ray of lambda by its intersection with the
+endpoint chord, lambda=rho ((1-z)Z(x)+z Z(y)), rho>0, 0<z<1.
+Set X=N_L(lambda)/c_L, Y=N_R(lambda)/c_R and
+
+   1+u'=N_L(Z(x))/c_L,   1+v'=N_R(Z(y))/c_R.
+
+On this list u',v'>0. Then Y/X=(1+v'z)/(1+u'(1-z)).
+Given upper bounds l,r on N_L(T)/c_L and N_R(T)/c_R,
+if r<=1 then (1),(2) imply X<l, hence Y/X>1/l. Symmetrically
+if l<=1 then Y<r. Consequently
+
+   r<=1  implies  z > (1+u'-l)/(u'+v'l),
+   l<=1  implies  z < (r(1+u')-1)/(v'+u'r).                   (3)
+
+Here the projection bounds used in (3) are positive. Intersect
+bounds over as many weights as desired. For example, at order
+13 with denominators (2,13), the pair 3/7,1/2 at t=7 forces
+z>0.534. At order 11 for (6,11) the pair 1/6,1/5 at t=6 forces
+z<0.417. These are chord coordinates, not angular fractions.
+
+3. Why optimizing the weights alone cannot finish
+
+For the genuine endpoint pair alpha=x, beta=y, both normalized
+projections of T are at least one for EVERY weight. In the
+interior of the weight interval both are strictly larger.
+This holds generally here when U,V>2.
+
+Indeed h=u,k=v. Put Delta=K-H=2 pi/(hk), P=pi/U. Then
+0<Delta/2<P<pi/2 since U<=n<h+k<=hk. We have
+
+   N_R(Z(y))/c_R - 1
+     = 2 sin(P-Delta/2) sin(Delta/2) / cos P
+     > (Delta^2/2)(hk/U-1).
+
+Use sin a > a cos a for both positive factors and
+cos(P-Delta/2) cos(Delta/2) >= cos P. Also U<=h(k-s).
+Indeed U/h<=1+floor((k-1)/h). If k<=h this is 1.
+If k>h, floor((k-1)/h)<=k-h since h(k-h+1)>=k.
+In both cases use s<=min(h,k)-1. Therefore
+
+   hk/U-1 >= s/(k-s),
+   D(w) <= (1-w)(Delta^2/2) s/(k-s).
+
+Together with N_R(Z(x))=c_R this proves the R inequality,
+strict unless w=1. Interchanging roles gives the L inequality,
+strict unless w=0.
+
+Even imposing all of (2) at ONE fixed interior psi cannot give
+a contradiction from (1) alone. At the intersection of the two
+support lines, the psi comparison is strict for every w by
+positivity of both coefficients. By compactness it remains
+strict in a neighborhood, including points satisfying (1).
+This is a limitation of the relaxed test. It asserts neither
+full polygon exteriority nor the existence of a matrix.
+
+4. Reproduction and next step
+
+Alongside fan1217.py and map1215.py run
+
+   python3 -I -S -B overlap1220.py
+   python3 -I -S -B clip1220.py
+
+The first checks shared edge counts from the paths and tests
+explicit weights over 2000. It uses fractions, pi bounded below
+by 3.141592653589793 with error below 10^-15, cosine reduced
+to [-pi,pi] and Taylor through degree 30. The allowance 10^-12
+covers argument error plus pi^32/32! (Taylor through degree 31
+has the same polynomial). Each reported slack after clearing
+1+D exceeds 0.008. Nine minimal graphs and two larger ones
+are removed. This leaves 44 minimal and 93 larger graphs,
+51 of 53 task/pair combinations and all 23 direct tasks.
+
+The second rounds projection ratios outward at scale 10^8,
+rounds D down, and applies (3) for w=i/2000, i=0,...,2000.
+The final endpoints are rounded outward to thousandths. Each
+weight gives a necessary inequality for the continuous problem.
+All 70 surviving graphs with a strictly coarser pair have a
+nontrivial bound. Eight have width below 0.5. The other 67
+graphs have the genuine endpoints from section 3.
+
+For a stronger test retain the nonnegative row losses from
+SWITCH-COLUMN (2). Specifically, if B_h is the sum of
+-log(1-D_i) over the first cycle, and similarly for B_k,
+then before dividing by 1+D the right side is at least
+
+        A (1+D(w)+w B_h/h+(1-w) B_k/k).
+
+This follows from exp(v)>=1+v applied before minimizing.
+The same matrix must pay these losses at other support
+directions too. For the 93 larger graphs use the two arrivals
+at the merge. For the 44 minimal graphs one maximizing cycle
+already covers the union, so one direction's assignment cost
+can vanish. Coupling several directions through a common
+assignment, or retaining the transverse row equations, is
+the missing extra input. No uniform positive cost is assumed.

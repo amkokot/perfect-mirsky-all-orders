@@ -1,0 +1,94 @@
+Two more order-16 chambers
+==========================
+
+Private proof candidates for ordinary PM. Use the normalization
+and the forward bounds of SEVEN-17, MISSING-MASS and the order-16
+baseline below395. Keep the ordering a_1=1>=...>=a_16>=0,
+X_i=a_i^2. The angular parameter t is in units of one, with
+panels of width 1/1024. Reflect both chambers.
+
+1. Two diagonals suffice for (4,13)
+
+Here theta=2 pi(1/4-t/52). Exteriority to Pi_16 implies
+Re(exp(-iB) lambda)>c at B=7 pi/16, c=cos(pi/16).
+It suffices that the radii dominate the following list L
+in thousandths.
+
+  1000 988 977 966 954 944 933 922 911 826 826 826 826 780 627 527
+
+Use CYCLE-PRICE with all prices B. For each block (i,j] of
+length k a lower bound for target c times mass minus score is
+
+  v times sum of L_s^2 in this block if v>=0, else k v,
+  v=c-cos(dist(k B,2 pi Z)/k).
+
+Here and below L_s includes the division by 1000. At k divisible
+by four take v=0 exactly. For k=6,11 take the maximum of this
+bound and sum_s w_s L_s^2 with local weights in ten-thousandths
+
+  236 528 772 420 0 0
+  160 51 169 153 0 0 111 149 0 0 0.
+
+Indeed diag(c-w_s) majorizes the twisted zigzag score, by
+the integer leading minors and cyclic determinant in guard505
+as in CYCLE-PRICE. The weights are nonnegative. The minimum
+over all partitions is zero by the recurrence D(0)=0,
+D(j)=min_{0<=i<j} D(i)+bound(i,j). This precludes the strict
+projected advantage. No gap or last-radius upper bound enters.
+Use the same pi approximation and Taylor allowance as RANK-PRICES.
+The largest total price is 7 pi, covered by the phase routine.
+
+2. A cone condition on the sum for (8,9)
+
+Here theta=2 pi(1/8-t/72). The relevant normals are B=3 pi/16
+for Pi_16 and B+D=pi/3 for Pi_9. With c as before, the
+intersection in the B frame has coordinates (c,s) with
+s>.135777 (verified by guard498). The profile conditions in
+thousandths are
+
+  a_1..a_9   >=  1000 990 980 970 961 951 942 932 866
+  g_9..g_15  <=  300 134 109 119 129 139 182.
+
+First apply TWO-WINNERS at stride one with projection interval
+[.81,.88] and deviation 1/2-16t/72 on [581,787]/1024 to
+exclude a_16>=.740. Use reversed endpoints.
+
+Allow prices B+x_i even when some x_i are negative. The lists
+in guard498 are decreasing weakly, -.300<=x_i<=.440<D and
+sum sin x_i>=0. For the last sign use antisymmetry or the
+Taylor lower bound. By Chebyshev, sum X_i sin x_i>=0. Thus
+sum X_i exp(i x_i) lies in the cone of 0,D and is nonzero.
+Apply exteriority to BOTH polygons to get a strict lower
+bound for expected total score of
+
+  sum X_i (c cos x_i + .135777 sin x_i).
+
+It is essential to apply this to the total. The individual
+row inequalities need not hold at negative shifts.
+
+Now use RANK-PRICES sections 1 and 2, compressing runs of
+blocks of length at most THREE since 0<B+x_i<pi/3. At zero
+shifts, a single 16-block or two 8-blocks cannot win, by
+the exact spectral bound c. Check common-profile feasibility
+separately on a_16 in [0,.390] and [.390,.740]. Both pass.
+As there, optimizer suggestions only enter via verified
+diagonals or nonnegative integer combinations of inequalities.
+
+3. Replay
+
+Run with assertions enabled in this directory.
+
+  python3 -I -S -B guard505.py
+  python3 -I -B guard498.py
+  python3 -I -B check105.py direct505.py direct498.py
+  python3 -I -S -B direct505.py 0 1
+  python3 -I -S -B direct498.py 0 1
+  python3 -I -B check506.py
+
+Use the earlier below395 checks for the rest. The two direct
+drivers follow direct486 with the final profile tests replaced
+by the bounds above. They cover respectively [492,591) and
+[581,787) in left panel indices. The final script checks
+coverage and pins against saved receipts. Replaying the
+drivers and checking the mathematical reductions are separate
+review tasks. Both chambers use Pi_16 so neither descends.

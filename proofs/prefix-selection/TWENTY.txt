@@ -1,0 +1,41 @@
+Two additional intervals at order 20
+======================================
+
+This is a separate application of PARTIAL-ASSIGNMENT, independent
+of BITONIC. Use the same height-11 version of the argument at
+order 20 with freshly tested scalar rows for this order. The .088
+bound remains valid at the largest height since sin(pi/20) is
+larger than sin(pi/21). The scalar conditions r>.99, b0>.98
+are checked in each row. Neither interval has d=2. The two
+pairs are (4,17) and (5,16). Both have M=20, the full rank,
+where no break charge or positive gap is needed.
+
+Run python3 -I -S -B cuts20.py with cuts20.cpp beside it and
+g++ on PATH. The depth cap is 9. The command with additional
+arguments join cuts20-receipts.txt checks just the scalar rows
+and receipt aggregation, trusting the terminal proof runs.
+
+range 20 20
+guards 107 2545 16441 1963
+cuts20.cpp ae6225d2097ee22ec6099636a919fef6130ea6f69ecd4551997b96009b06c847
+cuts20.py 03ac0904c8012bc9b01f033a2edbdd53534fa4f4b953b7a23246cf505dc3c47f
+frontier 13 inherited 50
+requested 2
+part-pass 20 2 85 b8dd949d58a10f23dd2c80fc2911732e1cab361a4fb433d425d83daf36cfab8a
+
+Caution about the counter labelled inherited. This is the
+combinatorial count of pairs eligible for DESCENT if the preceding
+order were complete. Only 46 of these 50 are actually covered by
+this route. Indeed (2,21) is absent at 20, and all four missing
+(11,e), e=12,...,15, survive. With the two direct checks this
+gives 48/63 noninitial intervals, plus the analytic first chord.
+
+The ten checks at 21 add 1+2+1+4 incidences for d=3,5,7,9
+and 6+5+4+3+2+1 incidences for d=11 in DESCENT. The two at 20
+add one each. Thus the packets starting at 23 and continuing
+through these partial checks cover 242+29+2=273 of the 565
+noninitial incidences from 9 through 22. There are 109 direct
+tasks left under successive transfer. A task here is one
+denominator pair at the order where a new proof is needed.
+This accounting ignores all other approaches. It neither gives
+a lower bound on work nor closes any further order.

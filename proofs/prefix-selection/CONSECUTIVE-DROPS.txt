@@ -1,0 +1,121 @@
+Two consecutive gaps at (4,11)
+=================================
+
+Private ordinary PM research. Use GAP-SLOPE and
+ALTERNATING-PRICES with the baseline for both767.
+
+Write theta=2 pi(1/4+t/44). L=5 pi/11 and R=7 pi/12
+are the two exterior normals. Use A=(.982750,.016008)
+in the midpoint frame and cap .202. Start with the exact
+normal R, omitting a partition if every block length k
+satisfies dist(7 k,24 Z)>=k. Other lists admit all
+partitions. All twists are positive and below 26. The
+GAP-SLOPE rows at lengths 10,11,12,13 have strides
+2,2,3,3. See check105, joint861 and extra919.
+
+1. The angular implication
+
+The driver four910 uses the following cut at 1024t<=635.
+Use decreasing normalized radii with floors at ranks 1..11
+given in thousandths by
+
+  1000 982 964 946 925 910 895 880 777 777 777.
+
+Exclude this region if any of the following hold in
+the same units
+
+  g_11<=300,   g_12<=225,   a_14>=170.
+
+This is a union. Each use in the driver is justified by
+the profile tests below. In particular no need arises to
+exclude both large gaps together for a small last radius.
+All 421 successful angular leaves use only this cut and
+the earlier tests. As before a smaller recursion allowance
+can only leave a node open.
+
+2. Covering the union
+
+Keep using thousandths. At this height g_11<=476 by
+joint861 and a_14<=790 by WEIGHTED-INTERPOLATION.
+First use test899, which needs only the weaker initial
+floors 1000 981 962 943 920 903 886 870 770 770 770.
+This guard has unweighted prices with shifts down to
+-.600. The additional target is (cos(pi/11),.235)
+in the L frame, since theta-L<.235 for 1024t<=635.
+Use the sign check in FIVE-THIRTEEN-FOURTEEN.
+Its successful domains used here are
+
+   index   range of a_14   range of g_11    floor on a_12
+     0         0..170            0..220            550
+     3       170..345            0..220            550
+     6       345..790            0..220            550
+     7       345..790          190..360            410
+     8       345..665          335..480            285
+
+The upper endpoint 665 is automatic at g_11>=335.
+These tests cover g_11<=220 or a_14>=345.
+
+For the other tests use alternating prices, with shifts
+bounded in magnitude by .202 and no second target. Write
+d for the lower bound on g_11 and h for the lower bound
+on g_12, now in units where a_1=1. Use the usual chord
+for the first drop. If h>0 then a_12<=1-d, so
+
+       a_13/a_12 <= 1-h/(1-d).
+
+This permits the rounded relative drop floor at cut 12
+in minima. For X_13 use the chord of (sqrt(X_12)-h)^2
+on the interval [l^2,(1-d)^2] with l the stated a_12
+floor. Here l>=h. Later radii do not exceed 1-d-h.
+Use the two possible parities of ALTERNATING-PRICES.
+The first exact test has unit weights.
+
+In thousandths, use the following domains for guard906.
+
+   index   range of a_14     g_11        g_12      min a_12
+     0          0..170      220..360     <=185       417
+     1          0..170      350..480     <=185       297
+     4        170..345      220..360     <=185       417
+     5        170..345      350..480     <=185       297
+     6        170..345      220..360     >=185       417
+     7        170..345      350..480     >=185       297
+
+This leaves only a_14<=170, g_11>=220, g_12>=185.
+At g_11>=300 use g_12<=225 when that is the alternative
+required by section 1. Use guard909 indices 1 and 2
+with g_11 in [300,360] and [350,480] and the same two
+a_12 floors. The remaining domain has g_11 in [220,300]
+and g_12>=185. Then a_12>=477.
+
+This last domain passed as guard909 index 0. For the
+endpoint g_11=300 with g_12>225 use this same test,
+which includes the endpoint. Thus the union is covered
+also at equality.
+
+3. Replay
+
+Use Python with assertions and one BLAS thread, the
+angular dependencies of BOTH-NORMALS and the following
+programs. Use only the listed indices.
+
+  python3 -I -B extra919.py
+  python3 -I -B test899.py i        0,3,6,7,8
+  python3 -I -B guard906.py i       0,1,4,5,6,7
+  python3 -I -B guard909.py i       0,1,2
+  python3 -I -B check105.py four910.py
+  python3 -I -S -B four910.py 0 1
+
+The fourteen required profiles passed with a total of
+105013 recursive calls. Other domains in these scripts
+include failed tests, in particular larger boxes that
+allow both large gaps at small a_14. See records941.json
+for exactly the positive checks used. The receipts for
+the angular check can be checked separately with
+four910.py join four910-receipts.txt.
+
+The result gives 28/31 with BOTH-NORMALS. The (4,11)
+cover descends to 13 and 12. It uses Pi_11 and Pi_12,
+with the GAP-SLOPE inequalities automatic at any padded
+rank and the same restrictions on earlier dependencies
+as in DESCENT. The full-height price is needed only for
+positive last radius. Independent review is pending.

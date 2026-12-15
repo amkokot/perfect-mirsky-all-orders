@@ -1,0 +1,167 @@
+From a nearly sharp return to a one-step bound
+=================================================
+
+Research proof for independent review. This argument completes
+(11,13) at order 21 together with CUT-PATH and BANDS. It is
+about ordinary PM. The geometric part applies more generally.
+
+1. An inequality on the actual hull
+
+Let K be the convex hull of a doubly stochastic eigenvector's
+marks with maximum modulus one. Write lambda=r exp(i theta).
+Suppose K has m vertices and for a positive integer k the
+angle of lambda^k in the chosen traversal is delta in (0,pi).
+Reflect if necessary. Put
+
+ w >= (r^(-k)-cos delta)/sin delta,   eta=atan w,
+ S=2m eta-2 pi,    T=w S.
+
+For each vertex z_i with argument phi_i let l_i be the positive
+angular width of the outgoing facet, and alpha_i the signed
+angle from its radius to the outward normal of that facet.
+Set V=sum (l_i-2 eta)^2/2. Then
+
+ V + sum l_i (eta-alpha_i) <= T.                                    (1)
+
+Indeed normalize the real linear functional F_i of the facet
+by F_i(z_i)=1, so it is at most one throughout K. Since
+lambda K is contained in K, we have
+
+ F_i(lambda^k z_i)=r^k (cos delta + sin delta tan alpha_i)<=1,
+
+so alpha_i<=eta. On this edge the increment in log radius is
+log cos alpha_i minus log cos(l_i-alpha_i). As a function of
+alpha_i the derivative is -tan alpha_i - tan(l_i-alpha_i),
+at most -l_i by integrating sec^2. The whole interpolation to
+eta stays in the cosine domain since 0<l_i, alpha_i<=eta<pi/2.
+At eta use the tangent in l_i at 2 eta, with second derivative
+at least one. The increment is therefore at least
+
+ w(l_i-2 eta) + (l_i-2 eta)^2/2 + l_i(eta-alpha_i).
+
+Sum to obtain (1). In particular S>=0. Let width>0 be a lower
+bound on 2 eta-sqrt(2V). Suppose T/width<=eta, so alpha_i>=0.
+The sum of deficits of the k-step images against these lines
+is at most
+
+ G = sin(delta) (1+w^2) (T-V)/width.                                 (2)
+
+Use the mean value theorem on tangent and r^k<=1. This bound
+keeps the very same V that controls the radii.
+
+2. Transfer to one step
+
+Suppose K contains the disk of radius H centered at the origin.
+Assume m<n and a_(m+1)<=b<H, in decreasing modulus order.
+The top m labels then consist of the vertices, once each.
+With R_m the expected radial loss on the prefix, we claim
+
+ R_m <= H G (1-b)/(H-b).                                              (3)
+
+For each vertex row i the deficit 1-F_i(lambda^k z_i) is the
+A-weighted sum of 1-F_i(lambda^(k-1) z_j) over its arrivals j.
+All summands are nonnegative by invariance. For a tail mark
+the summand is at least 1-a_j/H. Indeed z_j lies in (a_j/H) K
+and lambda^(k-1) preserves that dilate. On this range
+
+ 1-a_j <= H (1-b)/(H-b) (1-a_j/H).
+
+For a permutation draw the loss at m is at most the sum of
+1-a_j over incoming tail labels because missing radii are
+at most one. Sum and take expectations. This proves (3).
+It uses the original one-step law and requires no mixing or
+irreducibility. The support bound H must hold on the entire
+circle, not just at vertex rays.
+
+3. Computing H and G together
+
+In this application m=11, k=2, d=11, e=13, p=5, b=.907.
+The reflected return angle is 2 pi (t/e+(1-t)/d).
+Use the old reverse estimate for w only when it won strictly
+over the forward bound, then take the minimum with a direct
+upper estimate using (1-E)^2 and the sine and cosine series.
+Here the angle is in [.5,.6] and w<=.30. The variable ang
+rounds atan w up through degree nine of the alternating series.
+The slack uses this upper estimate. For the width lower bound
+subtract 10^(-6) from twice ang before subtracting sqrt(2V).
+Indeed twice .3^11/11 is below 3.3 times 10^(-7) and the
+roundings in this polynomial add less than 10^(-9).
+Require width>=.4, T<.020, hence T/width<=.05<pi/11<=eta.
+
+Divide the possible range for V into 32 closed subintervals
+with outward rounding. In each use its upper end for the width
+and the radius estimate, its lower end in the numerator of (2).
+For j=1,...,m-1 consecutive edges starting from a maximal mark
+write X=sum (2 eta-l_i) over those edges. Then
+
+ X <= j S/m + sqrt(2 V j(m-j)/m)
+
+by centering the indicator and using Cauchy. By (1)'s proof
+the log drop is at most w X-X^2/(2j). Use the smaller of j w
+and the displayed upper bound as its argument and maximize
+over j and zero to get a uniform upper bound D. This is the
+vertex argument of ORBIT-BUDGET with V retained. Every vertex
+radius is at least exp(-D). Every facet is at distance at least
+
+ H=exp(-D) cos eta
+
+from zero by the bound on alpha_i. This gives the disk used in
+(3). The code uses lower Taylor polynomials through degrees
+three and six respectively. The right side in (3) decreases in
+H. Take the largest bound over all bins. If any bin does not
+meet the conditions, revert to R_m<=1 here. A value of one
+is always redundant since mE<1. The variable spare supplies
+this cap in both the forward propagation and the path program.
+
+4. Splitting the verification
+
+The final gap subdivision is attempted here only after the
+unconditional initial rank is at least 11. The two branches are
+
+ * exactly eleven hull vertices and a_12<=.907,
+ * at least twelve hull vertices, or eleven and a_12>=.907.
+
+In the first case use (3) if certified. In the second the name
+lowerHull=12 is used only to set the starting rank to at least
+12. It does not assert twelve vertices for the second alternative.
+The unconditional vertex floor H in the outer kernel is reduced
+to min(H,.907) when starting at 12. Thus at least 12 marks have
+the needed floor. If a geometric count already supplied a higher
+rank it applies as usual. The orbit lists in REFERENCE-CUT give
+independent rank floors, and later the stopped argument only
+needs all vertices present or the next mark above the floor,
+as in PROOF. The upper hull count in this branch is n.
+
+Further numerical details relative to CUT-PATH. For products g P
+also use l P + b' g - l b' when g>=l and P>=b'. For a secondary
+skip mass use the positive part of the joint break floor minus
+the opposite mass cap derived from (1) of CUT-PATH. In the
+angular tests cosineLoss uses the alternating polynomial through
+degree twelve, rounded down, improving the singleton price near
+pi. The terminal price trials are changed. Only the double vector
+update for proposing multipliers is separated from sanitization.
+Its two arguments are distinct rows of length m+1 in the tableau,
+where here m is the row-constraint count. No integer certificate
+arithmetic is changed by that separation.
+
+5. Exact coverage and replay
+
+Start with the paired BANDS kernel on (11,13), leaving
+[405,489]/1024. Copy path17.cpp byte for byte to path13.cpp
+and run python3 -I -S -B path13.py there. This intermediate
+diagnostic intentionally fails its final completeness assertion.
+It covers 32 panels and leaves [424,476]/1024. Then run
+python3 -I -S -B hull29.py with hull29.cpp. All 52 panels pass
+at depth ten. The optional arguments i 12 for path13 or i 13
+for hull29 select individual zero-based shards. Compare receipts
+sorted by pair, SHA256
+
+ path13-receipts.txt cae8b16a0549802fc4403d741794fa5f3fa23e580df03f0ac69fb142cc95f15b
+ hull29-receipts.txt 6935b22b44960f3add4694414aa66ddbab4a1aa024356c4f471279882620781f
+
+The one-step inequality also works on the padded eigenpair
+of DESCENT with the same hull. This adds nine incidences from
+13 through 21. Provisional totals 297/565 noninitial incidences
+in the descent account, 106 direct tasks still open, 67/69 at
+21 and 51/63 at 20, each plus the initial chord. At 21 (2,21)
+and (11,12) remain open.

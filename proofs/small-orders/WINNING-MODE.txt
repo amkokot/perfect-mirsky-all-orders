@@ -1,0 +1,190 @@
+Testing an eigenpair against a mode of a winning permutation
+=============================================================
+
+Private proof candidate for checking. This gives (2,15)
+at order 16. The main new ingredient is analytical. A
+single permutation in the law supplies a Fourier mode.
+We test the actual eigenvalue equation against that mode
+and keep the option of sending other labels into its rows.
+The permutation supplying the mode need not preserve the
+eigenpair. We use the actual cycle decomposition in this
+part of the argument, before any rearrangement.
+
+1. Projection principle
+
+Let A be doubly stochastic, A v=lambda v, max |v_i|=1.
+Use (P v)_i=v_{P(i)}. If Re(exp(-i psi) lambda)>c, some
+permutation in a Birkhoff decomposition has positive score
+
+     Re(exp(-i psi) <v,P v>) - c ||v||^2.
+
+Use the complex inner product conjugate in its first slot.
+On any l-cycle the eigenvalues of the Hermitian score before
+the subtraction are cos(2 pi j/l-psi). Let d_l and e_l be
+the largest and second largest including multiplicities.
+If S is the squared mass there and a the list of moduli,
+the contribution to the score is at most
+
+    (d_l-c) S - (d_l-e_l) sum (a_i-mean a)^2.                      (1)
+
+Indeed the squared norm off a top Fourier mode dominates
+the displayed variance by the triangle inequality.
+
+Now suppose the winning permutation has a particular odd
+h-cycle with a primitive top mode u (unit entries), and
+e_h<c. Assume the other cycles pay a nonnegative amount
+L in total by (1), so that the projection onto u is nonzero.
+Rotate and rescale v to write it on the cycle as
+
+    v_j=u_j (1+w_j),   sum w_j=0,   V=sum |w_j|^2.
+
+The projection coefficient before rescaling had modulus at
+most one, so all earlier modulus floors survive. Recompute
+L at the new scale. We have
+
+    (c-e_h) V + L < h(d_h-c).                                      (2)
+
+Here is a second test which does not use psi. Write
+C=cos(pi/h), S0=sin(pi/h). Suppose h>=5 and
+sqrt(V)<sin(2 pi/h). Put x equal to the decreasing radii
+on the complement at the new scale. For at least one m,
+0<=m<=min(h,n-h), we must have
+
+ h(-Re lambda-C) + m C
+ <= sqrt(K_m V) + sum_(j<=m) x_j,
+ K_m=C^2 m(h-m)/h + S0^2(h-m).                                    (3)
+
+Indeed score just the h rows against -u. The expectation
+equals -h Re lambda. In any permutation let m exterior
+labels enter these rows. Their contribution is at most
+the indicated sum. For a retained label j, the offset of
+1+w_j has magnitude less than 2 pi/h by the disk bound.
+The directions of -u relative to u_j are odd multiples
+of pi/h. The best possible score is at most
+
+    C (1+Re w_j) + S0 |Im w_j|.
+
+Summing the real parts uses the centered indicator of
+the retained set, of squared norm m(h-m)/h. For imaginary
+parts take the actual signs. Cauchy gives (3) on a draw
+reaching the expectation. This draw can be completely
+different from the winner defining u.
+
+When L>=x^T Q x for a positive definite real Q, x>=l,
+gamma<=c-e_h positive and B>=h(d_h-c), an upper bound on
+the right of (3) for any nonnegative vector mu is
+
+ sqrt(B (K_m/gamma + (1_m+mu)^T Q^(-1) (1_m+mu))) - mu.l,           (4)
+
+by (2) and Cauchy. Here 1_m is the initial segment indicator.
+This is one way of testing all possible exchanges with
+no permutation enumeration.
+
+2. A 9-cycle paired with a 7-cycle
+
+At n=16 take psi=pi+pi/16, c=cos(pi/16).
+Assume -Re lambda>cos(pi/15). In decreasing modulus order
+suppose a_10>=.85, a_11>=.83 and a_12>=.80.
+
+Claim. No permutation with cycle lengths 9 and 7 wins.
+
+The top 9-mode has frequency 5 and is primitive. Its next
+cosine is cos(pi/9+pi/16). For length 7 use the top and
+second cosines cos(pi/7 minus or plus pi/16), respectively.
+By (1) and guard411.py we can take
+
+   B=.06820, gamma=.1258,
+   Q=.01248 I + .1692 (I-J/7),
+
+with J the all-ones matrix of size seven. On the complement
+l=(.85,.83,.80,0,0,0,0) is valid whichever nine labels are
+selected. In particular V<.36 and the angular condition in
+(3) holds. The script checks (4) strictly below .345+.939 m
+for m=0 through 7. These lower bounds on the left of (3)
+are rounded down. The nonzero multipliers are needed only
+at m=0,1,2. This proves the claim without any radial gap
+between the two cycles.
+
+3. Application to the negative chamber
+
+Let theta=pi+pi t/15, 0<=t<=1. Exteriority to Pi_15
+and Pi_16 on this ray gives both strict inequalities used
+above. The real negative facet of Pi_15 also implies
+-Re lambda>.978. We claim the following implication in
+thousandths for a possible exterior eigenpair.
+
+  floors a_10,...,a_14 = 850 830 824 710 635   imply a_16<383.
+
+Indeed choose the winning permutation in section 1.
+As in ORDER-20, even cycles have top cosine c. Some odd
+length greater than eight is needed and there is a second
+odd cycle of length l in {1,3,5,7}. Use any such l. The
+large cycle can gain at most (16-l)(d_(16-l)-c), since
+its mass is bounded by its length. This is below .287,
+.2365,.1676,.06820 respectively. Suppose a_16>=.383.
+A singleton pays at least 2c(.383)^2>.287. For l=3,5 use
+the convex quadratic lower bound on payment in (1). At
+three use floors .635,.383,.383 and at five use
+.824,.710,.635,.383,.383. The script verifies tangent
+planes at the indicated points, with the upper bound one
+at any negative coefficient. These payments exceed the
+corresponding gains. Finally l=7 forces exactly 9 and 7,
+excluded in section 2.
+
+4. Propagation and the proper prefix
+
+For .20<=t<=.73 and first twelve floors in thousandths
+
+  1000 983 966 950 934 918 902 887 871 856 840 824
+
+use TWO-WINNERS and PREFIX-CYCLE at height 15. Use stride
+seven and projection bounds .58,.88. The deviation is t/2.
+The guard checks both the normalization and this table.
+
+   floor a_15   705 715 725 735 740 745 750
+   upper g_15   504 465 430 399 385 371 359
+
+Thus for example a_15>=.750 gives a_16>=.391, impossible
+by section 3. Use a_15<=.750 and propagate all the listed
+implications, also by contraposition. Use the loss bounds
+of ARC-SCORE section 2 including R_15>=(1.978-2p_15)a_16
+from the singleton equation. Further bisections of a_15
+do not assume any lower bound.
+
+In rem414 at exactly thirteen vertices use MISSING-MASS
+sections 2 and 3. Treat the hull floor of the original
+driver as a vertex bound only. A disk radius of .01
+suffices at entry. Indeed for 540<=1024t<=553 use the
+first three orbit points of a maximal mark. The largest
+angular spacing is pi-pi t/15 and the shortest radius
+is at least .98^2 by the Pi_16 chord. The support bound
+.98^2 sin(pi t/30) is larger than .01. After identifying
+the vertices by their modulus floor, use the improved
+disk of MISSING-MASS section 3. The disjoint cone check
+for h=d is inactive here.
+
+5. Replay and scope
+
+Use the SEVEN-17 dependencies and paired Python/C++ drivers
+with the same start>=9 and radius .720 gates. The path
+dimension only decreases. Run guard411.py with python3 -I -B,
+and check105.py with each driver filename. For the proof
+replays use python3 -I -S -B with each driver separately.
+
+    below395.py 0 7    from scratch, 26 paid, 223..732 open
+    proj412.py  i 6    497 of those, 540..552 open
+    rem414.py   i 3    all last 13 paid
+
+Use every i from zero to one below the last argument.
+The first driver is the first pass at all seven direct
+chambers, with the other six shards for further work.
+Indices are left endpoints over 1024. Partial checks write
+receipts and then fail their terminal assertion by design.
+check415.py checks coverage and source hashes separately
+from a full replay. The scripts use assertions and signed
+overflow checks.
+
+This adds one chamber at 16, bringing it to 31/39 with
+30 currently transferred. Over orders 9 through 22 this
+is 433/565 incidences. At 17 the two remaining gaps are
+still (9,10) and (9,11). No general HJL conclusion.

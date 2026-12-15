@@ -1,0 +1,173 @@
+Combining exit and angular costs in the same inequality
+=========================================================
+
+Private proof candidates for checking. This records partial
+coverage of (9,11) at order 17. Start with MISSING-MASS and
+its dependencies. Use 2 pi(4/9+t/99) as the angle.
+
+1. Angular alignment of a first exit
+
+Keep the notation of FIRST-EXIT and MISSING-MASS. At exact
+hull size h the log argument gives another vertex floor.
+Use V,T,S as in FIRST-EXIT. Over l consecutive spacings, the
+sum v of 2 eta minus the spacings is at most
+
+    l S/h + sqrt(2 T l(h-l)/h).
+
+Indeed apply Cauchy to the centered indicator and use V<=T.
+Hence the log radius drop is at most tau v-v^2/(2l), with
+v replaced by the lesser of the displayed bound and l tau,
+by HULL-RETURN. Subtract the largest of these bounds for
+1<=l<h from one to lower bound every vertex radius. This
+implies h ordered floors even before knowing their labels.
+
+Suppose now the next radius z is strictly below the vertex
+floor. For a k-step return orient the angles so that the
+return has angle delta in (0,1]. Suppose |alpha_i|<=eta as
+in FIRST-EXIT. Take x=[lower(delta)-eta]_+, D>=r^(k-1),
+and a disk bound H. For beta>=0 put
+
+   B=sqrt(beta^2+D^2+2 beta D cos x)-beta.
+
+Then
+
+   [H-B z]_+ p_h + beta R_h <= H G + beta h E.                 (1)
+
+Here p_h is the probability of breaking the cut, R_h the
+radial flux and G the normalized total deficit bound.
+Indeed at exit from i to j on the first step, write u for
+the signed angular error. Add beta times the one-step
+angular cost to H times the normalized deficit. With facet distance H_i>=H, this pays
+
+   H - (H/H_i) r^(k-1) a_j cos(u+delta-alpha_i) + beta a_j(1-cos u).
+
+With
+w=H r^(k-1)/H_i in [0,D], maximize the combined cosine by
+the complex triangle calculation. Since cos x>=0,
+
+   |beta+w exp(i(delta-alpha_i))|^2
+   <= beta^2+D^2+2 beta D cos x.
+
+Both original costs are nonnegative. This gives (1) by
+summing first-step exits, using crossing count at least
+p_h and angular budget at most h E-R_h. The same choice
+of H as in MISSING-MASS is available.
+
+2. Reaching past the next mark
+
+For k=2 let T be the h vertex labels, j=h+1 and U the
+remaining labels. Write a,b,c for the matrix masses from
+T to j, from T to U, and from j to U respectively.
+With p=p_h and q=p_(h+1) we have a+b>=p, b+c>=q and
+
+    b+ac >= 3(p+q-1)/4.
+
+For t=p+q-1>0 and b<t, minimize (p-b)(q-b) over p+q fixed
+and p,q<=1. This gives ac>=(1-b)(t-b), hence
+b+ac>=t-bt+b^2>=t-t^2/4. The other cases are immediate.
+
+Use the direct transitions to U with one power remaining
+and the two-step transitions through j to U. These events
+are disjoint. With z2=a_(h+2), B as above using beta/2
+and D=1, the result is
+
+   (3/4)[H-B z2]_+ (p+q-1) + beta R_(h+1)
+      <= H G + beta (h+1) E.
+
+For the two-step paths the angular costs of the two edges
+pay at least a_last (1-cos(u1+u2))/2, by the triangle
+inequality for chords and a_j>=a_last. On direct transitions
+use half the available angular cost as well. In the average
+over paths every first-step cost is used with at most its
+transition mass and the second-step row j is used with
+weight at most one by the column sum. This proves the claim
+even if z2 exceeds H. Use beta=0 too.
+
+3. A complementary score
+
+For any tail following cut h let m be its length, z its
+first radius and X_l=a_l^2. Let E0=E+dist(theta,psi)^2/2.
+A draw preserving the cut has tail score at direction psi
+at most (1-C) sum X_l, where C is a lower bound on one
+minus the largest cosine for all cycle lengths up to m.
+For m>=3 use L twice the largest odd integer <=m, psi=pi-pi/L
+and C=1-cos(pi/L). Indeed the nearest nonreal root below pi
+is at pi-2 pi/L. For m<=2 use L=2,C=1.
+
+On any draw dropping phase gives upper score sum X_l+z R_h(P)
+where R_h(P) is the missing radius from the prefix. Every
+initial segment of the tail gains at most R_h(P) by
+rearrangement, so use summation by parts. Consequently
+
+    R_h >= (C-E0-C p_h) sum X_l/z.
+
+The multiplier of the parenthesis may be replaced by any
+nonnegative lower bound since R_h>=0. Minimize z+A/z over
+the radius interval with A the sum of the further squared
+floors. When C-E0 exceeds C times the breaking probability
+ceiling use also that ceiling and the linear lower supports
+a_i^2/z >= 2 t a_i-t^2 z. A zero denominator uses only the
+trivial bound.
+
+The second version uses psi=pi-pi/L for L=4 through 10.
+On each complete path arc inside the tail, of length s,
+charge (1-cos(dist(s psi,2 pi Z)/s)-E0) times squared mass
+by CYCLE-PRICE. On the part of an arc entering from above,
+use -E0 times squared mass and allow the same z R_h(P)
+once. This follows by the same rearrangement through the
+end of that arc. The program uses floors or ceilings by
+sign and takes path expectations.
+
+4. Other details
+
+guard392 uses PARTIAL-SUMS sections 1 and 2 at h=11,
+stride six in the reflected orientation. The offset is
+2 pi(1-t)/99. Use the same calculation with angular cap
+1.4, preserving threshold .46 and y<=.210. In its support
+test the stronger numerical inequality
+1/2-.48^2/24>.49 holds. The script prints the table used
+with the listed parameter ranges, E ceilings and profiles.
+Apply a row only when all its hypotheses hold, including
+the lower gap. This guard takes precedence only where it
+improves the flux bound. If a propagation stops early one
+can always supply zero remaining floors and unit gap caps
+to CUT-PATH.
+
+upper421 and lower422 also use section 2 above, ARC-SCORE
+section 2 with 1-Re lambda>=1.930 on their panels by
+r>=.990 and pi-theta<.326, and the lower product plane
+g_i p_i >= l p_i+b(g_i-l) for l<=g_i, b<=p_i. The extra
+branches bisect single radii. All numerical LP proposals
+still require the integer check.
+
+5. Replay and current partial coverage
+
+Use the receipts of wing312 in SEVEN-17. Use python3 -I -B
+on guard392.py, on check105.py with the drivers below, and
+on check441.py. Replay each DRIVER.py as python3 -I -S -B
+DRIVER.py i k for every 0<=i<k. Partially paid shards emit
+their receipt before the final assertion fails. The last
+column counts outstanding panels after union, at depth ten.
+
+   driver     k    range        left
+   pair400   14    274..487     105
+   upper421   7    467..487     103
+   lower422   8    383..406      79
+
+The identical C++ files on the last two rows are kept under
+both driver names for independent replay. The remaining
+indices at this checkpoint are 407..485 inclusive.
+
+6. Further rows for middle429 and wide431
+
+For any interval of rows between retained stops, use a
+uniform signed shift in CUT-PATH (2), and charge all arcs
+contained in the interval with the resulting signed turns.
+The turn reduction includes the width of the whole angle
+panel. Use E+(1-E) shift^2/2 in the upper budget. Omitting
+some of the nonnegative charges is allowed. The proposal
+step now uses a sparse revised simplex calculation. Only
+the integer combination and its strictly positive lower
+bound over the box can certify infeasibility. No dual basis
+or feasible primal is needed in the proof. These changes
+are also used for the tests in FORCED-PROFILE section 4.

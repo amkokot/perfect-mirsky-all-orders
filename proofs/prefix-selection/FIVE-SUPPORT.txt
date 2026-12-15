@@ -1,0 +1,148 @@
+Five large marks and the support of an invariant polygon
+========================================================
+
+Private ordinary PM research for independent review. Use decreasing
+radii a_j normalized to a_1=1. In the following sectors, in any
+ambient dimension, exteriority to both Pi_5 and Pi_e implies
+
+         a_6 > .520,     and if a_5 >= .950 then a_6 > .620.
+
+Write theta=arg lambda=t+s u, t=2 pi a/5, 0<=u<=2 pi/(5e).
+The three rows are
+
+             e   a    s
+             7   2    1
+             8   2   -1
+             9   1    1.
+
+Use zero padding if necessary. This improves the last rank of
+PREFIX-FIFTH on these rows. There is no assumption on the number
+or total squared mass of smaller marks.
+
+1. Propagate supports in both directions
+
+The convex hull K of the marks contains zero, since the nonreal
+eigenvalue gives zero mean. It contains lambda K by the row
+equations. Rotate so 1 is a mark. Suppose that a_6<=T for the
+applicable threshold. Use the radial lower bound r for |lambda|
+from the two facets, as in PREFIX-FIFTH. Each power lambda^j for
+j=0,...,4 belongs to K. In its direction some mark projects to
+at least r^j>T. This places it within acos(r^j) of j theta.
+The five intervals are disjoint, verified even on the angle
+cells used below. Thus these are precisely the five largest
+marks, labeled by j. All others lie in the closed T disk.
+Write [l_i,h_i] for a lifted argument interval of the i-th
+such mark and [L_i,H_i] for its radius range.
+
+Here are two general tightening operations. In a direction phi
+let b be a lower bound for support of K and M an upper bound.
+Use zero, the powers of lambda applied to 1 and the images under
+lambda of all five marks for the lower bound. For the upper
+bound take the maximum of T and the individual upper projections.
+A negative projection can be replaced by zero for this maximum.
+The verifier bounds an angular distance above by the distance
+to an interval center plus its half-width, capped at pi, and
+below by the distance to the center less that width, floored
+at zero. For products use one endpoint of the rotation interval
+and its whole width. If b>M the box is impossible.
+
+* If the upper projections of every competitor including T are
+  strictly below b, this one mark must project to at least b.
+  Thus its angle is within acos(b) of phi and its radius is at
+  least b divided by the upper cosine for this mark. Intersect
+  with both bounds. For lifting take phi nearest the midpoint.
+  The old interval has width below pi and the required radius
+  of the angle interval is below pi/2. No other lift can meet it.
+
+* For any k, the image of the i-th mark under lambda^k projects
+  to at most M. A positive lower cosine for that image gives an
+  upper bound on the original radius by division by r^k times
+  this lower cosine. If M<L_i r^k, choose a half-angle z whose
+  cosine is strictly greater than M/(L_i r^k). Every argument
+  in the intersection of
+
+       [phi-k theta-z, phi-k theta+z]
+
+  over the angle cell is forbidden for the original mark.
+  Trim either end falling there. Any consistent lift of this
+  forbidden interval works. No middle interval is discarded
+  without accounting for both sides.
+
+These are simultaneous necessary conditions. Even a loose bound
+from an earlier iteration remains valid. The direction samples
+need not see every supporting line. We split an angular interval
+of a mark when needed, enclosing both children. No assumption
+that the five chosen marks are the only vertices is used.
+
+2. Apply uniform column masses only at the end
+
+Reindex the five marks by j=ai mod 5 and divide each by the
+corresponding fifth root of unity. Rotate through the negative
+argument of the sum of these five demodulated numbers, obtaining
+A_j+i B_j. Write c=cos(pi/5), s'=sin(pi/5). The verifier proves
+
+  min A_j > 0,    2 max |B_j| <= min A_j,
+  c A_j + s' (B_j + 2 sum_{v=1}^k B_(j+v)) >= T
+
+for all cyclic j and 0<=k<5. These are precisely sufficient for
+the price construction of ASSIGNMENT. In its internal comparison
+(3) use 1/2 in place of tan(b), b=pi/5. For t=1 the left side
+exceeds 1.11 and the right is below .78. For t=2 they are above
+1.80 and below 1.48 respectively. This supplies the small-height
+check missing from the stated h>=7 version. The last displayed
+inequality is V_j+U_(j+k)>=T. Summing the row and column prices
+and using the eigenvector equations as in ASSIGNMENT gives
+lambda in Pi_5, a contradiction.
+
+For clarity, the rotation is handled without choosing any
+approximate argument. In the unrotated demodulated coordinate
+rectangles take A to be the sum of the lower real bounds,
+positive. Bound the total imaginary part between B_- and B_+
+by adding lower and upper endpoints and widening to include 0.
+The tangent of the actual rotation before negation lies in
+[B_-/A,B_+/A]. At each endpoint B use the rotated coordinates
+
+        (A x+B y, A y-B x)/sqrt(A^2+B^2).
+
+Check the first two conditions by real minima and imaginary
+absolute maxima. In the last condition subtract the average
+from the coefficient list (1 at j, 2 at the next k, otherwise
+0) on the B_j terms. This leaves the value unchanged at the
+actual rotation. After clearing the common denominator the
+left side is linear in B and the right side convex, so both
+endpoint checks suffice even though the sum of the imaginary
+parts need not vanish at those endpoints.
+
+3. Exact replay
+
+Run python3 -I -B fan1180.py with NumPy and assertions. Calls
+including parent cells for e=7,8,9 are 1246,405,257 at .520
+and 628,149,105 at .620. The latter runs impose .950 on every
+selected radius. A successful root requires all subcells to
+pass. The finite directions and iteration cap only weaken the
+test. All initial rotation intervals cover their full sectors.
+
+One turn has 50400 ticks. Arithmetic uses F=10^8. The cosine
+table reflects to [0,pi/2] and uses the degree-16 Taylor
+polynomial with pi truncated to 15 decimals. Before final
+flooring the analytic error is below 10^-11 by the next term
+and the pi error. Thus plus or minus two table units gives
+strict enclosures, including after reflection. The table is
+checked monotone. width(q) is the first tick with upper cosine
+below q. For a forbidden half-angle use width(q+4)-1, so the
+lower cosine there is at least q and the true cosine strictly
+larger. The verifier rounds the ratio q upward. Empty forbidden
+intervals are skipped. The radial lower bound on each cell uses
+the right endpoint for cos(pi/5)/cos(pi/5-u), the left for
+cos(pi/e)/cos(pi/e-2 pi/(5e)+u).
+
+Array values are signed 64-bit. Products in the angular and
+radius updates are at most (F+2)^2 in magnitude. Bounds above
+one can only be used as discarded upper proposals or rejected
+lower proposals. Angle indices and differences are below
+one million in magnitude. The final rectangle tests use Python
+integers. In the sum multiplied by five use a lower c on the
+positive real coordinate and the upper sine with an explicit
+four-unit error on each signed coefficient, bounding |x|,|y|
+by (F+4)/F or using the true mark bound one. Test positivity
+before squaring. No floating optimizer is used here.

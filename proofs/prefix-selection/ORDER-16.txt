@@ -1,0 +1,56 @@
+Order 16 and the last twenty-eight panels
+=============================================
+
+Private computer-assisted candidate for ordinary PM. Subject
+to review of this and the preceding packets, D_16=U_16.
+
+ 32   ORDER-17 and DESCENT, including the (9,10) correction
+  1   WINNING-MODE       (2,15)
+  1   THREE-16           (3,14)
+  2   TWO-16             (4,13) (8,9)
+  1   FIVE-16            (5,12)
+  1   THREE-COVERS       (6,11)
+  1   here               (7,10)
+
+These are all 39 noninitial chambers. Include the first
+chord, reflections, endpoints and real segment as before.
+Circulants with padding give the other inclusion.
+
+For (7,10), theta=2 pi(2/7+t/70), use below395 as in
+WINNING-MODE. The remaining panels at denominator 1024
+have left indices 456 through 721 inclusive. step563
+uses STEP-TILT and its prerequisites. Counting each unit
+only once, it covers 238 and leaves exactly [604,632]/1024.
+Use FOUR-CUT-TESTS section 1 for ten678. This couples the
+angles at a preserved cut to those of a partial matching
+when the same cut breaks. The two cuts of interest have
+heights ten and fourteen. The ten additional closed panels
+[604+4i,608+4i]/1024 all pass. The first seven suffice.
+The last three cross-check part of the earlier cover.
+
+Use the earlier guards including NESTED-ANGLES, STEP-TILT,
+COUPLED-LIFTS and FOUR-CUT-TESTS, then replay
+
+  python3 -I -B check105.py step563.py ten678.py
+  python3 -I -S -B step563.py i 16     (0<=i<16)
+  python3 -I -S -B ten678.py i 10      (0<=i<10)
+  python3 -I -B check772.py
+
+Account for partial receipts even when an intermediate
+driver asserts after printing them. The last program checks
+file hashes, pair and part identities, the baseline residual
+set, the exact domains including the short last panel of
+step563, and the union of the successful pieces. As usual
+this checks the record of a run. It cannot certify the proof
+lemmas or replace independent reproduction.
+
+At 15, DESCENT transfers 25 chambers. Of the direct proofs
+at 16 only (3,14), (5,12), (6,11), (7,10) have to transfer.
+The other three have M=16. In particular neither full-height
+guard of TWO-16 transfers. The new ten678 bounds use Pi_10
+and Pi_14. Prefix tests needing Pi_16 require positive last
+radius. Keep the singleton padding correction of ORDER-17
+for the older (9,10) check. With THREE-COVERS there are now
+27/35 noninitial chambers at order 15. The remaining pairs
+are (4,13), (4,15), (5,11), (7,9) and (8,e) for odd e
+from 9 through 15. This accounting concerns PM only.

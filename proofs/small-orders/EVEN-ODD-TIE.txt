@@ -1,0 +1,212 @@
+An even stride, an odd stride and one possible inversion
+=========================================================
+
+Private proof candidate for ordinary PM. Independent review
+requested. In the (5,9) sector take the nine floors from
+SHIFTED-STRIDE. Then a_10>=z implies a_11>x, for the
+following pairs at any ambient size, in thousandths.
+
+ z   620 635 650 670 700 720 740
+ x   260 296 317 340 370 390 415
+
+The argument of TILT-TIE must change because stride two on
+ten marks leaves their two parity classes free to rotate
+relative to one another. We use a second winner to measure
+the alternating mean. The radius shifts cancel in that
+measurement, with an explicit error if two points cross.
+
+1. Force a tie involving the even stride
+
+Use the original orientation and psi=pi/2, h=10, p=2,
+b=pi/10, s=sin b, c=cos b, A=.076912. Use the same
+notation and estimates as TILT-TIE with this h,b, and
+two supporting normals psi, psi-pi/6 for Pi_10 and Pi_9.
+The projection in direction psi-y exceeds
+c cos y+(s-A)sin y for 0<=y<=.235 by trig10.
+
+Assume a_11<=x. Vary y over this interval, using t=b-y,
+t_i=asin(K/a_i)=t+d_i, sum a_i sin d_i=0. Sort the
+corrected arguments q_i=arg z_i+d_i. Use the price q_i+2pb+t
+on the first ten rows, zero elsewhere. With S=sum a_i,
+mu=S/h, V=sum(a_i-mu)^2/a_i use
+
+ T>=asin(mu sin t/z), Y>=V sin^2(t)/cos^2 T,
+ R>=asin(mu sin t/z)-asin(mu sin t),
+ H=S A sin y,   B=S(1-cos t)+Y cos(t)/2+H.
+
+Here Y bounds sum a_i d_i^2, R bounds the range and
+absolute values of d_i since K<=mu sin t. All maximizing
+draws have loss below B<.83z. A preserving maximizer has
+principal errors w=arg z_j-q_i-2pb-t in absolute value
+below 1.4 and sum of absolute values less than 2pi.
+Its winding is p or p+1 as before. On the first winding
+use e=w+t_j, on the second use e'=w-t_j. Their squared
+norms with arrival weights have upper bounds N^2 and Np^2
+respectively from
+
+ J0 Nactual^2 < H,
+ J0 Npactual^2 < Opp=H+2(cos t+sin(t) R/3)Y-20 K y.
+
+These are Taylor expansions at -t_j and +t_j. The second
+linear term uses sum e'=20y-2 sum d_i. Use the same
+iteration as in TILT-TIE for each bound, starting with
+.30 since T<=.53. Put X=N/sqrt(z), Q=sum 1/a_i.
+
+At .235 we have Opp<0 and B<z-x, so every maximizer
+preserves the head with winding p. At zero this type is
+impossible since H=0. This forces a tie between that
+type and a different type somewhere. Indeed within the
+closed locus of maximizers of any fixed preserving
+permutation, the winding is locally constant by the
+strict error cap. Take finite unions and use connectedness.
+
+Two exits lose by 2(z-x). For one exit use TILT-TIE
+section 2 with MULTIPLE-STRIDE (1). In the sorted
+injection discard the first high row if the number j of
+high rows is odd. Put J=2 floor(j/2). The absolute sum
+on the nine virtual edges is at least
+
+    (9-j+J)t+2Jy-W(C)N.
+
+On the first 9-j source indices put -1 and on the last
+J retained indices put +1, with source 9 missing in
+zero-based numbering. Add the forward stride-two path
+from 11-J to 11 modulo ten and center on each parity
+class separately. This is C. Use the weighted norm
+from TILT-TIE. Restore actual destinations and use the
+same .97 slope argument on all nine terms. The verified
+loss exceeds B. Thus a tie must use both windings.
+
+2. Get the missing alternating mean
+
+At this tie write v for the centered grid offsets of q
+and write Alt(w)=sum (-1)^i w_i/10. Use P for subtraction
+of the mean separately on the even and odd indices.
+The stride-two differences of v are a doubly stochastic
+average of permutations of e by SORTED. Within either
+parity class a coordinate of Pv uses coefficients
+C=(-2,-1,0,1,2)/5 in some order, and zero on the other
+class. The difference between adjacent Pv entries uses
+two copies up to order and sign. Let point and adj be
+their respective weighted norms. Hence
+
+    max |Pv|<=point N,   ||Pv||_2<=X/(2 sin(pi/5)).
+
+The second estimate is the first nonzero Fourier frequency
+of a five-cycle. Sorting the virtual lift e'+2d_j-2y
+from q to q at stride three gives
+
+    2 |Alt(v)| <= sqrt(Q)(Np+2 sqrt(Y))/10.
+
+The constant drops out against alternating signs after
+sorting. Therefore every q gap is at least
+
+    gap=2b-adj N-sqrt(Q)(Np+2 sqrt(Y))/10.
+
+Now sort only the destinations q_j-2d_j in the other
+lift e'-2y. Write R2 for the R estimate with z replaced
+by .765. All but one mark have radius at least .765.
+We check gap>max(R,2R2). Consequently only the
+exceptional mark can move past a neighbor, and it can
+only move backwards, by at most one position. Indeed
+its d is largest, and two gaps exceed 2R. The difference
+at that crossing is at most (2R-gap)_+. Use periodic
+indexing also at the seam. One adjacent swap preserves
+the sum over a period, so the stride after sorting is
+still three. Without the swap the jumps at stride three
+are v_(i+3)-v_i-2d_(i+3). Their alternating mean is
+-2 Alt(v-d). The swap changes that mean by at most
+2(2R-gap)_+/10. Cauchy on the sorted e' therefore gives
+
+    |Alt(v-d)| <= alt=sqrt(Q) Np/20+(2R-gap)_+/10.
+
+This controls the actual marks in the q order. No
+assumption about the order of the uncorrected arguments
+has been made.
+
+3. Assignment
+
+Let w be v-d after subtracting its global mean. By
+the parity decomposition
+
+ max |w| <= D=point N+alt+4R/5,
+ ||w||_2^2 <= L2^2=(X/(2 sin(pi/5))+sqrt(Y/z))^2+10 alt^2.
+
+Rotate for zero weighted sine as in ASSIGNMENT. The
+rotation is bounded by
+
+ H0=(sqrt(V) L2 + D L2^2/6)/(S cos D).
+
+Use W=D+H0. For the internal comparison of LOCAL-GRID
+(3) use q>=1 with sin(qW)>=sin(W)/z, qW<pi/2.
+At one step the forward or backward offset difference
+with multiplier q is at most
+
+    norm(C,qC) N+(1+q)alt+4(qR+R2)/5+(q-1)H0.
+
+One parity class has d range at most R2 and both C
+lists are centered so their signs do not affect the
+weighted bound. This expression is at most 2b.
+For two or three steps use (1+q)W<=.930<4b and
+(1+q)W+6b<pi. These comparisons suffice by the sine
+argument of LOCAL-GRID, since W<2b already handles
+the nonnegative comparison angle. For four steps
+use its global inequality (2), here 2cz cos W>=8s W.
+
+For the exterior interval price the weighted variance
+of the rotated sine is at most that of its angle by
+the pairwise formula. An upper bound on the weighted
+angle deviation norm is L2. Another is E1 given by
+
+ E0=X/(2 sin(pi/5))+sqrt(Y)(1+z)/(2 sqrt z),
+ E1^2=E0^2+2 alt sqrt(V) E0+S alt^2.
+
+Indeed E0 bounds the weighted norm of Pw. On each
+parity class the weighted norm of the unweighted
+centering projection is at most (1+z)/(2 sqrt z).
+After scaling by sqrt(a) it is I-u v^T with u=sqrt(a),
+v=1/(5 sqrt(a)) on that class. Its norm is ||u|| ||v||
+by resolving their span in an orthonormal basis. Bound
+mean(a) mean(1/a) by (1+z)^2/(4z) using a+z/a<=1+z.
+For the cross term with alternating signs subtract mu
+from a_i and apply weighted Cauchy.
+
+Subtract 1/2 from each half-ending interval row of
+ASSIGNMENT. Its weighted squared norm is at most
+(S-z)/4. Thus the checked inequality
+
+     c z cos W - s sqrt(S-z) min(E1,L2) >= x
+
+suffices to conclude the contradiction.
+
+4. Execution and order-13 application
+
+  g++ -std=c++17 -O2 -Wall -fsanitize=undefined -fno-sanitize-recover=all exact1267.cpp -o /tmp/ten-three
+  python3 -I -S -B dec1265.py /tmp/ten-three
+
+Use turn1253.py, turn1263.py and check1248.py as imports.
+Arithmetic conventions and mean intervals are as in
+TILT-TIE with dropping radius steps .020. The two width
+estimates use the derivative in reciprocal radius and
+asin(x)>=x+x^3/6. The inverse-sine width is increasing in
+K, so evaluate at the upper K. The entire closed tilt
+interval is checked, with the opposite-winner estimates
+required on any cell where Opp cannot be excluded.
+
+The first row alone forces a_11>.260 if a_10>=.620.
+Now use PINNED-PATHS on ten head marks, the first two
+tails selected and the last unselected. Replace 9 by
+10 in the twist and head-sum estimate. Use S>=7.87
+from the ten floors. There are 34 partial matchings.
+The fourth slot in test1267.json is fixed at zero for
+file compatibility and absent from the matching graph.
+Use the inner point .232105740+.951051686 i and normals
+pi/3,pi/2. This covers the entire sorted rectangle
+
+ a_11 in [.260,.475], a_12 in [0,.420], a_13 in [0,.345].
+
+The 688 leaves passed 577728 matching checks with minimum
+integer margin 43944. On the order-13 ledger this removes
+the remaining subdivisions of 162,182,210,254,294.
+The other five original boxes remain to be resolved.
+No full order claim.

@@ -1,0 +1,128 @@
+Order 20 by an odd pair
+=======================
+
+Research proof candidate for checking. Ordinary PM. This closes
+(2,19), the last chamber at 20. The parity argument in section 1
+works at every even order. It is the only new structural input
+for the last comparison. Section 4 maps the full proof.
+
+1. Why only a short odd block matters
+
+At even n let b=pi/n, c=cos b. Suppose the side of Pi_n at
+normal pi+b is violated. Use CYCLE-PRICE at this one direction.
+Write a for maximum-normalized decreasing radii and X_i=a_i^2.
+Some interval partition has score strictly above c sum X_i.
+For even length l the top cycle cosine is c since the total
+twist modulo a turn is l b in [0,pi]. For odd length l it is
+cos((n-l)b/l). Thus a gain requires a unique odd length m>n/2.
+Parity forces at least one other odd length l<=n-m<n/2.
+Every block other than m has nonnegative deficit. It suffices
+to pay for m with just ONE such short block.
+
+Put d(l)=c-cos((n-l)b/l) and G(l)=-(n-l)d(n-l). The large
+block gains at most G(l). Indeed m<=n-l, and both its length
+and its per-entry gain increase up to n. A short block pays
+at least d(l) times its squared mass. Any verified diagonal
+charge on the block as in PREFIX-CYCLE works as well.
+
+2. Exact test at 20
+
+Now theta=pi+pi t/19, 0<=t<=1. The short odd length belongs
+to {1,3,5,7,9}. One immediate exclusion is
+
+ a_20>=.850 and sum_(12..20) X_i>=7.377.
+
+Use the sum for length 9, and l times .850 squared for the
+other lengths. Each payment exceeds G(l).
+
+For the other tests assume these floors on ranks 1..17 in
+thousandths
+
+ A=(1000,989,979,970,960,950,940,931,921,912,903,894,884,876,867,858,784).
+
+The following are sufficient exclusions. Columns are minimum
+t, minimum a_18, minimum a_20, minimum projection coordinate p
+at the side with stride 10, and threshold Z.
+
+ .078     .880     .870     .039     .870
+ .100     .875     .822     .050     .822
+ .180     .861     .345     .090     .750
+ .220     .852     .345     .110     .735
+ .280     .833     .345     .140     .720
+ .315     .822     .345     .160     .710
+ .390     .620     .345     .200     .700
+
+First rule out a_20>=Z by TWO-WINNERS with the indicated lower
+p and upper .53. Use the actual sorted floors including Z.
+The turns from the normal in units of 1/20 are 10t/19-1/2.
+This completes the first two rows.
+
+In the last five rows suppose .345<=a_20<=Z. For l=1 use
+d(1) times .345 squared. For 3,5,7 use the fixed diagonal
+lists of price95.py in units of 10^(-5). Positive coefficients
+use the trailing l floors of (A,.620,.345,.345), valid on any
+such block. Negative coefficients use 1. For 9, either this is
+the first block and we use d(9) on ranks 1..9, or this is the
+final block. Indeed 9+11 exhausts the order. In the latter
+case use the indicated nine charges for the row in price95.py,
+using Z for the last radius in the last, negative, term.
+These charges are all checked by the cyclic leading minors
+in PREFIX-CYCLE with total twist of cosine cos((20-l)b).
+Every short block pays more than G(l). The five final margins
+for length 9 are above .0033,.0037,.0027,.0026,.0010.
+
+3. Proper height 19
+
+At a_19>=.900 one has g_19<=.350. This follows from LOCAL-GRID
+at the negative real side including its proper-prefix check.
+Use stride 10 in the positive orientation, effective for both
+windings, and the bound on the exterior assignment prices in
+section 4 there. With A as above also use
+
+ .39<=t<=.68, a_19>=.700   implies g_19<=.350,
+ .18<=t<=.85, a_19>=.760   implies g_19<=.350.
+
+These are TWO-WINNERS with the normalization of PREFIX-CYCLE,
+stride 9, p in [.68,.85] and [.58,.93] respectively. As before
+the two bounds are on keeping the winners inside and on the
+exterior assignment prices. They are checked separately.
+
+The scalar guard named club in parity95.cpp is the disjunction
+of the hypotheses in the last five rows using only A, t and
+a_18. When it holds we can impose a_20<=.345. The proof uses
+PROFILE-CHORD with M=20, so only the gap at 19 needs splitting.
+The early exit at initial hull floor .800 is relaxed to .780.
+No conclusion comes from this change. It permits further tests
+using the actual lower bounds, with the original separate
+thresholds for all scalar rows and inequalities. The special
+j=18 facet clause for d=3 in PROFILE-CHORD is inactive.
+
+4. Replay and order conclusion
+
+With NumPy, SciPy, g++ and price81.py, bridge51.py and
+local_grid.py beside the scripts, run
+
+ python3 -I -B price95.py
+ python3 -I -S -B parity95.py
+
+The second relies on the first. All 101 leaves pass. The three
+depth-ten panels starting at 537,538,539 over 1024 required
+one further split. For aggregation of trusted output only use
+ python3 -I -S -B parity95.py join parity95-receipts.txt
+The unused local band endpoint b in sieve is harmless since
+M is full height.
+
+Start from ORDER-21 and DESCENT, including the two earlier
+direct checks in TWENTY. This gives 52/63 at 20. Add the six
+chambers in MULTIPLE-STRIDE, then one each in FLOW-20,
+THREE-PRICES, PREFIX-CYCLE, PROFILE-CHORD and this note.
+Include the normalization check of PREFIX-CYCLE section 3
+with every use of TWO-WINNERS. All 63 noninitial chambers
+are thus covered. For the first chord, reverse inclusion
+and two-permutation boundary consequence use PROOF.
+
+This gives the research claim D_20=U_20, subject to independent
+mathematical and implementation audit. As M=20 here there is
+no transfer of this last chamber. This route covers 339/565
+incidences on 9 through 22 and leaves 93 direct tasks. No
+unrestricted HJL claim follows.

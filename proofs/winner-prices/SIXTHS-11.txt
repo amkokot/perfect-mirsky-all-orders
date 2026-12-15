@@ -1,0 +1,115 @@
+GOAT | (6,11) at eleven: three pentagon disks
+============================================
+14 December 2026. Computer-assisted ordinary PM proof candidate.
+
+Claim. In the sector from 1/6 to 2/11 turns, an eigenvalue lambda
+of a real doubly stochastic matrix B of order 11 cannot be exterior
+to both Pi_6 and Pi_11. No claim at a smaller order.
+
+1. Choose a winner
+------------------
+
+Exteriority away from the covered rays requires both projections
+
+   Re(exp(-iL) lambda)>cos(pi/11),    L=3 pi/11,
+   Re(exp(-iR) lambda)>cos(pi/6),     R=pi/2.
+
+Use section 1 of RINGS-9.txt. The determinant-one endpoints with
+denominator sum 17 give the chord bound on the numerical range
+by the cycle spectra of permutations and Birkhoff. Use the closed
+triangle Z with those endpoints and the two lines' intersection.
+The eigenvector x is nonzero and centered by column sums.
+
+Weight L by t=.78 and R by 1-t. Some permutation of a Birkhoff
+law for B has strictly negative total cost, given on each cycle
+of length h in successor order by
+
+   sum_k g(h,k) |w_k|^2,   w_k=sum_j exp(-2 pi i kj/h)x_j/sqrt(h),
+   g(h,k)=t(cos(pi/11)-cos(2 pi k/h-L))
+          +(1-t)(cos(pi/6)-cos(2 pi k/h-R)).
+
+The only negative modes are (6,1), (7,1), (11,2), all others
+strictly positive. Every cycle of size at most four pays more
+than .12 times its squared norm. The checker enumerates all
+partitions with a negative mode:
+
+   retain        tail at rate .12              partitions
+     11          none                               1
+      7          any partition of four              5
+      6          five split into smaller parts      6
+      6+5        none                               1
+
+Keep the exact retained costs and use this rate on the entire
+tail, giving F<0. On the sole profitable cycle its indicated
+coefficient w cannot vanish. The weak (5,1) costs only about
+.01122; one must not absorb this cycle in the .12 tail.
+
+2. Necessary cases
+-------------------
+
+Use BALANCE-10.txt section 1 with this Z, F and the other
+nonpositive forms specified below. Equivalently use the two
+physical matrix comparisons at the end of RINGS-9 section 1.
+They use the same x for every arrow of B and every corner.
+Their strict positive definiteness, averaged with the actual
+entries and barycentric weights, contradicts Bx=lambda x.
+For the 7 row F alone suffices (one row).
+
+For h=11 use the projected two-potential test of RINGS-8 section 2
+with k=2, normal L, shifts 1,6. For h=6 use k=1, normal R, shifts
+1,2. In both cases the two shift residues after multiplication
+by k are 1,2 in some order. The sums against the projected wave
+W_i=w exp(2 pi i ki/h)/sqrt(h) tie at cos(pi/h)|w|^2; the sum
+against B is strictly greater. The difference of shifts generates
+all labels, so (3) of RINGS-9 gives potentials with zero reduced
+cost on both shifts. Some permutation beats their sum. Pair each
+outside arrival with a different missing active column; some
+internal or paired defect (4) is negative. Rotate its row to zero
+and test all untied internal columns. At six also test every
+missing column for one external arrival: the tail can be permuted,
+or in the 6+5 case its five-cycle rotated independently. This
+costs nine rows for 11 and ten for 6 with the paid tail.
+
+For 6+5 let p be the pentagon's frequency-one coefficient. For
+|p/w|<=.60 use the ten six-ring defects and the quadratic cap
+|p|^2-.60^2 |w|^2. At |p/w|>=1.15 use just the reverse cap and F.
+In between, rotate the two cycles independently: their relative
+phases generate every 30th root of unity. No label is now fixed.
+Use all three consecutive closed bands [l,r] from the cuts
+
+   .60, .72, .90, 1.15.
+
+After rotation |arg(p/w)|<=pi/30, so the additional form
+
+   |p|^2+lr|w|^2-(l+r) Re(conj(w)p)/cos(pi/30)
+
+is at most (|p|-l|w|)(|p|-r|w|)<=0. This costs 10+1+3 rows.
+The exploratory attempt using one uniform small tail rate on
+all five marks did not certify the outside arrivals; this is
+not an impossibility result.
+
+3. Exact replay
+---------------
+
+From the tree root, standard-library Python 3.10 or later:
+
+    python -I -S -B notes/winner-prices/sixths.py
+
+Inputs alongside: sixths11.json, rings.py, balance.py, verify.py.
+Expected: 13 winning partitions, 34 rows, 4,216 strict checks.
+Untrusted discovery: fit.propose(X,Z,forms,mix) on sixths.cases(),
+mix [1], [.8,.2], [.8,.1,.1] for one, two, three forms respectively.
+
+Apply the error bounds of RINGS-8 section 5. The determinant
+sin(R-L) exceeds .65, all disk cross coefficients are below 2.1,
+the projected recurrence has at most ten steps and the assumptions
+have entry errors below 10^-15. At most three multipliers <=10^6,
+corner error <10^-18 against bounded linear prices and component
+rounding to 10^-12 give entry error <2*10^-8. In dimension ten
+the operator error is less than the 10^-5 diagonal reserve of the
+Gaussian-integer leading-minor checks.
+
+Diagnostics only: 693 direct FFT and least-squares form evaluations
+agreed within 3*10^-15. Refused 24 damaged rows and disabled
+assertions. Independent mathematical and implementation review
+is still needed.

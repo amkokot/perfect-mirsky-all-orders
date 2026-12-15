@@ -1,0 +1,127 @@
+Use the gap relative to the actual last vertex
+==============================================
+
+Private PM proof additions. Use FIRST-EXIT, MISSING-MASS and
+FOUR-CUT-TESTS. The extra estimate applies at any known number
+of vertices and can use many powers. The application in eight697
+is a verification target. No new order is credited from this file.
+
+1. Relative exit on the hull
+
+Normalize the greatest radius to one. Suppose the hull has h
+vertices, each of radius at least v, and a_(h+1)<v. Write A=a_h
+for the actual least vertex radius, g=A-a_(h+1) for the actual
+gap. Take k, tau, rho, G as in MISSING-MASS sections 2 and 3.
+In particular the absolute angles of the outgoing normals are
+at most atan tau, so the disk of radius
+
+    D=A/sqrt(1+tau^2)
+
+is inside the polygon. For g>=g0 and s>=sqrt(1+tau^2) put
+
+    Z=s (1-g0).
+
+Then a_(h+1)/D <= Z, since 1-g/A <= 1-g0. If
+G+rho^(k-1) Z < 1, the expected exit count q is below one and
+
+    G >= q sum_{i=0}^{k-1} (1-q)^i [1-rho^(k-1-i) Z]_+.      (1)
+
+This follows by dividing the contracting return inequality by D
+before substituting any numerical radius bounds. In particular
+the unknown A need never be split into narrow intervals.
+
+The right side increases on the unit interval by summation by
+parts. For any upper solution P on q and lower bound D0 on D,
+
+    p_h <= P,
+    R_h <= D0 G / sum_{i=0}^{k-1} (1-P)^i + P (1-D0).
+
+The second bound again uses MISSING-MASS with D0 itself as the
+disk for charging the actual exit labels, once (1) gives q<=P.
+It does not require Z to bound a_(h+1)/D0. In particular no
+upper bound on the next radius divided by a separate lower
+bound on the last vertex is used in (1).
+
+2. Looking through one intervening label
+
+Here is a further extension for future use, absent from eight697.
+The two-step path proof of ANGLE-EXIT section 2 works for any
+k>=2. Keep the same notation and x from section 1 there. In the
+bound for p_h+p_(h+1)-1 take
+
+    D'=rho^(k-2),
+    B=sqrt((beta/2)^2+D'^2+beta D' cos x)-beta/2.
+
+Indeed on a path of length two stop at the second step with k-2
+further powers remaining. Its defect uses the sum of its two
+errors plus the same return angle minus the initial normal angle.
+For the direct paths there is one more power, so D' suffices on
+both types. The one-step and two-step paths are disjoint, and the
+column bound on the intervening row is unchanged. For first-step
+exits alone retain D'=rho^(k-1) and beta in place of beta/2.
+
+There is also a version without knowing the vertex labels among
+the first h+1. Require only a_(h+2)<=z<v and choose a set T of h
+representatives of the vertices there. Denote the one other label
+by j and the rest by U. For the one-step mass c from j to U,
+
+ c (1-z) <= 1-r a_j <= 1-r a_(h+1).
+
+This is just the radial row inequality. On the other hand direct
+mass from T to U pays at least [1-rho^(k-1) z/H]_+ per unit in
+the normalized first-step return, with H any disk radius. Thus if
+z<1 and rho^(k-1) z<H,
+
+ p_(h+1) <= (1-r a_(h+1))/(1-z) + H G/(H-rho^(k-1) z).
+
+The same proof at cut l>=h with a_(l+1)<=z<v replaces the first
+numerator by the sum of 1-r a_i over i=h+1,...,l. Indeed this
+maximizes the total over all choices of the l-h other labels.
+
+3. Application at n=15
+
+The driver eight697 tests (8,e), e=11,13,15 from scratch.
+Its stride at 8 is respectively 5,3,1. The minimum starting
+height is 8. The comparisons in MIXED-19 hold since 64>pi^2/2
+and 8c+1>2 pi^2(c/40+1/4) for c>=1. For the one-deletion
+estimate of PARTIAL-ASSIGNMENT use SEVEN-17 section 4.
+The tangency range is valid since b+y<=3 pi/16<.8.
+The assignment test requires h>=7. In addition to using the
+routine on a known gap, test trial gap floors to derive caps.
+For the separate .609 cap at height 8, floor .820, use
+INTERPOLATION at the three reflected strides in guard696.py.
+The proof of its inequalities (1)-(3) and the elementary local
+price comparisons apply as written with their numerical checks.
+There is no use of the odd central-side exception at this height.
+
+For 200<=1024t<=512 use the first eight floors in thousandths
+1000,988,976,964,952,940,928,916 and floor .800 through e.
+The displacement at e from the middle of the side in turns
+times e is 3/8+t/8. The sector indices are 6,4,1 respectively.
+Use TWO-WINNERS with PREFIX-CYCLE section 3 and projection range
+[.88,.95]. This gives caps .508 and .441 for gaps 11 and 13
+respectively and direct exclusion at 15. See guard696.py.
+
+At a fixed hull count the exit tests allow tau through .620,
+still with return angle at most one. FIRST-EXIT applies with its
+actual discriminant, angle and width tests. Both the ninth and
+twenty-fifth degree alternating polynomials bound atan above.
+The Horner evaluation for degree 25 alternates lower and upper
+bounds with nonnegative intermediate tails. The lower cubic
+still suffices for the absolute normal angle check. The vertex
+floor and support disk are distinguished as in FOUR-CUT-TESTS.
+
+Run python3 -I -B guard696.py and check105.py eight697.py, using
+the same dependencies as FOUR-CUT-TESTS. Then use
+python3 -I -S -B eight697.py i 12 for i=0,...,11. Remainder
+i mod 3 selects e in order and floor(i/3) selects the quarter
+of the full parameter interval, starting at level two.
+Verify both indices and input pins when combining receipts.
+
+4. Separate order-16 accounting
+
+check691.py checks the four-wide panels of STEP-TILT against
+the starting receipts of below395 at (7,10). The remainder
+after step563 is exactly [604,632]/1024 in the sense that all
+panels outside this interval passed. This covers 238 out of
+266 units. The further ten678 trial includes this remainder.

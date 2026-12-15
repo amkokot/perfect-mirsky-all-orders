@@ -1,0 +1,113 @@
+Shorter profiles after angular descent
+======================================
+
+Private computer-assisted ordinary PM candidates for review.
+This completes the following noninitial incidences on the
+existing proof route, independently of the unresolved upper
+orders in these sectors.
+
+      order    pair     small1157.py index   recursive calls
+        9     (7,9)              0                  10
+       10     (5,9)              1                 122
+       10     (7,9)              2                2812
+
+The counts concern only the last stage, not total work. No
+full order or general boundary-replacement claim is made.
+
+1. Apply the angular stage at the larger order
+
+Suppose an exterior point exists at the indicated order m.
+Keep the actual witness for all final tests. For the angular
+stage only, pad it by identity rows and zero marks to order
+13. In (7,9) the polygon pair at 13 is Pi_7, Pi_9. In (5,9)
+it is Pi_10, Pi_9. These are available at the indicated m.
+Apply DESCENT to the conditional computation first1044 of
+FIVE-PROFILES-13, including the positivity rule for physical
+prefixes. Along the padded witness the full-height 13 test
+is never needed. This forces the respective profile in that
+note, since otherwise the angular proof already excludes the
+witness. We use no statement of PM at 13.
+
+In (7,9) use BROKEN-PATHS on the original witness. With
+a_1=1 this gives a_8>.795, and g_8<=.205 implies a_9>.590.
+In (5,9) use SHIFT-BEFORE-SORTING with reflected stride one
+and the listed floors to obtain g_9<=.543, hence a_10>=.222.
+The full-height test of WEIGHTED-INTERPOLATION at the actual
+m gives a_m<=.790 in all three cases.
+
+2. Use the actual number of rows
+
+In (7,9) use theta=2 pi(3/7+t/63), normals L=7 pi/9,
+R=pi of Pi_9, Pi_7. In (5,9) use theta=2 pi(1/5+t/45),
+normals L=3 pi/9, R=5 pi/10 of Pi_9, Pi_10. Here 0<=t<=1.
+Both satisfy 0<=theta-L<=pi/9<.350. Apply THREE-SEVENS-13
+section 1, with price range [-.750,.800] about (L+R)/2
+and side constants .350 and ceil(3142/J)/1000, J the
+right polygon order. In both cases each direction is within
+pi/2 of both normals, the arguments for sine have magnitude
+below 1.4 and sums of twists are positive and below 48.
+The code checks the joint target in setup and uses the two
+spectral tie tests on the exact normal lists. In GAP-SLOPE
+use the rows from extra1020 and check105 for proper prefixes.
+At eight the bound is .609 at .800. At nine it is .543
+at .800 for stride three or .547 at .820 for stride one.
+
+Use ALTERNATING-PRICES with positive weights w on the squared
+radius score and the weighted aggregate direction. Here is a
+useful disjunction when searching beyond previously forced
+gaps. At each rise w_k<w_(k+1), add an alternative to the
+winning-partition list for this price,
+
+     (w_k/w_(k+1))^2 X_k - X_(k+1) <= 0,     X_i=a_i^2.
+
+If none applies, w_i a_i is decreasing. Thus either a rise
+alternative holds or the oriented cycle lemma applies to
+every block. No unproved gap assumption is required. The
+rise rows use downward coefficient rounding. They participate
+in PROFILE-CLAUSES in exactly the same way as other options.
+
+The additional columns are x U and y V of FINAL-BLOCK
+section 2(b) with kappa=2 and the same R as above. They
+are charged once, on the last block. In bounding a partial
+path ending there, include the minimum on coordinates before
+that block as well. This is safe even if a coordinate is used
+by an earlier block since separate minima only weaken the
+lower bound. Leading-minor checks, coefficient errors and
+integer LP residuals are as in ALTERNATING-PRICES and
+PROFILE-CLAUSES. The weighted average-of-squares bound is
+always available when no improved diagonal is proposed.
+
+With dependencies and assertions enabled, run
+python3 -I -B small1157.py i for i=0,1,2. Results above
+are from these runs. No other indices are credited here.
+
+3. Partial progress at 13 in (7,9)
+
+Use the same reasoning with m=13, first1044 directly and
+the extra GAP-SLOPE rows at lengths 10,11,12 with reflected
+strides 4,4,5 and (floor,cap) in thousandths (820,490),
+(780,485),(820,409). The following table lists only
+successful regions. Use python3 -I -B guardNNNN.py i.
+All boundaries can be included.
+
+   guard    indices       a_10          a_12
+    1050    4,5           any           [.525,1]
+    1074    4             any           [.435,.525]
+    1083    8 through 15  [.645,1]      [0,.435]
+    1083    4             [.475,.645]   [0,.145]
+    1109    10            [0,.475]      [.345,.435]
+
+The first uses unit weights with the final columns and
+the aggregate side constraints of PROFILE-CLAUSES, the
+second uses alternating weights without the final columns
+and the others combine both. In 1074 and 1083 the weaker
+floors .665,.570 at 8,9 suffice. In 1050 use the original
+FIVE-PROFILES-13 floors. The 13 pinned passes in
+records1154.json used 45506 recursive calls in total.
+Each record identifies the program by its SHA256 and i by
+shard. These are receipts, not substitutes for replay.
+
+This leaves two rectangles to cover in this sector at 13,
+inside the already stated profile. In (a_10,a_12) they
+are [0,.475] x [0,.345] and [.475,.645] x [.145,.435].
+The full order-13 count remains 23/28 pending review.

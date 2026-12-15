@@ -1,0 +1,100 @@
+A dimension-free transfer by censoring and a robust order-12 test
+=================================================================
+
+Private ordinary PM research, for independent review. This
+is a quantitative exclusion. It does not assert that a
+nonzero coordinate can be deleted at unchanged eigenvalue.
+
+1. Result
+
+Let lambda lie in the open sector from 1/3 to 4/11 in turns,
+in the closed unit disk, with projections above cos(pi/11)
+at L=7pi/11 and above cos(pi/12) at R=9pi/12. Consider any
+complex vector z of length n>=12, sorted by decreasing radii
+a_i and normalized at a_1=1. Assume just
+
+         a_11 >= .710,       .292 <= a_12 <= .490.
+
+For every doubly stochastic matrix A of that order we have
+
+ ||Az-lambda z||_1 + |1-lambda| sum_(i>12) a_i > .0182.       (1)
+
+Here the complex l1 norm sums complex moduli. Neither centering
+nor any other rank or gap bounds are required. In particular
+an exact eigenpair must have sum_(i>12) a_i > .010, since
+|1-lambda| <= 2 sin(4 pi/11) < 1.820 by FIXED-FACTORS.
+This applies to every (3,11) order-13 residual box with
+a_12<=.490 after FIXED-TWO-ROWS. It removes the bottom slice
+in a_13, not the entire boxes meeting zero.
+
+2. Transfer for arbitrary target order
+
+Write A=[B u; v d], z=(x,y) with one final scalar coordinate
+and residual (e,f)=Az-lambda z. If s=1-d>0, the stochastic
+complement C=B+uv/s is doubly stochastic, since the nonnegative
+column u and row v both have sum s. Direct substitution gives
+
+        Cx-lambda x = e + (u/s) (f+(lambda-1)y).
+
+If s=0 simply take C=B. The residual l1 norm increases by
+at most |lambda-1| |y|. Thus any uniform lower bound on
+the residual for a retained vector transfers to every
+extension, by summing the discarded radii. One can choose
+any subset before ordering. No invertibility of a whole
+tail block or irreducibility is required.
+
+There is also a centered version for one omitted coordinate
+of an exact eigenpair. For any complex t the residual at
+x+t ones is (lambda-1)((u/s)y-t ones). In particular uniform
+u/s allows exact deletion after a translation, provided the
+resulting vector is nonzero. More generally one may apply
+the order-12 test to the normalized translated radii when
+they meet its hypotheses. This version measures nonuniformity
+of the incoming column rather than just the last radius.
+
+3. Robust price lemma
+
+Suppose Cz=lambda z+e with ||e||_1<=delta. Use an arbitrary
+law of permutations with mean C and the notation of
+ALTERNATING-PRICES. A row score of multiplier b_i and angle
+psi_i changes in expectation by at most b_i a_i |e_i|.
+For the last two marks x,y now denote their radii as in
+FINAL-BLOCK. The two columns U,V of that note each have
+expectation <= |e_n|. Indeed in both proofs insert the error
+in the last complex equation before using the triangle
+inequality. No other change is needed.
+
+Hence when adding w x U + u y V with w,u>=0 we may reduce
+the target by
+
+ delta max( max_(i<n) b_i a_i, b_n y + w x + u y ).
+
+We use the weaker price with all radii replaced by 1. This
+leaves a negative expected target minus score plus charge
+whenever the unperturbed target was strict. Thus some draw
+passes each necessary winning test. The winning draws can
+depend on the test. The radii must be common to all tests.
+
+4. Reproduction
+
+Run python3 -I -B weak1232.py with NumPy, SciPy and assertions.
+It uses only the fourteen frozen proposals, with the first
+two exact-normal scores. The LP solver and the proposals
+of diagonal majorants remain numerical. Exclusions require
+the checked integer residuals and leading-minor tests.
+
+Use the FOUR-SHORTER (3,11) geometry and price argument with
+SHORTER-PROFILES, ALTERNATING-PRICES, FINAL-BLOCK section 2(b)
+and PROFILE-CLAUSES. The script starts at order twelve with
+only ordering and the two displayed radius assumptions. It
+does not use a smaller-order PM result. The angle arithmetic,
+including the side tests in THREE-SEVENS-13, is unchanged.
+The error allowance is subtracted at coordinate one since
+its squared radius is one. The two exact-normal lists use
+delta alone. Importantly the spectral tie filters are
+disabled even on those lists because of the residual. As
+before an increase of a multiplier adds a failed-order
+alternative. The replay passed in 432 recursive calls.
+The attempted extension allowing a_11 down to .292 failed
+to certify with these same prices. This carries no evidence
+of a counterexample.

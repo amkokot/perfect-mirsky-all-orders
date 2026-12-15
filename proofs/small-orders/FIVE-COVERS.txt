@@ -1,0 +1,97 @@
+Five further order-15 chambers
+================================
+
+Private ordinary PM proof candidates pending review.
+With ORDER-16 and THREE-COVERS the count is now 32/35.
+
+1. The checks
+
+Each of the following includes a complete parameter cover.
+
+   pair       driver       terminal leaf count
+  (8,13)      eight697              192
+  (8,15)      eight697              112
+  (4,13)      both767               236
+  (4,15)      both767               165
+  (5,11)      five778               332
+
+For the first two use RELATIVE-EXIT, including guard696.
+For both767 use COSINE-PRICES with guards 756 and 767.
+For five778 use the same general baseline, guard770 and
+section 2 below. In all cases use the earlier proof dependencies.
+
+Run with assertions. For eight697 run the eight indices
+i=1,2,4,5,7,8,10,11. Each is one closed quarter at the
+appropriate pair, as specified by RELATIVE-EXIT. The other
+four indices are not part of this claim. For both767 run
+i=0,1. The last two programs start each pair at the root.
+
+  python3 -I -B guard778.py
+  python3 -I -B check105.py eight697.py both767.py five778.py
+  python3 -I -S -B eight697.py i 12
+  python3 -I -S -B both767.py i 2
+  python3 -I -S -B five778.py 0 1
+  python3 -I -B check792.py
+
+The last checks pins and coverage of the saved records.
+It does not replace independent execution or proof review.
+
+2. Rank prices for (5,11)
+
+After conjugation theta=2 pi(1/5-t/55). Use B=pi/3,
+c=cos(pi/15), the Pi_15 side with normal B, and the Pi_11
+side with normal 5 pi/11. For 490<=1024t<=670 the projection
+on the direction B+x for -.420<=x<=.380 strictly exceeds
+
+ c cos x + s sin x,       s=.156000 if x<0 and .138330 otherwise.
+
+For nonnegative shifts take the cone of these two normals.
+The point (c,.138330) in the B frame lies strictly below the
+second support line. For negative shifts the ordinate of the
+actual eigenvalue is at most sin(pi/15-2 pi*490/(1024*55)),
+below .156000. Both comparisons are checked by guard778.
+
+Use the adaptive rank prices of ROTATED-VERTICES section 3
+and RANK-PRICES with the following profile in thousandths.
+
+ a_1..a_11 >= 1000 986 972 958 944 930 916 820 820 820 820
+ a_12..a_14 >= 430 230 60
+ a_15 <= 700
+ g_11..g_13 <= 420 220 230
+
+The prices are decreasing weakly, all in (0,pi/2). Compress
+runs only of blocks of length at most TWO. On a single such
+block the nearest turn is zero, so the Chebyshev and Jensen
+argument applies. The total price is below 22, and the nearest
+multiple of 2 pi is among multiples zero through four.
+At zero shift a genuine 15-block has spectral upper bound
+cos(pi/15) exactly and is exempt. All others must be tested.
+The first test covers each possible winner, and the later
+lists cut down feasible tuples of winners at common X.
+
+For clarity, the gap bound g_i<=d gives for all z>0
+
+ X_i <= (1+d/z) X_(i+1) + d(z+d) X_1,
+
+by the tangent bound on twice the square root and X_1=1.
+Use this with decreasing X. Round the coefficients of each
+necessary nonpositive linear form down. The proof checker
+accepts a positive lower bound on a nonnegative combination
+over the original box. A floating feasible point only
+suggests new inequalities or prices. Seven lists, beginning
+with the zero shifts, sufficed on the recorded run.
+
+The compiler can warn about indentation of a diagnostic
+print loop in the baseline. Its following flag reset occurs
+once after that loop. The verifier uses the same integer
+checks with undefined-behavior sanitization enabled.
+
+3. Transfer
+
+No transfer is required for (4,15), (5,11), (8,15) since
+e or M is 15. For (4,13) only the physical 12 and 13
+prefixes occur in the special tests, with positive floors.
+For (8,13) the special height is 13. Hence DESCENT applies
+to both through order 13. The open direct pairs at 15 here
+are (7,9), (8,9), (8,11). The new proof uses no general
+HJL replacement assertion.

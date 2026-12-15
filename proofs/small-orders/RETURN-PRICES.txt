@@ -1,0 +1,151 @@
+From a forced ordering to assignment and return prices
+=======================================================
+
+Private ordinary PM research for independent review.
+In (7,9) an exterior witness in any order needs a_8>.765.
+This estimate uses actual uniform column masses. Section 3
+gives a separate sufficient condition for improving it.
+
+1. Linear constraints on the seven vertices
+
+If a_8<=.795 use LOG-RETURN. Work in its reversed orientation.
+For the seven vertices write
+
+ z_j=exp(2 pi i j/7) (A_j+i B_j),    A_j+i B_j=exp(h_j+i w_j).
+
+Thus -.070<=h_j<=0 with maximum zero. Also h_(j+4)>=h_j-.01919.
+The angular deviations have range less than .18. Indeed
+use the tangent at zero of f in LOG-RETURN (1). The excess
+over the regular angle of any l<=6 consecutive spacings
+is at most l(2 eta-2 pi/7)+.07/.4846 < .18, using
+eta=atan(.4846). Rotate so sum B_j=0. The arguments of
+the demodulated vertices remain in an interval of width
+less than .18 containing zero. Thus |w_j|<=.18. We have
+
+ A_j>=1+h_j-w_j^2/2,       B_j=t_j w_j,   .926<=t_j<=1.
+
+For the first inequality use exp(h_j)<=1 on the negative
+term. For the second use .932(1-.18^2/6)>.926.
+
+For every x in [.25,.62] put t=tan x. The log increment
+at an edge of width l_j=2 pi/7+w_(j+1)-w_j is at least
+
+ log cos eta - log cos x + t (l_j-eta-x).
+
+This follows by the tangent to -log cos in LOG-RETURN.
+The verifier takes x in steps of .01. The right side
+remains a lower bound with eta increased to .451252.
+
+2. Cover the exterior arrivals
+
+Set c=cos(pi/7), s=sin(pi/7). Use ASSIGNMENT with
+U_i-U_(i-1)=2s B_i and V_j=c A_j-(U_j+U_(j-1))/2.
+The internal test holds since .18<tan(pi/7) .932 cos(.18).
+For all j and l we obtain
+
+                 V_j+U_l > .765.                                 (1)
+
+By rotational symmetry put j=0 and check all l. Then
+
+ V_0+U_l = c A_0 + s B_0 + 2s sum_(1<=i<=l) B_i.
+
+Use the lower bound on A_0 and the chord of -w_0^2 on
+its current interval. In each coordinate with w in [a,b]
+use both sides of the convex hull of B in [.926 w,w] for
+nonnegative w and the reverse interval on negative w.
+When a<0<b the two inequalities used are the secants
+through the respective lower and upper endpoints at a,b.
+Split at zero or a midpoint as needed, covering both sides.
+
+Run python3 -I -B gate1121.py with NumPy and SciPy.
+This took 85 nodes for the seven possible maximum positions
+and seven rows. Apply ASSIGNMENT (2). Every exterior arrival
+of modulus at most .765 would be covered, contradicting
+exteriority to Pi_7. With the larger eighth-mark branch
+of LOG-RETURN this proves the claimed strict floor. It
+gives neither a full (7,9) proof nor a new order.
+
+Arithmetic. Use the trig estimates in log1117.py. Upper
+bound log y for y=cos x/cos eta by first increasing
+the numerator and decreasing the denominator. The sum
+for 2 atanh((y-1)/(y+1)) through degree 11 has error less
+than 10^-13 at argument of modulus below .1. The error
+in t times its signed coefficient is covered by 10 times
+that allowance since cos x>.8. In the price test c is
+rounded down, the sine error is less than 10^-9 and the
+row allowance 20 times that covers all B terms. Every
+coefficient is rounded to a multiple of 10^-9 and the
+absolute errors added to the upper bound since the
+variables have modulus below one. Include the weak
+opposite price inequality as a row. Check a nonnegative
+integer linear combination of rows by exact minimization
+on the entire box. If the LP proposal fails use a
+minimum-slack proposal without the price inequality.
+This route still needs a strictly positive integer
+residual. No LP status or floating threshold proves a node.
+
+3. A general return test for larger tails
+
+Here is a sufficient test that can use the number of large
+exterior marks. It works for any active assignment of the
+type in ASSIGNMENT. On each active row i write nu for its
+scoring direction, so the score on y is nu.y in real
+coordinates. Write D_j=U_i+V_j over the active columns
+and choose gamma<=min D_j. For each fixed starting row i
+suppose one can assign real values f(y) to the exterior
+labels, possibly depending on i, such that
+
+  f(y)>=nu.y,   f(y)<=sum_z A(y,z) f(z),    f(z_j)=D_j on active labels.
+
+Then the assignment bound holds. In fact start a walk
+from row i and stop on first return to the active labels.
+The expected terminal value dominates the expected
+first score, including direct returns by the original
+active price inequality. The walk returns almost surely.
+For a finite doubly stochastic transition law every
+edge of positive probability is in a permutation cycle,
+so there are no edges between different communicating
+classes. The first return matrix has uniform column
+masses. For example restrict to classes meeting the
+active set, write Q for the exterior block and B,C
+for the active-to-exterior and reverse blocks. Sum the
+geometric series in the return matrix with indirect
+part B(I-Q)^(-1)C, using 1^T B=1^T(I-Q).
+Thus summing over starting rows gives exactly the
+active price sum as upper bound. The exterior prices
+for different starting rows need never coincide.
+
+Here are two ways to construct f. If all exterior moduli
+are at most T except one y, and all are at most H, use
+f(z)=max(gamma,nu.z) outside. It suffices to have an
+affine function L(z)=alpha+p.z with
+
+ L(z_j)<=D_j,   alpha+T |p|<=gamma,
+ L(lambda z)>=nu.z for |z|<=H,
+ L(z)<=gamma when |z|<=H and nu.z>gamma.
+
+Indeed the only possibly high exterior row y has
+E f(next)>=E L(next)=L(lambda y). All other exterior
+rows use f=gamma. Rows with min D_j>=H need no L.
+
+For up to two exceptions take a second affine function M.
+Require both L and M to be bounded above by D_j on active
+labels and by gamma on the disk of radius T. Keep the
+two conditions on L and also require
+
+ M(lambda z)>=L(z) when L(z)>gamma,
+ M(z)<=gamma when nu.z>gamma or L(z)>gamma
+
+on the disk of radius H. If no exterior mark has nu.z
+above gamma use the constant gamma outside. Otherwise
+set f=max(gamma,nu.z,L(z)) outside. Where L(z)>gamma,
+the two different high labels already account for both
+exceptions, and M is bounded by gamma everywhere outside.
+Thus applying the transition law to M suffices on that
+row. Rows with nu.z>gamma use L as before.
+
+These conditions involve only a disk with at most one
+additional half-plane per comparison. For example
+alpha>=H |nu-Lambda^T p| implies L(lambda z)>=nu.z,
+where Lambda denotes multiplication by lambda. No
+successful cover beyond (1) is assumed in this note.

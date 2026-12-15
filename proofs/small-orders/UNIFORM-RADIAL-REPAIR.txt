@@ -1,0 +1,180 @@
+A uniform radial stability bound for doubly stochastic eigenvalues
+==================================================================
+
+Private theorem for independent review. This develops the earlier
+radial-repair-and-energy-majority note. It does not assume PM, HJL,
+normality, a spectral gap or a positive matrix. No priority claim.
+
+1. Statement
+
+Let D_m denote the set of all eigenvalues of m by m doubly
+stochastic matrices. Let m>=4, |lambda|<=1, C doubly stochastic,
+and x complex with max_i |x_i|=1. Put
+
+        delta = sum_i |(Cx-lambda x)_i|.
+
+Then lambda/(1+K_m delta) belongs to D_m, where one may take
+K_m=132 for all m. Better, put t=4 pi/3, b=pi/(2 floor(m/2)),
+d=pi/(m+1). One can take the least of
+
+       2 exp(t),
+       2 sec(b)^2 exp(t tan b),
+       sec(d) exp(2 pi tan(2d)).                                (1)
+
+In particular this choice tends to one with error O(1/m).
+No sharpness of the constants is asserted. The norm on the
+error is the sum, with no division by m. The resulting exact
+witness may be a different matrix of the same order. This
+is a statement about the whole set D_m. It gives no spectral
+variation bound for C itself.
+
+The order restriction matters. At m=3 let x=(1,-1,0) and
+C exchange the first two labels. Approach -1 along the nonreal
+unit circle. The error 2|1+lambda| tends to zero, but every
+nonreal eigenvalue z in D_3 satisfies Re z>=-1/2 by the trace.
+
+2. A sharp universal conversion of one error column
+
+Let P be centering, w=Px, e=Cx-lambda x, and K=conv{w_i}.
+Suppose K contains the disk of radius h>0 about zero. For
+s=(1-1/m) delta/h there is a doubly stochastic T with
+
+                      s Tw = -Pe.                               (2)
+
+Indeed for nonzero e_i prescribe row i of a stochastic matrix
+T_i to have w-mean -h e_i/|e_i|. Complete the other rows by
+sharing the remaining column masses equally. They have opposite
+mean divided by m-1 because w is centered. Average the T_i with
+weights |e_i|/delta. This proves (2). If delta=0 use C directly.
+The matrix (C+sT)/(1+s) now has eigenvalue lambda/(1+s)
+on w. Larger s work by adding uniform mass. No norm estimate
+on a pseudoinverse is needed.
+
+For h the largest centered disk radius the factor (1-1/m)/h
+is exact for (2) uniformly over all e of unit l1 norm. Take
+a single nonzero component with opposite direction pointing to
+a nearest boundary point. Row i then forces s h >= 1-1/m.
+This is sharpness for arbitrary error columns only. For a known
+direction use the actual radial length of K in that direction
+in each term. One may also subtract a common complex number from
+all error entries before the conversion, since only Pe matters.
+
+3. A finite orbit bound
+
+Write lambda=r exp(i theta). The compact set D_m is radial
+about zero. For non-Perron eigenvalues this follows by mixing
+with the uniform matrix on centered eigenvectors. The segment
+[0,1] also follows by mixing identity with the uniform matrix.
+Every regular root polygon of order 2 through m lies inside
+D_m by mixtures of cyclic powers and padding. Thus the outer
+radius R in direction theta satisfies R>=1/(|cos theta|+
+|sin theta|) by the square.
+
+Only r>R needs work. Put g=r/R-1. Then
+
+             0<g<=|Im lambda|<=|1-lambda|.                     (3)
+
+Suppose some nonnegative integers through k supply angles
+j theta whose largest circular gap is at most 2a<pi. Then
+
+                   g <= delta sec(a) R^(-k).                    (4)
+
+To prove this choose an index attaining |x_i|=1. Each (C^j x)_i
+belongs to the hull of x and is within j delta of lambda^j x_i
+by telescoping and max-norm contraction. Moreover the mean of x
+has modulus <=delta/(m |1-lambda|) by the column equations.
+Project on each unit direction and choose the nearest supplied
+angle after rotating by arg x_i. Thus K has support at least
+
+       H = r^k cos(a) - (k + 1/(m |1-lambda|)) delta
+
+in every direction. If H>0, section 2 and the definition of R
+imply g H <= (1-1/m) delta. The inequality is automatic if H<=0.
+Using (3) and finally Bernoulli gives
+
+    g r^k cos(a) <= (1-1/m + k g + g/(m |1-lambda|)) delta
+                  <= (1+k g) delta <= (1+g)^k delta.
+
+Cancel (1+g)^k to obtain (4). In particular the error in
+following the orbit does not require an extra factor k in
+the final stability constant.
+
+4. Choice of angles, including approach to either real ray
+
+Conjugate so 0<theta<pi. Put alpha=min(theta,pi-theta).
+If theta<=2pi/3 take powers with unit step up to ceil(t/theta).
+Otherwise use even powers through 2 ceil(t/(2 alpha)), which
+move backwards in angular steps 2 alpha. In both cases the step
+is at most 2pi/3 and the span reaches t before a complete turn.
+Hence a=pi/3 works and k<=t/alpha+2.
+
+The square gives log(1/R)<=log(cos alpha+sin alpha)
+<=alpha-alpha^2/2. For the last bound the second derivative is
+-2/(cos alpha+sin alpha)^2<=-1. Therefore
+
+   k log(1/R) <= (t+2 alpha)(1-alpha/2) <= t
+
+since t>=4. This proves the first bound of (1). For the second,
+the even polygon of order 2 floor(m/2) contains both real roots.
+Its inscribed disk gives log(1/R)<=log sec b. For alpha<=b
+the adjacent side gives 1/R<=cos alpha+sin alpha tan b.
+For alpha>b use log sec b<=b tan b. Thus log(1/R)<=alpha tan b
+throughout, proving the second bound.
+
+For the third bound take the m+1 angles j theta, 0<=j<=m.
+Two consecutive ones around the circle have distance at most
+2d. Taking the difference of indices gives 1<=q<=m and an
+integer p with 0<eta=|q theta-2pi p|<=2d. Zero would give an
+available root, impossible here. Use powers 0,q,2q,... through
+k=q floor(2pi/eta). Their largest gap is <=eta, so a=d works.
+
+The root at 2pi p/q belongs to the regular polygon of order
+M=q floor(m/q)>m/2, with M>=3. Its angular distance to theta
+is at most eta/q. As in the previous paragraph, using this
+root instead of the nearer real root and using the inscribed
+disk beyond the adjacent half-side angle,
+
+      log(1/R) <= (eta/q) tan(pi/M) <= (eta/q) tan(2d).
+
+This gives the third bound. For radial membership divide lambda
+by 1+K_m delta and use the definition of R. The check of 132
+and conservative small-order constants is in radial1234.py.
+
+5. Deleting any number of labels
+
+Take an exact eigenpair (x,y) with retained x of length m>=4
+and peak normalized to one there. By REVERSE-RESIDUAL the
+following smaller-order eigenvalue is guaranteed:
+
+       lambda / (1 + K_m D(y,lambda y)) in D_m,
+
+where D(y,lambda y)=min_T ||y-T(lambda y)||_1 over doubly
+stochastic T. One may replace the cost by any upper bound,
+including |1-lambda| sum |y_i|. If an angular upper envelope
+for D_m is known then (4) also gives an immediate necessary
+lower bound on this reverse cost. This conclusion needs no
+floors, phase separation or condition on the number of tails.
+
+For instance in the sector 1/3 to 4/11 in turns use just
+0,theta,2theta. The largest gap is at most 8pi/11. At m=12
+the two polygons Pi_11 and Pi_12 give R>.9782: their exterior
+in this angular interval implies the two strict side inequalities
+used in REVERSE-RESIDUAL section 4, and take a radial limit
+if necessary. Thus K=2.52 suffices here. This angular stability
+statement does not require the project proof at 12. If that
+upper bound is also used, then a point at relative radial
+excess g needs reverse cost at least g/2.52. By contrast the
+.0182 bound of CENSOR-RESIDUAL requires a narrower profile
+but stays positive even for tiny strict excess.
+
+6. Projective interpretation
+
+The one-row completion treats all centered elementary defects
+by convex combinations, whereas the old Euclidean repair
+corrects a given two-dimensional column space. Formula (4)
+pays for the retained hull by following finitely many powers,
+with all loss from approximate iteration canceled by the
+radial excess itself. It is the relative excess that matters
+in this cancellation. Replacing R by one too early would
+lose it. Positive error still allows radial retreat, so this
+argument is not an exact boundary replacement for HJL.

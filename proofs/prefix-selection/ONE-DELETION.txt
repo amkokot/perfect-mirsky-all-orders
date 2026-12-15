@@ -1,0 +1,104 @@
+A one-deletion estimate at twelve labels
+=========================================
+
+Private PM proof for checking, (3,14) at order 16. Use DROPS,
+NESTED-ANGLES, LAST-PAIR and COUPLED-LIFTS for notation.
+This gives the extra test in delete594. No coverage inferred
+from the existence of the test.
+
+1. Price a preserved list
+
+Put theta=2 pi/3+v, v=2 pi t/42 with 409<=1024t<=610.
+Use psi=2 pi/3+y with y=.21,.23,.24. Write z for a lower
+bound on a_12, at least .8. Put X=X(12,4), f(x)=1-cos x,
+b=E+(1-E)(y-v_min)^2/2.
+
+Consider a preserving draw with principal errors x_i from
+psi and total jump 8 pi. For |x|<=1.2,
+
+ f(x)>=f(y)-sin(y)(x+y)+.406(x+y)^2.
+
+Indeed integrate the lower bound 1-u^2/2 on the second
+derivative. The quadratic coefficient is at least
+1/2-(x^2-2xy+3y^2)/24. Since sum(x_i+y)=0 we can subtract
+.930 from each weight in the linear term. Preserve .3z of
+the quadratic coefficient and complete squares against
+the rest. By sorting on the lift, the loss is at least
+
+   M f(y) - V + .3 z X,
+   V=sum_i max_A y^2(A-.930)^2/[4(.406 A-.3 z)],
+
+where A ranges over the endpoints of the box at rank i.
+This uses convexity and that the arrivals permute the radii.
+
+On any other winding the total absolute error is at least
+2 pi-12y, giving cost at least 12z f(2 pi/12-y) by averaging.
+For sums above pi, reduce the magnitudes to this threshold.
+If one exceeds pi/2 it either averages strictly with the
+smallest or these two cost at least 2 together before the
+factor z. Otherwise use Jensen. This same lower bound holds
+if any |x_i|>1.2, since f(1.2)>.63 and 12 f(2 pi/12-y)<.59.
+Take the lesser of the two bounds for all preserving draws.
+In the second case discard the angular losses on breaking
+draws. The resulting flux bound is
+
+   alt=12b-(1-p)12z f(2 pi/12-y).
+
+2. Price a deletion on the same list
+
+Suppose D has exactly one outgoing label. On the eleven
+internal matches, with unweighted angular loss L_D,
+guard590.py proves
+
+     L_D + mu X >= q
+
+for the table of (y,mu,q) in that file. Reflect angles so
+the stride is -4 and the tilt is -y. Use the periodic sorting
+of COUPLED-LIFTS. Rotate the source omission to 11, and
+allow every omitted target and increasing target shift.
+The shifts from -22 through 22 suffice. The sorted errors
+remain in [-pi,pi] by contraction, so the first target is
+within one turn on either side of the first source, using
+|psi|<pi. Two turns of shifts in each direction more than
+cover this. Write the sorted errors as Cw+d, and X=||Aw||^2
+in the notation of COUPLED-LIFTS. For any slopes s with
+|s_i|<=.44 and arbitrary u,
+
+  L_D + mu X >= s.d - (25/49)||s||^2 - ||u||^2/(4 mu)
+                             - 7 ||C^T s+A^T u||_1.
+
+Use (3) at unit weights and complete squares. The numerical
+least squares only proposes slopes. The pi endpoints and
+all final bounds in guard590.py use integers or fractions.
+
+3. Combine
+
+In the first preserving case use only mu with p mu<=.3(1-p).
+The residual .3z X then covers all one-deletion draws.
+Let g=g_12, j=g_13, c=zq and
+
+    S=M[b-(1-p)f(y)]+(1-p)V.
+
+The code maximizes the mass term using its sign. If the
+unconditional multiple-deletion probability is d, then
+
+  p g + d(g+j) <= R <= S-c(p-d).
+
+Compare both sides at d=0,p, or use the affine difference.
+This gives p g <= max(S-c p,(S-p j)/2). Also for any
+k>=c/(g+j) with k<1,
+
+     (1-k) R <= S-c p-k p g.
+
+Use the original S if no such k is available. These formulas
+permit lower gap bounds and downward rounding of c. Take
+the maximum with alt, and allow mu=q=0 on the final band.
+The right sides are bounded above by chords on each band.
+For p>0, dividing an affine chord by p gives a monotone
+function, so endpoints bound the gap too. At zero allow the
+full unit gap. Infeasibility checks use the flux interval
+and the gap floor. The program rounds f below by its quartic.
+
+Replay guard590.py with NumPy, check105.py delete594.py and
+delete594.py i 17 for 0<=i<17 as in STEP-TILT. Indices
+516+i+17j below 549 use denominator 1024.

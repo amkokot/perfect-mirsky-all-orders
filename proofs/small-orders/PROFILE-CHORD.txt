@@ -1,0 +1,96 @@
+A path constraint using one radius list
+=========================================
+
+Private research proof for checking. This adds the order-20
+chamber (3,19). Use the proof of CUT-PATH with FLOW-20 at the
+maximal multiple M=18. Two refinements follow.
+
+1. Simultaneous profile and angular charge
+
+For j<n use the cut path notation, especially the probability
+p_j of breaking j and the expected missing radius R_j. Put
+
+ D=dist(j theta,2 pi Z),  T=D0+x<=pi,  D0<=D.
+
+Choose a common shift of absolute size at most x/j on the
+first j rows to give total turn at least T. If already there,
+use zero. Let L_T(a) be the minimum sum of a_i(1-cos v_i) on
+the first j, with absolute angles in [0,pi] summing to T.
+A preserving draw costs at least L_T by telescoping on this
+prefix. Every other draw pays nonnegative angular cost. Hence
+
+ R_j <= C sum a_i - (1-p_j) L_T(a),        (1)
+
+ C=E+(1-E) x^2/(2j^2).
+
+Here 1-E is a lower bound on the modulus. When j=18 and T is
+set to the upper turn, use the actual nearest facet of Pi_18,
+giving total turn pi and C<=pi^2/(2j^2), by exteriority.
+The code uses a lower pi in the angular loss. This special
+test is invoked at a positive floor only.
+
+For fixed p the right side is convex and symmetric in the
+radii, since L_T is a minimum of linear forms. With sorted
+lower and upper lists, the maximum occurs among the j+1 lists
+consisting of a prefix of uppers followed by the remaining
+lowers. Indeed for fixed total this greedy allocation with at
+most one intermediate value majorizes the given vector by
+partial sums. The intermediate coordinate can be moved to
+one of its endpoints by convexity. Either move leaves the
+list sorted. On each trial list lower bound L_T by (3) of
+CUT-PATH and zero, using the same trial list on both terms
+of (1). The minimum radius in that bound may always be
+replaced by the common lower floor.
+
+Do this separately at both endpoints of the current probability
+interval. The chord of these upper values is an upper bound
+throughout since (1) is affine at fixed radii. Raise the right
+endpoint if needed to get nonnegative slope. Round slope up
+while keeping the left endpoint fixed or raised. Add this
+single affine inequality to the dual test of CUT-PATH. This is
+the percent loop in joint. The last-row shift and fee loops
+also try a few extra values by exactly the same proof as before.
+
+2. Proper and full prefix tests
+
+Here theta=2 pi(2/3+t/57). For .41<=t<=.50 use decreasing
+radii with the following leading floors in thousandths
+
+ K'=(1000,991,983,973,965,957,948,940,932,923,915,908,898,820,820).
+
+Use PREFIX-CYCLE at h=18 with k=11, the conjugate of 25 modulo
+36. Its charges are checked again with K' in price90.py.
+Hence g_18<.274/a_18 if a_18>=.520. Use also the following
+TWO-WINNERS tests with the normalization of PREFIX-CYCLE.
+
+  h   stride  floor a_h   projection interval   consequence
+ 18     12      .730          [.125,.17]        g_18<=.300
+ 19     12      .720          [.79,.85]         g_19<=.310
+ 20     13      .720          [.46,.52]         impossible
+
+These are proved exactly as in PREFIX-CYCLE section 4. In a
+band with gap lower bound l>0 the first cycle test also gives
+a_18<=max(.520,.274/l). Use the implications in both directions
+as appropriate. The path test can take prior floors when they
+were obtained under the same band hypotheses. It is still
+applied only to a full list of bounds outside a goal subcall.
+
+3. Replay
+
+Use NumPy, SciPy, g++ and the dependencies price81.py and
+bridge51.py in this directory.
+
+ python3 -I -B price90.py
+ python3 -I -S -B tilt90.py
+
+The second check uses the first as a lemma. All 165 leaves
+pass. To aggregate a trusted receipt use
+ python3 -I -S -B tilt90.py join tilt90-receipts.txt
+The compiler warning about adjacent if statements is harmless.
+The 19 and 20 tests are independent under the shared guard.
+
+Both endpoint polygons survive at order 19. The test on the
+20th radius is invoked only to exclude a positive value above
+a threshold. Thus DESCENT applies. From PREFIX-CYCLE this
+gives 338/565 incidences on 9 through 22 and 94 direct tasks
+remaining, with 62/63 noninitial chambers at 20.

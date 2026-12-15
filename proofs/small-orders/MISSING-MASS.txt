@@ -1,0 +1,210 @@
+Accounting for the missing mass twice
+=======================================
+
+Private computer-assisted proof candidate. This closes
+(7,11) and (9,13) at order 17 for ordinary PM. See
+ROW-RESOLVENT and the dependencies there. In the first
+argument the same mass drives a tail and weakens its
+longest cycle. In the second one a return following an
+exit still contracts.
+
+1. Feedback in the short-tail estimate
+
+Let B be the m-row tail, x_i its diagonal and u_i its
+row deficiency. Set q=sum u_i. This is also the total
+column deficiency, and the expected number of crossings
+in either direction. In ROW-RESOLVENT section 1 take
+the deterministic extreme rows after pulling out a factor
+
+    t_i=(1-x_i-u_i)/(1-x_i) <= 1-u_i
+
+from the off-diagonal row of P. At x_i=1 set t_i=0.
+Thus every weight w_i gets multiplied by t_i. All the
+bounds on the positive part of the projected cycle
+product survive. For a cycle on all m labels that bound
+even gets multiplied by
+
+    prod t_i <= (1-q/m)^m = f_m(q).
+
+The path numerator factors can only shrink. Factors from
+disjoint cycles must still be compared to the projected
+determinant as in ROW-RESOLVENT.
+
+At m=3 in the range of guard369 use
+
+    K >= .971 - .111 f_3(q).
+
+Indeed for a 3-cycle the projected denominator times the
+last modulus and r^2 is bounded below by the interpolation
+between .86 from guard369 and r^3>.971 at vanishing cycle
+product. Here c<0 so |lambda-x_j|>=r. For a shorter cycle
+the projection dominates the modulus and one as before.
+
+At m=4 in the range of guard356 use
+
+    K >= .954 min(.58, 1-.598 f_4(q)).
+
+The full cycle meets the path. Use .978(.992)^3>.954
+and the 4-cycle estimate. Products of shorter cycles
+obey the .58 estimate for one or two 2-cycles. For a
+single 3-cycle met by the path use .925. If missed by
+the path we need the projection relative to the modulus
+of 1-W. Here Re W<=.19 by maximizing 3x(.875-x)^3 on
+[0,.875] in the scalar reduction (negative mean parameter
+gives nonpositive real part). If Im W<0 the mean parameter
+is above 1/sqrt(3), so |W|<.03. Thus when Im(1-W)>0 the
+projection is at least .94 times the modulus. On the other
+side it is at least the modulus, since Re(1-W)>0.
+
+To apply either formula, start with .86 or .383 respectively.
+If z is a positive lower bound on the leading tail radius
+and R an upper bound on the radial loss, use
+
+    q >= max(0,K-R/z)
+
+by ROW-RESOLVENT section 5. Substitute this lower bound on
+the right of the formula five times with outward rounding.
+No convergence or uniqueness argument is needed. Apply both
+rows of that section, including the multiplicity constraint.
+The new guard is used in rem381 and rem378 respectively.
+
+2. A contracting return
+
+Use FIRST-EXIT sections 1 and 2 at an exact hull count h<n.
+Write k for a power with return angle delta in (0,1] after
+reflection if needed. The upper bound tau on
+(r^(-k)-cos delta)/sin delta is at most .4 here. Use the
+bounds there on eta,S,T,Z including Z<2 eta. Write H for
+a certified disk radius. Suppose the first h labels are
+exactly the vertices, once each, and a_(h+1)<=b. We no
+longer need b<H.
+
+Choose rho>=r, rho<=1. For example HULL-RETURN implies
+
+    r^k (cos delta+tan(pi/h) sin delta)<=1.
+
+This follows from S>=0 with the exact return tangent.
+Let G bound the total deficit of the return against the
+normalized outgoing facets. Put q equal to the expected
+crossing count at this cut. Then if
+
+    H G < H-rho^(k-1) b,
+
+we have q<1 and
+
+    H G >= q sum_(j=0 to k-1) (1-q)^j [H-rho^(k-1-j) b]_+.     (1)
+
+Indeed at the first exit the remaining value lies in K
+and has modulus at most rho^(k-1-j) b. Test it against
+the starting facet whose distance from zero is at least H.
+The first step already proves q<1. Use the pre-exit column
+mass bound in FIRST-EXIT at later steps. The right side
+increases in q, by summation by parts since the bracket
+decreases with j and the geometric partial sums with factor
+q equal 1-(1-q)^l. Round a successful upper test P on q
+outward.
+
+In the same argument one can always charge [H-a_l]_+ at
+exit to label l. Also 1-a_l <= [H-a_l]_+ + 1-H. Hence
+
+    R_h <= H G / sum_(j=0 to k-1) (1-P)^j + (1-H) P.
+
+When b<H we also retain the original FIRST-EXIT check.
+
+3. Implementation details for (9,13)
+
+Use SEVEN-17 section 4 down to height nine. In the final
+hull loop apply (1) at start=h. Test powers 1 through n
+for nonwrapping distance intervals away from zero and
+avoid a crossing of the half turn. Compute an upper tau
+with (1-E)^k, lower sine at the lower end through degree
+seven and lower cosine at the upper end through degree six.
+Use the alternating upper ninth degree for atan and the
+lower cubic for the Z test. For rho round the positive
+kth root upwards using the lower trigonometric bounds,
+with one as fallback. For k=1 take rho=1. Use the disk
+bounds from the existing hull test. The additional
+drop line with tau<=.300 cannot activate here. The mixed
+angle exceeds .60, and the d-step tangent must be at
+least tan(pi/9) when the hull count is nine. More generally
+for the forward estimate here f is the smaller of the d
+chord coefficient and E/t0 after the update. Throughout
+327..437, t>=.319 and t<=.428, E>.006. The loss at both far ends is above .006 by the chord
+formula with sin x >= x-x^3/6 and cos x >= 1-x^2/2.
+Thus d E/D>.26
+and D/2>.076, which also suffices.
+
+To recognize the vertex labels it suffices to have b below
+a lower bound on all vertex radii. Use H, or when h=d use
+(1-E)^(h-1) if the first h orbit cones are disjoint.
+Indeed each orbit point of a maximal mark requires a
+vertex whose projection on its ray is at least (1-E)^j.
+For x=1-(1-E)^j the cone half-angle is at most
+sqrt(2x)/(1-x/3) when this is at most .5, by the upper
+cosine quartic. Compare each pair by the minimum circular
+distance of their powers on the panel. No multiple up to
+n crosses zero in these Farey interiors.
+
+In thirteen356 take G as in FIRST-EXIT, bounding sine by
+the angle. In rem378 use the following refinements.
+
+* Once the labels are known, improve H to at least
+  a_h/sqrt(1+tau^2), using a current floor on a_h. Every
+  outgoing normal has absolute angle at most eta.
+* In the log increment argument of HULL-RETURN the price
+  of d_i is at least 2 tan(l_i/2), the minimum integral
+  of sec^2 over an interval of length l_i. Thus if
+  w=[2 pi/h-sqrt(2T)]_+, replace Z by Z/(1+w^2/12)
+  in G. Indeed all l_i>=w and 2 tan(l_i/2) is at least
+  l_i(1+w^2/12), so the scaling argument of FIRST-EXIT
+  applies to the enlarged d_i. The older bound suffices
+  for the preliminary angle test. Use the upper quintic
+  for sin delta and retain the factor rho^k in G.
+
+4. Application to (7,11)
+
+Use guard366 with PARTIAL-SUMS sections 1 and 2, h=11,
+stride three. The reflected angle is
+2 pi(3/11+(1-t)/77). On 556<=1024t<=614 its offset is
+in [.0326,.0376]. Use E<=.0096 and floors in thousandths
+
+    1000 990 981 971 961 952 943 860 860 860 860.
+
+Use the lesser slack from the radial bound and the facet
+bound h y .0376 / cos(pi/h), with y<=.210. The table
+in thousandths is
+
+    lower gap     170  180  200  218  235  245
+    upper loss     93   90   85   77   70   65.
+
+The same implication holds on each subbox satisfying
+the floors, as used in solve. Additional subdivisions in
+these drivers are bisections of a single radius or gap.
+In rem381 the outer rectangle budget is also increased.
+
+5. Coverage and replay
+
+Start with ROW-RESOLVENT section 6. Run guard366.py and
+check105.py DRIVER.py with python3 -I -B. For each line
+run python3 -I -S -B DRIVER.py i k for every 0<=i<k.
+Here the panel range is inclusive in left indices over
+1024. The last column counts the still unpaid indices
+after combining all preceding rows for that chamber.
+
+  chamber    driver        k    panels      left
+   7,11      seven350      4    490..613      50
+             rem355        6    556..613      22
+             rem369        6    571..597       2
+             rem381        2    587..588       0
+   9,13      thirteen356   9    327..437      30
+             rem378        8    390..429       0
+
+Each partial shard emits a receipt before failing its
+assertion if it has unpaid panels. check384.py checks the
+source pins and the combined sets, including the part
+numbers. This is a coverage check, separate from replay.
+
+With DESCENT these add nine chamber incidences. At 17 the
+total is now 45/47. Only (9,10) and (9,11) remain at this
+order. Total 432/565 at 9 through 22. Independent review
+and full replay remain desirable.

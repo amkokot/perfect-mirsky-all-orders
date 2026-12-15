@@ -1,0 +1,80 @@
+Order 20, adjacent denominators 10 and 11
+=========================================
+
+Private research proof for checking. Reflect the angle to
+
+ theta=2 pi (1/10-t/110), 0<=t<=1.
+
+Assume exteriority to the PM union. Write b=pi/20, B=3b.
+In the frame rotated by B the real part of lambda is greater
+than cos b. The modulus lies between cos b and 1.
+
+Run the stopped-cut argument as for FLOW-20 on the entire
+interval. Here M=20 so only the gaps at e=11 need a band split.
+Replace the last path test by the following two implications.
+The function named sieve in block invokes only these implications.
+No Sieve::check or search over path probabilities is needed.
+
+1. For 300<=1024 t<=900 the angle theta-B is positive and
+sin(theta-B)<=.9 sin b. Thus the orthogonal projection coordinate
+of TWO-WINNERS lies in [.05,.95]. A last radius at least .870
+gives the contradiction immediately by that theorem.
+
+2. Suppose 300<=1024 t<=760. Now the imaginary part of lambda
+in the same frame exceeds .111. The checks of these trigonometric
+bounds are at the end of pair74.py. Write a for decreasing radii
+in maximum normalization. The following entire box is impossible
+
+ 1000 a >= (1000,993,987,982,977,972,967,960,955,905,
+              905,850,770,720,660,610,570,520,465,375),
+ a_i-a_(i+1) <= .100   (11<=i<=18),
+ a_19-a_20 <= .130.
+
+We may assume a_20<=.870 by part 1. Put X_i=a_i^2.
+Use CYCLE-PRICE and ORDER-21, sections 1,3,4,5, at three price
+pairs. The first ten rows have direction B+y, the last ten B+w.
+
+ (y,w)=(0,0), (.040,-.020), (.020,-.020).
+
+Since y>=-w>=0 in this range, the sine coefficient after summing
+against X is nonnegative. For x=y,w use the lower reference
+
+ cos b cos x + .111 sin x.
+
+This is a strict lower bound on expectation after summation.
+For each price some interval partition must beat the reference.
+The same X has to work for all three prices.
+
+In enumerating compositions split a block of length 2 through
+5 at constant direction into singletons for scoring, as in
+ORDER-21. For the first price omit the whole cycle and the split
+into two tens. Each block on either path has top cosine exactly
+cos b, so neither path can beat the reference. All other paths
+are tested with the integer comparisons in pair74.py. Use only
+sorting, the box and the gap upper tangents from ORDER-21.
+Lower gap secants are unnecessary. Every further diagonal is
+checked by leading continuants and the cyclic determinant.
+The trigonometric rounding of ORDER-21 applies unchanged. All
+price angles are below .52 and the sums involve at most 20 terms.
+
+There are five surviving paths at the first price. Only two
+pairs survive after adding the second. Both require the first
+path to split into 11 and 9. The second path would have to be
+the whole interval or a split into two tens. The third price
+eliminates both possibilities. This proves part 2.
+
+Replay with g++, NumPy and SciPy installed
+
+ python3 -I -B pair74.py
+ python3 -I -S -B dual74.py
+
+The second check uses the first result and TWO-WINNERS as lemmas.
+All 261 leaves pass. For aggregation of trusted output only use
+ python3 -I -S -B dual74.py join dual74-receipts.txt
+SHA256 of that receipt file
+14ff5d747e2768c576215ecd99c115a646b1c570e57d3d1e5972c0c60b19fd25.
+
+M=20, so this adds only one incidence. The running count from
+FLOW-20 is now 335/565 at 9 through 22 and 96 direct tasks left
+by this route. At 20 we have 60/63 plus the first chord. The
+open pairs are (2,19), (3,19), (3,20).

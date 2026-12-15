@@ -1,0 +1,192 @@
+GOAT | The two sides of i at eleven: (4,9) and (4,11)
+=======================================================
+14 December 2026. Ordinary PM, computer-assisted proof candidate.
+
+Each line rules out simultaneous strict excess over the two indicated
+supporting lines for an eigenvalue lambda of a real doubly stochastic
+matrix of order 11. Turns are fractions of a full turn. A normal psi
+in the table is in units of pi and has height cos(pi/m) for its m-gon.
+
+  turns           L, m          R, m         t        a
+  2/9 to 1/4      3/8, 8        5/9, 9       .42      .131
+  1/4 to 3/11     5/11, 11      5/8, 8       .80      .124
+
+The two excesses are necessary for exteriority in the open interval.
+The corresponding rays are covered by the polygons. In particular the
+first proof transfers by identity padding to BOTH ten and nine: the
+only polygons assumed there are Pi_8 and Pi_9. No transfer of the
+second proof is claimed.
+
+1. Selector and one-wave tests
+------------------------------
+
+Use the closed triangle Z and the selector of RINGS-9.txt section 1:
+the two root vertices and the intersection of the support lines, with
+weight t on L and 1-t on R. The chord is valid by determinant one and
+denominator sum >11. In the following angles in exponents include pi.
+Write e(t)=exp(2 pi i t), u=t exp(-iL)+(1-t) exp(-iR) and C for the
+same weighted average of heights. Some permutation of a Birkhoff law
+has strictly negative cost
+
+   C ||x||^2 - Re(u sum_i conj(x_i) x_{P(i)})
+
+on the SAME nonzero centered vector x for which Bx=lambda x. Its
+h-cycle in successor order costs g(h,k)=C-Re(u e(k/h)) on each
+|w_k|^2, w_k=sum_j e(-kj/h)x_j/sqrt(h). The negative modes in both
+cases are exactly (4,1), (8,2), (9,2), (11,3), all others positive.
+Retain the named cycles, replacing the rest by the indicated rate
+times squared norm. The resulting cost F is still strictly negative.
+
+   retained       remaining parts                 rate    partitions
+     11           none                              -          1
+      9           any partition of 2               .86         2
+      8           any partition of 3                a          3
+      4           parts <=3 or 6+1                 .07         9
+      4+5         any partition of 2               .86         2
+      4+7         none                              -          1
+      4+4         any partition of 3                a          3
+
+Use the price test of BALANCE-10.txt section 1, restated in RINGS-9
+section 1. For each row the checker adds separate nonnegative multiples
+of F and the other nonpositive forms to every physical edge and every
+triangle corner. Strict positive definiteness gives a contradiction
+on x after averaging with the actual entries of B and barycentric
+weights of lambda. These are not equations on the selected permutation.
+
+For the 9- and 11-cycles use the projected directed test of RINGS-8
+section 2 with normal 5 pi/h. These are endpoint supports for h equal
+to the other denominator. For the remaining h every vertex of Z
+projects above cos(pi/h)+.009, checked directly. No extra polygon is
+assumed. Frequencies and two tied shifts are
+
+   h=9    k=2   shifts 1,6;       h=11   k=3   shifts 1,8.
+
+Indeed k times the shifts gives residues 2,3. The projection onto
+mode k is nonzero by F<0. With S_ij the score against the projected
+row, the two tied sums are H=cos(pi/h)|w_k|^2, while the actual
+active sum is larger. Solve the two potential equations (3) of
+RINGS-9; the difference of shifts is a unit modulo h. A negative
+defect (4) is necessary. Rotate the ring to receiving row 0 and cover
+every wrong shift and every missing column for an outside arrival.
+This costs 16 and 9 rows respectively.
+
+Put psi equal to the 8-gon normal. For a single 4 or 8 use the
+period-four form of RINGS-9 section 3:
+
+   S_ij=Re(exp(-i psi) conj(w e(i/4)) x_j),    w=w_{h/4}.
+
+The sum of the active columns' references S_{j-1,j} is
+sqrt(h) cos(pi/8)|w|^2, strictly less than the actual active score.
+Rotate the winning improvement to receiving class 0. For h=8 a
+further rotation by four can always put the tested active column
+in the first copy, preserving that class. Check columns 0,2,3
+against their references and an outside arrival against every
+missing class 0,1,2,3: seven rows each. For the 8 this excludes
+even the relaxed rate-a cost for every labeling.
+
+2. Weak cycles
+--------------
+
+For 4+h, h=5,7, let w be the square's frequency-one coefficient
+and p the other coefficient at frequency 1,2 respectively. Only w
+can be profitable. Use the square comparison just given, with the
+other cycle and (when present) the paid labels as distinct arrival
+types. Each type can supply its first label by cyclic rotation or
+permutation. This suffices alone for 4+5 in (4,11).
+
+In the remaining three cases impose |p|<=l|w| as a quadratic cap
+in these tests, l the first cut below. At or above the last cut r
+test just F and r^2|w|^2-|p|^2. In between, for every consecutive
+pair of cuts use the disk (6) of RINGS-9 centered at zero angle,
+half width pi/(4h). The independent rotations generate every
+(4h)-th root, since h is odd and the frequencies are primitive.
+No arrival label is then fixed.
+
+  (4,9)    both h     .85   1.10   1.50
+  (4,11)   h=7        .90   1.12   1.40   1.70
+
+3. Two squares: fusion or interlacing
+-------------------------------------
+
+Write A,B for the squares, w,p for their frequency-one coefficients
+ordered by |w|>=|p|, so w is nonzero. In all tests we may include
+four nonpositive forms: minus the rate-a costs of the concatenations
+of A and B both starting at label k, k=0,...,3. Section 1 has
+already excluded these relaxed costs being negative. We can take
+the merges after any relabeling.
+
+For |p/w|<=.75 take the cap and the square test on A. Both B and
+the tail can supply their first label. This costs 11 rows.
+
+Otherwise keep |p|^2-|w|^2 and rotate B to make arg(p/w) lie in
+[-pi/4,pi/4]. Strengthen F by charging the last three marks y
+
+   .86 ||y||^2 + (a-.86)|q|^2,
+
+where q is their unitary frequency-one coefficient in successor
+order if a triple, arbitrary order otherwise. For a triple the
+other two frequencies cost >.86. For 2+1 and three singletons
+even the scalar .86 rate is valid. The bound permits a cyclic
+rotation of these marks independently of the ratio. The merges
+still use just a, not this stronger charge.
+
+Near alignment, take the disk [.75,1] of half width .10 pi about
+zero. Fuse the two square waves: the frequency-two coefficient in
+the order A then B is (w+p)/sqrt(2), nonzero. The projected test of
+section 1 on this list needs no eight-cycle permutation assumption:
+it uses only Bx=lambda x and the sum of the references. Simultaneous
+rotation moves the receiver to class 0. We do NOT have a free swap
+of the ordered cycles. Test the active or missing column in EACH
+copy, 14 rows. Listing B first for the second set only changes
+the enumeration of columns, not the ordering constraint or F.
+
+On the remaining closed arcs take disks [.75,1] with center
+delta .175 pi and half width .075 pi for delta=+1,-1. Put A_i at
+2i and B_i at 2i+delta modulo eight. Project this time onto the
+FIRST mode of this interlacing. Its coefficient is
+
+    (w+exp(-i delta pi/4)p)/sqrt(2),
+
+again nonzero since the adjusted relative phase has positive cosine.
+Use the directed test with the same psi, shifts 2,1 for (4,9) and
+2,3 for (4,11). The projected shift sums tie at the support. No
+assumption on actual angular sorting is needed. Simultaneous rotation
+preserves the disk and moves the receiving row to parity 0 or 1.
+For each parity and each sign test six internal and eight external
+defects, including every possible missing column. This costs 56
+rows, for 81 in all for the double square. Endpoints are included.
+
+4. Exact replay and limitations
+--------------------------------
+
+From the tree root, standard-library Python 3.10 or later:
+
+    python -I -S -B notes/winner-prices/fourths.py
+
+Inputs alongside: rings.py, balance.py, verify.py, fourths9.json,
+fourths11.json. Expected: 21 partitions each, 144 and 142 rows,
+17,856 and 17,608 strict checks. Optional untrusted proposal search
+from this directory: python -B fit.py --fourth 9 NEW.json or
+python -B fit.py --fourth 11 NEW.json with NumPy and SciPy.
+
+The integer encoding and error proof are as in RINGS-8 section 5.
+Both determinants exceed .50. Unit-phase errors <10^-21 and corner
+errors <10^-18 suffice also for the off-endpoint margins. Disk
+half widths are <=.10 pi and cross coefficients <4. The new tail
+projector costs one additional Fourier square with coefficient
+of modulus <1. Its entry error is <10^-18 since Fourier components
+are bounded by 4 with errors <2*10^-20. Thus all assumption entry
+errors are <10^-15, including the projected two-potential walks.
+At most eight multipliers <=10^6 per comparison, corner products
+and final component rounding at 10^-12 give entry error <2*10^-8.
+The operator error in dimension ten is below the 10^-5 diagonal
+reserve in the Gaussian-integer leading-minor checks.
+
+Controls: 14 geometry, spectrum, dimension and shift errors, 36
+damaged data rows and disabled assertions were refused.
+Numerical diagnostics only: separate FFT, successor swap and
+least-squares evaluations agreed on 7,029 and 6,894 form values
+within 4*10^-15. A scalar triple rate alone failed to produce the
+interlaced certificates, and a disk alone with merges failed near
+alignment. Neither failure is an impossibility theorem. Independent
+review of the argument and implementation is still needed.

@@ -1,0 +1,115 @@
+Pricing the last block using a single complex row
+==================================================
+
+Private ordinary PM research for independent review. This
+is a necessary inequality for the same witness law as in
+CYCLE-PRICE. It gives a way to include more than one test in
+a single search for a winning partition.
+
+1. The row constraint
+
+Let the marks be z_i, sorted by decreasing radii a_i, a_1=1.
+Use X_i=a_i^2. Let P be a random permutation with the given
+doubly stochastic mean, with E z_P(i)=lambda z_i. Split P at
+all preserved prefixes. Denote the last block by (i,n]. Write
+x=a_(n-1), y=a_n. Use these events
+
+  D     i=n-1      fixed last label
+  W     i=n-2      exchange of the last two
+  B_i   i<n-2      all other possibilities by starting cut.
+
+Also use D, W and B_i for their probabilities. These events
+are exact. In particular P(n)=n implies the prefix of length
+n-1 is preserved. On B_i, |z_P(n)|<=a_(i+1). The last row gives
+
+  |(lambda-D)z_n - W z_(n-1)| <= sum_i B_i a_(i+1).
+
+Take k>=|1-lambda| and c<=Re(exp(-i R) lambda). Since
+|lambda-D|<=1-D+kD, both of the following columns have
+nonpositive expectations under this same permutation law.
+
+   event      U                   V
+   D         -k y                 (c-cos R)y
+   W          x-y                  c y-x
+   B_i       -a_(i+1)-y           c y-a_(i+1)
+
+Indeed use first the triangle inequality bounding W x,
+then project lambda-D in direction R before taking absolute
+values. One may increase a_(i+1) to one in these bounds.
+Even the cruder version distinguishes two ways to break
+the penultimate cut, depending on whether the last label
+is fixed. No phase assumption on the last pair is needed.
+
+2. Adding the columns to a list
+
+Suppose a price list has a strict lower target for the
+expected score. For each draw subtract the score from that
+target, and add any nonnegative combination of U and V.
+The result has strictly negative expectation. There must be
+a single partition at which the whole expression is negative.
+Use CYCLE-PRICE to majorize the score on each block and
+charge the added price on the final block. In particular
+there is no requirement that U or V be nonpositive on that
+partition. Optimizing for each expression separately and
+requiring their winners to coincide would be unjustified.
+
+Every list still uses the same squared radii. All disjunctive
+arguments and the integer search proof in PROFILE-CLAUSES
+apply with the resulting rows. Different lists may use
+different multipliers and different winning partitions.
+
+Here are two conversions to linear inequalities in X.
+
+(a) For l<=x<=h with h+l>0 and any t>0 use
+
+   x >= (X_(n-1)+l h)/(l+h),   y <= (X_n/t+t)/2.
+
+This works for U with the cruder bound one. For example in
+the (3,13) chamber at order 14 conjugate the angle to
+2 pi(1/3-t'/39), 0<=t'<=1. Then |1-lambda|<=sqrt(3)<1.733
+by |lambda|<=1 and cos(theta)>=-1/2. For multiplier omega,
+start every path at -omega(1+y). Add omega(1+x) for W and
+omega(1-.733y) for D. Apply the two displayed bounds and
+use X_1=1 to absorb constants. When computing a lower bound
+for the dynamic program, minimize these additional terms
+on the entire radius box, including ranks outside the block.
+
+(b) Use x U and y V instead. These columns still have
+nonpositive expectation. All mixed products have nonpositive
+coefficients. In each of them one may use
+
+    a_i a_j <= (t_j X_i/t_i + t_i X_j/t_j)/2
+
+at arbitrary positive scales. This is exact at radii t_i,t_j.
+All other terms are already linear. It also works without
+a positive lower bound on the final radii.
+
+3. A general prefix version
+
+Fix h<n and a direction psi with
+Re(exp(-i psi) lambda)>=1-b. A further admissible column is
+
+  -b sum_(k<=h) a_k
+  + 1_{cut h broken} (a_h-a_(h+1))
+  + sum_{(i,j] complete blocks with j<=h}
+     a_j m [1-cos(dist(m psi,2 pi Z)/m)],     m=j-i.
+
+In fact the total of a_k minus the projected input in the
+phase frame of each k<=h has expectation at most b sum a_k.
+For a draw it pays the radial deficit and nonnegative angular
+losses. The deficit covers the indicated gap. Each complete
+block contributes at least the displayed angular term by
+using the minimum radius and the unit-radius cyclic bound
+of CYCLE-PRICE. The gap charge belongs to the unique block
+crossing h. Assign any phases on zeros.
+
+Multiply by a_h to square the radii. Use the same mixed
+product upper estimate on negative terms. On positive terms
+a_j a_h with j<=h and 0<=l<=a_h use
+
+   a_j a_h >= (X_h+l X_j)/(1+l).
+
+This is (a_j-a_h)(a_h-l a_j)>=0. Thus the same machinery
+permits arbitrary finite nonnegative mixtures of these
+prefix charges, the final row and the angular score. This
+lemma by itself gives no new order or HJL replacement.

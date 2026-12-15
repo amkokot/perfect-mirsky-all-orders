@@ -1,0 +1,26 @@
+[
+  {
+    "shard": 0,
+    "sha256": "7e30f5f36b006de4d42d1b264cbbd61e4dfcdd32d4766d6a64448e26e0fcff47",
+    "exit_code": 0,
+    "paid": true,
+    "output": "PASS 0 790 2879",
+    "log": "check-0.log"
+  },
+  {
+    "shard": 1,
+    "sha256": "7e30f5f36b006de4d42d1b264cbbd61e4dfcdd32d4766d6a64448e26e0fcff47",
+    "exit_code": 0,
+    "paid": true,
+    "output": "PASS 0 680 2429",
+    "log": "check-1.log"
+  },
+  {
+    "shard": 2,
+    "sha256": "7e30f5f36b006de4d42d1b264cbbd61e4dfcdd32d4766d6a64448e26e0fcff47",
+    "exit_code": 0,
+    "paid": true,
+    "output": "PASS 0 560 6330",
+    "log": "check-2.log"
+  }
+]

@@ -1,0 +1,159 @@
+Shared profile constraints and prices beyond the cone
+=======================================================
+
+Private ordinary PM research. These are proof reductions and
+partial execution records. They do not prove a full order.
+Use RANK-PRICES, ROTATED-VERTICES, CYCLE-PRICE and TWO-16.
+All radii are decreasing and normalized to a_1=1. Write
+X_i=a_i^2, g_i=a_i-a_(i+1). The chamber coordinate is t.
+
+1. Reusing the actual reason for a contradiction
+
+For each price list at least one of its possible winning
+partitions must work at the same X. Different lists can have
+different winners. Suppose one has selected one possible
+winner for each of some lists and derived a contradiction
+by a nonnegative integer combination of linear inequalities.
+Each row used comes either from the base domain or from ONE
+specific selected option. Keep only the options used with
+nonzero coefficient. No feasible profile can select all of
+them at once. The same applies to a single violated row.
+
+Encode such an impossible set as a mask. At a partial
+selection S choose any remaining price list. If a candidate
+option o would complete a known impossible set, it can be
+skipped. Record as its reason the known set minus o. For
+other choices use a recursive proof and take the impossible
+subset it returns, again removing o. If some proof did not
+require o, return that subset immediately. Otherwise the
+union of all these reasons is impossible: given all its
+members, every option for the chosen list fails. No
+assumption about the order of the search is required.
+In particular conclusions persist when more price lists
+are added. At the root require the empty set.
+
+guard810.py implements this argument for one difficult
+profile below. The LP multipliers are rounded to nonnegative
+integers. The signed residual minimum on the original box
+must be strictly positive. Options are identified by their
+exact price list, target and partition. Retaining only
+short reasons in the cache loses no coverage. The initial
+lists in seeds were suggestions extracted from a partial
+run of guard746. Every comparison is made anew.
+
+2. Two targets for one list
+
+Take a complex number w in the two exterior half-planes
+whose normals have arguments L<R, R-L<pi. Let A lie inside
+both complementary closed half-planes. Then projection of
+w on any direction in [L,R] strictly exceeds that of A.
+Suppose also Im(exp(-i L) w)<=s, and let D have coordinates
+(c_L,s) in the L frame, c_L the left supporting cosine.
+On [L-pi/2,L] the projection of w is at least that of D,
+strictly in the interior and at L.
+
+Give the rows arbitrary directions u_i in an interval
+of length less than pi contained in (L-pi/2,R]. For the
+total target use the vector sum of X_i exp(i u_i). Its
+argument is in that interval. Thus the expected score
+strictly exceeds the smaller of the two linear forms from
+A and D on the WHOLE list. One can try both alternatives
+against each possible winning partition. No rowwise minimum
+and no sign assertion about the sum are needed. The conclusion
+follows by proving infeasibility for every surviving alternative.
+Use just A if the directions lie inside [L,R].
+
+3. Application to (7,9) at 15
+
+Take theta=2 pi(3/7+t/63) and w=-conjugate(lambda).
+Thus arg w=pi/7-2 pi t/63. Use Pi_14 and Pi_9, with
+L=pi/14, R=2 pi/9 in the w plane and c_L=cos(pi/14).
+The reversed normal at Pi_9 in the lambda plane is 7 pi/9.
+The coordinates of A in the B=pi/8 frame are
+(.987637,-.007430). The two comparisons are in guard785.
+At 460<=1024t<=790 we may take s=.18 by sin x<=x
+and the radius upper bound one. Use u_i=B+x_i, where
+-.168<=x_i<=.305 for guard785 and guard793. In guard801
+allow -.560<=x_i<=.305 and use section 2. The angular
+scores in the original lambda plane use prices pi-u_i.
+All partitions are admitted. There is no compression
+or ordering restriction on these prices. The total twist
+is below 51, so the distance to the nearest turn uses
+multiples zero through eight. The cosine at that distance
+uses the Taylor and pi errors of RANK-PRICES.
+
+guard801 begins with the exact normal L. A whole partition
+is discarded at that test if each block of length k has
+dist(13 k,28 Z)>=k. Indeed such a block at price 13 pi/14
+has spectral cosine at most c_L. This accounts for exact
+ties. Every other block comparison uses outward rounding.
+
+The base conditions on ranks 1 to 9, in thousandths, are
+1000 986 972 958 944 930 916 830 830. At 14 use guard786,
+TWO-WINNERS and PREFIX-CYCLE. If a_14>=.750, the gap g_14
+is at most .415. Thus always X_14<=9/16+2 X_15 by
+(x+.415)^2<=2 x^2+2(.415)^2. The two profiles are
+
+                  a_10..a_13 floors      g_9..g_13 caps
+ guard785/801     520 380 220 110          320 180 180 195 210
+ guard793         430 310 170   0          420 170 220 190 1000
+
+The second also requires g_9>=2.2/9, hence a_10<=.756 and
+X_9-X_10 >= (2.2/9)(2*.830-2.2/9) > .345. It is applied
+only for start nine with band index at least 15 and the
+first cap present. In each band the lower endpoint applies
+to the actual gap. The other profile includes the cases
+of a higher starting rank. Any missing upper gap bound
+can use 1 minus the next lower radius.
+
+In guard785 the last-radius intervals with indices 1..5
+passed. The first, [0,.125], did not. guard801 replaces
+that one by seven intervals on a_14 from 0 to .771.
+Indeed (.771)^2>9/16+2(.125)^2. The second profile uses
+guard793 at all five indices. Index 0 hit its search limit after 131187 calls. guard811 uses
+the same domain, earlier proposals and section 1 for a fresh
+check of that index. Each profile still requires
+all its tests. The main angular driver direct793 passed
+299 leaves CONDITIONAL on those exclusions. Its special
+assumptions use only Pi_14 and Pi_9 so they allow descent
+to 14 if completed.
+
+4. Application to (8,9) at 15
+
+Use ROTATED-VERTICES section 3 and guard735. guard749
+extends the high last-radius comparison through 1024t=684.
+Use 300<=1024t<=684. At a_15<=.720 the ordinary profile
+there passed guard733 except indices 1 and 2. Replace
+those two by guard779 indices 0 through 3. All four passed.
+The new proposal also optimizes against compressed runs.
+
+The other profile is for start nine and band index at least
+12 with a cap present. Thus g_9>=1.8/9=.200. In addition
+to the nine radius floors require floors .380,.290,.130
+at ranks 10 through 12 and gap ceilings .440,.210,.190,
+.205 at gaps 9 through 12. Then a_10<=.8 and
+X_9-X_10>=.20(2*.82-.20)=.288. guard746 tests this second
+profile. Indices 1 through 3 passed. Index 0 is also the
+target of guard810. It is sufficient to prove that range
+once. direct750 passed 460 leaves conditional on both
+profiles. To descend below order 15 a separate projection
+argument for the padded zero coordinate is needed, as in
+ORDER-17. Do not extrapolate the Pi_15 guard.
+
+5. Replay
+
+Use Python with assertions and one BLAS thread. Install
+NumPy, SciPy and g++ as for the other guards. Use the
+general forward tests and ROTATED-VERTICES section 1.
+For each profile program run python3 -I -B NAME.py i
+with the selected indices above. The two single guards
+guard786 and guard749 take no index. Use
+
+ python3 -I -B check105.py direct750.py direct793.py
+ python3 -I -S -B direct750.py 0 1
+ python3 -I -S -B direct793.py 0 1
+
+A PASS on a profile means the accepted arithmetic test
+succeeded on that domain only. The driver receipts do
+not replace proof of any missing profile or independent
+audit. In particular OPEN and timeout give no exclusion.

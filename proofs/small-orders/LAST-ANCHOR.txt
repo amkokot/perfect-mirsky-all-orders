@@ -1,0 +1,68 @@
+The rest of the turn after a large error
+=========================================
+
+Use ORBIT-BUDGET with the corrected traversal from HULL-COUNT.
+The following observation in PREFIX B holds at arbitrary height
+h>=3 under the stated angle condition.
+
+In the test for the bad probability, a preserving bad draw has
+an adjusted absolute principal argument t>=beta=theta0-aa.
+These arguments sum in absolute value to at least pi, since
+the adjusted total equals pi modulo 2 pi. Take beta>=pi/h.
+The ordinary unweighted circular loss is at least
+
+ 1-cos(beta) + (h-1)(1-cos((pi-beta)/(h-1))).                         (1)
+
+Indeed the other absolute arguments have total at least pi-t.
+Reduce them to that total, which can only lower the loss. At
+fixed sum <=pi replacing two terms by their average decreases
+or preserves the loss, since cos((x+y)/2)>=0. Averaging to
+equality gives the second term with t in place of beta.
+The resulting function of t is nondecreasing from pi/h to pi.
+Its derivative is sin(t)-sin((pi-t)/(h-1))>=0, because
+(pi-t)/(h-1) is at most both t and pi-t.
+
+Multiply by the minimum radius just as for the original first
+term in PREFIX B. This adds
+
+ 2 h rho (h-1)(1-cos((pi-beta)/(h-1)))
+
+to the first candidate for the nonleak denominator in the
+normalized guard. Use an upper bound on aa so beta is rounded
+down, and round the complementary argument down at this fixed
+choice of beta. There is no change in the probability numerator
+or in the bound for a leaking draw.
+
+At order 26 apply this only at exact height 14. Class 14 is
+allowed at this exact height as well as exact height 15, with
+the same entries and the actual h in every scalar test. Above
+height 19 use .058 since 4 sin^2(pi/26)>.058 by the cubic
+lower sine estimate. The count split with inside four-way
+tests may also be used for d=7,11, and rectangles from d=7.
+These change only which sufficient tests are attempted.
+
+Retaining the last reference
+----------------------------
+
+At h=n-1 with hz<4.5 on the unrestricted pass, a successful
+reference test still bounds the gap by gref and gives the
+next radius floor max(z-gref,refFloor), by INTERVAL-PRICE
+and JOINT-FLUX. If this is positive and n times this floor
+is below 4.5, append the cap and floor and repeat the reference
+test at n, retaining earlier anchors. Thus the last test has
+the same hypotheses as before. No moment test needs to be
+restarted after entering the small-radius regime. The final
+two-block test of ORBIT-BUDGET can still use the retained
+anchor even if the unanchored fallback loses too much.
+
+Replay with python3 -I -B last_anchor.py. Terminal receipt
+
+range 26 26
+guards 170 245 8911 3660
+last_anchor.cpp 89b1f3924cf2ec6b59bf7e4366dd2482bb279b82ccc45163d4902fbd15a13631
+last_anchor.py c5170134204ae45cc06382b6303462ce237c91c5329fdebf34887319974d28dc
+upper incidences 37
+37 410 0 0 4ecbc4a5a3b5
+lower from 26
+68 2517 0 0 ea494093ac88
+complete 26 26

@@ -1,0 +1,255 @@
+GOAT | Two tied shifts and interlaced five-cycles: (5,9) at twelve
+==================================================================
+14 December 2026. Ordinary PM, computer-assisted proof candidate.
+Base map: f9024eb741c92303e5ca0a1d8c9168ef9acfc402. Independent of
+any radius profile, lower-order closure, or order-thirteen calculation.
+
+Claim. An eigenvalue lambda of a real doubly stochastic B of order 12
+cannot satisfy both
+
+  Re(exp(-iL) lambda)>c,     Re(exp(-iR) lambda)>D,               (1)
+  L=pi/3, R=pi/2, c=cos(pi/9), D=cos(pi/10).
+
+Between turns 1/5 and 2/9 these are necessary for exteriority to
+Pi_9 and Pi_10 respectively. The two rays themselves are covered;
+reflect for the lower half. This is NOT a claim at thirteen.
+
+1. A selector between the normals
+---------------------------------
+
+Write e(t)=exp(2 pi i t). The chord from e(1/5) to e(2/9) supports
+the numerical ranges of all permutations of order 12: diagonalize
+their cycles and use Farey determinant one and denominator sum 14.
+It thus supports the numerical range of B by Birkhoff. Together with
+(1) it places lambda in the closed triangle with these endpoints and
+the intersection of the two equality lines in (1). A nonzero right
+eigenvector x is centered by column sums. Put
+
+  t=2/5, u=t exp(-iL)+(1-t) exp(-iR), C=tc+(1-t)D,
+  F(P)=C ||x||^2-Re(u sum_i conj(x_i) x_{P(i)}).
+
+In a Birkhoff law for B some P has F(P)<0. A cycle of length h in
+successor order has costs
+
+  g(h,k)=C-Re(u e(k/h)),    k=0,...,h-1,                         (2)
+
+on the squared moduli of its unitary Fourier coefficients
+sum_j e(-kj/h) x_j / sqrt(h). No pointwise arrow or eigenvector
+condition on P is used. The only negative modes are (5,1), (9,2),
+(10,2); all others are strictly paid. In particular g(4,1)>0 but
+is less than .00011. The replay checks all signs and the following
+partition ledger. A retained cycle keeps its entire cost (2). Other
+labels pay at least the indicated rate times their squared modulus,
+in total, by Parseval on each other cycle.
+
+   retained         other cycles             rate    partitions
+     9              any partition of 3       .226         3
+    10              any partition of 2       .746         2
+     5              7, 6+1 or parts <=3      .010        10
+     5+4            any partition of 3       .226         3
+     5+5            any partition of 2       .746         2
+
+Write F for the relaxed cost with these rates, so still F<0.
+For the single 5 row, if ONE outside label j is specified we may
+add .085 |x_j|^2 to F: after charging .010 the remaining cost on
+its h-cycle is at least
+
+       h |x_j|^2 / sum_k 1/(g(h,k)-.010)
+
+by weighted Cauchy on the inverse Fourier transform. The replay
+checks the coefficient for every allowed h. We never charge this
+extra simultaneously to several arrivals.
+
+Each case below uses the physical price test of BALANCE-10.txt
+section 1, with the triangle above and x=Xy, X the 11-row identity
+followed by a row of minus ones. For clarity, if the assumed
+nonpositive Hermitian forms are F and further forms H, the data
+give W, Hermitian A_i,B_j and separate nonnegative multipliers of
+all assumed forms for each comparison. Add the corresponding
+combination to each of
+
+    A_i+B_j-Her(W_i^* X_j)                            all i,j
+    Her(z W^* X)-sum_i(A_i+B_i)                        all corners z.
+
+All results are strictly positive definite. Thus the base forms
+are positive on y. Average with the actual matrix entries and with
+the barycentric weights of lambda. Both price sums cancel and we
+get Re((Wy)^*(lambda x-Bx))>0, impossible. This uses the SAME x
+in all comparisons; the price matrices are not the scalar potentials
+used next to find the cases.
+
+2. A directed defect on an active ring
+--------------------------------------
+
+Use h active labels with positive total mass, in a given cyclic
+order. Let psi be an odd multiple of pi/h such that
+Re(exp(-i psi) lambda)>cos(pi/h). Put
+
+  S_ij=Re(exp(-i psi) conj(x_i) x_j),
+  H=cos(pi/h) sum_{i active} |x_i|^2,
+  G_k=H-sum_{i active} S_{i,i+k}.
+
+Every G_k>=0: the cyclic shift has eigenvalues among the h-th
+roots. Fix shifts r,s with gcd(s-r,h)=1. Choose real potentials
+on active labels by
+
+  a_i+b_{i+r}=S_{i,i+r}+G_r/h,
+  a_i+b_{i+s}=S_{i,i+s}+G_s/h.                                  (3)
+
+Both right sides sum to H. Subtract the equations and go around
+the single step-(s-r) orbit starting with b_0=0; the last equation
+holds by equal sums. Gauge changes do not affect a_i+b_j.
+
+On active rows the actual B scores more than H, by Bx=lambda x.
+Hence some permutation scores more than H there. For each of its
+outside arrivals pair it arbitrarily with a different missing active
+column. The active potentials sum to H, so one of the following is
+negative:
+
+  E=a_i+b_j-S_ij     internal j, shift not r or s;
+  E=a_i+b_k-S_ij     external j, missing active column k.         (4)
+
+The two omitted internal shifts cannot lose by (3). All k must
+be tested; no assumption that this permutation equals P is made.
+We test E<=0. For the retained 9-cycle use psi=L, r=1,s=5
+in successor order. Positive mass follows from F<0. Rotate to
+i=0, permute the unstructured tail to put any arrival at 9.
+This gives 7+9=16 rows. In all symmetry reductions the equations
+are relabeled simultaneously; in (3) a rotation only changes the
+choice of additive gauge.
+
+3. A projected defect, including the repeated wave
+--------------------------------------------------
+
+Let the active cycle have h=5 or 10, w its nonzero coefficient
+at frequency h/5. Score the active rows instead by
+
+  S_ij=Re(exp(-iR) conj(w e(i/5)) x_j).
+
+The B score is sqrt(h) |w|^2 Re(exp(-iR) lambda). The sum over
+active columns of their reference scores S_{j-1,j} is exactly
+sqrt(h) |w|^2 D by the Fourier definition. Hence as before some
+permutation beats the reference. A used active column beats its
+own reference, or some external arrival beats the reference of a
+missing column, after pairing as in section 2. Test
+
+  S_{j-1,j}-S_{0,j}<=0        j=0,2,3,4;
+  S_{j-1,j}-S_{0,k}<=0        j=0,...,4, outside arrival k.        (5)
+
+Indeed a rotation moves the receiving row to class 0. Class 1
+cannot improve. Duplicate row classes have identical scores, so
+for h=10 an additional rotation by five can always put column j
+in the first copy, without changing the receiving class. No
+individual matching of the duplicated phases is assumed.
+
+Apply this first to the relaxed 10-cycle, k=10, giving nine rows
+which exclude F<0 for ANY labeling and the scalar .746 tail.
+For the single 5 use k=5 with the one-arrival supplement only in
+the outside cases: another nine rows. In these and subsequent
+uses a freely rotated outside cycle can supply its first label;
+unstructured tail labels are interchangeable. In both cases the
+only negative mode forces w nonzero.
+
+4. One weak four-cycle
+----------------------
+
+For 5+4 write w,p for their respective frequency-one coefficients.
+Here w is nonzero. For |p/w|<=.75 add |p|^2-.75^2 |w|^2<=0 to
+(5) on the five-cycle, with k=5 or 9 (four-cycle or tail). This
+costs 14 rows. No phase condition is imposed in these rows.
+At |p/w|>=1.30 use just F and 1.30^2 |w|^2-|p|^2.
+
+Throughout, for ratio modulus in [l,r] and angle in theta+[-eps,eps]
+with eps<pi/2 the following form is nonpositive:
+
+  K=|p|^2+lr |w|^2-(l+r)/cos(eps) Re(conj(w) exp(-i theta) p).   (6)
+
+It is bounded above by (|p|-l|w|)(|p|-r|w|). For [.75,1.30]
+independent cyclic rotations give every twentieth-root phase, so
+one row using F,K with theta=0, eps=pi/20 suffices. We do not
+fix an arriving label after spending these two rotations.
+
+5. Two profitable five-cycles
+------------------------------
+
+Order the waves w,p on cycles A,B by |w|>=|p|, hence |w|>0.
+In all these rows we can include five additional nonpositive
+forms. For k=0,...,4 concatenate the two cycles, each starting
+at its kth label, to make a ten-cycle. Take the NEGATIVE of its
+entire relaxed cost with the same .746 tail. This is nonpositive
+by the preceding relaxed 10-cycle exclusion, which applied to
+every labeling. We need not, and do not, negate a mere lower
+bound on some untested true cost. The merges may be chosen AFTER
+any relabeling.
+
+If |p/w|<=.81 use (5) on A with k=5 or 10 and the corresponding
+quadratic cap as in section 4: 14 rows. Otherwise rotate to give
+the ratio argument in [-pi/5,pi/5]. Keep the ordering form
+|p|^2-|w|^2 and use (6) with [.81,1]. For angles within .07 pi
+of zero this disk and the merges suffice: one row.
+
+For the two remaining closed arcs use center delta .135 pi and
+half width .065 pi, delta=+1 or -1. Interlace the physical labels
+into a ring of length ten by putting A_i at 2i and B_i at 2i+delta
+modulo ten. This is just a relabeling, NOT an assertion about the
+actual angular sorting of the vector. Use (3)-(4) with psi=R,
+r=2, s=3. Simultaneous rotation of A and B preserves the phase
+condition and moves the receiving row to 0 or 1 according to
+parity. We may still use 10 as the external label. For each sign
+and each parity check eight internal and ten external defects:
+72 rows. Neither reflection symmetry nor a second independent
+rotation has been used. This completes all 20 partitions.
+
+6. Replay and error budget
+---------------------------
+
+From the tree root, Python 3.10 or later, standard library only:
+
+    python -I -S -B notes/winner-prices/rings.py
+
+Expected: 20 winner partitions, 137 rows, 20139 strict checks.
+Inputs beside the driver: balance.py, verify.py and rings9.json.
+The last is integer data in units of 10^-8 as in BALANCE-10.txt
+section 4, one row per name. The verifier reconstructs the geometry,
+costs, all assumptions and the entire closed cover. Optional untrusted
+proposal search with NumPy and SciPy from this directory:
+
+    python -B fit.py --fifth 9 NEW_OUTPUT.json
+
+As in PROOF.txt section 5, the rational cosine routine has component
+error <10^-22 and unit phases have absolute error <10^-21. Thus
+subtracting 2 ERR in (2) gives lower bounds, and adding 2 ERR gives
+upper bounds. All rates, caps, weights and the inverse-square-root
+approximants are rational, the last with error <10^-24. The determinant
+of the two unit normals exceeds .49 even with rounding error (here
+it is 1/2). The two-by-two determinant and numerator errors are each
+<5*10^-21, giving corner errors <10^-18. Physical X entries have
+modulus <=1. The weighted costs have entry errors <10^-19. Each S
+in (3) has error <10^-21, each adjusted target <4*10^-21, hence
+even with both potentials and ten steps the error in (4) is <10^-18.
+Fourier rows and their phase rotations have entries of modulus <12
+and errors <4*10^-20 by the defining sums. In (6) cos(eps)>.9 and
+the coefficient of the cross term has error <10^-19 and size <4.
+Expansion bounds each error in (5), (6), caps and order forms by
+10^-16. The matrices are formed Hermitian before rounding.
+
+Use at most nine multipliers <=10^6 per comparison and at most
+twelve W entries of modulus <=2*10^6 per corner entry. The total
+entry error including final 10^-12 component rounding is <10^-8,
+hence operator error <11*10^-8. The Gaussian-integer leading-minor
+test checks strict positivity after subtracting 10^-5 I.
+
+Controls, not proof inputs: 7938 direct form evaluations using FFT
+costs, separately solved potentials and explicit swaps agreed within
+3*10^-15 after correcting an exploratory disk midpoint (.130 was
+not the midpoint of [.07,.20]). Seventeen damage/guard controls
+were refused, including reversing merge signs, losing a disk,
+changing a phase sign and removing the one-arrival supplement.
+Earlier attempts with one uniform .026 tail for a single five,
+or without predecessor constraints for aligned rings, did not
+close the tests. A real-array prototype discarded the imaginary
+successor term and was rejected. No such exploratory data are inputs.
+
+On the base map after the four negative-ray candidates this removes
+only (12,5,9): 21/22 at twelve, 26 open incidences, still 19 direct
+tasks since (13,5,9) remains. No whole order or HJL conclusion here.

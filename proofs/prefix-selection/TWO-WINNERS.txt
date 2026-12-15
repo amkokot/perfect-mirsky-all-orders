@@ -1,0 +1,185 @@
+Two winners at one price
+=========================
+
+Research proof candidate for ordinary doubly stochastic matrices.
+This uses SORTED, LOCAL-GRID and ASSIGNMENT. No assumptions of
+simple spectrum or distinct, exposed or generic marks.
+
+Theorem. At each order n from 9 to 20 take a right eigenpair
+and normalize the largest modulus to one. For any side of Pi_n
+let b=pi/n, s=sin b, c=cos b, psi=(2r+1)b. Put
+
+ p=(1+Im(lambda exp(-i psi))/s)/2.
+
+This is the affine orthogonal projection coordinate on the side,
+from 0 to 1. In each row below, if p is in the indicated closed
+interval and every modulus is at least z, the corresponding
+half-plane Re(lambda exp(-i psi))<=c holds.
+
+      z      interval
+     .76     [.20,.80]
+     .82     [.10,.90]
+     .87     [.05,.95]
+
+No coprimality is required. In particular this covers sides
+where neither endpoint is primitive. It leaves dispersed radii
+and does not prove PM at any full order. The proof also gives
+a test on general radius floors. We use only full height here.
+
+1. Find a price where two winners coexist
+
+Suppose the half-plane fails. Sort the moduli a_i by decreasing
+size, with lower list A. Let M=sum a_i, mu=M/n,
+V=sum (a_i-mu)^2/a_i. As in HALF-TURN, bound V by trying
+an initial string of ones followed by the corresponding suffix
+of A. Indeed at fixed M this maximizes the reciprocal sum up to
+one interpolated coordinate, on which the objective is convex.
+
+Take |y|<=Y and tilt the facet normal by arctan y. Divide all
+scores by cos(arctan y). On a permutation P the score is
+
+ sum a_P(i) [cos v_i + y sin v_i],
+
+where v_i is the jump of argument from i to P(i) minus psi.
+Its expectation over the Birkhoff representation is greater than
+M(c+y s(2p-1)). Call any draw meeting that lower target a
+winner. Always take the lift whose error u_i=v_i-arctan y
+is principal. Since c-SY>0 with S an upper bound on s, we have
+
+ sum a_P(i) (1-cos u_i) <= n(1-c+SY).
+
+The verifier bounds the right side and checks that every |u_i|
+is below 1.5 and sum |u_i| < 3 pi-nY by Cauchy, using
+1-cos u >= .41 u^2 in this range. Thus sum v_i is either
+-pi or pi. In the first class use the reversed edges, reindexing
+the weights along with them. Write e_i for the centered oriented
+jump. In the two classes the original v_i are respectively
+-b-e_i and b+e_i, and sum e_i=0. The windings after orientation
+are m=-r and m=r+1.
+
+Taylor expansion at the respective constant jump gives
+
+ J sum a' e^2 + s_m sum a' e <= M y s B_m,                          (1)
+
+where a' denotes the originally arriving moduli in the oriented
+indexing, s_m=s+c y, s-c y and B_m=-2p, 2(1-p), respectively.
+For |u_i|<=cap and beta>=b+Y one may use
+
+ J=1/2-(cap^2+2 cap beta+3 beta^2)/24.
+
+This is the integrated bound from BOTH-WINDINGS, divided by
+cos(arctan y), so any positive lower bound before division works.
+For precision one may replace cap by the smaller of its previous
+value and beta+X. Here X is the positive root of
+
+ J X^2 - (S+Y) sqrt(V/z) X - 2 n S Y/z = 0.
+
+Indeed subtract mu in the linear term in (1) and apply Cauchy
+to bound sqrt(sum a' e^2/z). This justifies iteration for every
+winning draw at every tilt in the interval.
+
+The left side of (1) is at least -(S+Y)^2 V/(4J). Require
+
+ (S+Y)^2 V < 4J M 2s Y min(p,1-p).                                  (2)
+
+Then at -Y only the first class can win and at Y only the
+second. The sets of tilts admitting each class are closed.
+There are finitely many permutations and the lifts cannot
+jump at a winner, by the strict bound on individual errors.
+Their union covers the interval by expectation. Connectedness
+gives a common tilt at which BOTH classes have winners.
+No lower bound on their probabilities enters.
+
+At this tilt multiply (1) by w_m=1-p,p and sum. The entire
+right side cancels. In particular a costly distortion in one
+winding uses up room in the other.
+
+2. Directional test on the common angular list
+
+Order the actual arguments cyclically, writing them as
+phi0+2bi+w_i with sum w_i=0 (here i is an index). Let D_m w
+be w_(i+m)-w_i. The sorting proof in LOCAL-GRID makes D_m w
+a doubly stochastic average of permutations of e for that
+winner, also for the reversed edges. The lists of errors and
+of weights may differ, but both use the same w.
+
+For any target v of sum zero choose coefficient rows C_m with
+sum D_m^T C_m approximately v. Bound the dot product of the
+residual with w by 7 times its one-norm, since the oscillation
+of w is at most 2 pi. For the main part take t>0, real d_m
+and a fixed scale S>0. Put
+
+ R_mi=S(t C_mi/w_m + d_m).
+
+Up to that residual bound, v.w is at most
+
+ (1/(4 J S t)) sum_m w_m sum_i (R_mi-s_m a_i)^2/a_i.              (3)
+
+Here within each row order the R by INCREASING square, pairing
+the largest square with the smallest modulus. To see the bound,
+replace each C_m.D_m w by its largest permutation pairing with
+e. Multiply by S t and add the zero terms w_m S d_m sum e_i.
+Subtract the combined left side of (1), which is nonpositive.
+Maximize the resulting concave quadratics in the errors and
+divide by S t. The only pairing dependence left is R^2/a,
+so the rearrangement stated above is valid.
+
+After this pairing, (3) is convex in each radius. At fixed
+sum M the nondecreasing coefficients of 1/a imply that moving
+mass from later to earlier ranks only increases the objective.
+The same initial-ones and floor-suffix trials therefore suffice.
+One must take their maximum AFTER adding both rows. For fixed
+C,t,d the bound before sorting and maximization is convex in
+each s_m and convex in p at fixed s_m, by the quadratic
+perspective. It suffices to take the four endpoint choices
+for s_m in [s_lower-Y,S+Y]. For p the implementation has the
+following additional freedom. At its two endpoints one may
+use different proposals. To interpolate, combine C_m and d_m
+in the following scaled variables. Normalize (1) by a positive
+multiplier gamma=1/(S t) in the completion of squares. The
+quadratic then has linear coefficient C_mi + w_m d_m/t
+minus gamma w_m s_m a_i and curvature gamma w_m J a_i.
+Interpolate the two NONNEGATIVE multipliers gamma w_m and
+the two linear coefficients C_mi + w_m d_m/t, also interpolating
+C_m for the residual. Their ratio of second weight to total
+weight runs continuously through the whole p interval. At any
+requested p take the interpolation giving that ratio. Convexity
+of the perspective and of the residual bound proves the claim.
+The constants within a row still add only zero.
+
+3. Exact replay
+
+Run python3 -I -B two_winners.py with NumPy and SciPy installed.
+For fixed n,r the program uses (3) to bound |w_i| by D, and
+w_i-q w_(i+j) with the target centered. The absolute bound
+and the reflected local tests follow by reflection of the cyclic
+list with sign reversal. For every m this just permutes the
+components of D_m w. Translation also permutes them.
+
+Rotate as in ASSIGNMENT. The rotation angle is bounded by
+
+ H = [(1-z)/2+D^2/6] n D / (M cos D).
+
+Use W=D+H. In LOCAL-GRID section 3 we may take q0=0, since
+a nonpositive left argument suffices for a nonnegative right
+argument. For q1=high check sin(q1 W)>=sin(W)/z and q1 W<1.
+Test w_i-q w_(i+j) <= 2jb-|q-1|H for both choices through
+the last displacement needing a local test, using D directly
+when sufficient. The global test uses the same price inequality
+as LOCAL-GRID, from cos b-cos((2j+1)b) times z cos W versus
+(|sin((2j+1)b)-sin b|+2j sin b) W. This proves all assignment
+inequalities. Their expectation contradicts strict violation.
+The two sides incident to 1 follow at full height directly by
+unitary diagonalization of each permutation. Reflection covers
+the other half of the polygon. Only full height is asserted in
+the theorem. The two gap outputs of win are unused here.
+
+All accepted comparisons are rational. Trigonometric series
+use alternating remainders with arguments below 4 and decreasing
+tails. Pi bounds are those in BITONIC. Integer square root plus
+one unit gives an upper bound. The floating minimum-norm
+decomposition and simplex minimization only propose rational
+coefficients tested in (3). No optimality or solver status is
+needed. The joint test passed all three rows at every stated
+order. It can fail on a narrower box if proposals change, and
+such a failure has no mathematical implication.

@@ -1,0 +1,207 @@
+Keeping the relative tail phases closes (3,11) at order 13
+============================================================
+
+Private ordinary PM computer-assisted proof candidate. Needs
+independent review. This gives 25/28 sectors at order 13 with
+the earlier dependencies of THREE-NORMALS-13. It makes no
+assertion about (5,9), (7,9), (2,13) or general HJL.
+
+1. One twist for an arbitrary number of crossings
+
+Let the first h marks be a_i exp(i phi_i), a_i>=u>0. Let
+the other m marks be z_j=x_j exp(i t_j). Rotate all marks
+by a common angle as desired. A zero mark can take any
+argument. For an arrival w in a head row use the score
+
+     Re(exp(-i(phi_i+alpha)) w).
+
+On tail row j use Re(conj(v_j) w) for a fixed complex price
+v_j=b_j exp(i f_j), 0<b_j<=1. Keep the same tail phases and
+prices for the entire Birkhoff law. Write S=sum_head a_i.
+The expected score minus S is exactly
+
+   E=(Re(exp(-i alpha) lambda)-1) S
+                      + sum_j Re(conj(v_j) lambda z_j).      (1)
+
+For each permutation keep just the partial matching from
+tail rows to tail columns. Write I for unmatched tail rows
+and J for unmatched tail columns, |I|=|J|=k. Write M for
+the actual sum of the matched tail scores. A lower bound
+on S minus this draw's total score is
+
+   u sum_(i in I)(1-b_i) - sum_(j in J) x_j - M + H.          (2)
+
+Here H is an angular loss. Its edge weights are
+
+ * the h-k head radii arriving at head rows,
+ * the k head radii arriving at tail rows i, multiplied by b_i,
+ * the k arriving tail radii x_j.
+
+The sum of the signed errors of these h+k edges is, up to
+sign and whole turns,
+
+            h alpha + sum_(i in I) f_i - sum_(j in J) t_j.    (3)
+
+Indeed every head argument occurs exactly once with each
+sign. The tail-tail matches have already been priced exactly.
+No ordering of the opened paths or independence among them
+is assumed. Subtract the aligned score on all these edges
+from S, using a>=u on the k reduced factors. This proves
+(2) with H any lower bound for sum w(1-cos error).
+
+Let T be a lower bound for distance of (3) to 2 pi Z,
+W a lower bound on every weight and Q an upper bound on
+the sum of reciprocals. For any 0<=s<=.6 W one can take
+
+                    H=s T - .525 Q s^2.                    (4)
+
+Use H=0 for a zero weight or whenever convenient. For the
+proof, on [0,pi] the maximum of t x-1+cos x, 0<=t<=.6,
+is at asin t or pi. The latter is negative. At asin t the
+value is the integral of asin y from 0 to t and is at most
+t^2/2+t^4/16 <= .525 t^2. Indeed asin y<=y+y^3/4 there by
+squaring the derivative comparison. Set t=s/w, sum and use
+the triangle inequality on principal errors.
+
+If E plus (2) is positive for every partial matching then the
+expected value is impossible. There are only seven matchings
+for two tails. This retains the angle between the tail marks
+even when they never land on one another in a particular
+draw. The head angles have disappeared.
+
+2. A convex cover in the actual marks
+
+For fixed prices, head and lambda the difference between
+the expected score and the score of any particular draw is
+affine in the real and imaginary parts of the tail marks.
+Thus verification at the vertices of a polytope covers
+its interior, using ONE price choice throughout it. Formula
+(4) need not itself have any concavity property. At a test
+vertex the ingredients used to lower bound the difference
+must be valid without assuming that vertex is a possible
+eigenvector tail. In particular S, the head floors, u and
+the polygon bounds on lambda stay fixed from the original
+hypothetical witness. Neither sorting nor the row equations
+are reimposed at synthetic test vertices. The expression
+called expected score there is just the affine formula (1).
+The sign of the aggregate direction below is only required
+for the actual tail, by replacing lambda before interpolation.
+
+3. Application
+
+Use FIVE-PROFILES-13, its angular check and hypotheses, in
+the (3,11) sector. The top eleven floors in thousandths can
+now be taken to be
+
+  1000 977 955 932 911 890 870 850 827 782 765
+
+by CLIPPED-VARIATION. Write u=a_11, x=a_12, y=a_13. The
+.446 gap at eleven follows by SHIFT-BEFORE-SORTING since
+a_11>=.720. In particular x>=.319.
+
+Suppose x<=.490 and y<=.210. Rotate the first tail mark to
+x and write the other as y exp(i phi). Take h=11 in (1).
+At L=7 pi/11, R=9 pi/12 and B=(L+R)/2 use
+
+    Z=exp(i B) (.978249+.018115 i).
+
+It is strictly on the inner side of both supporting lines.
+The aggregate price S exp(i alpha)+sum v_j conj(z_j) points
+between L and R for 2.085<=alpha<=2.275. Indeed S>=9.759
+and at either endpoint the oriented sine margin times S
+exceeds .700, the maximal tail contribution. Consequently
+replacing lambda by Z in (1) is a lower bound by a positive
+combination of the two violated inequalities. This holds
+before passing to the polytope test.
+
+For .765<=u<=.847 use
+
+        S <= 9.827 + (.948/.082)(u-.765).
+
+By (5) of CLIPPED-VARIATION sum the bounds for b=3 up to
+.801 and b=2 above it, counting each unused rank at one
+and rank eleven at u. The checker verifies the left endpoint
+and slope on both pieces with F rounded up. Since the
+coefficient of S is negative, use this affine upper bound.
+Check u=.765,.847 with the corresponding S, keeping all
+angular bounds independent of u. This suffices by affinity.
+For u>=.847 use u=.847 and S=11 by monotonicity.
+
+Use (4) with s=min(.6 W,T/(1.05 Q)). When k=0 use
+W=.765 and Q=12.49 from the floors. When k=1 with unmatched
+row i and column j, use W=min(.765 b_i,x_j) and
+
+              Q=11.49+1/(.765 b_i)+1/x_j.
+
+The ten ordinary head arrivals omit at least one unit of
+reciprocal sum. For k=2 use H=0.
+
+4. Rational replay
+
+Run with assertions enabled
+
+  python3 -I -S -B hull1236.py
+  python3 -I -S -B check1242.py
+
+The latter reads cover1242.json and high1242.json for the
+two u ranges. They store binary subdivision trees starting
+from x in [.319,.490], y in [0,.210] and phi in seven
+intervals of width .9 with the last truncated at 6.284.
+An internal node gives axis 0,1,2 followed by its children.
+Bisect at the lower integer midpoint in ten-thousandths.
+Leaves store alpha,b_1,b_2,f_1,f_2 in millionths.
+
+For the complex tail use the two radial endpoints on both
+boundary rays and the outer arc midpoint extended radially
+to at least the intersection of the bounding tangents. The
+five points contain the sector of the annulus in their
+convex hull. Indeed the outer arc is in the triangle on
+its endpoints and that extended point. Each inner point is
+between the outer arc and the inner chord along its ray.
+The assertion uses cos h>=1-h^2/2 at the half-width.
+Check both endpoints of x. The trigonometric errors are
+bounded by 10^-11 for cosine through degree 30 on [-pi,pi],
+including reduction by the rounded pi for arguments below
+40, and rounding to 14 decimal places. The turn distance
+uses the same allowance. All sign checks are rational.
+146 and 68 leaves passed with respective minimum gaps
+above .000105 and .000364. Generation by numerical search
+has no role in the verification.
+
+5. Rest of the sector
+
+Use the original 1221 grid with a_13<=.790 by the full-height
+test of FIVE-PROFILES-13. The 87 closed boxes meeting the
+strictly ordered region cover also equalities by closure
+of the ordered domain. Equivalently perturb the three radii
+towards any strictly ordered interior triple, avoiding all
+internal grid planes, then take a constant-box subsequence.
+No perturbation of a witness is asserted. Twelve boxes
+use sections 1-4 and four others contradict the .446 gap.
+For the remaining 71 use
+
+  python3 -I -B check1243.py cover
+  python3 -I -B check1243.py
+
+The second command requires NumPy and SciPy and accepts
+optional zero-based indices for sharding. Use guard1153.py
+with the SHA-256 checked in the script. The price lists
+from the successful original runs are in prices1243.json
+including original indices, call counts and log digests.
+The coverage assertion uses the boxes themselves. Replay
+uses only explicit lists after the initial normal and
+zero-shift tests. No optimizer success flag, archived
+status or digest can certify a box.
+
+The price proof here is FOUR-SHORTER (3,11) and its cited
+dependencies with one more rank. Add the (.800,.409)
+GAP-SLOPE row at height 12 with stride four from check105.
+Use kappa=2 in FINAL-BLOCK. The earlier floors and .475
+gap remain valid. Within a box any positive guaranteed
+drop d gives the upper chord of (sqrt(X)-d)^2 on the
+current interval for the preceding squared radius X, by
+convexity. The conditional .446 tightening is not needed
+in these 71 tests. The original 71 successful runs used
+23,903 recursive calls. The compact replay was staged
+separately for a fresh check. This last distinction matters
+for tracking independent reproduction of this result.

@@ -1,0 +1,1109 @@
+// Exact prefix propagation. Fixed point nonnegative arithmetic. Build with signed overflow checks and assertions enabled.
+#include <algorithm>
+#include <cassert>
+#include <cmath>
+#include <iostream>
+#include <vector>
+#include <numeric>
+using namespace std;
+using I=long long;
+using W=__int128;
+constexpr I F=1000000000000LL, PL=3141592653589LL, PU=PL+1;
+I divq(W a,W b,bool hi=false){
+    assert(a>=0 && b>0);
+    W x=(a+(hi? b-1:0))/b;
+    assert(x<9000000000000000000LL);
+    return I(x);
+}
+I lo(I a,I b){return divq(W(a)*b,F);}
+I up(I a,I b){return divq(W(a)*b,F,true);}
+I ratio(I a,I b){return divq(W(a)*F,b,true);}
+I root(W a){
+    I r=sqrt((long double)a);
+    while(W(r)*r<a)++r;
+    while(r && W(r-1)*(r-1)>=a)--r;
+    return r;
+}
+I downroot(W a){I r=root(a);return r-(W(r)*r>a);}
+I sq(I a){return up(a,a);}
+I pospart(I a){return max(0LL,a);}
+struct Bank{int n,h,r,z,v,mode,full,k,kz;};
+vector<Bank> banks;
+constexpr I m=F/1000;
+struct Result{I gap=F;int start=0,last=0,phys=0;I z=0,H=0,Z=0,V=0,E=0;bool ok=false;};
+Result block(int n,int d,int e,int ii,int jj,int den,int bins,int step,int trace,I trialG,int branch=-1,int goal=0,I bd=0,I be=0,I cutoff=0,const vector<I>* cond=nullptr,vector<I>* out=nullptr,const vector<I>* oldcaps=nullptr,const vector<I>* floors=nullptr,const vector<I>* prior=nullptr,vector<I>* margins=nullptr){
+    assert(30<=n && n<=34 && 2<=d && d<e && e<=n && d+e>n && gcd(d,e)==1);
+    assert(0<=ii && ii<jj && jj<=den && den<=1048576);
+    assert(1<=bins && bins<=16 && step>=0 && step<=5000);
+    int p=1;while((p*e+1)%d)++p;
+    const I M=n/d*d;
+    I t0=ii*F/den,t1=divq(W(jj)*F,den,true);
+    // Loss <= f_d(t)*t and <= f_e(t)*(1-t).
+    I c=2*sq(PU),f=0,g=0;
+    // Exact two-sine chord loss, with separate bounds at each endpoint.
+    auto chordfactor=[&](I k,I v0,I v1){
+        assert(0<=v0 && v0<=v1 && v1<=F);
+        I dev=max(abs(F-2*v0),abs(F-2*v1));
+        I q=up(PU,dev);
+        auto sinc=[&](I x){I s=lo(PL,x)/k;
+            return F-lo(lo(s,s),F-divq(sq(s),20,true))/6;};
+        return ratio(up(sinc(v0),sinc(F-v1)),F-divq(sq(q),2*k*k,true));
+    };
+    f=up(divq(W(c)*(d*e*F-M*t0),W(d)*d*e*e*M*F,true),
+         chordfactor(M,M*t0/(d*e),divq(W(M)*t1,d*e,true)));
+    g=up(divq(W(c)*((d-1)*F+t1),W(d)*d*e*e*F,true),
+         chordfactor(e,(F-t1)/d,divq(F-t0,d,true)));
+    I E=min(up(f,t1),up(g,F-t0));
+    if(t0>0) f=min(f,ratio(E,t0));
+    assert(E>0 && d*E<F);
+    // delta = 2 pi t/e. With r>=1-E, r^-d-1 <= dE/(1-dE).
+    I D=divq(W(2)*PU*t1,W(e)*F,true), D0=lo(2*PL,t0)/e;
+    I sn=lo(D0,F-divq(sq(D),6,true));
+    I tau=ratio(ratio(ratio(d*f,F-d*E),2*PL/e)+(D+1)/2,F-divq(sq(D),6,true));
+    I H=F-e*f-3*d*E-divq(sq(D),8,true);
+    H=max(H,F-(2*d-2)*E-max(divq(n*sq(tau),2*d,true),divq(sq(D),2,true)));
+    if(d>=8){
+        I loD=lo(2*PL,t1/e+(F-t1)/d);
+        I hiD=up(2*PU,divq(t0,e,true)+divq(F-t0,d,true));
+        int k=e-d;
+        assert(hiD<F && k*E<F);
+        I h2=sq(hiD);
+        I h4=lo(lo(hiD,hiD),lo(hiD,hiD));
+        I cosine=divq(h2,2,true)-lo(h4,F-divq(h2,30,true))/24;
+        I s2=lo(loD,loD);
+        I sine=lo(loD,F-divq(sq(loD),6,true)+lo(lo(s2,s2),F-divq(sq(loD),42,true))/120);
+        tau=min(tau,ratio(ratio(k*E,F-k*E)+cosine,sine));
+        H=max(H,F-k*e*E-divq(sq(hiD),8,true));
+    }
+    if(den>=16){
+        I unit=I(d)*e*den;
+        auto covers=[&](I level){
+            vector<pair<I,I>> arcs;
+            I r=F;
+            for(int j=0;j<=4*n && r>=level;j++){
+                I left=(j*(p*I(e)*den+ii))%unit,right=left+j*(jj-ii);
+                I u=downroot(W(2)*(F-ratio(level,r))*F);
+                I rad=divq(W(u)*unit,2*PU);
+                if(right-left<=2*rad){
+                    for(int t=-1;t<=1;t++)arcs.emplace_back(right-rad+t*unit,left+rad+t*unit);
+                }
+                r=lo(r,F-E);
+            }
+            sort(arcs.begin(),arcs.end());
+            I end=0;
+            for(auto [a,b]:arcs)if(a<=end)end=max(end,b);
+            return end>=unit;
+        };
+        I high=F;
+        for(int iter=0;iter<13;iter++){
+            I test=(H+high)/2;
+            if(covers(test))H=test;else high=test;
+        }
+    }
+    I ta=sq(tau);
+    I eta=tau-lo(lo(tau,tau),lo(tau,pospart(F/3-divq(ta,5,true))));
+    int start=divq(PL,eta,true);
+    if(e==d+1)start=max(start,d+1);
+    Result res;res.start=start;res.H=H;res.E=E;
+    if(start>n){res.ok=true;return res;}
+    if(start<12 || H<800*m)return res;
+    bool inputs=2*n*n*E<=6000*m && 2*n*n*d*E<=80*F;
+    // d|1-z|>=2r*pi(1-1/e)(1-pi²/(6d²)), d|1-z²|>=4r²(1-2/e)
+    I chord=lo(lo(2*PL,F-ratio(1,e)),lo(F-E,F-divq(sq(PU),6*d*d,true)));
+    inputs=inputs && 2*n*n*d*E<=14*chord && 4*lo(lo(F-E,F-E),F-ratio(2,e))>3500*m;
+    bool strong=false,exact=false;
+    if(d==2){
+        I zz=lo(lo(F-2*E,2*PL/e),F-divq(sq(D),6,true));
+        exact=zz>=up(420*m*n,2*f);
+        strong=zz>=up(390*m*n,2*f);
+        inputs=2*n*n*E<=8000*m &&
+               zz>=up(305*m*n,2*f) && 2*n*n*E<=5*(F+lo(F-E,F-divq(sq(D),8,true)));
+    }
+    int N=n*bins+1,K=!step?1:(d>=9?(d>=16?22:1):22);
+    vector<I> hist(start,H),caps,drops,best(N,0);
+    vector<vector<I>> series;
+    if(den>=16){
+        I unit=I(d)*e*den;
+        vector<I> radii,angles;
+        I r=F,fac=F-divq(sq(eta),2,true);
+        for(int j=0;j<=min(15,n-1);j++){
+            I w=root(W(2)*(F-r)*F);
+            angles.push_back(ratio(w,F-divq(F-r,3,true)));
+            radii.push_back(r);
+            r=lo(r,F-E);
+            vector<I> list;
+            for(int i=0;i<=j;i++){
+                I sep=2*PL;
+                for(int l=0;l<=j;l++)if(l!=i){
+                    int a=abs(l-i);
+                    auto dst=[&](I w){I r=a*(p*I(e)*den+w)%unit;return min(r,unit-r);};
+                    I lower=divq(W(min(dst(ii),dst(jj)))*2*PL,unit);
+                    sep=min(sep,lower-angles[i]-angles[l]);
+                }
+                if(sep<=0){list.clear();break;}
+                I v=radii[i];
+                for(int k=0;k<start;k++){
+                    if(k && lo(eta,pospart(sep-2*k*eta))<=ratio(F-radii[i],radii[i]))break;
+                    list.push_back(v);
+                    v=lo(v,fac);
+                }
+            }
+            if(list.empty())break;
+            if(int(list.size())>n){res.ok=true;return res;}
+            sort(list.rbegin(),list.rend());
+            for(int k=0;k<min(start,int(list.size()));k++)hist[k]=max(hist[k],list[k]);
+        }
+    }
+    I ceiling=F;
+    struct Anchor{int k;I bad,spent,init,high;};
+    vector<Anchor> anchors;
+    I carried=E*(start-1);
+    vector<I> debt(24,0),oldcost,oldbreak,oldmax,oldbefore;
+    for(int h=start;h<=n;h++){
+        I z=hist.back();res.last=h;res.z=z;
+        I gref=F,pref=0;
+        if(!anchors.empty() && z>5*m){
+            I unit=I(d)*e*den;
+            for(auto a:anchors){
+                int j=h-a.k;
+                auto dst=[&](I w){I r=j*(p*I(e)*den+w)%unit;return min(r,unit-r);};
+                I u=divq(W(min(dst(ii),dst(jj)))*F,unit);
+                I top=a.high;
+                if(z>top){res.ok=true;res.last=n;return res;}
+                I Q=j*ratio(F,top),L=j*top,Y=up(a.init+up(E,L),Q);
+                I wt=F,path=0;
+                for(int l=h-1;l>=a.k;l--){
+                    if(hist[l]>top){res.ok=true;res.last=n;return res;}
+                    Q+=ratio(F,hist[l])-divq(W(F)*F,top);
+                    L-=top-hist[l];
+                    Y=max(Y,up(a.init+up(E,L),Q));
+                    if(l<h-1){
+                        path+=caps[l+1-start];
+                        wt+=divq(W(z)*F,min(top,z+path));
+                    }
+                }
+                for(int pt=1;pt<=50;pt++){
+                    I turn=10*pt*m;
+                    I lam=min(F,divq(W(700*m)*wt,up(2*PU,turn)));
+                    I B=ratio(up(2*PU,up(lam,turn)),wt);
+                    I coeff=F+up(sq(B),divq(F,12,true)+divq(sq(B),20,true));
+                    I A=lo(2*lo(PL,PL),lo(lo(turn,turn),lo(lam,2*F-up(lam,coeff))));
+                    I cost=up(2*sq(PU),sq(pospart(turn-u)));
+                    if(lo(F-a.bad,A)<=Y+cost)continue;
+                    I bound=a.init+up(E,j*top)+divq(up(cost,top),j,true);
+                    gref=min(gref,ratio(bound,F-a.bad));
+                    pref=max(pref,F-a.bad-ratio(Y+cost,A));
+                }
+            }
+        }
+        if(gref<F && h==n){res.ok=true;res.last=n;return res;}
+        if(h*z<4500*m){
+            vector<I> rem=hist;
+            for(int k=h;k<=n;k++){
+                I z0=rem.back();
+                if(z0<=0)return res;
+                I unit=I(d)*e*den;
+                auto dist=[&](I j){I x=(k*(p*I(e)*den+j))%unit;return min(x,unit-x);};
+                I nu=divq(W(min(dist(ii),dist(jj)))*F,unit),cap=F;
+                for(int l=1;l<=70;l++){
+                    I S=lo(z0,10*m*l),B=0;
+                    for(I r:rem){
+                        I u=ratio(S,r),y=sq(u);
+                        B+=divq(up(up(S,u),F+divq(y,12,true)+divq(sq(y),20,true)),2,true);
+                    }
+                    I top=min(F/2-nu,divq(W(k)*S*F,2*PU));
+                    for(int pt=0;pt<=8;pt++){
+                        I x=top*pt/8;
+                        I penalty=divq(up(2*sq(PU),sq(x)),k,true);
+                        if(lo(lo(2*PL,nu+x),S)>B+k*E+penalty){
+                            cap=min(cap,k*E+penalty);break;
+                        }
+                    }
+                }
+                if(cap==F)return res;
+                if(k==n){res.ok=true;res.last=n;return res;}
+                rem.push_back(z0-cap);
+            }
+            assert(false);
+        }
+        I L=h*F,Q=L,T=h*h*F,L2=L,Q2=L,Z=F;
+        for(auto it=hist.rbegin();it!=hist.rend();++it){
+            I b=*it,b2=lo(b,b);
+            L-=F-b;Q+=ratio(F,b)-F;T=max(T,up(L,Q));
+            L2-=F-b2;Q2+=ratio(F,b2)-F;Z=max(Z,divq(W(L2)*Q2,W(h)*h*F,true));
+        }
+        I V=ratio(h*F,L2);
+        res.V=V;res.Z=Z;
+        I A=ratio(up(E,T),2*lo(PL,PL));
+        I unit=I(d)*e*den;
+        auto dist=[&](I j){I x=(h*(p*I(e)*den+j))%unit;return min(x,unit-x);};
+        I nu=divq(W(min(dist(ii),dist(jj)))*F,unit);
+        // sinc^2(angle/2)>=1-angle²/12, |angle|<=asin(pi/(h z))
+        I a2=sq(ratio(PU,h*z));
+        assert(a2<=490*m);
+        I sig=F-divq(ratio(a2,F-a2),12,true);
+        I cap=F;
+        bool signedok=gref<F;
+        if(nu>0){
+            I x=F/2-nu;
+            if(lo(sig,lo(nu+x,nu+x))>A+sq(x)){
+                signedok=true;
+                I bottom=0;
+                while(x>bottom+1){
+                    I y=(x+bottom)/2;
+                    if(lo(sig,lo(nu+y,nu+y))>A+sq(y))x=y;
+                    else bottom=y;
+                }
+                cap=E*h+divq(up(c,sq(x)),h,true);
+            }
+        }
+        cap=min(cap,gref);
+        I zturn=divq(W(min(I(p)*e*den+ii,unit-I(p)*e*den-jj))*PL,unit);
+        I actual=2*lo(F-E,lo(zturn,F-divq(sq(zturn),6,true)));
+        I z2=(2*(p*I(e)*den+ii))%unit,y2=(2*(p*I(e)*den+jj))%unit;
+        I phi=divq(W(min(min(z2,unit-z2),min(y2,unit-y2)))*PL,unit);
+        I actual2=2*lo(F-2*E,lo(phi,F-divq(sq(phi),6,true)));
+        inputs=inputs || (d>=3 && 2*n*n*E<=6*F && 2*n*n*E<=14*actual && up(43750000000LL,2*n*n*E)<=actual2);
+        bool seven=d>=3 && 2*n*n*E<=6100*m && 2*n*n*E<=4*actual && up(200*m,2*n*n*E)<=actual2;
+        bool eight=d>=3 && 2*n*n*E<=3150*m && 2*n*h*E<=2*actual && up(80*m,2*n*n*E)<=actual2;
+        bool nine=d>=3 && 2*n*n*E<=4*F && 2*n*h*E<=lo(6500*m,actual) && up(70*m,2*n*n*E)<=actual2;
+        I bank=0,dual=F;
+        if(inputs || seven)for(auto b:banks)if((inputs || b.mode==7) && n>=b.n && ((nine && b.mode==9) || (seven && b.mode==7) || (eight && b.mode==8) || (exact && b.mode==10 && b.h==n && h==n) || (strong && b.mode==6) || b.mode==(d==2?1:2) || (d>=3 && b.mode==5) || (d>=3 && b.mode==3 && 2*n*n*E<=3*actual) || (d>=3 && b.mode==4 && 2*n*n*E<=3*F && 2*n*h*d*E<=7*chord)) && (!b.full || h==n) &&
+           h>=b.h && (b.h>=20 || h<20) && z>=b.r*m && Z<=b.z*m && V<=b.v*m){
+            I bound=(b.mode==9?b.k*m:b.k*F)+b.kz*(Z-F);
+            if(b.mode==9){
+                I D=divq(bound,h,true),term=up(300*m,D);
+                if(lo(z,z)>term)dual=min(dual,ratio(D,z+downroot(W(z)*z-W(term)*F)));
+            }
+            if(!bank || bound<bank)bank=bound;
+        }
+        if((inputs || seven) && !signedok && !bank){
+            vector<Bank> pool;
+                for(auto b:banks)if((inputs || b.mode==7) && ((seven && b.mode==7) || (eight && b.mode==8) || (exact && b.mode==10 && b.h==n && h==n) || (strong && b.mode==6) || b.mode==(d==2?1:2) || (d>=3 && b.mode==5) || (d>=3 && b.mode==3 && 2*n*n*E<=3*actual) || (d>=3 && b.mode==4 && 2*n*n*E<=3*F && 2*n*h*d*E<=7*chord)) &&
+                   (!b.full || h==n) && h>=b.h && (b.h>=20 || h<20))pool.push_back(b);
+            vector<I> path(h,0),limit(h);
+            for(int t=h-2;t>=0;t--){
+               I edge=t+1<start?F:caps[t+1-start];
+               path[t]=path[t+1]+2*edge-lo(edge,edge);
+            }
+            for(int t=0;t<h;t++)limit[t]=F-lo(hist[t],hist[t]);
+            I top=path[0]+F;
+            I worstK=0;
+            for(I low=L2/h;low<F && !pool.empty();low+=m){
+                I high=min(low+m,F), budget=h*(F-low), inv=h*F;
+                for(auto it=hist.rbegin();it!=hist.rend() && budget>0;++it){
+                    I b2=lo(*it,*it),t=min(F-b2,budget);
+                    inv+=ratio(t,b2);
+                    budget-=t;
+                }
+                I rho2=lo(z,z);
+                if(den>=128 && h>start){
+                    I target=h*(F-low),bottom=0;
+                    while(top-bottom>100000){
+                        I mid=(top+bottom)/2,total=0;
+                        for(int t=h-1;t>=0 && path[t]<mid;t--)total+=min(limit[t],mid-path[t]);
+                        if(total>=target)top=mid;
+                        else bottom=mid;
+                    }
+                    I bound=h*F;
+                    for(int t=h-1;t>=0 && path[t]<top;t--){
+                        I x=min(limit[t],top-path[t]);
+                        bound+=ratio(x,F-x);
+                    }
+                    inv=min(inv,bound);
+                    rho2=max(rho2,F-top);
+                }
+                I upperZ=min(Z,divq(W(high)*inv,h*F,true));
+                I bestK=0;
+                for(auto b:pool)if(rho2>=up(high,sq(b.r*m)) &&
+                   upperZ<=b.z*m && lo(low,b.v*m)>=F){
+                    I bound=up(high,(b.mode==9?b.k*m:b.k*F)+b.kz*(upperZ-F));
+                    if(!bestK || bound<bestK)bestK=bound;
+                }
+                if(!bestK){worstK=0;break;}
+                worstK=max(worstK,bestK);
+            }
+            bank=worstK;
+        }
+        // A second pass when the terminal tilt is close to sharp.
+        if(goal==h && out){*out=hist;if(margins)*margins=caps;}
+        const I choice[]={5300,5900,5000,3500,2500,4200,1600};
+        const I levels[]={0,2400,3300,4000,4400,4700,4935,5200,5700,6400,50000};
+        int band=branch>=100?(h==M?(branch-100)/10:(branch-100)%10):-1;
+        I split=band>=0?levels[band]*m:choice[max(branch,0)/4]*m;
+        bool active=split>=5*F && !goal && !prior && branch>=0 && (band>=0 || (branch&2)) && h==e && den>=16;
+        I extraFloor=0;
+        if(active || (!goal && !signedok && (!bank || (h<n && bank>12*F && den>=128)) && den>=16 && h>=15)){
+            vector<I> saved=hist,running=caps;
+            bool sweep=!active && h<n && (h+4>=n || h==e || h==M || h==d) && den>=256;
+            I cut0=0,joined=F;
+            for(int pass=0;pass<(sweep?10:1);pass++){
+            I point=pass?(150+35*pass)*m:150*m;
+            if(sweep){
+                point=max(point,divq(5*F,h,true));
+                if(pass && point<=cut0)continue;
+                joined=min(joined,hist.back()-point);
+                cut0=point;
+            }
+            for(int round=0;round<22;round++){
+            I z=hist.back();
+            vector<I> cond2(3*n+2,0);
+            I restrict=max((trialG==160*m && h<43?280*m:trialG),divq(5*F,h,true));
+            if(sweep)restrict=point;
+            if(active)restrict=divq(split,h,true);
+            assert(h*restrict>sq(PU)/2);
+            I T=h*h*F,L=h*F,Q=h*F;
+            for(auto it=hist.rbegin();it!=hist.rend();++it){
+                L-=F-*it; Q+=ratio(F,*it)-F; T=max(T,up(L,Q));
+            }
+            I A=ratio(up(E,T),2*lo(PL,PL));
+            I a2=sq(ratio(PU,h*z));
+            I sig=F-divq(ratio(a2,F-a2),12,true);
+            I xx=F/2-nu,base=sig/4;
+            vector<pair<vector<I>,vector<I>>> profiles;
+            if(den>=128){
+                vector<I> path(h,0);
+                for(int t=h-2;t>=0;t--)path[t]=path[t+1]+(t+1<start?F:running[t+1-start]);
+                for(int t=0;t<h;t++)for(I level:{hist[t]-path[t],F-path[t]}){
+                    vector<I> sums(h+1),rec(h+1);
+                    for(int l=0;l<h;l++){
+                        I r=max(hist[l],min(F,level+path[l]));
+                        sums[l+1]=sums[l]+r;rec[l+1]=rec[l]+ratio(F,r);
+                    }
+                    profiles.emplace_back(move(sums),move(rec));
+                }
+            }
+            if(!profiles.empty()){
+                I best=0;
+                for(auto const& [ls,qs]:profiles)best=max(best,up(ls[h],qs[h]));
+                A=min(A,ratio(up(E,best),2*lo(PL,PL)));
+            }
+            auto loss=[&](I x){
+                I theta=lo(2*PL,x)/h;
+                I q=lo(theta,theta);
+                I factor=F-lo(q,F-divq(sq(theta),30,true))/12;
+                return up(sq(x),up(F-E,factor));
+            };
+            I credit=pospart(lo(xx,xx)-loss(xx));
+            vector<I> cube(h+1);
+            for(int t=h-1;t>=0;t--){
+                I r=ratio(F,hist[t]);cube[t]=cube[t+1]+up(sq(r),r);
+            }
+            auto debit=[&](I C,I count,I norm,I u2){
+                I old=divq(ratio(u2,F-u2),12,true);
+                if(u2>490*m)return old;
+                I q=up(2*PU,C);
+                I coeff=divq(F,12,true)+divq(u2,20,true);
+                I third=ratio(ratio(ratio(norm,count),count),count);
+                return min(old,up(up(sq(q),coeff),third));
+            };
+            sig=max(sig,F-debit(F/2,h*F,cube[0],a2));
+            base=sig/4;
+            vector<I> tail(h+1);
+            for(int j=h-1;j>=0;j--)tail[j]=tail[j+1]+ratio(F,hist[j]);
+            I v0=(h*(p*I(e)*den+ii))%unit,v1=(h*(p*I(e)*den+jj))%unit;
+            int sign=2*v1<=unit?1:2*v0>=unit?-1:0;
+            I vmax=divq(W(max(dist(ii),dist(jj)))*F,unit,true);
+            for(int i=start;i<h;i++){
+                int j=h-i;
+                auto dist2=[&](I w){I r=j*(p*I(e)*den+w)%unit;return min(r,unit-r);};
+                I u=divq(W(min(dist2(ii),dist2(jj)))*F,unit);
+                I minang=pospart(u-up(xx,ratio(j*F,j*F+i*z)));
+                I a=lo(2*PL,minang)/j;
+                I yy=lo(lo(a,a),F-divq(sq(a),12,true))/2;
+                I pair=divq(W(h)*j*lo(z,yy)*F,2*sq(PU));
+                if(pair>base && pair>A+loss(xx)){
+                    I prob=ratio(pospart(A+loss(xx)-base),pair-base);
+                    if(h<n)prob+=ratio(h*E,restrict);
+                    if(prob<F)cond2[i]=F-prob;
+                }
+                I turn0=0,turn1=0;
+                if(sign && v0<=v1){
+                    I tmin=sign>0 ? ii:jj;
+                    I iv=sign*((i*(p*I(e)*den+tmin))%unit);
+                    if(2*iv>unit)iv-=unit;
+                    if(2*iv < -unit)iv+=unit;
+                    turn0=(W(iv)*F)/unit-1;turn1=(W(iv+i*(jj-ii))*F)/unit+1;
+                    I qmin=divq(W(i)*F*F,i*F+tail[i]);
+                    // When both blocks close the shorter distances add to half a turn.
+                    I lower=turn0+lo(F/2-vmax,qmin);
+                    I upper=turn1+up(xx,ratio(i,h));
+                    auto dst=[&](I a){a=(a+2*F)%F;return min(a,F-a);};
+                    auto enforce=[&](I w0,I w1,I q0,I q1){
+                        I q=(q0+q1)/2,w=(w0+w1)/2;
+                        if(2*w<=q || w>F/2 || q>=F)return;
+                        I a=min(divq(W(w)*F,q),divq(W(690*m)*h*z,2*PU));
+                        I b=min(a,divq(W(F/2-w)*F,F-q));
+                        auto pen=[&](I t){
+                            I u=ratio(up(2*PU,t),h*z),s=sq(u);
+                            assert(u<=700*m);
+                            return up(sq(t),F+divq(s,12,true)+divq(sq(s),40,true)*2);
+                        };
+                        auto paid=[&](I x,I v){return lo(2*(a-b),x)+b-up(pen(a),v)-up(pen(b),F-v);};
+                        I bound=min(paid(w0,q0),paid(w1,q1));
+                        if(h<n)bound=min(bound,divq(W(h)*restrict*F,2*sq(PU)));
+                        if(bound>A+loss(xx) && bound>base)
+                            cond2[i]=max(cond2[i],F-ratio(pospart(A+loss(xx)-base),bound-base));
+                    };
+                    I qmax=ratio(i,h);
+                    auto mcut=[&](I q){return min(dst(turn0+lo(F/2-vmax,q)),dst(turn1+up(xx,q)));};
+                    if((lower>=0 && upper<=F)||(lower>=-F && upper<=0))
+                        enforce(mcut(qmin),mcut(qmax),qmin,qmax);
+                    auto other=[&](I q){return min(dst(turn0+lo(F/2-vmax,q)+F/2),dst(turn1+up(xx,q)+F/2));};
+                    if((lower>=-F/2 && upper<=F/2)||(lower>=F/2 && upper<=3*F/2))
+                        enforce(other(qmax),other(qmin),F-qmax,F-qmin);
+                    for(int point=515;point<=865;point+=10){
+                        I c0=point*m;
+                        if(turn0+lo(c0-vmax,qmin)<c0-F/2 || turn1+divq(i*(c0-nu),h,true)>F/2)continue;
+                        I a2=sq(ratio(up(2*PU,c0),h*z));
+                        if(a2>=F || up(sq(PU),2*sq(c0))>=h*(h==n?z:min(z,restrict)))continue;
+                        I sg=F-debit(c0,h*F,cube[0],a2);
+                        I diff=lo(sg,lo(c0,c0))-A-loss(c0-nu);
+                        if(diff>0)cond2[i]=max(cond2[i],divq(W(diff)*F,up(sg,2*c0-F)));
+                    }
+                }
+                I Rmax=i*E,combined=F;
+                for(int r:{50,100,150,200,300,400,500,700,1000}){
+                    I b=r*m;
+                    I count=j*F+divq(i*W(F)*F,F+b);
+                    if(h<n && lo(count,restrict)<sq(PU)/2+1)continue;
+                    I y2=sq(ratio(PU,lo(count,z)));
+                    if(y2>=F || sq(PU)>=2*lo(count,z))continue;
+                    I norm=cube[i]+ratio(ratio(ratio(cube[0]-cube[i],F+b),F+b),F+b);
+                    I sigb=F-debit(F/2,count,norm,y2);
+                    I need=lo(2*lo(PL,PL),pospart(sigb/4-loss(xx)));
+                    I Lb=h*F+i*b,Qb=j*F+i*ratio(F,F+b);
+                    auto residual=[&](){return pospart(up(E,Lb)-divq(W(need)*F,Qb));};
+                    I value=residual();
+                    for(int t=h-1;t>=0;t--){
+                       I fac=t<i?F+b:F;
+                       Lb-=lo(fac,F-hist[t]);
+                       Qb+=ratio(ratio(F,hist[t])-F,fac);
+                       value=max(value,residual());
+                    }
+                    if(!profiles.empty()){
+                        I best=0;
+                        for(auto const& [ls,qs]:profiles){
+                            I lhs=ls[h]+up(b,ls[i]);
+                            I rhs=qs[h]-qs[i]+ratio(qs[i],F+b);
+                            best=max(best,pospart(up(E,lhs)-divq(W(need)*F,rhs)));
+                        }
+                        value=min(value,best);
+                    }
+                    Rmax=min(Rmax,ratio(value,b));
+                    if(sign && v0<=v1 && nu>10*m){
+                        I qmin=divq(W(i)*F*F,i*F+up(F+b,tail[i]));
+                        I qmax=ratio(i*F,i*F+j*(F+b));
+                        for(int pt:{510,520,530,545,565,600,650,700,780}){
+                            I C=pt*m;
+                            if(turn0+lo(C-vmax,qmin)<C-F/2 || turn1+up(C-nu,qmax)>F/2)break;
+                            I requirement=up(2*sq(PU),sq(C));
+                            if(requirement>=lo(count,h<n?min(restrict,z):z))break;
+                            I yb=sq(ratio(up(2*PU,C),lo(count,z)));
+                            if(yb>=F)break;
+                            I cost=up(2*sq(PU),up(sq(C),debit(C,count,norm,yb)));
+                            I basecost=lo(2*lo(PL,PL),lo(nu,F-nu)+credit);
+                            if(cost>=basecost)break;
+                            I upper=value+ratio(pospart(need-(basecost-cost)),count);
+                            if(up(upper,Qb)<lo(lo(4*lo(PL,PL),nu),C-F/2)){
+                                combined=min(combined,ratio(upper,lo(b,nu)));break;
+                            }
+                        }
+                    }
+                }
+                if(h==n && den>=128 && j>=7 && (i==M || i==e || i==d)){
+                    I top=min(running[i-start],F-hist[i]);
+                    for(I low=top-10*m;low>=70*m;low-=10*m){
+                        I R=Rmax,high=F-low;
+                        I left=i*F,recl=i*F;
+                        I best=up(E,i*F);
+                        auto dist3=[&](I w){I r=i*(p*I(e)*den+w)%unit;return min(r,unit-r);};
+                        I v=divq(W(min(dist3(ii),dist3(jj)))*F,unit);
+                        I s2=sq(ratio(PU,i*hist[i-1]));
+                        if(s2>=490*m)break;
+                        I sig0=F-debit(F/2,i*F,cube[0]-cube[i],s2);
+                        for(int pt=1;pt<=50;pt++){
+                            I C=pt*10*m;
+                            I value=lo(2*lo(PL,PL),lo(sig0,lo(C,C)));
+                            if(value>=lo(i*F,low))break;
+                            I need=value-up(2*sq(PU),sq(pospart(C-v)));
+                            if(need<=0)continue;
+                            I O=up(2*sq(PU),sq(C));
+                            if(O>=i*low)break;
+                            left=i*F;recl=i*F;
+                            best=0;
+                            for(int l=i;l>=0;l--){
+                                if(l<i){left-=F-hist[l];recl+=ratio(F,hist[l])-F;}
+                                best=max(best,pospart(up(E,left)-divq(W(need)*F,recl)));
+                            }
+                            I den1=F-ratio(O,i*low);
+                            if(den1>0 && W(best)*F<W(R)*den1)R=ratio(best,den1);
+                        }
+                        if(R>=low)break;
+                        bool impossible=false;
+                        I count=divq(W(j)*F*F,high);
+                        I minproduct=F+divq(W(j-1)*z*F,high);
+                        for(int pt=50;pt>=10;pt-=2){
+                            I C=pt*10*m;
+                            I t2=sq(ratio(up(2*PU,C),minproduct));
+                            if(t2>=490*m)continue;
+                            I sig1=F-debit(C,count,cube[i],t2);
+                            I value=lo(sig1,lo(lo(C,C),F-ratio(R,low)));
+                            I net=value-sq(pospart(C-u));
+                            if(net<=0)continue;
+                            I need=lo(2*lo(PL,PL),net);
+                            I right=j*high,rec=j*ratio(F,high);
+                            bool ok=true;
+                            for(int l=h;l>=i;l--){
+                                if(l<h){right-=high-hist[l];rec+=ratio(F,hist[l])-divq(W(F)*F,high);}
+                                if(up(R+up(E,right),rec)>=need){ok=false;break;}
+                            }
+                            if(ok){impossible=true;break;}
+                        }
+                        if(!impossible)break;
+                        combined=min(combined,low);
+                    }
+                }
+                if(den>=128 && i*hist[i-1]>=4500*m){
+                    auto firstdist=[&](I w){I r=i*(p*I(e)*den+w)%unit;return min(r,unit-r);};
+                    I turn0=divq(W(min(firstdist(ii),firstdist(jj)))*F,unit);
+                    I w=u,W1=min(F/2,w+divq(W(j)*(jj-ii)*F,unit,true)+1);
+                    I y=sq(ratio(up(2*PU,W1),j*z));
+                    if(y<490*m){
+                        I s0=F-debit(F/2,i*F,cube[0]-cube[i],sq(ratio(PU,i*hist[i-1])));
+                        I st=F-debit(W1,j*F,cube[i],y);
+                        I longer=lo(st,lo(w,w));
+                        I xx=F/2-turn0;
+                        I extra=up(sq(xx),F-E);
+                        vector<std::pair<I,I>> left,right;
+                        auto make=[&](int a,int b,vector<std::pair<I,I>>& list){
+                            I l=(b-a)*F,q=l;
+                            list.emplace_back(l,q);
+                            for(int k=b-1;k>=a;k--){
+                                l-=F-hist[k];q+=ratio(F,hist[k])-F;
+                                list.emplace_back(l,q);
+                            }
+                        };
+                        make(0,i,left);make(i,h,right);
+                        for(int wt:{300,600,1000,1500,2000}){
+                            I b=wt*m,fac=F+b;
+                            I count=j*F+divq(i*W(F)*F,fac);
+                            if(h<n && up(2*sq(PU),divq(fac,4*i,true)+divq(sq(W1),j,true))>restrict)continue;
+                            I norm=cube[i]+ratio(ratio(ratio(cube[0]-cube[i],fac),fac),fac);
+                            I y2=sq(ratio(PU,lo(count,z)));
+                            if(y2>490*m)continue;
+                            I sigb=F-debit(F/2,count,norm,y2);
+                            I broken=lo(sigb,lo(F/2-W1,F/2-W1));
+                            auto test=[&](I P){
+                                I a0=lo(F-P,s0/4)-extra;
+                                if(a0<=0)return F;
+                                I first=lo(2*lo(PL,PL),lo(fac,a0));
+                                I last=lo(2*lo(PL,PL),lo(F-P,longer));
+                                I both=lo(2*lo(PL,PL),lo(P,broken));
+                                I worst=-F;
+                                for(auto [l,q]:left){
+                                    I u=up(E,up(fac,l))-divq(W(first)*F,q);
+                                    I rec=ratio(q,fac);
+                                    for(auto [L,Q]:right)
+                                        worst=max(worst,u+up(E,L)-divq(W(last)*F,Q)-divq(W(both)*F,rec+Q));
+                                }
+                                return worst;
+                            };
+                            if(test(0)>=0)continue;
+                            for(int pt:{150,180,210,240,270,300,330,360,400,440,480}){
+                                I P=pt*m;
+                                I value=test(P);
+                                if(value==F)break;
+                                combined=min(combined,max(ratio(Rmax,P),ratio(pospart(value),lo(P,b))));
+                            }
+                        }
+                    }
+                }
+                if(h==n && d<10 && i%d==0 && den>=128 && sign && v0<=v1 && turn0>0 && turn1<nu && i*hist[i-1]>=4500*m){
+                    auto firstdist=[&](I w){I r=i*(p*I(e)*den+w)%unit;return min(r,unit-r);};
+                    I turn0=divq(W(min(firstdist(ii),firstdist(jj)))*F,unit);
+                    I w=u,W1=min(F/2,w+divq(W(j)*(jj-ii)*F,unit,true)+1);
+                    for(int pt0:{360,395,425,450,470,490,500}){
+                    I S=pt0*m,T=F/2-S;
+                    if(S<turn1)continue;
+                    I y=sq(ratio(up(2*PU,T),j*z));
+                    if(y<490*m){
+                        I s0=F-debit(F/2,i*F,cube[0]-cube[i],sq(ratio(PU,i*hist[i-1])));
+                        I st=F-debit(T,j*F,cube[i],y);
+                        I longer=lo(st,lo(T,T));
+                        I xx=S-turn0,extra2=up(sq(max(abs(W1-T),abs(w-T))),F-E);
+                        I extra=up(sq(xx),F-E);
+                        vector<std::pair<I,I>> left,right;
+                        auto make=[&](int a,int b,vector<std::pair<I,I>>& list){
+                            I l=(b-a)*F,q=l;
+                            list.emplace_back(l,q);
+                            for(int k=b-1;k>=a;k--){
+                                l-=F-hist[k];q+=ratio(F,hist[k])-F;
+                                list.emplace_back(l,q);
+                            }
+                        };
+                        make(0,i,left);make(i,h,right);
+                        for(int wt:{300,600,1000,1500,2000}){
+                            I b=wt*m,fac=F+b;
+                            I count=j*F+divq(i*W(F)*F,fac);
+                            if(h<n && up(2*sq(PU),divq(fac,4*i,true)+divq(sq(W1),j,true))>restrict)continue;
+                            I norm=cube[i]+ratio(ratio(ratio(cube[0]-cube[i],fac),fac),fac);
+                            I y2=sq(ratio(PU,lo(count,z)));
+                            if(y2>490*m)continue;
+                            I sigb=F-debit(F/2,count,norm,y2);
+                            I broken=sigb/4;
+                            auto test=[&](I P){
+                                I a0=lo(F-P,lo(s0,lo(S,S)))-extra;
+                                if(a0<=0)return F;
+                                I first=lo(2*lo(PL,PL),lo(fac,a0));
+                                I a1=lo(F-P,longer)-extra2;
+                                I last=lo(2*lo(PL,PL),pospart(a1));
+                                I both=lo(2*lo(PL,PL),lo(P,broken));
+                                I worst=-F;
+                                for(auto [l,q]:left){
+                                    I u=up(E,up(fac,l))-divq(W(first)*F,q);
+                                    I rec=ratio(q,fac);
+                                    for(auto [L,Q]:right)
+                                        worst=max(worst,u+up(E,L)-divq(W(last)*F,Q)-divq(W(both)*F,rec+Q));
+                                }
+                                return worst+divq(up(2*sq(PU),pospart(-a1)),j,true);
+                            };
+                            if(test(0)>=0)continue;
+                            for(int pt:{240,270,300,330,360,400,440,480}){
+                                I P=pt*m;
+                                I value=test(P);
+                                if(value==F)break;
+                                combined=min(combined,max(ratio(Rmax,P),ratio(pospart(value),lo(P,b))));
+                            }
+                        }
+                    }
+                }
+                }
+                cond2[n+i]=Rmax;cond2[2*n+i]=combined;
+            }
+            vector<I> result,restr;
+            auto reply=block(n,d,e,ii,jj,den,bins,step,trace,trialG,branch,h,0,0,restrict,&cond2,&result,&running,&hist,nullptr,&restr);
+            if(sweep && reply.gap<F && int(result.size())==h){
+                cap=min(cap,max(point,reply.gap));
+                extraFloor=max(extraFloor,min(joined,result.back()-reply.gap));
+            }
+            if(reply.ok){
+                if(active){res.ok=true;res.last=n;return res;}
+                signedok=true;cap=min(cap,restrict);if(sweep)extraFloor=max(extraFloor,joined);break;}
+            if(int(result.size())!=h)break;
+            bool better=false;
+            for(int t=0;t<int(restr.size());t++)if(restr[t]<running[t]){running[t]=restr[t];better=true;}
+            for(int ix=0;ix<h;ix++)if(result[ix]>hist[ix]){hist[ix]=result[ix];better=true;}
+            if(!better)break;
+            }
+            if(signedok || (sweep && point>=cap))break;
+            }
+            if(active)return block(n,d,e,ii,jj,den,bins,step,trace,trialG,branch,0,0,0,0,nullptr,nullptr,nullptr,nullptr,&hist);
+            hist=move(saved);
+        }
+        if(!signedok && !bank && cap==F && !(goal && h<goal))return res;
+        if(!signedok)++res.phys;
+        if(h==n){res.ok=true;return res;}
+        if(bank){
+            cap=min(cap,dual);
+            I gap=divq(bank,h,true);
+            if(lo(z,z)>gap)cap=min(cap,z-downroot(W(z)*z-W(gap)*F));
+        }
+        if(goal && h<goal)cap=min(cap,oldcaps->at(h-start));
+        if(goal==h){res.gap=cap;res.ok=cap<=cutoff;return res;}
+        I forced=cond?(*cond)[h]:(h==d ? bd:(h==e ? be:0LL));
+        if(cond)cap=min(cap,(*cond)[2*n+h]);
+        I Rmax=cond?(*cond)[n+h]:h*E;
+        I increment=up(E,ceiling);carried+=increment;
+        I branchmin=0;
+        if(branch>=0 && (h==M || h==e)){
+            I limit=divq(split,h,true);
+            if(band>=0)cap=min(cap,divq(levels[band+1]*m,h,true));
+            if(band>=0 ? band==0 : !(branch & (h==M?1:2)))cap=min(cap,band>=0?F:limit);
+            else{
+                branchmin=limit;
+                ceiling-=limit;
+                I price=divq(sq(PU),2*h,true);
+                I x=F/2-nu;
+                I theta=lo(2*PL,x)/h;
+                I t2=lo(theta,theta);
+                I factor=F-lo(t2,F-divq(sq(theta),30,true))/12;
+                I need=lo(2*lo(PL,PL),pospart(sig/4-up(sq(x),up(F-E,factor))));
+                I lb=h*F,qb=lb;
+                auto rem=[&](){return pospart(up(E,lb)-divq(W(need)*F,qb));};
+                I J=rem();
+                for(int l=h-1;l>=0;l--){
+                    lb-=F-hist[l];qb+=ratio(F,hist[l])-F;
+                    J=max(J,rem());
+                }
+                if(limit>price)carried=min(carried,divq(W(J)*limit,limit-price,true));
+                for(int pt=1;pt<=50;pt++){
+                    I turn=10*pt*m;
+                    I penalty=divq(up(2*sq(PU),sq(turn)),h,true);
+                    if(penalty>=limit)break;
+                    I net=lo(sig,lo(turn,turn))-sq(pospart(turn-nu));
+                    if(net<=0)continue;
+                    I demand=divq(W(2*lo(PL,PL))*net,Q);
+                    I excess=pospart(h*E-demand);
+                    if(W(excess)*limit<W(carried)*(limit-penalty))
+                        carried=divq(W(excess)*limit,limit-penalty,true);
+                }
+            }
+        }
+        Rmax=min(Rmax,carried);carried=Rmax;
+        I anchored=pref,coeffs[24];
+        fill(coeffs,coeffs+24,10000*F);
+        for(auto &[k,bad,spent,init,high]:anchors){
+            spent+=increment;
+            I length=h-k;
+            auto dst=[&](I w){I r=length*(p*I(e)*den+w)%unit;return min(r,unit-r);};
+            I u=divq(W(min(dst(ii),dst(jj)))*2*PL,length*unit);
+            I q=lo(z,lo(lo(u,u),F-divq(sq(u),12,true))*length/2);
+            if(q>0 && bad<F && lo(q,F-bad)>spent){
+                cap=min(cap,ratio(spent,F-bad));
+                anchored=max(anchored,F-bad-ratio(spent,q));
+                for(int t=0;t<24;t++){
+                    I m0=(6+2*t)*m;
+                    I top=max(ratio(Rmax,m0)+ratio(2*(spent-Rmax),q),ratio(2*spent,q));
+                    coeffs[t]=min(coeffs[t],pospart(2*bad-F+top));
+                }
+            }
+        }
+        if(branchmin && Rmax<branchmin)anchors.push_back({h,ratio(Rmax,branchmin),Rmax,Rmax,ceiling});
+        cap=min(cap,F);
+        if(forced>0)cap=min(cap,ratio(Rmax,forced));
+        // Last short tail. All tail labels at least z-cap if tail length one;
+        // otherwise one cycle containing h+1 uses kinetic energy.
+        if(n-h<d && cap<z){
+            I dist=F/d-divq((d-1)*t1,d*e,true);
+            I mincost=lo(lo(16*dist/(n-h),dist/(n-h)),lo(F-E,lo(z-cap,z-cap)));
+            if(mincost>2*n*E){
+                I bound=ratio(2*n*E,mincost);
+                if(bound<F)cap=min(cap,ratio(h*E,F-bound));
+            }
+        }
+        I drop=bank?divq(bank,h,true):F;
+        auto after=[&](I b,I loss){
+            return b>0 && lo(b,b)>loss ? downroot(W(b)*b-W(loss)*F):0LL;
+        };
+        auto sinebound=[&](int j){
+            auto pos=[&](I w){I r=j*(p*I(e)*den+w)%unit;return min(r,unit-r);};
+            I u=divq(W(min(pos(ii),pos(jj)))*PL,unit);
+            return lo(u,F-divq(sq(u),6,true));
+        };
+        I fast=max(z-cap,extraFloor);
+        if(prior && h<e)fast=max(fast,prior->at(h));
+        if(goal && h<goal)fast=max(fast,floors->at(h));
+        if(h>=start+1){
+            // Two adjacent preserved cuts fix the intervening mark.
+            I t=max(chord/d,lo(F-E,2*sinebound(1)));
+            I q=lo(lo(z,z),lo(t,t));
+            assert(q>0);
+            I cheap=divq(W(2*h)*E*(q+2*n*E),q,true);
+            fast=max(fast,min(z,after(hist[h-2]-cheap,max(drop,drops.back()))));
+            fast=max(fast,min(z,hist[h-2]-max(cap,caps.back())-cheap));
+        }
+        if(d>=3 && h>=start+2){
+            I y=lo(F-E,sinebound(2));
+            I q=2*lo(lo(z,z),lo(y,y));
+            assert(q>0);
+            I cheap=divq(W(2*h)*E*(q+2*n*E),q,true);
+            I prior=hist[h-3]-caps[caps.size()-1]-max(cap,caps[caps.size()-2])-cheap;
+            fast=max(fast,min(z,prior));
+            fast=max(fast,min(z,after(hist[h-3]-cheap-caps.back(),max(drop,drops[drops.size()-2]))));
+        }
+        // Two preserved cuts enclose a short block. Tilt only the block.
+        if(h>start && den>=16){
+            I mid=0,Qt=0;
+            for(int j=1;j<=min(10,h-start);j++){
+                int i=h-j;
+                Qt+=ratio(F,hist[i]);
+                I edge=caps[i-start];
+                if(edge+cap>65*m && edge>=22*m && cap>=22*m){
+                    auto dst=[&](I w){I r=j*(p*I(e)*den+w)%unit;return min(r,unit-r);};
+                    I v=divq(W(min(dst(ii),dst(jj)))*F,unit);
+                    I both=edge+cap;
+                    for(int t=1;t<=48;t++){
+                        I r=t*5*m;
+                        I trial=up(2*sq(PU),sq(r));
+                        if(trial>=j*z)break;
+                        I y2=sq(ratio(up(2*PU,r),j*z));
+                        if(y2>=920*m)break;
+                        I s=F-divq(ratio(y2,F-y2),12,true);
+                        if(s<=0)break;
+                        I V0=lo(s,lo(r,r));
+                        I S=divq(W(2*lo(PL,PL))*V0,Qt);
+                        if(!S)continue;
+                        I extra=V0-sq(pospart(r-v));
+                        if(extra<=0)continue;
+                        I b=divq(W(2*lo(PL,PL))*extra,Qt)-h*E;
+                        if(b<=0)continue;
+                        // b <= S iE/g_i + (S/g_h-1)_+ hE. Replace S by a uniform upper.
+                        I upper=divq(trial,j,true);
+                        I A=up(upper,i*E),B=up(upper,h*E);
+                        I total=0;
+                        if(W(b)*edge<=W(A)*F)total=edge+cap;
+                        else {
+                            I r0=ratio(A,b);
+                            total=max(total,min(edge,r0)+cap);
+                            I den1=b+h*E-ratio(A,edge);
+                            if(den1>0)total=max(total,edge+min(cap,ratio(B,den1)));
+                            else total=edge+cap;
+                            I den2=b+h*E-ratio(B,cap);
+                            if(den2>0)total=max(total,cap+min(edge,ratio(A,den2)));
+                            else total=edge+cap;
+                        }
+                        both=min(both,total);
+                    }
+                    fast=max(fast,min(z,hist[i-1]-mid-both));
+                }
+                mid+=edge;
+            }
+        }
+        // Tilt the first block and the enclosed block separately.
+        if(den>=32 && h>start && (h==e || h==M || h==d)){
+            I mid=0,Qt=0;
+            for(int j=1;j<=min(10,h-start);j++){
+                int i=h-j;
+                Qt+=ratio(F,hist[i]);
+                I edge=caps[i-start];
+                if(edge>50*m && cap>50*m){
+                    auto lower=[&](I k){
+                        auto dst=[&](I w){I r=k*(p*I(e)*den+w)%unit;return min(r,unit-r);};
+                        return divq(W(min(dst(ii),dst(jj)))*F,unit);
+                    };
+                    I u=lower(i),v=lower(j),Qi=0,total=min(edge,5*m)+cap;
+                    for(int l=0;l<i;l++)Qi+=ratio(F,hist[l]);
+                    for(I low=5*m;low<edge;low+=5*m){
+                        I R=i*E;
+                        for(int t=1;t<=50;t++){
+                            I r=t*10*m;
+                            I y2=sq(ratio(up(2*PU,r),i*hist[i-1]));
+                            if(y2>=920*m)break;
+                            I Y=lo(pospart(F-divq(ratio(y2,F-y2),12,true)),lo(r,r));
+                            I y=divq(W(2*lo(PL,PL))*Y,Qi);
+                            I demand=divq(W(2*lo(PL,PL))*pospart(Y-sq(pospart(r-u))),Qi);
+                            if(y>=low || !demand)continue;
+                            I bound=pospart(i*E-demand);
+                            if(W(bound)*low<W(R)*(low-y))R=divq(W(bound)*low,low-y,true);
+                        }
+                        I gem=cap,B=j*E+R;
+                        if(low>R)for(int t=1;t<=70;t++){
+                            I r=t*5*m;
+                            if(up(2*sq(PU),sq(r))>=j*z)break;
+                            I y2=sq(ratio(up(2*PU,r),j*z));
+                            if(y2>=920*m)break;
+                            I Y=lo(pospart(F-divq(ratio(y2,F-y2),12,true)),lo(r,r));
+                            I net=lo(Y,F-ratio(R,low))-sq(pospart(r-v));
+                            if(net>0 && W(net)*2*lo(PL,PL)>W(B)*Qt)
+                                gem=min(gem,divq(W(B)*Y,net,true));
+                        }
+                        total=max(total,min(edge,low+5*m)+gem);
+                    }
+                    fast=max(fast,min(z,hist[i-1]-mid-total));
+                }
+                mid+=edge;
+            }
+        }
+        if(branch>=0 && (fast>ceiling || cap<branchmin)){
+            res.ok=true;res.last=n;return res;
+        }
+        drops.push_back(drop);
+        caps.push_back(cap);
+        if(!step){
+            hist.push_back(fast);
+            if(trace)cout<<h<<" "<<z<<" "<<Z<<" "<<V<<" "<<bank<<" "<<signedok<<" "<<cap<<" "<<fast<<"\n";
+            continue;
+        }
+        // Half gaps have sum pi, squared sum at most pi*tau.
+        I var=pospart(up(PU,tau)-lo(PL,PL)/h);
+        W sqsum=0;for(I b:hist)sqsum+=W(b)*b;
+        I radialvar=divq(sqsum-W(L)*L/h,F,true);
+        I paid=pospart(lo(PL,L/h)-root(W(radialvar)*var));
+        // Relative variation
+        I vr=ratio(divq(T-h*h*F,h*h,true),L/h);
+        I center=pospart(PL-root(W(h)*vr*var));
+        vector<pair<I,I>> stops;
+        for(I s=12*m;s<=320*m;s+=4*m){
+            I dev=max(abs(PL-h*s),abs(PU-h*s));
+            I ov=pospart(PU-h*s+root(W(dev)*dev+W(h)*var*F)+1)/2;
+            I wt=max(pospart(paid-ov),lo(z,pospart(PL-ov)));
+            wt=max(wt,pospart(center-ov));
+            if(h*s>PU){
+                I b=divq(W(h)*s-PU,h);
+                I minov=ov*4/5;
+                I bound=pospart(var-lo(2*b,minov)-divq(W(2)*minov*minov,h*F));
+                I alt1=pospart(PL-minov-root(W(h)*vr*var));
+                I alt2=pospart(PL-ov-root(W(h)*vr*bound));
+                wt=max(wt,min(alt1,alt2));
+            }
+            I tangent=wt+divq(W(lo(wt/h,wt/h))*wt,3*F);
+            I gain=pospart(lo(sn,tangent)-h*divq(sq(D),2,true));
+            I B=lo(F-d*E,gain)/d;
+            I a=ratio(F,F-divq(sq(s),2,true))-F;
+            stops.emplace_back(B,a);
+        }
+        I shortcost=lo(z,divq(W(8)*lo(F/d-divq((d-1)*t1,d*e,true),F/d-divq((d-1)*t1,d*e,true)),d-1));
+        assert(shortcost>0);
+        I P=F+ratio(h*E,shortcost);
+        auto lamof=[&](int k){
+            const I scale[]={0,5,10,15,20,25,36,55,80,95,105,110,115,120,125,130,135,140,145,150,160,175};
+            const I low[]={0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,65,70,75,80,90,105};
+            return d>=9?scale[k]*m:low[k]*m;
+        };
+        auto angular=[&](int j){
+            auto pos=[&](I w){I r=j*(p*I(e)*den+w)%unit;return min(r,unit-r);};
+            I u=divq(W(min(pos(ii),pos(jj)))*2*PL,j*unit);
+            return lo(lo(u,u),F-divq(sq(u),12,true))*j/2;
+        };
+        int span=d>=16?min(9,d):3;
+        if(d>=9){
+            shortcost=F;
+            for(int j=1;j<span;j++)shortcost=min(shortcost,lo(z,angular(j)));
+        }
+        assert(shortcost>0);
+        vector<I> price(N*K,0),cost(N),brk(N),lim(N);
+        for(int j=0;j<=h*bins;j++){
+            I W0=I(j)*F/bins,W1=min(h*F,divq(W(j+1)*F,bins,true));
+            I B=min(Rmax,up(E,h*F-W0)),energy=up(E,W1);
+            I G=cap;
+            if(n-h<d && cap<z){
+                I dist=F/d-divq((d-1)*t1,d*e,true);
+                I mincost=lo(lo(16*dist/(n-h),dist/(n-h)),lo(F-E,lo(z-cap,z-cap)));
+                if(mincost>2*n*E){
+                    I bound=ratio(2*n*E,mincost);
+                    if(bound<F)G=min(G,ratio(B,F-bound));
+                }
+            }
+            if(n-h<d && G<z){
+                I dist=F;
+                for(int l=1;l<=n-h;l++){
+                    auto dst=[&](I w){I r=l*(p*I(e)*den+w)%unit;return min(r,unit-r);};
+                    dist=min(dist,divq(W(min(dst(ii),dst(jj)))*PL,l*unit));
+                }
+                I s=lo(dist,F-divq(sq(dist),6,true));
+                I sep=4*lo(F-E,lo(s,s));
+                for(int it=0;it<4;it++){
+                    I m2=lo(z-G,z-G);
+                    if(m2>0 && sep>2*E){
+                        I B2=lo(m2,sep-2*E);
+                        if(B2>2*B && W(B)*up(m2,sep)<W(G)*(B2-2*B)) G=min(G,divq(W(B)*up(m2,sep),B2-2*B,true));
+                    }
+                }
+            }
+            if(forced>0)G=min(G,ratio(B,forced));
+            I uA=divq(W(A)*W1,h*F,true);
+            I x=nu ? min(F/2-nu,ratio(uA,nu)):F/2;
+            I y=lo(sig,lo(nu+x,nu+x));
+            if(y>uA+sq(x) && W(B)*y<W(G)*(y-uA-sq(x)))G=min(G,divq(W(B)*y,y-uA-sq(x),true));
+            for(auto [b,a]:stops)if(b>energy && W(a)*up(E,h*F-W0)<W(G)*(b-energy))G=min(G,divq(W(a)*up(E,h*F-W0),b-energy+lo(a,lo(E,h*F-W0)),true));
+            brk[j]=max(max(forced,anchored),y>uA+sq(x)?F-ratio(uA+sq(x),y):0LL);
+            cost[j]=B;
+            lim[j]=G;
+            I q=G>B?F-ratio(B,G):0;
+            for(int k=0;k<K;k++){
+                I lam=lamof(k);
+                price[k*N+j]=min(G,max(B,G-lo(lam,q)));
+            }
+        }
+        vector<vector<I>> next;
+        vector<I> cur(N,2*F);
+        for(int width=1;width<=min(d>=9?span:d,h-start+1);width++){
+            vector<I> row(N*K);
+            auto const& prev=width==1?best:series[width-2];
+            for(int k=0;k<K;k++){
+                I lam=lamof(k), charge=up(lam,P),mx=-8000000000000000000LL;
+                for(int j=0;j<N;j++){
+                    int loc=k*N+j;
+                    I before=prev[width==1?j:loc];
+                    if(d>=9 && width==2)before-=divq(W(lam)*lo(E,I(j)*F/bins),shortcost);
+                    mx=max(mx,before);
+                    row[loc]=mx+price[loc];
+                    if(d>=9){
+                        if(width==1 && k)continue;
+                        charge=lam+divq(W(lam)*up(E,divq(W(j+1)*F,bins,true)),shortcost,true);
+                    }
+                    cur[j]=min(cur[j],row[loc]+charge);
+                }
+            }
+            next.push_back(move(row));
+        }
+        if(h>start && den>=64){
+            for(int j=0;j<=h*bins;j++){
+                I high=lim[j];
+                for(int l=0;l<=min(j,(h-1)*bins);l++){
+                    I u=oldbreak[l],v=brk[j],extra=u+v-F;
+                    I total=oldcost[l]+cost[j];
+                    I capsum=oldmax[l]+lim[j];
+                    if(high>=oldbefore[l]+capsum)continue;
+                    if(extra>0){
+                        auto branch=[&](I a,I b,I edge){
+                            if(b<a)return divq(W(2)*total*F,a+b,true);
+                            return edge+divq(W(pospart(total-lo(a,edge)))*F,b,true);
+                        };
+                        capsum=min(capsum,max(branch(u,v+extra,oldmax[l]),branch(v,u+extra,lim[j])));
+                    }
+                    high=max(high,oldbefore[l]+capsum);
+                }
+                cur[j]=min(cur[j],high);
+            }
+        }
+        // Weighted radial cuts. A simultaneous bound over every suffix.
+        if(den>=16){
+            for(int t=0;t<24;t++){
+                I M=(6+2*t)*m,price=0;
+                for(int j=0;j<=h*bins;j++){
+                    I coeff=pospart(F+ratio(cost[j],M)-2*brk[j]);
+                    price=max(price,up(lim[j],anchors.empty()?coeff:min(coeff,coeffs[t])));
+                }
+                debt[t]=max(debt[t],z-M/2)-price-M/2;
+                fast=max(fast,min(z,debt[t]));
+            }
+        }
+        oldcost=move(cost);oldbreak=move(brk);oldmax=move(lim);oldbefore=best;
+        for(int j=1;j<N;j++)oldbefore[j]=max(oldbefore[j],oldbefore[j-1]);
+        series=move(next);best=move(cur);
+
+        caps.back()=min(caps.back(),*max_element(oldmax.begin(),oldmax.begin()+h*bins+1));
+        if(branchmin)for(int j=0;j<=h*bins;j++)
+            if(oldmax[j]<branchmin)best[j]=-F;
+        I worst=*max_element(best.begin(),best.begin()+h*bins+1);
+        if(branch>=0 && H-worst>ceiling){res.ok=true;res.last=n;return res;}
+        hist.push_back(max(fast,min(z,H-worst)));
+        for(I& b:best)b=min(b,H-hist.back());
+        if(trace)cout<<h<<" "<<z<<" "<<Z<<" "<<V<<" "<<bank<<" "<<signedok<<" "<<cap<<" "<<H-worst<<"\n";
+    }
+    assert(false);
+}
+int main(){
+    int count;cin>>count;assert(count>0);
+    for(int u=0;u<count;u++){
+        Bank b;
+        cin>>b.n>>b.h>>b.r>>b.z>>b.v>>b.mode>>b.full>>b.k>>b.kz;
+        assert(cin && b.n==30);
+        banks.push_back(b);
+    }
+    int n,d,e,i,j,T,bins,step,trace;
+    while(cin>>n>>d>>e>>i>>j>>T>>bins>>step>>trace){
+        auto r=block(n,d,e,i,j,T,bins,step,trace,d>=16?(n>=43?160*m:280*m):320*m);
+        if(!r.ok && T>=512 && d>=6)r=block(n,d,e,i,j,T,bins,step,trace,240*m);
+        if(!r.ok && T>=1024 && d>=6)r=block(n,d,e,i,j,T,bins,step,trace,350*m);
+        if(!r.ok && T>=256 && (d>=9 || (d<=6 && T>=1024)))for(int extra:{12,16,20,0,8,4,24}){
+            for(int branch=0;branch<4;branch++){
+                for(int u:{240}){
+                    r=block(n,d,e,i,j,T,bins,step,trace,u*m,branch+extra);
+                    if(r.ok)break;
+                }
+                if(!r.ok)break;
+            }
+            if(r.ok)break;
+        }
+        if(!r.ok && T>=512 && 2*d>n){
+            for(int s=0;s<100;s++){
+                r=block(n,d,e,i,j,T,bins,step,trace,240*m,100+s);
+                if(!r.ok)break;
+            }
+        }
+        cout<<n<<" "<<d<<" "<<e<<" "<<i<<" "<<j<<" "<<T<<" "<<r.ok<<" "<<r.start<<" "<<r.last<<" "<<r.z<<" "<<r.H<<" "<<r.Z<<" "<<r.V<<" "<<r.E<<" "<<r.phys<<endl;
+    }
+}

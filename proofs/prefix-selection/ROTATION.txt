@@ -1,0 +1,87 @@
+An auxiliary rotation for the far estimate
+==========================================
+
+Use the order-22 conventions of DESCENT, including TWO-POINT,
+and the signs and normalizations of SHIFT. This improvement to
+the scalar test is independent of order. It only changes a bound
+on T in the unit-winding case outside the near estimate.
+
+Orient the pair so its lifted mean jump is g=2 pi/h. Write
+a_v=2-2 cos v and a=a_g. For any auxiliary rotation u>0 with
+g+u<pi/2 use T_u for the energy with u ADDED to the pair
+angles. Thus T_g is Tplus in SHIFT and T=T_(-g). Writing S for
+the signed area, the two exact equations are
+
+ T_u = cos(u) E' + a_u + 2 sin(u) S,
+ T   = cos(g) E' + a   - 2 sin(g) S.
+
+If T_u >= V and V-a_u-a cos(u)>0, elimination gives
+
+ T/a <= base Y' + rest,
+ base = sin(g+u)/sin u,
+ rest = 1+cos g - (sin g/sin u)(V-a_u-a cos u)/a.
+
+Here Y'>=E'/a-1. Thus on Y'>=y>0 another far coefficient is
+base+max(0,rest)/y. The same choice remains available where y
+is replaced by the positive threshold for a particular omitted
+count in FLUX. Take the smaller of the applicable coefficients.
+The earlier Tplus, area and near estimates stay in force.
+
+For V use the supporting slope D/w_i with w_i the product of
+the paired radii. Let U=1/rho^2 and c,p be as in TWO-POINT (1).
+Require D U<=B where B is the slope cap from TWO-POINT at
+angle 2 theta0+u. By that same two-point law,
+
+ V = 2D(g+u) - D^2 [(1-p)c^2 L(Dc)+p U^2 L(DU)].
+
+Here L(z) is the supporting-cost series. Its coefficient of
+z^(2j) is 2 binom(2j,j)/((2j+1)(2j+2)4^j), obtained by twice
+integrating (1-z^2)^(-1/2). The coefficients are positive and
+decreasing. After j=12 bound the rest starting with j=13 by
+a geometric sum of ratio z^2. The cap justifies the supporting
+line through the endpoint of the angular interval exactly as
+in TWO-POINT. Only the actual angle bound matters for that
+calculation, so any scalar class may use it.
+
+Use these tests only at exact height, Z1<U. In this packet
+h<=15 or class 15 or 16 ensures the height is exact. The
+rotations tried are .60, .75, .47 and .90 times g. The slope
+uses the smaller of a lower sine estimate divided by Z1 and
+B/U. Subtract 2e-12 from the upper g+u before using the linear
+term and 1e-12 from the individual upper angles when a lower
+endpoint is required. All trigonometric arguments for the new
+sines lie in (0,1.4) where sine is increasing. Use a lower
+bound on a in 1+cos g and an upper bound in the subtraction
+and denominator involving the positive difference.
+
+The kernel uses SORTED sections 2 and 3. It also permits 64
+conditional iterations on the rectangle branches and computes
+a cover in the second coordinate alone for (11,12), keeping the
+first range unsplit. The proof of each successful call uses
+the same quantifiers as before. No iteration limit implies a
+mathematical convergence claim.
+
+Replay
+------
+
+With g++ on PATH and stride22.cpp beside stride22.py, run
+
+ python3 -I -S -B stride22.py
+
+The four parts joined as follows through depth at most 12.
+
+range 22 22
+guards 166 257 33540 458
+stride22.cpp 16ddcc156f976325a3b2a5c2b6a8def62cf866e7605ff57412ed3c569e6c9996
+stride22.py 6ffd385fe3653389dfc7e7b4fbbaf5db86e3456790e7dfb4cc7685bfb273b36b
+requested pairs 4
+requested-pass 22 4 714 080d3449dc800cd2173c43c562863d6484f2501638667bb0fc045b85b0d0439a
+
+Use python3 -I -S -B stride22.py join stride22-receipts.txt
+for the guard and census check trusting the recorded leaves.
+The direct cases are (8,15), (9,14), (10,13) and (11,12).
+DESCENT also applies through orders 16,18,20,22 respectively.
+This brings the proposed total to 70/74 noninitial intervals
+at order 22 and 233/565 incidences from orders 9 through 22.
+The four remaining intervals at 22 are (d,23-d), 2<=d<=5.
+These results require independent analytic and code review.

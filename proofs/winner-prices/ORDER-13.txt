@@ -1,0 +1,164 @@
+GOAT | Ordinary Perfect--Mirsky at thirteen: proof join
+======================================================
+14 December 2026. Complete computer-assisted candidate D_13=U_13.
+This composes the following results as lemmas. It is not an
+independent audit of all those lemmas or a formal verification.
+
+  S  32f9b506b534d22be28de7f23408995024ceec11
+     notes/stopped-angular-cuts, including DESCENT and the cited
+     dependencies. LEDGER-13 is the previous 27-sector account.
+  W  1de1fb9c7e4b0c47f555ffccf22da358e6acc80d
+     notes/winner-prices, PENTAGONS-13 and its exact replay.
+
+Both pins are in amkokot/perfect-mirsky-hjl. They are on different
+lines of development. In particular the checkout at W alone does
+not contain all the later stopped-cut proofs at S.
+
+1. Reduction and ledger
+------------------------
+
+Let B be a real doubly stochastic matrix of size thirteen. By
+Birkhoff and the spectral decomposition of each permutation,
+the numerical range of B is contained in the convex hull of all
+roots of orders at most thirteen. This is an outer bound only:
+U_13 is the UNION of the filled root polygons. All eigenvalues
+have modulus at most one. The real segment and radial segments
+through roots are in U_13. For the upper half-plane start with
+the chord from 1 to exp(2 pi i/13). It supports the outer hull
+because there are no intervening roots. Up to that chord the
+first angular sector belongs to Pi_13. Use conjugation below
+the real axis. Thus only the following open intervals remain.
+
+Angles are in turns. The reduced denominators in increasing
+order are d,e. M=d floor(13/d) and e are the endpoint polygon
+sizes. N is the order of the selected sector proof. Source names
+refer to S, except PENTAGONS-13 at W.
+
+    left   right   d   e   M   N   source
+BEGIN SECTORS
+    1/13   1/12   12  13  12  23   TWO-POINT
+    1/12   1/11   11  12  11  21   ORDER-21
+    1/11   1/10   10  11  10  19   COMPATIBILITY
+    1/10   1/9     9  10   9  17   ORDER-17:2
+    1/9    1/8     8   9   8  15   EIGHT-NINE-15:2
+    1/8    1/7     7   8   7  13   THREE-NORMALS-13
+    1/7    2/13    7  13   7  13   THREE-SEVENS-13
+    2/13   1/6     6  13  12  17   SEVEN-17
+    1/6    2/11    6  11  12  16   THREE-COVERS
+    2/11   1/5     5  11  10  14   GAP-SLOPE
+    1/5    2/9     5   9  10  13   PENTAGONS-13
+    2/9    3/13    9  13   9  17   MISSING-MASS
+    3/13   1/4     4  13  12  15   FIVE-COVERS
+    1/4    3/11    4  11  12  14   CONSECUTIVE-DROPS
+    3/11   2/7     7  11   7  13   THREE-SEVENS-13
+    2/7    3/10    7  10   7  13   SEVEN-TEN-13
+    3/10   4/13   10  13  10  19   ORDER-19
+    4/13   1/3     3  13  12  14   ORDER-14
+    1/3    4/11    3  11  12  13   FIXED-TAIL-PHASE
+    4/11   3/8     8  11   8  15   EIGHT-ELEVEN-15
+    3/8    5/13    8  13   8  15   FIVE-COVERS
+    5/13   2/5     5  13  10  14   FIVE-THIRTEEN-FOURTEEN
+    2/5    5/12    5  12  10  14   GAP-SLOPE
+    5/12   3/7     7  12   7  13   THREE-SEVENS-13
+    3/7    4/9     7   9   7  13   SEVEN-NINE-COVER
+    4/9    5/11    9  11   9  17   ORDER-17:1
+    5/11   6/13   11  13  11  21   HULL-RETURN
+    6/13   1/2     2  13  12  13   NEGATIVE-PHASE-13
+END SECTORS
+
+2. Nineteen inherited sectors
+-------------------------------
+
+Use ORDER-14 section 4 with its higher-order dependencies, not
+the assertion of ordinary PM at some larger order. Each row
+satisfies max(e,M)<=13<=N<d+e and M=d floor(N/d). For an alleged
+exterior witness pad B with fixed singletons and the eigenvector
+with zeros. Fix those labels in every Birkhoff draw; break ties
+at zero with the new labels last. The hull is unchanged and both
+endpoint polygons are available. DESCENT keeps the parameters
+and horizon of the cited proof. Any prefix requiring a positive
+last radius has at most thirteen labels, and a forced positive
+later radius already contradicts the padding. Retain the special
+zero-rank guards below. In particular:
+
+* N=14. For (3,13) the final-row test still holds at zero and
+  uses Pi_12 and Pi_13. For (4,11) and (5,11),(5,12) use the
+  valid padded-rank slope bounds, with test896 in place of the
+  unsuccessful guard894 index zero for (5,11). The first chamber
+  of FIVE-THIRTEEN-FOURTEEN needs just Pi_10 and Pi_13.
+* N=15. The special positive prefixes for (4,13),(8,13) have
+  height at most thirteen and that for (8,11) height eleven.
+  For (8,9) the two original Pi_15 targets at zero are NOT
+  available. Drop the last fixed label, use the fourteen-label
+  proof of EIGHT-NINE-15 section 2 and guard824 with Pi_8,Pi_9.
+* N=16. For (6,11) keep below395 and the twenty shards of
+  lifts616 covering all 250 residual panels in COUPLED-LIFTS.
+* N=17. Use price290 index 3 plus rem314 for (6,13), and
+  thirteen356 plus rem378 for (9,13). Include wide431 in
+  (9,11). For (9,10) replace guard484 by guard543 at the
+  padded zero: the last fixed label cannot end a long block;
+  the target uses only Pi_9 and Pi_10.
+* N=19. For (10,11) the positive-last-radius branch cannot
+  occur; use the zero branch of COMPATIBILITY. For (10,13)
+  use ORDER-19 including ten206 and the stated descent to 13.
+* N=21. For (11,12) use BANDS with ORDER-21. Its exports
+  to the full-height score require positive rank 21. For
+  (11,13) complete BANDS and the partial path13 by hull29;
+  the one-step argument is valid on the unchanged hull.
+* N=23. (12,13) is the single direct transfer in the order-13
+  row of DESCENT from the TWO-POINT turn23 packet. Keep the
+  positive-height restrictions including ONE-WINDING.
+
+3. Nine actual-order sectors
+------------------------------
+
+* The four (7,e) for e=10,...,13 use THREE-SEVENS-13. Keep
+  extra919 at stride three for e=10,11. For e=10 complete the
+  range below .275 by SEVEN-TEN-13, not the two failed guards.
+* For (7,8) use DIRECTED-ONE-EXIT and THREE-NORMALS-13,
+  including Pi_13 and the replacement ranges of third1207.
+  There is no assumption of descent of this result to twelve.
+* For (3,11), (2,13) and (7,9) use the angular implications of
+  FIVE-PROFILES-13 with the actual profile exclusions at S:
+  FIXED-TAIL-PHASE, NEGATIVE-PHASE-13 and SEVEN-NINE-COVER,
+  respectively, including their antecedent estimates. Retain
+  the high-side equality at .625 for the negative-ray test and
+  the earlier complementary (7,9) regions of FOUR-SHORTER.
+  The original covers have 87, 90 and 144 boxes respectively.
+  The matching arguments and exact angular tests are needed,
+  not just the three cover counts.
+* For (5,9) replace the WHOLE profile route by PENTAGONS-13.
+  Between 1/5 and 2/9 exteriority implies both its strict
+  projections. The price comparison excludes this at actual
+  order thirteen, independently of all 87 old boxes. Neither
+  the 82 original passes nor any of the open 17 subdivisions
+  are needed. There is no claim of completing those searches.
+
+These rows give D_13 contained in U_13. Conversely a convex
+combination of j-th roots is an eigenvalue of the same convex
+combination of powers of a cyclic j-shift acting on a common
+Fourier vector. This is doubly stochastic, and identity padding
+to thirteen gives U_13 contained in D_13.
+
+4. Reproduction and limits
+---------------------------
+
+In the tree containing this note, standard-library Python 3.10+:
+
+    python -I -S -B notes/winner-prices/join13.py
+    python -I -S -B notes/winner-prices/thirteen.py
+
+The first checks only the table, geometry and source assignments.
+The second checks the direct (5,9) data at W. For the other 27
+use the stated notes, commands and dependencies at S, in their own
+tree, including the corrections in section 2. In particular,
+check1243, check1245 and check1262 in cover mode check partitions,
+not the full phase and angular calculations. The frozen replays
+are distinct from the successful original computations reported
+by their authors. This join neither duplicates nor presumes a
+successful new run of the queued jobs.
+
+Together with ORDER-12 here and the existing upper chain, this
+would put the consecutive ordinary PM cutoff at twelve, subject
+to review of those inputs. This conclusion uses no assumption
+about eleven and implies no unrestricted HJL theorem.

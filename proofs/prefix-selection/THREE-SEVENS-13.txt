@@ -1,0 +1,104 @@
+Order 13, four chambers with smaller denominator seven
+======================================================
+
+Private computer-assisted ordinary PM research for independent
+review. Three complete direct candidates and a partial fourth
+at this checkpoint. The four angular runs are complete. The
+fourth profile still needs the range a_13<=.275.
+
+1. Geometry and prices
+
+Write a_i for the normalized decreasing radii, X_i=a_i^2.
+Use the direction of lambda or its conjugate so the angle
+in turns is as follows, with 0<=t<=1. L and R are the left
+and right support normals in radians. Use the indicated
+polygon sizes H,J and the exterior projection inequalities
+there. Write B=(L+R)/2.
+
+  e     theta/(2 pi)    L/pi    R/pi    H,J   A in B frame
+ 13     1/7+t/91       3/13     3/7    13,7   .983021,-.114435
+ 12     3/7-t/84       5/7     11/12    7,12  .982682, .103907
+ 11     2/7-t/77       3/7      7/11    7,11  .982078, .091263
+ 10     2/7+t/70       5/10     5/7    10,7   .981063,-.075826
+
+Use BOTH-NORMALS, PROFILE-CLAUSES and RANK-PRICES. Check A
+inside the two supporting lines by setup. Extend the price
+interval on BOTH sides to B+[-.600,.800]. Each direction is
+positive, all total twists are less than 48, and each price
+is within pi/2 of both normals. For the aggregate direction
+of sum X_i exp(i u_i) use A between L and R. Below L use
+(cos(pi/H),ceil(3142/H)/1000) in the L frame, since
+0<=theta-L<=pi/H. Above R use
+(cos(pi/J),-ceil(3142/J)/1000) in the R frame by reflection.
+The aggregate is nonzero by projection on B. One may omit
+a side target when the corresponding sum of X_i sin(u_i-L)
+or X_i sin(R-u_i) has certified nonnegative minimum. For
+lists crossing neither endpoint no sign test is needed.
+
+At the exact L and R apply the respective spectral tie
+filters of BOTH-NORMALS. The constants U0,V0 are the odd
+numerators in the displayed normals before reduction. All
+other prices admit all partitions. The directional proposals
+are in millionths of a radian. Use the same pi truncation
+and cosine error control as in RANK-PRICES. Sine arguments
+have magnitude below 1.4 with explicit checks in sinq.
+The degree-17 error is at most 1.4^19/19!, so the 10^-13
+allowance covers it and the pi truncation. For the negative
+second component of A use the absolute error allowance in
+target. The diagonal tests, row rounding and conflict
+checks are as in PROFILE-CLAUSES. Only positive integer
+dual certificates with checked residuals can prove LP
+exclusions. The solver's status is insufficient.
+
+2. Small heights and common profile
+
+Use the angular baseline of both767 as in SEVEN-EIGHT-14.
+Allow a minimum start of seven. The two comparisons in
+MIXED-19 hold since 49>pi^2/2 and
+7c+1>2 pi^2(c/40+1/4) for c>=1. For the one-deletion
+inequality use the tangency argument in SEVEN-17 section 4
+with b+y<=3 pi/14<.8. ASSIGNMENT requires h>=7.
+At heights 7,8 add the WEIGHTED-INTERPOLATION checks
+extra1020.py. They give caps .694 at .820 and .609 at
+.800 respectively for the three nonzero reflected strides
+in each case. They are proper-prefix checks. At the full
+height 13 exclude a_13>=.790 by WEIGHTED-INTERPOLATION.
+
+The four angular checks use one further profile per chamber.
+Through rank seven take floors 1-(i-1)D/1000, with D=13,
+14,15,17 in table order. Require a_8>=.735, a_9>=.620 and
+gap ceilings .225,.192,.195 at 7,8,9. Hence a_10>=.425.
+The gap rows in the guards use the tangent bounds of
+FORCED-PROFILE. The additional GAP-SLOPE inequalities from
+8 through 12 have reflected strides as follows.
+
+ e      8  9 10 11 12
+13      1  1  1  1  1
+12      3  3  4  4  5
+11      2  2  2  3  3
+10      2  2  2  3  3
+
+Use extra1020, joint861 and the grid verified by check105.
+These prices require a physical positive prefix or give
+an automatic inequality at a padded zero.
+
+3. Replay
+
+Use Python with assertions and one BLAS thread, retaining
+the earlier dependencies and the overflow sanitizer.
+
+  python3 -I -B extra1020.py
+  python3 -I -B check105.py prime1013.py
+  python3 -I -S -B prime1013.py i 4     i=0,1,2,3
+  python3 -I -B guard1012.py i          i=0,1,2
+  python3 -I -B guard1034.py i          i=1,2,3
+
+The angular counts were 167,183,212,364 leaves respectively.
+The separate receipt check uses prime1013.py join
+prime1013-receipts.txt. The first three guards cover all
+remaining heights and descend by DESCENT to e in each case.
+At e=10 guard1034 covers the three intervals with endpoints
+.275,.500,.665,.790. records1048.json saves the six profile
+passes. The attempts on guard1012 index 3 and guard1034
+index 0 exhausted a search allowance. Neither is used.
+No full order or HJL assertion here.

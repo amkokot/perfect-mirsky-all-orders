@@ -1,0 +1,160 @@
+Shared angles in three cuts and an odd-order constraint
+=======================================================
+
+Private PM proof additions. These are restrictions plus replay
+targets, with no assertion here that an entire chamber succeeds.
+Use STEP-TILT for ten678 at 16. Use MIXED-19, CUT-PATH,
+PROFILE-CHORD, LAST-PAIR and their dependencies for odd645 and
+three661 at 15. Use COUPLED-LIFTS sections 1 and 2 throughout.
+In its notation p is the probability of breaking the chosen cut,
+R is its expected radial loss and g_i is the successive radius gap.
+The tilt variable below is tau, in radians. All angular chamber
+parameters t run from 0 to 1.
+
+1. The ten and fourteen cuts at (7,10)
+
+Write theta=2 pi(2/7+t/70), with E<=.011. For the ten cut use
+the reflected frame with stride -3 and displacement delta
+2 pi(1-t)/70. For 1024t>=568 this is at most .040. For the
+fourteen cut take stride 4 with displacement 2 pi t/70,
+at most .058 on 456<=1024t<=655.
+
+In both cases with b=pi/h and delta0 the stated displacement cap,
+the following is an upper bound on the bill per unit of radius
+
+  1 - cos b cos(tau-delta0)/cos(b-delta0).
+
+Indeed use exteriority to Pi_h at rotation 2 pi k/h+b and the
+decrease of the cosine ratio for tau<=b. The guards use pi within
+10^(-15) and errors of 10^(-13) on the cosines after rounding.
+Use the same integer price and slope verification as guard608.
+The two matrices A in the guards have rows e_(i+k)-e_i and the
+partial rows are e_(i+k+f_i)-e_i. The pseudoinverse and linear
+solves only suggest slopes. The integer residual pays even for
+a nonzero component in the kernel of A.
+
+guard675 prints the ten-cut table as in COUPLED-LIFTS section 3
+with no bill adjustment. The last band [.80,1] uses 10 E<=.110.
+Use all the probability and flux implications of (2) there.
+The first ten floors in thousandths are
+
+  1000 988 976 964 952 940 928 850 850 850.
+
+guard671 uses the fourteen floors
+
+  1000 988 976 964 952 940 928 825 825 825 695 575 505 l
+
+with l chosen from 390,440,490,540,590,640. Raise the preceding
+floors to l if needed. At most two labels can leave. Test both
+omission counts and the other winding, with the final band using
+14 E<=.154. For each slope .14,.16,.18 the largest bound on
+R minus slope times p follows by taking the larger endpoint in
+each band and maximizing over bands. The guard checks the six
+triples of intercepts in ten678, in ten-thousandths.
+
+2. A nonprimitive return at (3,13), n=15
+
+Use theta=2 pi(2/3+t/39). For 500<=1024t<=600, E<=.015, use
+the twelve floors
+
+  1000 984 968 952 936 920 904 888 872 856 785 785.
+
+The twelve cut has k=-4, delta=2 pi t/39. guard659 checks the
+seven bills with the two exterior sides at Pi_15 and Pi_13.
+For the former use cos(pi/15) cos(tau-delta)/cos(pi/15-delta)
+as a lower projection bound. For the latter use cos(pi/13)
+cos(tau-delta)/cos(pi/13-2 pi/39+delta). Each ratio is monotone
+on every panel since the numerator and denominator are cosines
+of translates of delta with positive denominator. Maximize the
+two lower bounds after taking both endpoint minima separately.
+
+For one missing label, upper bound COUPLED-LIFTS (1) by
+
+  .236 p - .026,   and strictly by .201 p.
+
+For two or three missing, use the preserving draw alone to obtain
+
+  .350 p - .026,   and strictly .402 p.
+
+The guard checks these claims up to p=.90. Above that value use
+12 E<=.18 at the original direction. Thus p=0 is impossible and
+g_12<.201 by comparison with the realized radial loss m g_12 or
+more on each breaking draw. Also R<=.350 p-.026. When the sum of
+lower bounds on g_12 and g_13 exceeds .114 take z=.114 divided by
+that sum, rounded up. Then
+
+  (1-z) R <= .236 p - .026 - z p g_12
+
+by COUPLED-LIFTS (2), since a second omission costs at least
+g_12+g_13 extra. The C++ row uses the current lower bound on g_12.
+
+In the interval 335<=1024t<=735, use the same first ten floors
+and a_13>=.760 for the gap cap .430 at 13. The deviation at 13
+from 8.5 turns is 1/6+t/3. guard659 uses price81 and the tilt
+normalization of PREFIX-CYCLE. At all angles the separate last
+radius restriction is proved in COMPETING-ASSIGNMENTS.
+
+3. The negative chamber (2,15)
+
+Write theta=pi+pi t/15. Since -Re lambda>cos(pi/15)>.978,
+use ODD-19 section 1 with trial a_15>=.394. The seven sufficient
+odd tail thresholds on squared mass are checked in guard646.
+Use also the ARC-SCORE singleton bound
+
+  R_14 >= (1.978-2 p_14) a_15.
+
+For a_14>=.600 with squared mass at ranks 10 through 14 at
+least 2.813, we claim a_14 g_14 < .3511. Use PREFIX-CYCLE
+section 1 at the normal 15 pi/14. For a preserving draw every
+even cycle and every odd cycle of length at most seven has
+nonpositive excess over cos(pi/14) times its squared mass.
+A longer odd cycle requires a second odd length j in {1,3,5}.
+Its squared mass is at least .36, 1.08, 2.813 respectively.
+The largest possible profit of the longer cycle is bounded by
+
+ (14-j) [cos(pi/(14-j)-pi/14)-cos(pi/14)].
+
+This follows from monotonicity on odd lengths from 7 to 13.
+guard646 checks that even the one second cycle pays this and
+that 14(1-cos(pi/14))<.3511. Hence a winner must break 14,
+giving the claimed bound.
+
+4. Execution scope
+
+At n=15 the early floor exit .635 and minimum start 9 merely
+allow additional boxes into the tests. The height comparisons
+in MIXED-19 hold also at 9. Use MISSING-MASS sections 2 and 3
+for the exit test at known hull count. Here the initial H
+can be a vertex floor only. It is used to distinguish the
+vertices when the next upper radius is strictly lower. The
+disk radius in restrictExit is obtained separately from the
+current last vertex floor divided by sqrt(1+tau^2), with tau
+now the return tangent as in FIRST-EXIT. The outer disk flag
+in that routine is only an activation flag. For the exit
+probability bound at tail cap z the loss bound (1-z) times
+the probability cap is valid for a single exit size, or by
+using the expected crossing count q and charging the actual
+sizes. More explicitly let y be the mean radius of the exit
+labels weighted by crossing mass. In the FIRST-EXIT inequality
+replace z by y. For fixed deficit fraction G and disk H, the
+resulting bound on q is 1-(1-H G/(H-y))^(1/k) when H G<H-y.
+The product with 1-y is increasing in y by the nonnegative
+power series and the increase of (1-y)/(H-y). Thus y<=z suffices.
+Use the bound on q also for p. The sparse dual uses integer
+multipliers and checks all resulting inequalities as before.
+
+Run with assertions, NumPy and existing dependencies. First
+
+ python3 -I -B guard646.py
+ python3 -I -B guard658.py
+ python3 -I -B guard659.py
+ python3 -I -B guard671.py
+ python3 -I -B guard675.py
+ python3 -I -B check105.py odd645.py three661.py ten678.py
+
+Compare the printed guard675 rows to ten678.cpp. For the two
+n=15 drivers use python3 -I -S -B NAME.py i 8 with 0<=i<8.
+Each begins at level three on the i-th eighth. For ten678 use
+i 10 for 0<=i<10. Each tests [604+4i,608+4i]/1024. The
+receipts can report residuals before a failing assertion.
+Always verify the shard indices as well as both hashes.

@@ -1,0 +1,243 @@
+One missing arrival and the general partial assignment bound
+=============================================================
+
+Use the notation of SORTED, ASSIGNMENT and ONE-WINDING.
+The following bounds work for any ambient order. All angles
+in sections 1 and 2 are in radians.
+
+1. Sorting after deletions
+
+Write b=pi/h and suppose the h marks, ordered around the
+circle, have lifted arguments
+
+ phi_i=phi0+2bi+v_i,    v_(i+h)=v_i,    sum v_i=0.
+
+For a stride p coprime to h let e_i=v_(i+p)-v_i with
+||e||_2<=x. This follows, for example, from any preserving
+draw with winding p and sum of squared deviations x^2 from
+the jump 2bp, by SORTED (1).
+
+Fix a direction 2bp+t, t=b-y, 0<=y<=b/2. Keep any r=h-m
+distinct source rows, with any injection into the h marks.
+Let J denote the sum of absolute principal angular errors
+on these rows. Then
+
+ J >= r t - (sqrt(r)+m sqrt(h)/2) x.                                (1)
+
+Here m counts both the missing sources and the missing
+destinations, once each in their respective lists.
+
+Proof. Lift the actual matches to realize the principal errors.
+For the same two periodic index sets minimize the sum of absolute
+errors over periodic bijections. Among minimizers minimize the
+sum of squares. A minimizer exists since there are finitely many
+lifts under any finite cost bound in one period. Take distinct
+angles first. Swapping an adjacent inversion periodically cannot
+increase the first objective, by the line rearrangement inequality,
+and strictly decreases the second. This applies at the seam too.
+The resulting matching is increasing and uses the destinations
+in order. Pass to coincident angles by continuity on fixed index
+lists. The original J is at least the sum in the increasing lift.
+
+On each retained row call the lifted destination high if its index
+is at least i+p+1. A low row contributes at least t-e_i and a
+high row at least
+
+ t+2y+e_i+(v_(i+p+1)-v_(i+p)).
+
+This uses just the order of the lifted marks. In the full cyclic
+list of h source indices the high rows form at most m runs for
+m>0. Indeed if a run starts after a low row or a missing row, the
+index jump from the preceding retained source to this high match
+on the destination list must be at least two. This spends at
+least one missing destination, with disjoint spending at different
+starts. If m=0 the stride is constant and the last differences
+sum to zero. Over each run those differences telescope to one
+difference of v's. Any such difference is a sum of l consecutive
+steps along the p-cycle. Subtract the coefficient mean l/h, since
+sum e_i=0. Its absolute value is at most sqrt(l-l^2/h) x.
+The signed sum of the e_i costs at most sqrt(r) x. This proves (1).
+
+For m=1 rotate the index origin so the missing row is h-1.
+On rows 0,...,h-2 the high rows are a suffix, since consecutive
+retained rows have consecutive or more distant destinations.
+For each possible number j=0,...,h-1 of high rows put
+
+ L_j=(h-1)t+2jy.
+
+Form a coefficient vector by subtracting the unit vector at i on
+each low row and adding the indicator of the forward p-path from
+i to i+p+1 on each high row. The path includes its initial vertex
+and excludes the terminal vertex, and is empty for equal endpoints.
+Let w_j be the Euclidean norm after subtracting the coordinate mean.
+The two row inequalities above now give
+
+ J >= L_j-w_j x      for some j.                                     (2)
+
+This replaces all possible partial matchings by h scalar bounds.
+Any upper estimates for the norms suffice. The program also
+increases w_0 to at least sqrt(h)/2, which is harmless.
+
+For h>=9, if arriving radii are >=z, the angular loss on retained
+rows in (2) is at least
+
+ K_j(x)=z (1/2-(b+y)^2/24) [L_j-w_j x]_+^2/(h-1).                   (3)
+
+Indeed the tangent of f(a)=1-cos a at any 0<=a<=b+y<=pi/6
+supports f on [0,pi]. This follows from convexity up to pi/2
+and concavity thereafter, checking the endpoint pi directly.
+Take a=[L_j-w_j x]_+/(h-1), then use f(a)>=a^2/2-a^4/24.
+The same proof with r in the denominator applies to (1).
+
+2. A certificate with no spectral information on the tail
+
+Take the h largest radii in [z,1], with a gap >=G>0 after h.
+Reflect so the eigenvalue angle is 2bp+u' with 0<=u'<=u<=b.
+Assume exteriority to Pi_h, and a bound R_h<=R<G on radial
+loss. Write mu for the mean prefix radius. As in ONE-WINDING,
+
+ R_h + E L <= C mu + S,   C=h f(t),   S=h y u/cos b,
+
+where L is angular loss on the prefix at the tilted direction
+2bp+t. The minimum L0 on a preserving draw in the support satisfies
+
+ L0-C mu <= H=[G S+R(C-G)_+]/(G-R).
+
+Indeed the probability of breaking is at most R_h/G. Choose a cap
+c<=1.60 with z f(c)>C+H and require h(C+H)<=12z.
+All absolute errors in this minimizing draw are below c, and
+their absolute sum is at most sqrt(12/.39)<2 pi by Cauchy and
+f(a)>=.39 a^2 up to c. Their mean must be -t or b+y.
+For either signed mean s let x^2 be the sum of squared deviations
+from that mean. As in ODD-BLOCKS,
+
+ L0 >= h mu f(s)+A(s)x^2-D(s)x,
+ A(s)=z[1/2-(c^2+2c|s|+3s^2)/24],  D(s)=(1-z)sqrt(h) sin|s|/2.
+
+Exclude the second choice by requiring
+
+ 2 h z sin b sin y > H+D(b+y)^2/(4 A(b+y)).
+
+Then the draw has winding p, and writing A=A(t), D=D(t), we have
+
+ x <= (D+sqrt(D^2+4AH))/(2A).
+
+This is already enough for a direct contradiction when the
+test in ASSIGNMENT passes. The program uses its sufficient
+conditions with sin b<=b, cos a>=1-a^2/2 and tan b>=b.
+This test also works with a hypothetical gap G=.5. An exclusion
+under that hypothesis supplies a cap of .5 for the gap.
+
+Otherwise put d(x)=A x^2-D x. At each P in {R, floor(.8R)}
+(the floor is in fixed-point units) require
+
+ P-D^2/(4A)-P C/(2G) > S,
+ (G-P)d(x)+P[G-C+K_j(x)] > G S      for every x>=0 and j.            (4)
+
+The second test is a quadratic minimum after removing the
+positive part in (3). It suffices to check w_j D<=2 A L_j,
+since beyond the zero of the positive part d is then increasing
+and the value at that zero already suffices. For w_j=0 there
+is no truncation. Round the constant and quadratic terms down,
+the magnitude of the linear term up.
+
+To see (4) suffices, fix x and suppose R_h=P. There is a budget
+P/G for the expected number of exits from the prefix. Charge
+a preserving draw C mu+d(x), a single exit K_j(x), and other
+draws zero. The worst allocation uses no exits, only single
+exits, or only double exits, by linearity, with the appropriate
+remaining probability on preserving draws. The first inequality
+handles both the no-exit and double-exit alternatives. The second
+handles single exits. Use mu<=1 when subtracting C mu. The same
+strict inequalities hold between the endpoints by affinity.
+Consequently R_h is below the lower endpoint. This argument may
+be iterated. The helper arcs reports a contradiction separately
+from an improved radial loss cap.
+
+3. Two gaps with a movable tilt
+
+A second ingredient in missing21 is the following extension
+of BACKWARD. Suppose i<h, j=h-i, gap h at least Y>0,
+R_i<=A, and the probability that i breaks is <=p. On the
+intervening block suppose z<=a_l<=H. Fix a target r in
+[0,1/2] turns, with v a lower bound for dist(j alpha,Z).
+A uniform shift of each intervening row by at most
+2 pi (r-v)_+/j makes the total distance at least r.
+The total expected shifted angular cost on that block is at most
+
+ A - R_h + H [j E + 2 pi^2 (r-v)_+^2/j].
+
+This follows by subtracting the two prefix equations and using
+the real part of each complex row equation. On simultaneous
+preservation the loss is at least
+
+ C=j z f(2 pi r/j)
+
+by COUPLED section 3, with the direct formula for j=1. Hence
+
+ C(1-p) + (1-C/Y) R_h <= A + H [j E + 2 pi^2 (r-v)_+^2/j].
+
+A smaller nonnegative C also works. The sign of 1-C/Y selects
+a lower or an upper bound on the same variable R_h. Intersect
+all such bounds. The kernel uses the recorded earlier anchor
+for A,p,H, the current floor for z, and the fourth-degree cosine
+bound for C. Only positive lower thresholds are used.
+
+4. Small heights and replay
+
+In both order-21 drivers use BACKWARD with h>=11 and the
+earlier exact-height tests. In the two algebraic comparisons
+where BLOCK-TILT and TWO-BLOCKS used i>=12, i>=11 works
+verbatim by 11^2>pi^2/2 and
+11c+1>2 pi^2(c/44+1/4) for c>=1. The tilt entry and
+range checks remain in force. At height 11 use the same
+class 13 and 14 bounds as at 12 and the exact-height rule.
+The Fourier gap 4 sin^2(pi/21)>.088 by the cubic lower sine
+bound. Use .108 at intermediate heights as before. The scalar
+row checks the actual b0 and r in the phase estimates, requiring
+b0>.98 and r>.99.
+
+In the Fourier estimate of PREFIX C and SHIFT section 3,
+if the omitted fraction t' is strictly below t0 and h=11,
+its largest possible value is max{k/11:k/11<t0, k integral}.
+Thus compute gl=pi/(11-max k) in the logarithmic derivative
+and primed mode tests. This is the only change needed to use
+the same epsilon test and 3.60 test at that height. All other
+bounds involving t0 retain it as an upper bound. An interval
+for a middle omitted count uses the actual integer even if
+the top endpoint t0 itself is an integer multiple of 1/h.
+
+The first driver uses only the height changes and prior
+methods. The second includes sections 1 through 3 above.
+With both matching .cpp files and g++ on PATH run
+
+ python3 -I -S -B rank21.py
+ python3 -I -S -B missing21.py
+
+The shorter guard and receipt check appends join NAME-receipts.txt
+and trusts the leaf calculations. The depth limits are 11 and 13.
+The first driver covers (3,19), (5,17), (7,15) and (11,e)
+for e=16,...,21. The second covers (9,13).
+
+range 21 21
+guards 187 160 6634 2844
+rank21.cpp 2a16bcafcd24a7fbab4ab84464e5dd69c2e1b58ce40d42a356e129cf8c4b1f10
+rank21.py d8abe8dac64eb5e6e7d8709f3120f8fc0207eea2e4f9ae63563951edca0f99da
+frontier 15 inherited 54
+requested 9
+part-pass 21 9 826 ebfea433a4c409c9463081801ae7005a48b6dd74676d2d88c2b041085187b0d5
+
+range 21 21
+guards 187 160 6634 2844
+missing21.cpp 2fb371bf99a0e30306c6c20ad77a22bee3b02ba728c8d5a5dd746bba70482b26
+missing21.py f56bcf7b1d64965a56ca0ba7805de156725bd1666f0eb1dceb5c7d70b4e2d393
+frontier 15 inherited 54
+requested 1
+part-pass 21 1 237 c470d121d01146afb6f76a7c5e61efba3ff3bed028f3bf97e57121c5dd8a27ba
+
+By DESCENT the other 54 inherited intervals retain both
+polygon inputs. This gives 64 of the 69 noninitial intervals
+at order 21, plus the first chord. The gaps at this checkpoint
+are (2,21) and (11,e) for e=12,...,15. There is no order-21
+conclusion. All positive results are candidates for independent
+mathematical and implementation review.

@@ -1,0 +1,108 @@
+Compatibility of winning partitions
+====================================
+
+Research proof for independent review. This adds (10,11) at 19
+and at orders 11 through 18. Use FIRST-EXIT's interval framework,
+CYCLE-PRICE, THREE-PRICES, PREFIX-CYCLE and DESCENT.
+
+1. A general pruning rule
+
+For any finite set of row price tests, give each test its own
+list of contiguous partitions from CYCLE-PRICE. A path is a
+partition. It wins if its score upper bound can meet the target
+at the actual squared radii X. Each list must have at least one
+winner by expectation. The permutations and arguments optimizing
+the different tests may differ. The vector X is common to all.
+
+First remove a path if a certificate proves it cannot win. Then
+remove a path if some other list contains no possible partner
+for it. A pair is incompatible when a certificate proves that
+the two cannot win at the same X. Repeat to stability or until
+one list is empty. The latter is a contradiction. Indeed any
+choice of one actual winner per test survives every deletion.
+The number of distinct joint tests needed is at most quadratic
+in the total list length. Survival alone proves nothing.
+
+For a price psi between two available polygon normals l,r with
+respective side supports A,B, set the row target to at most
+
+ (A sin(r-psi)+B sin(psi-l))/sin(r-l).
+
+Here r-l<pi, and exteriority at both normals is required. This
+is the positive linear combination expressing the unit normal
+at psi. This rule allows a different pair of polygons on each
+row without bounding the imaginary coordinate separately.
+
+2. Exact application
+
+Reflect to theta=2 pi(1/10-t/110). The two available normals
+are pi/10 and 3 pi/11. When a_19>0 use also 3 pi/19, since
+a padded witness then has actual order 19. Each is the correct
+side for theta on .30<=t<=.65. With the orientation before
+reflection use price81.guard at stride 17 as in PREFIX-CYCLE.
+The full-height guard rules out a_19>=.740 on the common floors
+below. No argument about Pi_19 is needed on the zero branch.
+
+Here are all external assumptions on the boxes, in thousandths.
+The first eleven floors (including the normalization) are
+
+ 1000 991 982 974 965 957 880 880 880 880 880.
+
+The remaining floors and the caps on gaps 11 through 18 are
+
+ A   630 505 402 320 245 180  80   0
+     250 145 125 125 138 150 170 1000
+ B   605 520 438 355 274 218 140  20
+     275  90 100 103 105 110 130 140.
+
+In B require also g_11>=.245, so X_12<=.755^2 X_11.
+Box A uses two checks, one with the 19-gon and one without
+it allowing a_19<=.001. B has positive last radius.
+
+The test (h,y,w) means price 3 pi/19+y/1000 for the first h
+rows and 3 pi/19-w/1000 thereafter. Write P for the rational
+lower approximation to pi in guard191.py. Each target is checked
+directly against section 1. In the zero branch the full pair
+of normals is used. Otherwise use the two on either side of
+the test price. The checker reserves 10^-13 for arguments
+and trigonometric rounding, taking the exact-pi convention.
+Indeed |pi-P|<10^-15, cosine through degree 30 on [-4,4]
+rounded down to 14 places and sine through degree 17 on
+[-1,1] have errors below that allowance, including period
+reduction by up to 3 turns. A repeated price block of length
+at most five in A or four in B can be split into singletons
+by its constant spectral bound since total price is below pi.
+This shortcut is only applied within one price class.
+
+Use THREE-PRICES for the path inequalities. In particular
+the nonconstant diagonals require an integer positive
+definiteness check. The gap cap c uses
+
+ X_i <= (1+c/z) X_(i+1) + c(z+c) X_1
+
+for any z>0 by the tangent bound on the square root.
+All necessary rows are rounded down and the squared radius
+box outwards. A deletion requires a positive box minimum
+for a row or a nonnegative integer combination of rows.
+Floating point only proposes prices and diagonals. The
+positive floor in the proposal routine never changes the
+box used for validation. The three checks empty a list.
+
+3. Interval replay
+
+adj191 uses the cuts of FIRST-EXIT without its special hull
+branch. At start 11 the first band (M=10) can be left whole.
+The second band is split recursively. The new box test runs
+only at start 11 with the displayed input tests. In box B
+the lower band index is at least 17, giving 2.7/11>.245.
+As before an unsuccessful search cannot pay a branch.
+
+ python3 -I -B guard191.py
+ python3 -I -B check105.py adj191.py
+ python3 -I -S -B adj191.py
+
+The replay has 324 leaves. adj191-receipts.txt records the
+hashes and the result. The ordinary PM count at order 19 is
+58/59 plus the initial chord. Only (10,13) remains there.
+By DESCENT the count across 9 through 22 is 377/565 with
+80 direct tasks open. This does not settle general HJL.

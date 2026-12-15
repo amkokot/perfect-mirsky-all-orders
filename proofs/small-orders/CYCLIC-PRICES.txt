@@ -1,0 +1,188 @@
+Cyclic quadratic prices replace the assignment search
+======================================================
+
+Private ordinary PM proof candidate for review. This is a
+shorter and stronger replacement for DIRECTED-ONE-EXIT.
+It suffices for THREE-NORMALS-13 and SIX-SEVEN-12 with
+their existing radius covers, no changes to those checks.
+It also gives three necessary conditions at smaller orders.
+
+1. Result
+
+Use h=d+1 and H=d or 2d. Suppose a doubly stochastic matrix
+has eigenvalue lambda of argument strictly between 2 pi/h
+and 2 pi/d and exterior to Pi_H and Pi_h. Normalize the
+largest modulus of the eigenvector to one. In the following
+table the (h+1)-st largest modulus is strictly greater than
+T, in any ambient dimension. Allow zero padding.
+
+ h   H   T       z        1/ell       previous T
+ 6   5   .100    .635     1.390            -
+ 6  10   .270    .823     1.193          .200
+ 7   6   .300    .722     1.259          .200
+ 7  12   .420    .861     1.146          .340
+ 8   7   .430    .781     1.192          .380
+
+Only h+2 Hermitian inequalities are checked per row, regardless
+of the number of exterior coordinates. This reduces 51,120
+injection checks to 36 for the last four rows together. The
+first row uses eight more. We give the certificate principle
+in a form that permits a different source of the row constraints.
+
+2. A forced cycle and a choice of test on each mode
+
+Put L=2 pi/d-pi/H, R=3 pi/h, c=cos(pi/H), D=cos(pi/h).
+Exteriority gives projections strictly above c and D at L
+and R. Suppose every mark beyond the first h has modulus
+at most T. FIRST-ROOT-RATIOS gives the floors on the first
+h used in verify1216. Thus their minimum is at least z
+and their mean square at least ell. Since T<c z, the
+directed argument of DIRECTED-ONE-EXIT section 1 applies.
+Specifically choose an arrival at each active row beating c
+at L relative to the departing mark. This stays active.
+On any resulting cycle the product of the cosines of the
+angular deviations from L exceeds c raised to the cycle
+length. Log concavity on the positive-cosine interval
+excludes all shorter cycles by the root projections through
+order d. Therefore the map is a single h-cycle. In this
+labeling the marks x_i satisfy
+
+   F_i = c |x_i|^2 - Re(exp(-i L) conj(x_i) x_(i+1)) < 0.      (1)
+
+They need not be sorted in cycle order.
+
+Write omega=exp(2 pi i/h), U_i=(omega^(ik))_k as a row,
+Z_i=diag(U_i), and x_i=U_i y. Thus sum |y_k|^2>=ell.
+For arbitrary nonnegative p_k,q_k set
+
+  w_k=p_k exp(-i R)+q_k exp(-i L),   v_k=D p_k+c q_k.
+
+The score on active row i of any arriving complex mark b is
+
+                 Re( sum_k conj((Z_i y)_k) w_k b ).
+
+An inactive row scores zero. Under the given stochastic law
+the total expected score is
+
+                 h sum_k Re(w_k lambda) |y_k|^2
+
+by the eigenvector equation and orthogonality. This strictly
+exceeds h sum v_k |y_k|^2 provided some positively priced
+mode is present. We use p_1=1. Indeed y_1 is nonzero since
+summing (1) gives a negative weighted sum with coefficients
+c-cos(2 pi k/h-L), all nonnegative except at k=1. This also
+follows by checking distances to L in units of pi.
+
+3. A pair of shared prices
+
+Seek Hermitian matrices A,B with A_kk+B_kk=v_k, and real
+tau. Assign to active row i and active column i the values
+
+             (Z_i y)* A (Z_i y)+tau,
+             (Z_i y)* B (Z_i y)-tau,
+
+respectively. Give all remaining rows and columns zero.
+The sum of prices is exactly h sum v_k |y_k|^2. If every
+score is bounded by the two prices, uniform column and row
+masses contradict the strict expectation in section 2.
+
+Here are all required checks. A cyclic shift preserves all
+hypotheses on y, so take the active row at zero, or the
+active column at zero for an inactive row. Write Her for
+the Hermitian part and regard w as a column of coefficients.
+
+    internal shift l       M_l=A+Z_l* B Z_l-Her(w U_l)
+    inactive row           y* B y-tau
+    inactive column        y* A y+tau-Re(y* w b),  |b|<=T.
+
+For the first line we need y* M_l y>=0. For every check
+we may add nonnegative multiples of any of the following
+nonpositive forms before proving the result nonnegative
+
+      F_i,   z^2-|x_i|^2,   |x_i|^2-1,   ell-y*y.
+
+For an inactive column use also |b|^2-T^2. The verifier
+checks the resulting Hermitian matrix and the remaining
+constant separately. No permutation decomposition is needed
+for the price test, nor any hypothesis about the inactive
+rows beyond the stated radius bound.
+
+4. The exact kernels
+
+For shifts l=1,2 we add no multipliers. Both shifts must
+give equality on the regular polygon mode. Define
+
+ E_l(j,k)=(w_j omega^(lk)+conj(w_k) omega^(-lj))/2.
+
+For j different from 1 set a=omega^(1-j), b=omega^(2(1-j)).
+Since a differs from b we may set
+
+ B_(j,1)=(E_2(j,1)-E_1(j,1))/(b-a),
+ A_(j,1)=E_1(j,1)-a B_(j,1).
+
+Complete by Hermitian symmetry. This kills column 1 of
+both matrices M_1,M_2 including the diagonal, by q_1=0
+and cos(2 pi l/h-R)=D. For odd h also set k=(h+1)/2.
+Here q_k=0, 2k=1 mod h, so the kth diagonal entry of M_2
+is zero. Force its kth column to vanish by setting
+
+ A_(j,k)=E_2(j,k)-omega^(2(k-j)) B_(j,k)   (j different from 1,k).
+
+The entry at j=1 already vanishes by symmetry. Thus the
+indicated rows and columns can be deleted algebraically.
+This is important for exact rather than numerical positivity.
+
+5. Exact data and error budget
+
+Run with assertions
+
+    python3 -I -S -B ratios1204.py
+    python3 -I -S -B verify1216.py
+
+The second reads prices1216.json, five lists of integers
+in units of 10^-8. The verifier reads p,q off index 1,
+the real diagonal of A, then real and imaginary upper
+entries of A and B away from index 1 in nested index order
+(real A, real B, imaginary A, imaginary B). Apply section 4
+after reading. For each check except shifts 1,2 it reads
+the h multipliers for (1), the h pairs for the box and
+one for the mean. The last two values are the multiplier
+for the outside modulus and tau. All sign restrictions
+and the table inputs are checked. Constants are rational.
+
+Here are conservative errors for the matrix check. Unit
+complex phases are evaluated using rational cosine Taylor
+through degree 30, reduced to [-pi,pi] in units of pi.
+With the pi and remainder bounds of DIRECTED-ONE-EXIT and
+rounding to 10^-15, every phase has error below 10^-14.
+Every stored scalar has magnitude at most three. Thus
+each w and v has error below 10^-12, and each E below
+10^-11. The denominator b-a has magnitude above .7,
+and the exact numerator at most 12. The quotient error
+is below 10^-9 by subtraction and division. Hence every
+constructed A or B entry has magnitude below 30 and error
+below 3 times 10^-9. In a directed form the coefficient
+at j,k is omega^(i(k-j)) times
+
+ c - (exp(-i L) omega^k + exp(i L) omega^(-j))/2.
+
+Its error is below 10^-12. Even with all eight directed
+terms and both boxes per coordinate the final entry errors
+are below 10^-7 including rounding each part to 10^-12.
+The operator error is bounded by the dimension (at most
+nine) times this maximum, below the subtracted 10^-5.
+Positive leading determinants after subtraction are checked
+by fraction-free Gaussian integer elimination. The kernel
+deletions use the exact identities, independent of rounding.
+
+Optional search1216.py in a fresh directory proposes data
+by reducing the sum of squares of negative eigenvalues
+with a positive margin on the retained blocks. The frozen
+lists suffice. No floating-point solver claim is needed.
+
+This argument gives a general sufficient test, not a proof
+that prices always exist. For more general sectors the
+main obstacle is obtaining (1) or useful alternatives when
+shorter cycles can also win. The price construction itself
+can use any cyclically invariant family of valid quadratic
+inequalities. No HJL replacement is claimed.

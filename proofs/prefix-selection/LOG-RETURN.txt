@@ -1,0 +1,98 @@
+Logarithmic radii along a forced cyclic order
+=============================================
+
+Private ordinary PM research for independent review. This
+improves FORCED-ORDERING analytically. In (7,9), whatever
+the ambient order, the first seven marks have modulus at
+least .932 or the first eight have modulus at least .795,
+when a_1=1. The proof uses the link between one-step
+ordering and a two-step return. Uniform column masses are
+not needed after one has a nondegenerate invariant hull.
+
+1. An angle budget
+
+Use the notation of FORCED-ORDERING. Number the vertices
+in angular order. Let e_i=log(R_(i+1)/R_i). Then
+
+ sum f(e_i) >= 2 pi - m eta,   f(x)=acos(cos(eta) exp(-x)).       (1)
+
+Indeed for angular spacing l_i the log increment is
+log cos(alpha_i)-log cos(l_i-alpha_i). It decreases with
+alpha_i as in HULL-RETURN, and alpha_i<=eta. Consequently
+cos(l_i-eta)>=cos(eta) exp(-e_i), so l_i<=eta+f(e_i).
+This proves (1), including validity of its domain. The
+function f is increasing and concave on x>=log cos eta,
+as is immediate by differentiation in the interior.
+
+Suppose the one-step ordering is forced by the lemma of
+FORCED-ORDERING, with stride p coprime to m. Renumber in
+orbit order and put g_i equal to the one-step increment in
+log radius. Then g_i>=log r and sum g_i=0. If kp=1 mod m,
+the list e is, up to permutation, the k-term cyclic sliding
+sums of g. This means a concentration of positive g in
+a few neighboring positions costs angle in (1). Bounds
+on partial sums of e can be used via majorization. Only
+the radii are renumbered, with no assertion that a single
+permutation in a decomposition realizes the map on marks.
+
+2. A sharp enough estimate at seven vertices
+
+Take the (7,9) sector, a_8<=.795. The disk estimate in
+FORCED-ORDERING is strict, so the hull has exactly seven
+vertices and every one is strictly larger than all the
+other marks. With the reversed traversal take k=2, p=4.
+Use the previously established one-step order. In (1)
+we may sharpen w independently to .4846 by splitting rho
+at .4067 in the same two bounds. Indeed the increasing
+first bound and decreasing second bound are both below
+.4846 there. Thus eta<.451252. Put H=.01919, D=.070.
+As r>.981, every g_i>=-H. Here e is the list g_i+g_(i+1).
+
+Start at a maximum vertex. If some vertex has log radius
+at most -D, let t be the number of orbit steps to it.
+Necessarily t=4,5 or 6. The t-1 pair sums lying inside
+those t steps have total at most -K, K=2(D-H), since
+each endpoint increment is at least -H. The others have
+total at least K. For t=5 one of these others, the pair
+on the complementary two steps, is itself at least D.
+
+Accordingly e majorizes the following row, using
+multiplicity in parentheses.
+
+ t=4    -K/3 (3),   K/4 (4)
+ t=5    -K/4 (4),   (D-2H)/2 (2),   D (1)
+ t=6    -K/5 (5),   K/2 (2).
+
+To see this, compare the sums of the largest entries
+at the breaks of the row. For t=5 these are the largest
+one and largest three, and in the other cases just the
+sum of the positive group. Between breaks use concavity
+of the ordered partial sums. The total is zero.
+
+By concavity of f it suffices to add its values on each
+displayed row to upper-bound the actual sum. All three
+sums are less than 2 pi-7 eta, contradicting (1). Hence
+every vertex has radius greater than exp(-D)>.932.
+
+The sorted ranks also satisfy a_(j+1)>=.981 a_j for
+1<=j<=6. Indeed any proper nonempty set of the largest
+vertices has a successor outside that set under the
+single seven-cycle, so apply the one-step bound. Ties
+pose no problem. With the g_7<=.215 gap hypothesis of
+FIVE-PROFILES-13 (here g_7 is a rank gap, not an orbit
+increment), the small eighth-mark branch now requires
+
+ a_7>=.932,   .717<=a_8<=.795,   a_7-a_8>=.137.
+
+3. Exact constants
+
+Run python3 -I -S -B log1117.py. It checks the tighter
+return slope, the bounds on the logarithms and the
+three angle sums. For each value t in a majorization
+row it verifies an upper bound A on f(t) by checking
+cos(.451252) exp(-t)>cos A, with A in millionths. The
+Taylor errors of sine and cosine on the indicated domain
+are less than 1/20! and those for exp less than
+2(.1)^11/11!. The 10^(-13) allowance includes the pi
+truncation and the tangent quotients at arguments below
+.5. This still leaves the profile exclusion open.

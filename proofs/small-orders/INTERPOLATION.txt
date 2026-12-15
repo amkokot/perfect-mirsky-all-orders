@@ -1,0 +1,169 @@
+Interpolating the two endpoint prices
+======================================
+
+Research theorem for independent review. This argument combines
+BOTH-WINDINGS, LOCAL-GRID and TWO-WINNERS. It removes the lower
+bound on distance to a vertex in the latter approach, at the
+cost of a weaker modulus threshold in the middle of a side.
+
+Theorem. For every h from 9 to 20, if a doubly stochastic matrix
+of order h has a right eigenpair whose smallest modulus is at
+least .82 times the largest, its eigenvalue lies in Pi_h.
+For a leading prefix of length h in any larger order there is
+also a quantitative test depending on the gap after that prefix.
+No restriction to primitive vertices or simple eigenvalues is
+needed. The argument gives a general test outside these orders
+whenever the stated estimates can be checked.
+
+1. Choose two opposite displacements at once
+
+Suppose the side of Pi_h at psi=(2r+1)b is violated, b=pi/h,
+s=sin b, c=cos b. On the first h labels write the radii as
+1>=a_i>=z>0 in maximum normalization. Put f(t)=1-cos t.
+Choose K in [zs,s] and d_i by
+
+ t_i=asin(K/a_i)=b+d_i,     sum a_i sin d_i=0.
+
+Existence follows by continuity. Assume s<z. The range of d
+and its maximum absolute value are bounded by
+
+ R=s(1/z-1)/sqrt(1-(s/z)^2).
+
+Indeed this bounds the range by differentiation in the
+reciprocal radius, and the interval contains zero. Let X
+bound the Euclidean norm of d. We may take
+
+ X=R sqrt(h)/[2 sqrt(1-((1-z)/(1+z)+R^2/6)^2)].
+
+Center a at the midrange in the sine identity. This gives
+|sum d_i| <= ((1-z)/(1+z)+R^2/6) sqrt(h) ||d|| by the cubic
+remainder. Use the variance upper bound R^2/4. We also have
+
+ K sum d_i <= (1+s R/6) X^2,                                        (1)
+
+by writing K=a_i sin(b+d_i), subtracting s sum a_i sin d_i,
+and using the Lipschitz bound on sine and the cubic remainder.
+
+The reference loss L0=sum a_i f(t_i) is at most h f(b).
+Indeed L0=f(b) sum a_i + c sum a_i f(d_i). The last sum can
+only increase when the weighted mean direction b is replaced
+by asin K. Bound |t_i-asin K| by s(1-a_i)/sqrt(z^2-s^2).
+It suffices that s^2(1-z)/(2(z^2-s^2)) <= f(b), which we check.
+
+For x in [-1,1] score the first h rows at directions psi+d_i
+and psi-d_i with weights (1+x)/2 and (1-x)/2. As in BOTH-WINDINGS
+the arrival score uses its arriving radius. By the sine identity
+both scores have expectation strictly above
+
+ c sum a_i cos d_i = sum a_i cos t_i.
+
+Call a maximizing draw a winner. It loses less than L0. If
+h is proper require the gap after h to be at least h f(b).
+Then all winners preserve h by the radial charge.
+
+Write v_i for the principal jump relative to psi. Its distance
+to zero is bounded by R plus the smaller absolute principal
+error at the two displaced directions. The latter errors have
+weighted cosine loss, taking the smaller at each index, at
+most L0. The checks in test give a uniform bound below 1.5
+on these smaller errors and, using f(u)>=.41 u^2 there,
+
+ sum |v_i| <= h R + sqrt(h L0/(.41 z)) < 3 pi.
+
+Therefore sum v_i is pi or -pi. Initially the two Taylor
+arguments v_i plus or minus d_i have modulus <=1.5+2R.
+
+At x=1 the negative class is impossible. Expanding f(v_i-d_i)
+at -t_P(i), the derivative after multiplication by the arrival
+a_P(i) is -K. Its linear contribution sums to zero for that
+class, contradicting strict gain. This uses the positive Taylor
+remainder coefficient J below. At x=-1 the positive class is
+impossible by reflection. The sets of x admitting a maximizing
+draw in each class are closed, since there are finitely many
+draws with scores affine in x and v is independent of x.
+They cover the interval. Fix a common x with one winner in
+each class.
+
+2. Share a single error budget
+
+Let sigma=+1 or -1 be the class. Put e_i=sigma v_i-b,
+a'_i=a_P(i), d'_i=d_P(i). For epsilon=+1,-1 expand
+f(v_i-epsilon d_i) at sigma t_P(i) with coefficient
+
+ J=1/2-(cap^2+2 cap T+3 T^2)/24,     T=b+R,
+
+where cap bounds the absolute Taylor arguments. This is the
+integrated cosine estimate of BOTH-WINDINGS. The linear term
+sums to -K(1+sigma epsilon) sum d_i, since sum e_i=0. Average
+over epsilon and use convexity of the squared remainder.
+For each class this gives
+
+ z J ||e - d' - sigma x d||^2 <= K(1+sigma x) sum d_i.
+
+The right sides add to 2K sum d_i. Thus the concatenation of
+the two residual lists has norm bounded by
+
+ L=X sqrt(2(1+s R/6)/(z J)).                                         (2)
+
+Use (1). In particular we may reduce cap to b+3R+L if smaller
+and repeat. A separate application of the two forced endpoint
+draws would have paid twice the squared budget in (2). The
+common interpolation avoids that loss without division by the
+projection coordinate of the eigenvalue.
+
+3. Sort and check the assignment
+
+Reverse the edges in the negative class. The oriented strides
+are -r and r+1. In cyclic angular order subtract the h-grid
+and center the offsets w. By LOCAL-GRID each D_m w, where
+D_m w_i=w_(i+m)-w_i, is a doubly stochastic average of the
+corresponding errors e, up to reindexing. There is no assumption
+that the two averaging matrices coincide.
+
+For target v of sum zero choose two rows C_m of sum zero. Put
+u=v-sum D_m^T C_m. We have
+
+ v.w <= 7 ||u||_1 + R sum ||C_m||_1 + L sqrt(sum ||C_m||_2^2).       (3)
+
+The oscillation of w is at most 2 pi. Each of d' and d ranges
+over an interval of width at most R. Subtract its midpoint
+against the centered coefficient row, giving at most R/2 per
+unit of one-norm from each. Doubly stochastic averaging is a
+Euclidean contraction, so the residuals give the last term by
+(2). This proves (3), also for absolute values.
+
+Apply (3) in place of the directional bound in TWO-WINNERS
+to the same point, local and interval targets. In joint101.py
+each proposed coefficient row is centered exactly. The computed
+component residual verifies the target regardless of proposal
+quality. D bounds point offsets. Use the rotation bound
+
+ H=((1-z)/2+D^2/6) D/(z cos D)
+
+and W=D+H as in ASSIGNMENT. The local and global comparisons
+are those of LOCAL-GRID section 3, with q0=0 as justified in
+TWO-WINNERS. For a proper prefix the interval sums give the
+additional exterior price check of MULTIPLE-STRIDE section 3.
+The reported gap is rounded UP in thousandths and covers both
+the original radial loss and this exterior price condition.
+
+4. Replay
+
+Use Python with NumPy and SciPy, bridge51.py and local_grid.py.
+
+ python3 -I -B joint101.py
+
+Each row shows h then proper-prefix gaps in thousandths at
+z=.82 for strides r=1,...,floor((h-1)/2). Use conjugation to
+reflect other sides. Zero entries at the negative real sides
+of 17 and 19 are full-height only, by the separate LOCAL-GRID
+theorem. The two sides incident to 1 at full height hold by
+diagonalizing permutation matrices and averaging. This proves
+the theorem. Arbitrary numerical proposals in the code have
+no evidentiary role until the rational checks pass. The sine,
+cosine and square root enclosures are those of TWO-WINNERS.
+
+For a program using a table of proper-prefix bounds, run
+check105.py on the Python driver. It checks every entry by
+(1)-(3) and reruns the full-height theorem. It does not execute
+the interval tests themselves.

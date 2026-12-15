@@ -1,0 +1,98 @@
+Seven tail patterns for a fixed pair of labels
+==============================================
+
+Private PM research for independent review. This shortens
+the fixed-factor test to seven possibilities regardless of
+order. It extends the (3,11) profile bound in order 13 to
+a_12>.300. The higher range remains open.
+
+1. Keep only the matching on the last two labels
+
+In FIXED-FACTORS take arbitrary n>=4. Write A=n-1, Z=n.
+Take factors 1 on the first n-2 rows and 1>=b_A>=b_Z>0.
+Directions may all differ. Keep exactly the pairs i->P(i)
+with both ends in {A,Z}. This partial matching is empty,
+a single one of four edges, both loops, or the exchange.
+For each of these seven possibilities make a list of the
+other edge products b_i a_P(i) as follows.
+
+ * Pair remaining tail rows, in order, with the last
+   available leading columns in increasing order. That is,
+   for k such rows use columns n-1-k through n-2.
+ * Send k leading rows into the remaining tail columns.
+   Pair the other leading rows with the other leading
+   columns. The identities of these rows are immaterial.
+
+This list majorizes the true list in log products. Indeed
+any leading column receiving a tail row may be exchanged
+for a lower-ranked (smaller radius) leading column receiving
+a leading row. This is a swap of an inverted pair and
+increases all log positive-part sums as in FIXED-FACTORS.
+Order the tail rows on those last k columns the same way.
+All leading row factors agree. Use limits for zeros.
+
+Remove each fixed loop and score it directly. If both tail
+edges make an exchange, score the two together at their own
+total turn. Use a single CYCLE-PRICE bound on all remaining
+products at the sum of their row angles. In particular a
+single specified non-loop edge stays in that list, including
+its original product and row angle. This follows by adding
+the signed phase errors modulo one turn on the entire set
+left after removing closed components. Impose no additional
+restriction on its internal cycle decomposition. This can
+lose sharpness but dispenses with the partition search.
+
+Use FINAL-BLOCK U,V according to the actual destination of
+Z. If Z maps to A, or stays at Z, the original coefficients
+for W or D apply, respectively. If Z maps to a leading
+label, use one for the modulus ceiling. The proof of U
+works with W the entire probability of Z mapping to A,
+since it uses just the final row. V works identically.
+No permutation is required to meet these inequalities
+on its own.
+
+2. Additional option when tracking a relative angle
+
+With delta=phi_Z-phi_A one may price every specified edge
+i->j directly as b_i a_j cos(phi_j-phi_i-psi_i), removing
+it from the list. If the remaining rows are I, give their
+list the total turn
+
+ dist(sum_{i in I} psi_i + sum_{specified i->j}(phi_j-phi_i),
+      2 pi Z).
+
+This is again telescoping. On an interval of delta take
+the largest fixed-edge scores and the smallest possible
+total turn, since H decreases with turn. The seven cases
+remain sufficient. This option is not needed below. In
+particular no assumption on delta enters the certificate.
+
+3. Application
+
+Use FIXED-FACTORS for order 13, (3,11), the same B frame
+and normals. In that frame lambda belongs to the triangle
+
+ (.978249,.018115), (1,.139), (1,-.103).
+
+Indeed the first point is inward of both lines. The region
+outward of both and with first coordinate at most one lies
+in the triangle. Check the two endpoints at coordinate one
+by substituting in the respective lines. The first point
+has smaller first coordinate than the line intersection.
+This permits all signed directions using three linear
+targets. Take the smaller target over the three vertices.
+
+If 285<=1000 a_12<=300 then 1000 a_11<=775 by the earlier
+gap ceiling. Use 790 and the same weaker floors through 11
+as FIXED-FACTORS. Split 1000 a_13 at 58,80,105,130,170.
+In seven1107.json each list has 13 shifts from B, the last
+two factors and the U,V multipliers, all in millionths.
+
+Run python3 -I -B seven1110.py seven1107.json with NumPy.
+Each of six checks visited 400 vertices. The smallest
+verified slack exceeded .00136. The same integer units
+and continuants apply. The expanded sine series for shifts
+has remainder at most 3.14^33/33!, within the same allowance.
+All actual row angles lie between zero and four and the
+total turns entering phase are checked below 48. This
+strengthens the profile only, pending independent review.

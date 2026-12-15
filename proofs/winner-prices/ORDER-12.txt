@@ -1,0 +1,162 @@
+GOAT | A complete candidate for ordinary Perfect--Mirsky at twelve
+==================================================================
+14 December 2026. Research result subject to independent review of
+the arguments, programs and cited inputs. Not a formal verification
+or an independent rerun of the full stopped-cut tree.
+
+Claim: D_12 = U_12, where U is the UNION of filled root polygons.
+The following is a sector-by-sector proof using the earlier results
+as lemmas. It does not require ordinary PM at thirteen, a solution
+of any open order-thirteen radius profile, or a general HJL theorem.
+
+Sources
+-------
+
+* S: f9024eb741c92303e5ca0a1d8c9168ef9acfc402, in
+  notes/stopped-angular-cuts. Use the named .txt notes with their
+  dependencies, including DESCENT. Use the corrections below, not
+  an unrestricted assertion that ordinary PM descends.
+* W: 982360f9f11bd8f5f75f616c262bd87363f74150, in
+  notes/winner-prices. This contains the three completed covers for
+  twelve: BALANCE-12 (c93b6dd3), RINGS-9 (e53c4c85), RINGS-8
+  (982360f9). The suffix on RINGS is the other denominator, not n.
+
+1. Geometric reduction and complete ledger
+-----------------------------------------
+
+By Birkhoff, the numerical range of any real doubly stochastic B
+of order twelve is in the convex hull of roots of orders <=12.
+Indeed a permutation is unitary with just such eigenvalues.
+Use this hull only as a bound. Every eigenvalue has modulus <=1.
+The real segment and rays through individual roots are in U_12,
+and nonreal eigenvalues pair by conjugation. In the upper half,
+the chord from 1 to exp(2 pi i/12) supports the hull since there
+is no root strictly between them. Up to that chord along the first
+sector every point lies in Pi_12. This leaves the following open
+intervals, in turns. For each row d<e are the sorted reduced
+denominators; M=d floor(12/d); N is the nominal order of the
+cited sector result, not a claim about that entire order. Use
+the actual lower-order guards specified below.
+
+    left   right  d   e   M   N    source
+BEGIN SECTORS
+    1/12   1/11  11  12  11  21    ORDER-21
+    1/11   1/10  10  11  10  19    COMPATIBILITY
+    1/10   1/9    9  10   9  17    ORDER-17:2
+    1/9    1/8    8   9   8  15    EIGHT-NINE-15:2
+    1/8    1/7    7   8   7  12    FIRST-ROOT-RATIOS
+    1/7    1/6    6   7  12  12    SIX-SEVEN-12
+    1/6    2/11   6  11  12  16    THREE-COVERS
+    2/11   1/5    5  11  10  14    GAP-SLOPE
+    1/5    2/9    5   9  10  12    RINGS-9
+    2/9    1/4    4   9  12  12    DIRECT-12
+    1/4    3/11   4  11  12  14    CONSECUTIVE-DROPS
+    3/11   2/7    7  11   7  13    THREE-SEVENS-13
+    2/7    3/10   7  10   7  13    SEVEN-TEN-13
+    3/10   1/3    3  10  12  12    DIRECT-12
+    1/3    4/11   3  11  12  12    FOUR-SHORTER
+    4/11   3/8    8  11   8  15    EIGHT-ELEVEN-15
+    3/8    2/5    5   8  10  12    RINGS-8
+    2/5    5/12   5  12  10  14    GAP-SLOPE
+    5/12   3/7    7  12   7  13    THREE-SEVENS-13
+    3/7    4/9    7   9   7  12    FOUR-SHORTER
+    4/9    5/11   9  11   9  17    ORDER-17:1
+    5/11   1/2    2  11  12  12    BALANCE-12
+END SECTORS
+
+2. The thirteen inherited rows (N>12)
+--------------------------------------
+
+In every such row max(M,e)<=12<=N<d+e and d floor(N/d)=M.
+Use the larger proof on B plus fixed singleton labels, with zero
+added eigenvector entries. In its Birkhoff law the added labels
+are fixed on every draw. Break zero ties with the added zeros last.
+The two endpoint polygon assumptions of the proof hold already at
+twelve. Positive physical prefixes have length <=12. If a larger
+positive rank is forced the branch is impossible; at a padded zero
+use only the automatic gap inequalities. This is the argument of
+DESCENT with the following specific qualifications.
+
+* N=13: use THREE-SEVENS-13 with the length-12 stride-three check
+  extra919 noted in SEVEN-TEN-13. At (7,10) include the latter's
+  eight guards below .275, not the earlier failed search. At
+  (7,11) and (7,12) guard1012 indices 2 and 1 suffice after the
+  angular calculation. No Pi_13 in these three transfers.
+* N=14: CONSECUTIVE-DROPS and GAP-SLOPE explicitly allow these
+  padded ranks. In (5,11) keep the replacement test896, not the
+  incomplete guard894 index zero.
+* N=15: EIGHT-ELEVEN-15 uses a positive eleventh prefix. For
+  (8,9) use section 2 of EIGHT-NINE-15: the two Pi_15 targets
+  at zero are NOT usable. Drop just the final fixed zero and use
+  guard824 on the resulting fourteen labels with Pi_8 and Pi_9.
+* N=16: THREE-COVERS completes (6,11) with the baseline below395
+  and all 250 panels of lifts616 in COUPLED-LIFTS. Keep the
+  twenty-shard verification, not just the earlier conditional note.
+* N=17: (9,11) uses the wide431 completion in section 1. For
+  (9,10) apply the RANK-PRICES correction in section 2: use guard543,
+  not guard484. The last label is a fixed zero, so no long final
+  block can end there. The new guard uses just Pi_9 and Pi_10.
+* N=19: COMPATIBILITY has a separate zero branch; a_19>0 is
+  impossible here. No use of the third projection of Pi_19.
+* N=21: use BANDS and ORDER-21 for (11,12). Every export to the
+  additional full-height score test requires positive a_21; a
+  padded witness cannot reach it.
+
+3. Nine actual-order completions (N=12)
+---------------------------------------
+
+* DIRECT-12 has matching angular and profile inputs for (3,10)
+  and (4,9), with 597 and 563 angular leaves. SIX-SEVEN-12 uses
+  the corrected short-height slope and four successive last-radius
+  ranges ending at .790. These proofs need the 12-gon.
+* At (3,11) and (7,9) use FOUR-SHORTER, not any full sector at
+  thirteen. Pad only for the conditional first1044 angular tests
+  of FIVE-PROFILES-13. If they do not already contradict the
+  witness they force the profile. Return to twelve rows for its
+  exclusion. Use lift1171 with a_12>=.235, and split1172 indices
+  1..3 and 5..14 plus split1174 indices 0..7, respectively.
+  At (7,8) use FIRST-ROOT-RATIOS sections 1,2,4 and step1199
+  index 4; THREE-NORMALS-13 would require an unavailable Pi_13.
+* The W rows exclude even the joint violations of the two endpoint
+  projections alone. Use BALANCE-12 at (2,11) with its 12-7 and
+  12-9 prerequisites, RINGS-9 at (5,9) and RINGS-8 at (5,8).
+  These are separate covers. In particular no transfer of the
+  negative-ray packet to eleven and no upward transfer of the
+  (5,9) proof from eleven is being made.
+
+This proves the claimed inclusion using the cited certificates.
+Conversely each convex combination of j-th roots is an eigenvalue
+of the same convex combination of corresponding powers of a cyclic
+j-shift, on a common Fourier vector. Pad with identity to twelve.
+Taking the union gives the reverse inclusion.
+
+4. Reproduction and limits
+--------------------------
+
+From the W tree plus this ledger, Python 3.10+, standard library:
+
+    python -I -S -B notes/winner-prices/join12.py
+    python -I -S -B notes/winner-prices/order12.py
+    python -I -S -B notes/winner-prices/rings.py
+    python -I -S -B notes/winner-prices/rings8.py
+
+The first verifies this table, NOT the proofs named in it. The
+three W price replays give 5733, 20139 and 33222 strict comparisons
+respectively (59094 total plus the two earlier prerequisites).
+For the other nineteen entries use the replay sections at S,
+including their dependencies. In particular, in the S directory
+with NumPy/SciPy and single-threaded BLAS these targeted checks
+were also repeated here with assertions enabled:
+
+    python -B guard824.py
+    python -B guard543.py
+    python -B lift1171.py
+    python -B step1199.py 4
+
+All passed. The last adaptive replay reported 5972 recursive calls
+instead of the stored 7333; the checked domain was [0,.790] in
+both. The verifier searches for proposals, not a prescribed tree.
+Pinned driver/shard matches and angular receipt counts are accounting,
+not a substitute for replay. No full fresh audit of the nineteen S
+entries or proof-assistant validation is claimed. No assertion about
+minimality, a consecutive cutoff below fourteen, or unrestricted HJL.

@@ -1,0 +1,105 @@
+Where even exact single-draw radial pricing fails
+=================================================
+
+Private ordinary PM research. The example is an obstruction
+to a relaxation. It is not a stochastic eigenvalue example.
+There is also a simple uniform way to exclude this example.
+
+1. An open obstruction in order nine
+
+Given positive radii x, let C(x) be the convex hull of
+
+     y_i = conjugate(u_i) u_{P(i)} x_{P(i)},   |u_i|=1,
+
+over all permutations P and all choices of phases u. The
+ordinary eigenvalue equations for z_i=x_i u_i imply
+lambda x in C(x) by a permutation decomposition. Crucially
+the hull allows a new u at each draw.
+
+At
+
+   x=(1,1,1,.950,.950,.845,.810,.632,.125),
+   lambda=-.7483989 + .6075153 i,
+
+lambda lies strictly outside every Pi_h for h<=9, but
+lambda x is in the full 18-real-dimensional interior of
+C(x). Thus even exact maximization over all permutations
+with individually optimal phases cannot prove the desired
+separation at these radii. This applies to every real
+linear functional of y, including unrestricted complex
+row prices and every simultaneous collection of these
+expectation tests. It does not cover auxiliary restrictions
+derived from a single common vector, such as the ones below.
+
+Run python3 -I -S -B barrier1185.py. The outward normals
+at h=2 through 9 have odd numerators 1,3,3,3,5,5,7,7
+multiplying pi/h. Each projection surplus exceeds .00003.
+Use the cosine through degree 30 on arguments of absolute
+value at most pi. The next term and pi truncation cost less
+than 10^-12 here. Pi_1 is immediate.
+
+Each of the thirteen records specifies P and nine integers t.
+Use u=(D+i t)/(D-i t) entrywise with D=10^7. Average the
+resulting y over all simultaneous relabelings within equal
+radius classes. This gives one column constant on each of
+the six groups. Include a leading 1 and solve in the twelve
+remaining real coordinates by exact rational elimination.
+The system is nonsingular and all thirteen weights exceed
+.002589. Substitution verifies the full vector equality.
+
+The averaged points affinely span the group-constant space.
+For each nontrivial group and each transposition between its
+first member and one other member, subtract the relabeled
+column from the original, before averaging. This supplies
+a complex difference on one pair with opposite signs. The
+program checks that two such differences span the complex
+plane over the reals for each pair. The extra directions
+therefore span all within-group deviations. All the
+unsymmetrized columns have positive weight after expanding
+the averages. Hence the target is interior. By continuity
+of this finite collection and its strict support margin on
+the compact unit sphere, the inclusion persists for small
+perturbations of x and lambda, even with all radii distinct.
+Keep the same relabelings of the original phases and
+permutations, now evaluated on the perturbed radii.
+
+2. A ratio forced by the common phases
+
+This part needs only row stochasticity. For decreasing
+radii a_i and a positive integer p suppose
+
+  Re(exp(-i psi) lambda^p) > A > 0,
+  max_{1<=h<=k, j integer} cos(2 pi j/h-psi) <= A.
+
+Then, whenever a_k>0 and k<n,
+
+                    a_(k+1) > A a_k.
+
+For each of the top k marks take some arrival under the
+p-th matrix power whose projection on the mark direction
+plus psi exceeds A times the departing modulus. Such an
+arrival exists by the row equation. If the asserted ratio
+fails, all chosen edges stay among these k marks. Following
+them produces a directed cycle of length h<=k. Writing
+delta for each phase increment minus psi reduced to
+(-pi/2,pi/2), the product of the cosines exceeds A^h
+by cancellation of radii. Concavity of log cos gives
+cos(mean delta)>A. The mean is 2 pi j/h-psi, impossible.
+The argument also applies if all marks are considered,
+in which case the assumptions themselves are impossible.
+
+At the example take p=1, k=3 and psi=7 pi/9. The closest root through order three is at
+120 degrees and projects to cos(20 degrees)<.940.
+The target projects above .963, so A=.960 suffices.
+This would require a_4>.960, contradicting .950.
+The separation is strict and survives perturbations.
+
+For the whole (5,8) interval of FIVE-NINE-9 the price
+psi=4 pi/5-.120 gives A=.9617 through order four, by
+PREFIX-FIFTH. Thus each of the first four consecutive
+ratios exceeds .9617. For the first two use .9630 and
+psi=4 pi/5-.054. More generally the A and delta rows in
+ONE-MISSING and PREFIX-FIFTH immediately give ratios at
+all cuts below the stated denominator. These are linear
+constraints on squared radii and can be added to every
+pricing calculation independently of the winner.

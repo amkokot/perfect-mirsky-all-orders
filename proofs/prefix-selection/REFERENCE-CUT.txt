@@ -1,0 +1,309 @@
+Charging the moved marks and using a large cut as a reference
+=============================================================
+
+Use PROFILES and its dependencies. The arguments in this note are
+additional sufficient tests for arbitrary witnesses to exteriority.
+The replay range and scope are given at the end.
+
+1. Charge displacement as well as loss of squared radius
+---------------------------------------------------------
+
+Use the normalized marks of PREFIX, a proposed proper cut h and
+normalized gap g=(a_h-a_(h+1))/sqrt(S). Write m=a_h/sqrt(S), so
+g<=m<=1, and fix 0<=t<1. The physical conclusion can be improved to
+
+ h [a_h^2-a_(h+1)^2 + t (a_h-a_(h+1))^2] < S K,                      (1)
+
+provided we pay the costs below. The unmodified full-rank conclusion
+continues to apply. As usual K=k0+kz(Z-1). This works well when
+the first large gap is only about halfway down the ranks.
+
+Assume the reverse inequality. For the bad probability in PREFIX B
+the leaking draw loses at least g-pi^2 u/(2h) in the normalized
+score since one missing top mark is replaced by a smaller one.
+Here 2 m g>=2 m g-(1-t)g^2>=K/h. Thus precisely the same lower
+bound used by PARTITION applies, with all normalized branches
+retained.
+
+Let Y_l denote the part of Y coming from leaving labels, with the
+unconditional expectation convention of PREFIX D. More explicitly
+these are i<=h with P(i)>h. Each such row contributes at least
+g^2/h to the squared displacement from exp(i psi)v on that draw.
+Write H=Gamma+t Y_l. Since each missing top squared radius exceeds
+each incoming one by at least 2 m g-g^2>=g^2, we have both
+
+ H >= K s_l/h,     Gamma >= K s_l/((1+t)h).
+
+The second follows directly from (1) reversed, without an upper
+bound on the angular contribution to Y_l. In the first-moment
+penalty use one bound of each kind on s_l^2. The FLUX estimate
+for the mean correction after division by the facet cosine is
+then at most
+
+ (1+t)(lam/2) G V1 (L/(n k0))^2 H / cos(s),
+
+using Gamma(x-Gamma)<=x^2/4 exactly once. In the unsplit second
+moment bound for b(u+u0) use the Gamma version. This changes F
+to F0(2+(1+t)V1 n/(2 k0)) and leaves F0 alone. The term 2V s_l
+multiplied by A uses the H version. Hence in the last inequality
+of PREFIX D move t Y_l to the left as part of H. The coefficient
+on H becomes
+
+ 1-(1+t)eps0-2 V1 h A/K.
+
+The remaining coefficient dt-2A/q0 on Y must exceed t. It is
+fully available on nonleaking draws. A leaking draw now pays
+K/h^2 from H, and multiplying the displayed coefficient by K
+gives exactly the revised rl test, with K<=k0+kz(Z1-1) in the
+eps0 term. No part of Y_l is charged twice. These replacements
+also preserve the height monotonicities in SHIFT and FLUX.
+
+Class 9 uses t=.70, X=4, L=6.5, zz=.07 n^2, and the mean constants
+of class 4. Its k0 column is in thousandths. Entry is checked as
+in PROFILES section 6 on d>=3. Its direct physical test with floor
+z gives, for D=K/h and z^2>(1-t)D,
+
+ g_h <= D/(z+sqrt(z^2-(1-t)D)).
+
+Indeed at the actual radius the gap lies on the increasing part of
+the quadratic and the smaller-root bound on the gap improves with
+the radius. We used S<=1. The old squared bound also survives,
+and all other classes retain t=0. As before all rank and class
+assumptions are tested without extrapolating an earlier guard.
+
+2. A reference cut for a whole subsequent interval
+---------------------------------------------------
+
+Write M=d floor(N/d), N the largest grouped order. Both M and e
+are at most each order in the group. Split on these two ranks,
+g_k<=C/k or g_k>C/k with consistent upward rounding. The splitting
+values used are 1.6, 2.5, 3.5, 4.2, 5, 5.3, 5.9. Only thresholds
+above the FLUX (4) price use that estimate. Only C>=5 allows a
+large-e conditional restart. Otherwise the split merely restricts
+the gap and the later ceiling, and gives a lower price for
+leakage at the chosen cut. To bound R_k under a large gap we
+can always use FLUX (3) at any tested positive denominator. Carry
+each valid R bound forward, including during conditional passes,
+since R_(h+1)<=R_h+E a_(h+1).
+
+Suppose g_k>L and R_k<=B<L. Let p=B/L bound the break probability
+at k. At h>k put j=h-k and
+
+ T=B+E sum_{k<r<=h} ceiling_r,
+
+where the ceilings account for all prior large gaps. Each reference
+cut has its own T. If both k,h are preserved then the intervening
+block is a permutation of itself, with angular cost at least
+
+ q=z j (1-cos(2 pi dist(j alpha,Z)/j)),
+
+where z is the floor at h. Indeed reduce the absolute principal
+angles to have total 2 pi dist(j alpha,Z)<=pi and average in pairs.
+Averaging a pair of nonnegative arguments of sum at most pi cannot
+increase their total loss. Passing to equal arguments proves the
+bound. Hence with b the break probability at h,
+
+ R_h + q(1-p-b) <= T,      g_h b <= R_h.
+
+If T<q(1-p) then b>=1-p-T/q and g_h<=T/(1-p). For the latter,
+if g_h>=q the inequalities contradict the strict test. Otherwise
+T>=g_h(1-p) by minimizing with b on either side of 1-p. Moreover
+if R_h<=Rmax<=T then the coefficient in FLUX (2) at price m0
+satisfies
+
+ 1+R_h/m0-2b <= 2p-1+
+     max(2T/q, Rmax/m0+2(T-Rmax)/q).
+
+This follows by taking the larger endpoint of an affine function.
+Take the positive part before multiplying by a gap cap. The
+calculation retains the independent cumulative T for each such
+test, even if a different argument improves Rmax halfway through.
+
+When the two-rank binary splits do not suffice, the interval option
+uses the consecutive thresholds
+
+ 0, 2.4, 3.3, 4, 4.4, 4.7, 4.935, 5.2, 5.7, 6.4, 50
+
+for k g_k at each of k=M and k=e. Precisely, round each threshold
+divided by k up before use. The first interval includes zero, and
+the others are open on the left and closed on the right. The last
+threshold covers every possible gap since N<=39. Use the lower
+threshold as above together with the upper cap. All 100 products
+must pass when using this option. A small or missing rank before
+start need not contribute any information. As in FLUX, a gap at
+the actual full rank is assigned zero for the split. Full rank is
+excluded separately before using a gap at a visited rank. An
+interval assumed for a later rank is available when it is reached.
+Earlier conditional estimates are applied only in their own branch.
+
+3. Terminal rank and both sides of a cut
+-----------------------------------------
+
+At h=N the actual order equals h, since smaller ranks have already
+been excluded as full. For i<h, j=h-i, suppose g_i>L>0. Write
+V_s=2 pi^2/Q_s for either block s, now with Q_s the reciprocal
+sum on that block alone, and L_s for its radius sum. Let v_s lower
+bound dist(|s| alpha,Z). For C<=1/2 tilt just this block toward the
+half turn by (C-dist(|s| alpha,Z))_+. On preservation at i it
+costs at least V_s sigma C^2, with sigma from the PROFILES tangent.
+Set x=(C-v_s)_+. On the first block,
+
+ R_i <= [E L_s - V_s (sigma C^2-x^2)]_+ /
+                         (1 - 2 pi^2 C^2/(i L))
+
+when the denominator is positive and the coefficient in parentheses
+is positive. This is FLUX (3) using the actual L_s and Q_s.
+Use a suffix scan for the numerator. Minimize over the trials
+together with any existing bound on R_i to obtain R.
+
+On the last block the loss before tilting is <= E L_s+R_i.
+If R<L then the necessary inequality there is
+
+ (R+E L_s) Q_s >= 2 pi^2 [sigma C^2(1-R/L)-x^2].                     (2)
+
+Use a fresh C on this block. Radii here are <=1-L. A suffix scan
+from this common ceiling bounds the left side, since each factor
+is positive and the affine-minus-inverse-reciprocal argument of
+PROFILES applies. In the tangent bound one can use
+
+ Q_s min(a on s) >= 1+(j-1)z/(1-L),     Q_s>=j/(1-L).
+
+Keep both terms of the first formula even when the last radius
+is very small. For the cubic correction use the second bound.
+A strict violation of (2) gives g_i<=L. This check is optional at
+i in {d,M,e}, j>=7. The code only tries positive thresholds below
+known caps, and every new cap follows from its own inequality.
+
+4. Small final radii
+----------------------
+
+At h z>=4.5 we have pi/(h z)<.70. Thus the original unweighted
+half-turn estimate continues to hold even below the old 5.1 cutoff
+by the tangent bound in PROFILES. The basic debit u^2/(12(1-u^2))
+dominates u^2/12+u^4/20 there, u=pi/(h z). The other tests keep
+their own requirements. Where the enclosed-block trials use the
+old sinc debit stop already at squared argument .920. A development
+interval near a unit squared argument hit the checked division range
+in the old formula. Skipping those trials is safe.
+
+If h z<4.5, try to finish all remaining ranks without any other
+angle or physical tests. At each rank k with positive last floor z
+take 0<S<=.70 z (here S is just a slope), nu<=dist(k alpha,Z),
+and choose x<=1/2-nu. Tilt reciprocally by the smaller of x and
+1/2-dist(k alpha,Z). The preserving sum in absolute turns is at
+least nu+x. On preservation at k its cost is at least
+
+ 2 pi S(nu+x) - sum S u_i(1+u_i^2/12+u_i^4/20)/2,    u_i=S/l_i.
+
+This is the same supporting line applied to each incoming label.
+If this exceeds B=k E+2 pi^2 x^2/k then full rank is impossible,
+and at proper rank g_k<=B by paying the gap on failure. Append
+z-B as the next floor and continue. The fallback can only succeed
+by reaching the upper order. It can therefore close a conditional
+hypothesis by exhausting all possibilities.
+
+5. Many high vertices from a few orbit points
+-----------------------------------------------
+
+Use eta from PROFILES rounded up. For consecutive vertices with
+angular gap w and radii a,b in the chosen direction we have
+
+ log(b/a) >= log cos eta - log cos(w-eta)
+          >= tan(eta)(w-2 eta).
+
+The second inequality is the tangent at w=2 eta. A second bound
+is b>=a cos eta. The expression in the middle decreases when eta
+increases within the range used. For each of the initial orbit
+points with guaranteed radius r_j=(1-E)^j rounded down, select a
+support vertex in its direction. This vertex has radius >=r_j and
+angular distance from that direction at most
+
+ acos(r_j) <= sqrt(2(1-r_j))/(1-(1-r_j)/3).
+
+For the last bound apply asin(t)<=t/sqrt(1-t^2) at
+t=sqrt((1-r_j)/2). Use the endpoint lower distances for each
+pair of orbit directions and subtract the two angle allowances.
+Their index differences are <N and have no integral turn inside
+the panel. The program also checks the relevant integer parts.
+
+For each selected vertex let D be the least resulting separation
+from another selected vertex, or 2 pi if there is only one.
+Require all separations positive. Whenever k>=1 and
+
+ eta (D-2 k eta) > (1-r_j)/r_j,
+
+the next selected vertex is more than k edges away. Otherwise
+sum the tangent bound up to that vertex and use log(1/r_j)
+as an upper bound. Thus vertex j and its first k successors
+supply distinct floors r_j (cos eta)^s, s=0,...,k, disjoint
+from the other lists. A list total above N excludes the panel.
+Sort the floors, use only the first start ranks, and take the
+componentwise maximum with the earlier floors. One may vary
+the number of selected vertices. There is no assumption that
+the rest of the eigenvector consists of vertices.
+
+For the conditional S bins use also the last component of the
+profile from PROFILES section 2. The largest deficit is bounded
+by min(1-l_h^2,t), so the squared minimum is at least 1-t as well
+as l_h^2. The upper endpoint for t is the same as before.
+
+6. Scalar ranges and replay
+-----------------------------
+
+Use n>=35 and 18<=h<=39 in the physical guards. Thus A=.025 in
+PROFILES section 6 is valid by the sine series. The projected log
+estimate (2) there is used only from height 20 up. At lower heights
+the FLUX bound remains available.
+
+At a full-only row the prefix mean vanishes exactly by the column
+equations and lambda!=1. In SHIFT the constant-mode estimate now
+uses |Qc d_0|^2<=V1 t^2, with t the omitted fraction, so we may
+use eta=0 in bb and ca=0. The coefficient reserved for a mean
+penalty multiplies zero. Other rows retain the old treatment.
+
+Class 10 uses the class 6 checks with .42 n replacing .39 n, only
+for d=2 at a full rank equal to the exact row height. Thus n=h
+there. Use a downward sine estimate for A at this height. In the
+middle range test the point intervals [k/h,k/h] for all omitted
+counts with t1<=k/h<t0. In the near range replace t1 by the
+largest k/h strictly below it after the middle test. All small
+denominators are tested at each actual order. This use of integer
+counts is confined to the indicated physical test.
+
+The conditional gap sweep of PROFILES also runs at M and d. A
+bank bound need not preclude the conditional argument. Starting
+at height 16 the method can try both and intersect the conclusions.
+The exact rational entry checks are independent of any parameters
+used to discover trial rows. The C++ replay uses assertions and
+undefined behavior checks.
+
+For class 7 alone use X=6.1 and the direct chord checks for L
+and zz in PROFILES. These three inequalities suffice for entry.
+The separate coarse checks used to derive them for other classes
+are unnecessary. Every retained class 7 row has been tested with
+the larger X.
+
+Run python3 -I -S -B reference_cut.py with g++ on PATH. The
+verification counts 5 first chords, 355 smaller and 708 larger
+denominator incidences, giving 1068 conjugate representatives.
+The first development versions also had an attempted propagation
+of a smaller radial cap into T without retaining the intervening
+angular budget. This is excluded. Each reference in the actual
+kernel accumulates its own T from the starting bound, as in
+section 2. Earlier incomplete replays left four regions and then
+12 leaves of one region. The final version uses further angle
+subdivision and four cost bins per unit at level 14 for d<=6.
+
+Ordinary PM proof candidate for orders 35..39. Independent
+mathematical and implementation checks requested. This makes no
+all-orders assertion and does not resolve general HJL.
+
+range 35 39
+guards 490 25 460562 1483
+reference_cut.cpp c2037222b079850d04f2c31166598cb0b7f73f649bea4179043eb7b25f58fe2f
+reference_cut.py 1b59e6442a11f005d4f1cf3840b3e74dacc72e2e0463d7048ed1100628c11f61
+upper incidences 708
+197 1850 0 0 70cb81bb4400
+lower from 35
+355 6069 0 0 3f576576200e
+complete 35 39

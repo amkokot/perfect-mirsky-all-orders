@@ -1,0 +1,144 @@
+Four tails, one relative angle
+===============================
+
+Private ordinary PM research for independent review. This
+extends FIXED-TAIL-PHASE to a partial choice of tail phases.
+Three entire subdivisions of the order 13 (7,9) calculation
+are certified below. These are local results, not a sector.
+
+1. Paths between the selected marks
+
+Use the first nine marks as the head and label the other
+four by 1 through 4 in decreasing radius. Keep the arguments
+of 1 and 2, rotating the first to zero. On 3 and 4 price
+in their own frames: if the unknown argument is t_i, the
+actual complex price is b_i exp(i(f_i+t_i)). On 1 and 2
+it is b_i exp(i f_i). In the formulas set p_1=p_3=p_4=0,
+p_2=t_2. The tail contribution to the eigenvector target
+at a substitute Z is
+
+   sum b_i x_i Re(exp(-i(f_i-p_i)) Z).
+
+This holds even when x_i vanishes, using any argument.
+Use head argument alpha in the individual head frames.
+
+A permutation induces a partial bijection between tail rows
+and tail columns. There are 209 such matchings. Think of
+each edge as going from the row to its arrival. Break at
+labels 1 and 2, but pass through labels 3 and 4. Set aside
+every resulting path between selected labels and every
+cycle on the two unselected labels. For each such component
+the total phase error up to sign is the sum of f_i-p_j
+over its edges. All unknown intermediate angles cancel.
+An edge has weight b_i x_j. For a singleton use the cosine
+exactly. For two edges of weights a,b and twist d, the
+maximum score is
+
+                 sqrt(a^2+b^2+2ab cos d)
+
+by optimizing the shared intermediate argument. For longer
+paths use (4) of FIXED-TAIL-PHASE.
+
+Combine everything else in one group. For k unmatched rows
+there are 9-k ordinary head arrivals on head rows. The
+remaining edges have weights and angle contributions
+
+    head to j         x_j       -p_j
+    i to head         b_i u      f_i
+    i to j            b_i x_j    f_i-p_j.
+
+Here u is a lower bound for all head radii. Add 9 alpha to
+the twist of this group. This aggregates all paths touching
+the head, even when some intermediate labels are unselected.
+Every unknown argument in that group again cancels. Start
+the margin at the expected score minus the head sum S,
+add k u, subtract the displayed weights and all set-aside
+weights, then add all losses. The use of u on a reduced
+arrival is justified by both (1-b_i)a >= (1-b_i)u and
+monotonicity of the angular loss with the weight.
+
+2. A constant head cost
+
+Let D=1-Re(exp(-i alpha) Z). For ordinary head arrivals use
+the reciprocal bound
+
+    sum 1/a <= 9-k + (9-S)/u
+
+by summing (1-a)/a<=(1-a)/u. Use s in (4) capped at .15
+when u>=.700 and at .14 otherwise. Check .525 cap^2 < D u.
+Thus after including the reciprocal penalty the coefficient
+of S is negative. We can replace S by 9 simultaneously in
+the expected score and the reciprocal bound. In particular
+the cost is at most 9D and the ordinary reciprocal count in
+(4) is 9-k under this combined replacement. The cap is less
+than .6u. The other weights retain their original bounds.
+
+3. Exact applications
+
+Assume the (7,9) geometry of SHORTER-PROFILES, exterior to
+both facets. S>=7.87 follows from the first six floors of
+FIVE-PROFILES-13, BROKEN-PATHS at eight, and the .205 gap
+at eight. In fact for the three boxes the ninth alone has
+floor .700 or better. Use L=7 pi/9, R=pi and
+
+        Z=-.900964170+.388167605 i.
+
+The checker tests both inner projections and both oriented
+sines for the aggregate direction using the lower S. The
+head angle lies strictly inside the cone. The tail terms
+are affine for fixed prices in the selected complex mark
+and the other radii. Thus the sign checks extend from
+vertices, as do the true score gaps at Z. For unselected
+marks this last step is performed at fixed but arbitrary
+arguments.
+
+In thousandths these are the floors u and intervals for
+ranks ten through thirteen, in desktop grid 1223.
+
+  183  700   475..535   397..535   260..345     0..172
+  202  780   420..475   340..475   205..260     0..130
+  211  700   420..475   340..475   205..260     0..130
+
+The first also covers index 266 and the last subsumes 202.
+For a radius box intersected with ordering, a vertex must
+have each maximal constant interval at some bound within
+that interval, or the interval can slide. Use all such
+vertices. For each interval of the second argument take
+its two unit endpoints and extend its midpoint radially
+to cover their tangent intersection. The exact rounding
+condition uses cos t>=1-t^2/2. For each angular multiplier
+the synthetic tail depends linearly on the four radii.
+Apply the two vertex arguments in succession.
+
+4. Reproduction
+
+  g++ -std=c++17 -O2 -Wall -fsanitize=undefined -fno-sanitize-recover=all exact1248.cpp -o /tmp/pin-check
+  python3 -I -S -B check1248.py /tmp/pin-check test1248-183.json test1248-202.json test1248-211.json
+
+Always enable assertions. The grids passed with 28,10,15
+leaves and 280896,100320,150480 matching checks. The
+smallest integer slack was 290371 in units of 10^-9.
+No price search is needed for replay. Use sector 7, the
+default in check1248. No sector 5 use of the 7.87 floor
+is licensed.
+
+Each file gives the index, u, box, and angular subdivisions
+in milliradians. Tree axes 0..3 split an ordered radius
+interval, 4 splits the angle, each at the lower integer
+midpoint. Leaves give alpha, four amplitudes and four
+price angles in millionths. The C++ replay uses scale
+10^9, pi rounded to that scale and an allowance of 120
+units. The cosine Horner-free recurrence uses scale 10^13
+on arguments reduced to pi. The Taylor remainder after
+degree 32 is below 10^-18. The first term is at most
+five times the starting scale, the next ratio is below
+.83 and the others below .34. The accumulated recurrence
+rounding costs less than 50 units at the finer scale.
+Rounding the reduced angle costs below 30 coarse units
+for these arguments, including the complementary sine.
+The aggregate checks include slack for the true normals.
+The square root is checked by integer squaring. For the
+angular lower bound round the weights down, reciprocals up
+and turn distance down. The extra subtraction of one after
+the division by ten in path::loss covers that truncation.
+The aligned score is always rounded against the proof.

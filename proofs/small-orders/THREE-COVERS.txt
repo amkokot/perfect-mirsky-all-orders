@@ -1,0 +1,39 @@
+Three complete angular checks at orders 16 and 15
+===================================================
+
+Private ordinary PM research. These are computer-assisted proof
+candidates, with the same dependencies as the cited tests. No
+new HJL claim. Use the normalization in DESCENT.
+
+At 16 use THREE-16 and the new (6,11) check. In below395 the
+open panels of this chamber have left indices 417 through 666
+at denominator 1024. Use lifts616 in COUPLED-LIFTS, with its
+individual mathematical guards and the same baseline tests.
+All 250 of these panels pass, in 20 residue classes. Replay
+section 5 of that note, then run
+
+  python3 -I -B check758.py
+
+This checks both hashes and actual coverage. It brings the
+count at 16 to 38/39, leaving only (7,10) at this checkpoint.
+
+At 15 use FOUR-CUT-TESTS including COMPETING-ASSIGNMENTS.
+The two full drivers below start on the eight closed intervals
+[i/8,(i+1)/8] indexed by i=0,...,7. No baseline is required
+for the initial cover. Use the guards and dependencies in
+section 4 of FOUR-CUT-TESTS and run
+
+  python3 -I -S -B odd645.py i 8
+  python3 -I -S -B three661.py i 8
+  python3 -I -B check768.py
+
+All eight parts of each driver pass. The respective terminal
+leaf counts are 563 at (2,15) and 344 at (3,13). The last
+command checks the saved receipt hashes, complete index sets,
+pair identifiers and empty residuals. The saved summaries are
+for provenance and do not replace replay.
+
+These are two of ten direct chambers at 15. To count all
+inherited chambers via DESCENT we still need (7,10) at 16.
+The two new proofs at 15 introduce no descent obligation:
+M=14,e=15 in the first and M=15,e=13 in the second.

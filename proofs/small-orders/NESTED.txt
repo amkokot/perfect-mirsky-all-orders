@@ -1,0 +1,157 @@
+Charging a crossed cut inside a tilted comparison
+=================================================
+
+Private ordinary PM proof candidate for review. Use HALF-TURN
+with its dependencies. The following two rules are general.
+The application closes the negative chamber (2,21) at order 21.
+
+1. An inner cut forced by the price itself
+
+Use radians. Order the radii a_i decreasingly, set g_i=a_i-a_(i+1)
+and fix k<h. Give each source through k weight one, each subsequent
+source through h weight c in (0,1], and the rest zero. Write w_i
+for these weights. Fix a direction psi and let R bound
+1-Re(lambda exp(-i psi)) above. Put L=sum w_i a_i.
+Then some draw of the Birkhoff law pays at most R L in
+
+ M + sum w_i a_P(i) f(phi_P(i)-phi_i-psi),     f=1-cos,
+
+where M=sum w_i (a_i-a_P(i)) is the radial loss of this draw.
+Indeed this follows by taking expectations in the row equations.
+M is the sum of c times the loss at h and 1-c times the loss at k.
+Thus it pays each crossed gap multiplied by the corresponding
+weight drop. At h<n require c g_h >= R L and use a strict upper
+bound on the expected bill, or require strict separation. In the
+application the exterior chord bound is strict. The winning draw
+must then preserve h.
+
+On a preserved interval (i,j] the angular errors have absolute
+sum at least T=dist((j-i)psi,2 pi Z). For any
+0<=s<=.7 w_j a_j set
+
+ D(x) = R x + s^2/(2x) (1+(s/x)^2/12+(s/x)^4/20).
+
+A bound on the reference bill minus the angular cost there is
+
+ B(i,j) = sum_(l=i+1..j) D(w_l a_l) - s T.                         (1)
+
+This follows from the scalar inequality of BITONIC, also used
+in CUT-PATH (3). For the reciprocal powers use rearrangement,
+since both lists of reciprocals increase in rank. For the linear
+term the reference already uses the unpermuted radii. Every D
+is convex, so use the larger endpoint on each available interval.
+The slopes for different applications of (1) may be unrelated.
+
+If B(0,h)<0 we have a contradiction. If instead
+
+ B(0,k)+B(k,h)<0,
+
+the winning draw must break k. Therefore for c<1,
+
+ g_k <= B(0,h)/(1-c).                                                (2)
+
+The separation at h and the two-block inequality must both be
+checked at the actual c. A preliminary check at c=1 only filters
+trials. This argument needs no lower bound on the probability
+of the draw, nor a claim that different prices win on the same
+draw. In particular k may be even when h is even.
+
+2. A directed improvement in the two-stride estimate
+
+Work at h=20 with b=pi/h. Measure the actual angle u from one
+endpoint toward the other on the exterior side, so 0<u<2b.
+Use either orientation, reflecting the configuration as needed.
+Measure all jumps from the starting endpoint. For 0<=y<=.010
+score the draw at beta=b+y. The expected cosine per unit radius
+exceeds
+
+ cos beta + r sin u sin y,
+
+where r=|lambda|. Indeed resolve the score at b, using strict
+violation and r cos u<=1. Require g_h >= h(b+.010)^2/2. Then
+a winning draw preserves h. Write v_i for its principal errors
+from beta, z>=.7 for the radius floor, V and J as in HALF-TURN,
+and m0 for any lower bound on r sin u sin y times the radius sum.
+Each absolute error is below one since .7 f(1)>.280. Cauchy with
+f(v)>=.45 v^2 gives absolute sum <4.3. Hence the mean is either
+-beta or b-y.
+
+For the first mean use Taylor and weighted Cauchy after removing
+the mean as in HALF-TURN. With v an absolute cap on the errors,
+the gain over the reference cos beta is at most
+
+ beta^2 V/(4 J(v,beta)).
+
+Thus this mean is impossible if the displayed bound is <=m0.
+Before testing, the cap v can be iteratively reduced to the
+smaller of its old value and
+
+ beta + beta sqrt(V/z)/J(v,beta),
+
+since the gain must be positive. The inner loop starts again
+at one whenever y changes.
+
+For the remaining mean t=b-y the excess permitted over the loss
+at t is at most D=2 h b y-m0 by the cosine difference identity.
+The norm X of the centered jump errors is bounded by the positive
+root of
+
+ J(v,t) X^2 - t sqrt(V/z) X - D/z = 0.
+
+Indeed first obtain this quadratic for the weighted norm divided
+by sqrt(z), which dominates the ordinary norm. Reduce v to t+X
+when this improves the cap. Only after these iterations take the
+minimum with the earlier bound from a possibly different draw.
+Apply SORTED to get X11 for the forward and X10 for the reverse
+orientation. The common sorted list consequently satisfies
+
+ max |D_1 w| <= .671 X11 + .5 X10,
+ max |w| <= min(1.290 X11, .643 X11 + .354 X10),
+ ||w||^2 <= (X11/.618)^2 + (X10/2)^2.
+
+Use the earlier bounds too, and use X11 in the range estimate
+of HALF-TURN. All exterior price requirements remain in force.
+
+3. Application
+
+Apply nested at the first unconditioned height 20 comparison in
+the BANDS kernel, using only the preceding floors and gap caps.
+Discard a_21>=.75 by LOCAL-GRID. The tested angle is pi+u with
+pi t0/21<=u<=pi t1/21. At h=21 take psi=pi, R the smaller of
+f(pi/21) and E+f(u_max). At h=20 take psi=pi+B, B rounded up
+from b then increased by y. Use the smaller of E+f(B-u_min)
+and f(B) minus a lower bound on r sin u sin y. In this application
+B>=u and the actual excess B-b is at least y. For an odd block
+of size l take T>=pi-lB (a negative bound is harmless), for
+even l use min(lB,2pi-lB). At 21 use B=0. The polynomial through
+degree six bounds f above on the angles used.
+
+Use the nested comparison and section 2 alongside HALF-TURN
+and the whole-height ANGULAR-BOX test with T=pi, B=21 u_max.
+The latter shift may be reduced to the actual complementary
+angle. At each step intersect bounds in both directions using
+the definition of the gaps. A split tests both closed halves of
+a radius or a gap interval. All cutoffs without a contradiction
+return failure to certify. The original kernel may still prove
+the panel. No information from the new search is carried back
+on a failure.
+
+When the count already reaches 21 and H>=.75, apply LOCAL-GRID
+immediately. A preliminary version reached an older H>=.80
+entry cutoff first and left five depth-eleven panels unproved.
+Use the paired version below, which rechecked the entire range.
+
+4. Replay
+
+Use BANDS and HALF-TURN for the complement of [292,514]/1024.
+With nested36.cpp run python3 -I -S -B nested36.py. Optional
+arguments i 10 select shard i=0,...,9. The ten sorted receipts
+in nested36-receipts.txt have SHA256
+aa607fb623e92eb2fa0fbaffdc6c05afdd0e91b71efa7fd56e70019dc55d93ab.
+All 222 input panels passed at depth ten. No residuals.
+
+This finishes (2,21) at 21 only. Using the HULL-RETURN count
+this gives 68/69 noninitial chambers at 21 and 298/565 across
+9..22 by this route. The remaining 105 direct tasks include
+(11,12) at 21, whose unresolved interval is [450,520]/1024.
+Neither order 21 nor general PM follows from this packet.

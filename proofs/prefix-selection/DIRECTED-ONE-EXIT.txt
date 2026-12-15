@@ -1,0 +1,111 @@
+From a directed cycle to a one-exit inequality
+=================================================
+
+Private ordinary PM research. New necessary conditions for
+first-root sectors, independent of the ambient dimension.
+In particular the bound on the ninth mark here removes the
+low branch that was costly in the order-13 (7,8) problem.
+These bounds alone do not certify any of the sectors.
+
+1. Keep the individual row conditions
+
+Use FIRST-ROOT-RATIOS with d=h-1, L=2 pi/d-pi/H, R=3 pi/h
+and c=cos(pi/H), D=cos(pi/h). Normalize the maximum radius
+to one. The following table has the initial h radius floors
+from ratios1204 in thousandths and a new strict floor T for
+the next radius. Pad with zeros if necessary.
+
+  h   H   first h floors                          T
+  8   7   1000 977 954 932 910 889 868 781      380
+  7  12   1000 978 956 934 913 892 861          340
+  7   6   1000 964 930 897 865 834 722          200
+  6  10   1000 965 931 898 866 823              200
+
+Write z for the last of the h floors. Suppose all exterior
+marks have modulus at most T. Then T<c z. On each of the
+h leading rows choose one arrival beating c in direction L
+relative to that row. The choice exists by the eigenvector
+equation and cannot land outside. Any directed cycle in
+this map has length h by the product and log cosine proof
+in REPHASING-BARRIER, since all shorter roots project at
+most to c. Thus the whole map is one cycle. In cycle order
+
+ F_i=c |x_i|^2 - Re(exp(-i L) conj(x_i) x_(i+1)) < 0           (1)
+
+holds for EACH i, cyclically. This is stronger than keeping
+only a quadratic score for a winning permutation. There is
+no claim that the chosen cycle has positive probability.
+
+2. A second test
+
+Some draw from a permutation decomposition beats D at R
+in the quadratic score on just these h rows. If it preserves
+the set, diagonalize on each actual cycle of length k. With
+
+ v=max_j cos(2 pi j/k-R)-D
+
+the excess on that cycle is at most k v for v>=0 and at
+most v times the sum of the k smallest squared floors for
+v<0. The sum cannot be positive on any partition of h.
+The verifier recognizes exact ties by rational angles.
+
+For m exits the score loss relative to total squared mass
+is at least m z(z-T) by PREFIX-FIFTH section 2. Twice
+z(z-T) exceeds h(1-D), so m=1 remains. Rotate the cycle
+to put the exiting row at zero. Its score is at most
+T |x_0| <= T (|x_0|^2/q + q)/2 with q=.92. For an
+injection J of the remaining rows into the h columns put
+
+ B=D sum |x_i|^2 - T |x_0|^2/(2q)
+                  - sum_(i>0) Re(exp(-i R) conj(x_i) x_(J(i))).
+
+We must have B<Tq/2.
+
+3. Short quadratic certificates
+
+Let m_i be the sorted floors in the table, in units of one.
+Besides (1), the following forms have the indicated upper
+bounds in the cycle labeling
+
+       -|x_i|^2       -z^2
+        |x_i|^2        1
+       -sum |x_i|^2   -sum m_i^2.
+
+Choose nonnegative multipliers on all these forms and (1).
+Require that adding the weighted forms to B gives a positive
+definite Hermitian form, and that the weighted sum of upper
+bounds is below -Tq/2. This contradicts B<Tq/2. A single
+multiplier list typically works for many injections.
+
+4. Replay
+
+Use python3 -I -S -B ratios1204.py and
+python3 -I -B one1211.py with assertions, NumPy and SciPy.
+LP directions and floating eigenvalues only propose groups
+and multipliers. With one spare column each injection is
+uniquely completed to a permutation. The verifier regenerates
+the list and checks exact coverage. It used the following
+numbers of multiplier lists and integer matrix checks here
+
+     39    40320
+     17     5040
+     30     5040
+     11      720
+
+The multipliers are in units 10^-8 and at most five.
+Bound trigonometric values by Taylor through degree 30 as
+in ratios1204, reducing first in units of pi. With rounding
+to 10^-11 the error is below 10^-11, since pi error is below
+10^-15 and pi^32/32! < 10^-18. Subtract 10^-7 on the
+diagonal before the definiteness check. This covers all
+entry errors even by a row sum, with at most eight rows,
+one diagonal cosine of coefficient at most six in total,
+two directed edge types with coefficients at most five,
+and rounding T/(2q) at scale 2 times 10^19. The Gaussian
+integer recurrence is fraction-free elimination on the
+upper triangle. Its successive pivots are the leading
+principal determinants. The exact constant test is separate.
+
+A possible extension is to allow a small number of exits
+already in the directed map. In that case (1) would hold
+along chains and one needs extra information on their ends.

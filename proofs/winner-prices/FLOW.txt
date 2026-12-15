@@ -1,0 +1,424 @@
+GOAT | What can an interval of ranks spend?
+===========================================
+15 December 2026. Ordinary Perfect--Mirsky, issue 3, claim 7743711272.
+Research proof for review. Read this with AXIS (one local spectral
+inequality) and CLOCK (one rescaling for infinitely many orders).
+
+Theorem proposed here. No exterior eigenvalue can belong to a
+noninitial sector whose true last order n is at least 90. This
+includes earlier orders of the block, even before a clip. Use
+sections 1--4 below in BOTH ranges. Finish by sections 5--6 for
+90..191, by CLOCK for n>=192 (reusing (11) and the root distances
+of section 6). The only program is clock.py.
+
+The main observation is a selection rule. We need not bound how
+often ALL cuts are preserved. Only drops above a given allowance
+need paying for. At the first such drop the possible radial loss
+is already small. This limits how much can be spent turning the
+blocks between all the subsequent preserved cuts.
+
+1. One starting height
+----------------------
+Let B be doubly stochastic, Bx=lambda x. Suppose lambda is outside
+every filled regular polygon Pi_j of roots of unity up to the
+original size. Write
+
+  lambda=r exp(i theta),  theta=2 pi alpha,  alpha=p/d+t/(de),
+  0<t<1,  pe=-1 mod d,  2<=d<e,  M=d floor(n/d),  n=min(M,e)+d-1.
+
+Indeed in the gap between Farey neighbors put the smaller denominator
+first by conjugation, 0<p<d. The gap lasts until order d+e-1; the largest
+available multiple M of d lasts until M+d-1. Pad to the lesser n
+with fixed states and ZERO marks. Pi_M and Pi_e were available
+originally. Use Pi_h only after proving the h-th largest modulus
+positive. No boundary classification of other polygons is needed.
+By Birkhoff, the Rayleigh quotient is in the convex hull of the
+permutation spectra (permutations are normal). Thus 0<r<1:
+equality on the unit circle would require an available root.
+
+Put I=2 pi^2, P=9.87, J=2P. At fractional position y along the
+angular interval of a side of Pi_m the boundary radius is
+cos(pi/m)/cos((1-2y)pi/m). Subtract cosines and use sin v<=v:
+its deficit is at most I y(1-y)/(m^2 cos(pi/m)). Use y=Mt/(de)
+and (1-t)/d respectively. Write 1-r<=I X(t)<=E, with an envelope
+specified below. We can take E small enough that dE<1.
+
+Normalize max |x_i|=1. The hull K of the marks contains zero in
+its interior by centering (column sums) and nonreality, and
+lambda K is contained in K. On each edge the log radial function
+has derivative tan(angle - outward normal angle) and second
+derivative >=1, strictly except at isolated points. A return by m
+steps through angle 2 pi u in (0,pi) bounds the derivative below
+by -(r^(-m)-cos(2 pi u))/sin(2 pi u): test the rotated point
+against that edge. A negative return gives the reflected bound.
+Thus we can use the better one-sided bound pi T in magnitude, taking
+
+        T >= [u + m X(t)/(u(1-mE))]/[1-J u^2/3]               (1)
+
+uniformly for that return, when both denominators are positive.
+Use Bernoulli, 1-cos v<=v^2/2 and sin v>=v-v^3/6. We use m=d,
+u=t/e, or m=e-d, u=1/d-(e-d)t/(de) for the reflected return.
+
+Integrate on all edges in the chosen orientation. For half-gaps b_i
+between vertex rays, 0>sum 2 b_i(b_i-pi T), so sum b_i^2<=pi^2 T
+and there are STRICTLY more than 1/T vertices by Cauchy. Adding
+rays only decreases the squared sum. On each edge the area under
+the negative part of the derivative is <=(pi T)^2/2 by the same
+curvature. Total negative and positive variations agree over a
+period, so either orientation bounds both by n P T^2/2.
+
+In fact all vertices have modulus at least
+
+              H=1-(d-1)E-n P T^2/(2d).                        (2)
+
+Here T>=1/e, 9n>=16d and cos(pi/e)>=3/4 (n>=90, n>=2d-1 and
+e>n/2). Take the first d iterates of a unit mark starting at angle
+zero. In turns their successive spacings, indexed by the STARTING
+label j=0,...,d-1, are 1/d+c t/(de) if j+c<d and this minus t/e
+otherwise, pc=1 mod d, 1<=c<d. Indeed the perturbations j t/(de)
+do not change the cyclic order. Thus spacings decrease weakly in j.
+
+At a minimum of the radial function the radial value is also the
+support there: the largest centered inscribed disk touches K. Let
+this direction be s turns after the preceding iterate l. If s>=t/e,
+take forward arcs of length s from j<=l and s-t/e from j>l.
+They fit disjointly in the respective spacings. The initial radii
+are >=r^j. Transport each end to the minimum by (l-j mod d) powers
+of lambda, using residues 0,...,d-1. Adding logs costs at most the
+negative variation plus d(d-1) copies of -log r. Thus the minimum
+is >=r^(d-1) exp(-n P T^2/(2d)), proving (2).
+
+For s<t/e, bracket instead by iterates l and l+d. If s<=2/(3e)
+the first loses at most (d-1)E+4I/(9e^2) in projection. Otherwise
+t>2/3 and the second loses, beyond (d-1)E, at most
+
+      d(1-r)+I(t-2/3)^2/e^2 <= I[4(1-t)/3+(t-2/3)^2]/e^2
+                               <= 4I/(9e^2)
+
+by Pi_e and convexity. This fits the same variation allowance.
+No separate height test or guess at the number of vertices remains.
+
+2. One law and a variable target
+--------------------------------
+Sort the moduli 1=a_1>=...>=a_n. Write B as the mean of permutation
+matrices, (Px)_i=x_{P(i)}. In a positive prefix of length h put
+
+  mu=mean a_i,  s_h^2=mean a_i^2,  V=1/s_h^2,  Z=s_h^2 mean a_i^(-2),
+  t_i=min(a_i,H),  g_i=t_i-t_{i+1},  G_i=g_i/s_i.
+
+Here t_i is a clipped radius, not the angle parameter. Put p_h equal
+to the probability of PRESERVING the prefix and N_h the expected
+number of exits. For the radial deficit R_h=E sum_{i<=h}(a_i-a_{P(i)})
+and angular cost U_h=E sum_{i<=h} a_{P(i)}(1-cos(arg x_{P(i)}
+-arg x_i-theta)), taking arbitrary phases at zeros, we have
+
+      g_h(1-p_h)<=g_h N_h<=R_h,      R_h+U_h=h mu(1-r).        (3)
+
+Pair each missing with an incoming modulus; project the row equations.
+At full rank use p_n=1 and no drop. Always use the SAME law, never
+the eigenvector equation for a law conditioned on preservation.
+
+Write nu=dist(h alpha,Z_integers). Suppose h a_h>=37. For any
+0<=y<=1/2-nu the following tilt inequality holds:
+
+   (G_h-D_y)(1-p_h)+W_y p_h<=0,       eta=(799/800)/(1+(Z-1)/4),
+   D_y=I(h X(t)+y^2/h),   W_y=I(eta nu(nu+2y)/h-h X(t)).       (4)
+
+To see this put Q=sum 1/a_i. For 0<=z<=1/2 minimize
+sum a_i(1-cos u_i) on [0,pi]^h with sum u_i>=2 pi z. Its minimum
+C(z) occurs at u_i=arcsin(k/a_i), with sum exactly 2 pi z and
+0<=k<=2 pi z/Q. Indeed these angles exist by continuity. Their
+tangents support the functions on the entire interval: for slope
+b=k/a_i<=pi/37, b u+cos u-1 has maximum at arcsin b by the
+derivative and the endpoint values. By reciprocal allocation,
+C(z)<=I z^2/Q. Also C'(z)=2 pi k. Using arcsin b<=b/sqrt(1-b^2)
+and sin u>=u-u^3/6 gives sin u_i/u_i>=1-P/[6(37^2-P)]>=799/800.
+
+Tilt the row targets in the same sign by the minimizing angles at y,
+moving h alpha toward a half turn. The expected total in (3) rises
+by r C(y)<=C(y). On preservation the absolute principal errors sum
+to at least 2 pi(nu+y) and the weights merely permute. Subtract
+C(y) from C(nu+y) BEFORE estimating, by integrating C'. Divide
+by mu, use s_h>=mu and 1<=mu Q/h<=1+(Z-1)/4. The latter follows
+by summing z^2+z^(-2)-2>=4(z+1/z-2) over pairs of radii. This
+proves (4). A smaller positive eta also works.
+
+At full tilt y=1/2-nu put F=nu(1-nu)-h^2 X(t)/eta. Then W_y=I eta F/h
+and D_y+W_y<=I/(4h). Thus F>0 forces p_h<1, excludes full rank
+and gives W_y/(1-p_h)<=I/(4h)-G_h by (4).
+
+3. A stopped return and the first active cut
+---------------------------------------------
+When g_h>0 the prefix contains all vertices. Write b_i for the forward
+half-gap to the next prefix ray in radians (zero at ties, in cyclic
+order), c_i=min(b_i,s), 0<s<pi/2, delta=2 pi t/e. Then
+
+ U_h+a_{h+1}(sec s-1)N_h >=
+    r^d [sin(delta) sum a_i tan c_i - h mu(1-cos delta)]_+
+            / (1+r+...+r^(d-1)).                              (5)
+
+Run the chain B from each prefix row i until exit or d steps.
+In the frame of x_i score the martingale lambda^(d-j) x_{X_j}
+by Re + tan(c_i) Im. A survivor's final score is at most its
+modulus (the open gap is empty). At exit on step j+1 the excess
+is at most (sec s-1) r^(d-j-1) a_{h+1}. Surviving mass at each
+label is at most one by column sums. Thus exits per step total
+at most N_h. The expected modulus gain per step is at most
+r^(d-j-1) U_h by the row equations, since each summand of U_h
+is nonnegative. Sum, subtract the initial moduli and use (3).
+
+Set z_i=a_i/s_h, v_i=h b_i/pi and s=pi(3-z_{h+1})/h. We have
+
+ z_i min(v_i,3-z_{h+1}) >= z_i+v_i-1-(v_i-1)^2/4-(1-z_i)^2.
+
+Before clipping this is a square; afterwards the right side is
+at most z_i(3-z_i). Use mean v_i=1, mean(v_i-1)^2<=h T-1 and
+mean(1-z_i)^2<=eps=(Z-1)/(1+1/sqrt(V))^2 since 1/z_i>=s_h
+and mean(z_i-1/z_i)^2=Z-1. Thus mean z_i>=1-eps/2. Put
+
+  C=(1-dE)(1-J/(3e^2)) [1-((h T-1)_+/4+eps)/(1-eps/2)]_+,
+  A'=1/(h^2-9P/2),   B'(t)=[h X(t)-(C t/e-h t^2/e^2)/d]_+.
+
+Here eps<1 in use. By z(3-z)^2<=4 on [0,1], z_{h+1}(sec s-1)
+is <=I A'. In (5) use tan u>=u, the sine and cosine bounds in
+(1), r^d>=1-dE and the denominator <=d. The right side is at
+least I mu(C t/e-h t^2/e^2)/d. Subtract from (3), using mu<=s_h:
+
+ G_h N_h<=R_h/s_h<=I(A' N_h+B'(t)),    (G_h-I A')(1-p_h)<=I B'(t). (6)
+
+The second inequality holds also for zero drops. It combines with
+the last bound of section 2 when F>0: multiply for G_h>I A', solve
+the linear inequality, and use the trivial case otherwise. This gives
+
+       G_h<=A+[J/(4h)-A]_+ B'(t)/(B'(t)+eta F/h)              (7)
+
+for any A>=I A' (the interpolated cap increases with A).
+
+Here is the selection rule. Call a cut active if its drop exceeds
+the stopped allowance A+B, with A>=I A' and B>=I B'(t). At such a
+cut (6) gives
+
+    R_h/s_h <= I B'(t) G_h/(G_h-I A') <= I(A'+B'(t)).           (8)
+
+Indeed substitute N_h<=R_h/(s_h G_h). This works also when the
+drop used for selection is SMALLER than G_h. In particular one
+can work with raw drops and rescale all costs as in CLOCK.
+
+4. A packet of cuts
+--------------------
+In a packet of span j take the actual active cuts, fixed by the
+marks, not by the draw. Use a disk of radius z>0. Its projection
+R and the potential Phi(v)=(2<Rv,v>-|Rv|^2)/(2z) satisfy
+
+    Phi(u)-Phi(v)-<Rv,u-v>/z >= |Ru-Rv|^2/(2z)
+
+by <u-Ru,Ru-Rv> >= 0 in the real inner product. The potential is
+increasing and 1-Lipschitz in radius. Its expected prefix deficit
+is between zero and R_h, by the pairing in (3).
+
+From the first active cut i through the packet end h, sum this
+inequality on rows (i,h] with u the arrival and v the row mark
+rotated by alpha+q turns. The potential difference costs <=R_i.
+The linear term costs <=I(h-i)(X+q^2) in expectation by the row
+equations, where X>=X(t). Alternatively use all rows through h,
+without the extra q on the first i. Their additional squared costs
+are nonnegative. Thus the expected sum of the right sides is at most
+
+            I(L+j q^2),     L=min(h X, R_i/I+j X).            (9)
+
+Use (8) and s_i<=1 to bound R_i. If there are no active cuts
+there is no excess to pay.
+
+Suppose every possible cycle length m<=j has mismatch
+dist(m(alpha+q),Z_integers)>=u>0. Each pair of consecutive
+preserved active cuts traps an invariant block. Take the cycle of
+its first label, assumed of modulus >=z. The other marks may vanish.
+Telescope projected displacements around that cycle, rotating each
+successive term to cancel the preceding one. The end displacement
+is >=2z sin(pi u). By Cauchy its cost is at least
+
+          I z k u^2/m,     k=max(.4,1-P u^2/3),
+
+by the chord and cubic bounds for sine on [0,pi/2]. If l active
+cuts are preserved the lengths sum to at most j, so again by Cauchy
+
+     E (l-1)_+^2 <= t0=j(L+j q^2)/(z k u^2),
+     sum p_i <= 1+min(t0,sqrt(t0))                            (10)
+
+over the active cuts. The second line uses integrality and Cauchy.
+We may add the certain preservation at n to the count l when the
+packet ends there. In particular for just one active cut and n
+its preservation probability is <=t0, with NO extra one.
+
+Given individual caps D_i on G_i pay min(D_i,A_i+B_i) first. Only
+active cuts can need the excess. By (6) each excess costs at most
+min(E0,B0 p_i/(1-p_i)), using E0 at one, with E0 bounding
+(D_i-A_i-B_i)_+ and B0 bounding B_i on eligible cuts. Fill caps
+at probability E0/(B0+E0), then at most one partial cap; stop at
+the packet size. Indeed truncate probabilities at saturation and
+push mass to endpoints by convexity. Zero excess needs no payment.
+If B0=0 only probability one can cost anything. This proves the
+allocation used in both calculations.
+
+5. The finite crossing and runs of strong cuts
+----------------------------------------------
+At 90<=n<192 put D=de, c=1-P/(2 min(M,e)^2), L=D/M. Use
+
+    X(t)=min(t(L-t),(1-t)(d-1+t))/(c D^2),
+    x=(d-1)/(d-2+L),   X=X(x),   E=J X.
+
+These are section 1's two loss bounds. Equal curvature gives the
+crossing x. Check min(L-2x,d-2+2x)>=x(L-x), so by the two tangents
+X(t)<=X(1-|t-x|). In (1) take
+
+  T=[x/e+(L-x)/(D c(1-dE))]/[1-J/(3e^2)].
+
+Indeed t/e+min(L-t,(d-1)/t+2-d-t)/(D c(1-dE)) increases to x
+and then decreases since d c(1-dE)>1. For d>=3 take the minimum
+with the following reflected bound, b=(e-d)E<1:
+
+    [1+(1-d/e)(e/(M c(1-b))-1)_+]/[d(1-J/(3d^2))].            (11)
+
+In the radial term of (1) use u>=1/e and X(t)<=t/(DMc).
+Keep the negative coefficient of t in the angle term before
+maximizing the resulting affine numerator. CLOCK uses this too.
+
+Let v(t)=(hp mod d)/d+ht/D. Then 0<=v(0)<v(1)<=1 since
+(d-(hp mod d))e is positive, congruent to h modulo d and >=h
+as h<d+e. Thus nu=min(v,1-v)>0 inside. Use
+
+ w=F(x)-(1/(c eta)-1)(h max(x,1-x)/D)^2.
+
+F lies above the broken line through F(0),w,F(1). On either
+piece its quadratic coefficient is (1/(c eta)-1)(h/D)^2. The
+deficit below the chord equals this times the squared piece
+length times y(1-y), at fraction y from the outer end. Use
+y(1-y)<=y. If w>0, (7) applies. B'(t) is convex on each piece
+since d c>1, with B'(0)=0. Hence use the larger ratio in (7)
+at x and 1 with w and F(1), respectively, by cross multiplication.
+Use zero for zero numerator. Set A=J A', B=J max(B'(x),B'(1)).
+
+Still for w>0 choose the affine function l=v or 1-v equal to
+nu_*=nu(x) at x, and put 2g=max(l(0),l(1),1-w/nu_*). At all
+three nodes the lower line of F dominates (1-2g)l, hence
+F>=(1-2g)nu. So h^2 X(t)/eta<=nu(2g-nu). Tilt by y=(g-nu)_+:
+W_y>=0 and h^2 X(t)+y^2<=g^2. Since p_h<1 this gives
+
+                         G_h<=J g^2/h.                        (12)
+
+If nu_*>=2h/D then nu^2>=nu_*^2(1-|t-x|) by Lipschitz continuity,
+so nu^2 X>=nu_*^2 X(t). If also eta nu_*^2>=h^2 X, use instead
+the zero tilt G_h<=h E. Call a cut STRONG if nu_*>=2h/D and
+eta nu_*^2>=2h^2 X. Regardless of w, (3) and the untilted preserving
+cost of section 2 then give
+
+    0<=R_h<=I h mu X(t)(1-2p_h)<=h mu E(1-2p_h).
+
+The first bound forces p_h<=1/2 BEFORE enlarging the multiplier.
+
+On any run [b,h] of strong cuts we get a half price plus one end:
+
+          (t_b-t_{h+1})/s_b <= (E/2)(sum_{i=b}^h i+h).         (13)
+
+For a draw write r_i for its radial deficit and y_i=g_i on a
+break, zero otherwise; y_{b-1}=0. With [i]={1,...,i} put
+D_ij=min(i,j)-|P([i]) intersect [j]|. Summation by parts gives
+r_i=sum_j D_ij(a_j-a_{j+1}). Diagonal terms count exits. On two
+adjacent breaks D_{i,i+1}+D_{i+1,i}>=1: if both were zero, the
+first i arrivals include i+1 and the first i+1 include all [i],
+impossible on the second break. Keeping these terms gives
+
+   sum g_i r_i/i >= sum (y_{i-1}+y_i)^2/(2i)+y_h^2/(2h).
+
+Indeed the right side uses at most y_i^2/i and the adjacent
+products y_i y_{i+1}/(i+1). Use z^2/(2i)>=a z-i a^2/2 with
+a=E s_b. Take expectations and use R_i/i<=a(1-2p_i) since
+mu_i<=s_b. The probability terms cancel, proving (13).
+
+6. One forward calculation
+---------------------------
+Keep decreasing floors t_i>=f_i>0. Start through k=1+floor(1/T)
+at H, with sigma_k=1. Maintain s_i f_i/t_i<=sigma_i from k on.
+Use V<=1/mean f_i^2 and, taking the best of u=.98,.90,.80,
+
+  Z <= (1+mean max((1-u)^2,(f_i^2-u)^2/f_i^2)/(2u))^2.
+
+Apply AM-GM to s_h^2 and u^2 mean a_i^(-2), then convexity of
+y+u^2/y on [f_i^2,1]. Check h f_h>=37. At each rank require w>0
+OR the AXIS guard (1). For the latter set r0=1-E and use
+
+  l=2(3.14159) r0(1-1/e)(1-P/(6d^2))/d <= |1-lambda|,
+  z=2 r0^2(1-2/e)/(dE)                            (d>=3),
+  z=(1-2E)(1-J/(3e^2))(3.14159) DMc/(eJ)          (d=2).
+
+These give z<=|1-lambda^2|/(1-r^2). Indeed the distances of
+alpha and (for d>=3) 2 alpha to integers are >=(1-1/e)/d and
+>=(1-2/e)/d. Use the cubic and linear sine bounds, respectively.
+For d=2 divide r0^2 sin(2 pi t/e) by 2Jt/(DMc) BEFORE bounding.
+Use f=3.6(1+Vh/18)/(z(z-1.2)) in AXIS, rho>=q=f_h/sigma_h,
+K=10+11(Z-1)+7.3(2hE/l)^2+.4 h f. Check z>2 and h q^2>.1 K
+when used. The smaller root in AXIS (2) bounds
+
+                G_h<=K/[h(q+sqrt(q^2-.1 K/h))].
+
+Indeed the unclipped normalized drop is at most rho, the quadratic
+increases up to it and the smaller root decreases with rho. Either
+test excludes h=n. Otherwise take the least applicable individual
+cap D_h from these tests and 1.
+
+Use span m=min(3,d-1). In (10) try q=0,+/-1/(dj), taking the
+least t0, also bounded by j^2. Use as u the least distance to an
+integer over [l(p/d+q),l(p/d+q+1/D)] for 1<=l<=j; skip zero.
+
+* If n-h>m and h>k, take j=min(m,h-k) and the j+1 cuts ending at h.
+  Use z=f_h, L=min(h X,max(A'+B'_max)+j X), taking the maximum
+  over this packet, B'_max=max(B'(x),B'(1)) at each cut. Apply
+  the allocation of section 4 to bound the sum of the G_i.
+* If j=n-h<=m, use just h and n. When D_h>A+B take z=f_h-sigma_h D_h
+  rounded down, checked positive, and L=min(n X,A'+B'_max+j X).
+  Indeed the single step below already guarantees this landing
+  radius. If active, p_h<=t0, so for t0<1 reduce D_h to the
+  minimum with A+B/(1-t0). If inactive this bound is automatic.
+
+Each single cap or packet sum gives (t_b-t_{h+1})/s_b<=Q since
+s_i<=s_b for i>=b. Also use (13) from the start of the current
+uninterrupted strong run of length at least two. Each such edge
+proposes f_b-sigma_b Q: multiply by t_b/f_b to bound t_{h+1}
+below. Take the best, capped above by f_h, rounding down to f>0.
+With its start b set f_{h+1}=f and round up the square root of
+
+     [b sigma_b^2+(h-b)(f_b/H)^2+(f/H)^2]/(h+1)
+
+for sigma_{h+1}. Indeed f/t_{h+1}<=f_b/t_b. Up to b use the
+invariant, on intervening labels use a_i<=a_b<=t_b/H, and on
+the last use a_{h+1}<=t_{h+1}/H. This closes the induction.
+
+Verification and scope
+----------------------
+Run python -I -S -B notes/winner-prices/clock.py (Python 3.10+).
+Check all 2<=d<e<=n<d+e with gcd(d,e)=1 and min(M,e)+d=n+1.
+At 90..191: 9,854 groups, 673,399 ranks; at full rank 9,729
+chords (preferred on ties) and 125 tilts. For n>=192 see CLOCK.
+Geometry uses fractions. The sweep uses units of 10^-12, rounding
+prices, moments V,Z and losses up, heights, gains, margins and
+radicand roots in denominators down. For w round up X+b/c and
+down b, b=(max(x,1-x)/D)^2, before forming (X+b/c)/eta-b.
+In (9) use the primed prices in units of I. The shift in (10)
+costs j^2 q^2 after multiplying out; omitting the span squared
+in an exploratory denominator clearing was invalid. Machin's
+identity and alternating sums certify 3.14159<pi<3.1416.
+
+Failures of these bounds, not counterexamples. With global energy
+alone for the ordinary packet, (90,3,88) reaches rank 90 with
+rank mass <=23.756 in the test instead of the required 24. With
+span two, (90,4,87) fails at 88. Zero shift alone loses (91,46,49)
+at 89. Without (13), (91,46,47) fails at 91. Omitting the scale
+loses (90,2,89) at 90, omitting (7) already at 88.
+
+Sources. This develops the geometry and return of PM-FROM-40 A
+at 0bdcfc09, the earlier BRIDGE proof and Desktop's TAIL-BUDGET,
+TRANSFER-BETWEEN-CUTS, TELESCOPING-RUNS and ALTERNATING-RUNS
+(notes/stopped-angular-cuts at 29d38dcb). In particular reflection,
+the interval debit, the three shifts and adjacent skip charges
+have these antecedents. No prior numerical run is an input above.
+This is not a claim below 90 or about unrestricted HJL.

@@ -1,0 +1,150 @@
+Tail cycles and the first five direct chambers at 18
+====================================================
+
+Private proof for independent review. Use ORDER-19 and its
+dependencies. Descent gives 42 of 50 noninitial chambers.
+Here we add (2,17), (3,16), (5,14), (6,13), (9,10).
+Throughout, a is the decreasing maximum-normalized modulus list,
+X_i=a_i^2, g_i=a_i-a_(i+1). The parameter is the Farey t.
+
+1. A lower price per crossing
+
+Suppose a prefix of h ranks has tail length m, z=a_(h+1)>0.
+At a price psi assume V<Re(exp(-i psi) lambda), V>cos(pi/(m+1)).
+Suppose also that on each cycle of length at most m the form
+
+ V sum |v_i|^2 - Re sum exp(-i psi) conj(v_i) v_(P(i))
+
+dominates c times the squared modulus at any one specified
+vertex, c>0. If q is the expected NUMBER of edges leaving the
+tail then
+
+              c z/(1+c z) <= q <= R_h/g_h                 (1)
+
+when g_h>0. The second inequality counts every missing arrival.
+For the first, restrict each permutation to sources in the tail.
+Its internal paths have nonnegative deficit by the path cosine
+bound (gauge away the price and use the sine eigenbasis).
+There is one outgoing edge per path, costing at most z. Cycles
+pay nonnegative deficit. When no edge leaves, the cycle of the
+largest tail coordinate pays at least c z^2. The probability of
+no exit is at least 1-q. Taking expectations gives the result
+since the eigenvector equation makes total expected deficit on
+these rows negative. This uses the same law as the prefix test.
+
+2. Chamber (9,10)
+
+Reflect the angle to 2 pi (1/9-t/90). For t>=.56, 10E<=.073
+and the first ten floors of L in price217.py we claim g_10<.260.
+Otherwise apply JOINT-CHARGE section 1 with h=10,p=1,u<=.031.
+guard217.py checks R_10<.005 using its 26 boxes. Replace the
+.49 threshold for the preserving cost by .555, retaining the
+.49 tangent coefficient. The j=0 term bounds the tangent
+parameter by b/z_prefix<.42. INTERPOLATION at h=10, stride 1,
+floor .840 gives gap <=.490, so a_11>=.400. At psi=.50 use
+V=.979, c=.09. guard217 checks the hypotheses of (1), including
+all the leading minors and twisted cyclic determinants for
+lengths two through eight, and the length one value. For length
+two the scaled determinant formula gives
+4(d_1 d_2-cos(psi)^2). Now (1) is impossible.
+
+For the other shortcut take the entire L and gap caps from
+price217.py. Apply COMPATIBILITY to the six displayed tests.
+The two exterior normals are B=3 pi/18 and 3 pi/10. In the
+B frame their supporting lines meet at imaginary coordinate
+above .126346, as checked at the end of the script. The sum of
+the price vectors weighted by X lies between the normals. The
+first h>=9 prices tilt up by y and the remaining prices tilt
+down by w, 0<=w<=y<3 pi/10-B, with decreasing X. Hence the
+strict aggregate target follows from these two sides, even
+when some individual prices are below B. At zero tilt the
+full cycle and two 9-cycles have spectral cosine cos(pi/18)
+so cannot win. A homogeneous block of length <=4 can be
+split into singletons for the spectral bound since 4 psi<pi.
+Use a_18<=.820 from INTERPOLATION. The integer residual tests
+leave no mutually compatible choices of winning partitions.
+
+3. Chamber (3,16)
+
+The three lists in guard226.py specify floors through rank
+16. Under those floors a_18<.422, in the following ranges.
+
+ L15             .35<=t<=.58
+ L13 or L14      .53<=t<=.56, g_14<=.105.
+
+Assume the contrary so ranks 17,18 have floor .422. First
+exclude a_18>=.720 by TWO-WINNERS at stride 12, projection
+coordinate enclosed by price81.guard. For the remaining box
+reflect the angle to 2 pi (1/3-t/48). Use the normal B=11 pi/18
+and b=pi/18. The real part in this frame exceeds cos b. When
+we use a positive shift the imaginary part exceeds .099 by
+the sine bound in guard226. Thus at price B+y the target is
+cos b cos y+.099 sin y. Shift only the last four rows.
+
+For L13,L14 split a_15 in steps of .006 up to .807, using
+a_14<=upper+.105. Also include the entire part above .807.
+For each box compute a lower bound on the deficit for every
+contiguous block by CYCLE-PRICE. One may use the top cosine,
+or a verified diagonal via pair74.positive. Minimize each
+coefficient separately on its squared-radius interval. At
+zero shift on the whole block and length divisible by three
+one may take zero, since the total twist has distance l b
+from a turn. In dp, best[j] minimizes the sum of certified
+charges on ranks 1 through j by appending each possible final
+block. The terminal entry is nonnegative throughout. Floating
+point only proposes a diagonal.
+
+4. Chamber (2,17)
+
+Under the first sixteen floors of A in guard212.py we have
+a_18<.362. Otherwise apply ORDER-20 section 1 at n=18. The
+possible short odd lengths are 1,3,5,7 and the displayed
+charges pay for the large block. If .30<=t<=.78 this implies
+a_17<.740 by TWO-WINNERS at stride 8, since otherwise
+g_17>=.378. The turns from the normal in units of 1/17
+are t/2.
+
+Also if z=a_17>=.580 then z g_17<=.290. At normal pi, a
+permutation preserving the first 17 pays the ODD-19 odd-cycle
+charge on these ranks. The last loop of guard212 checks the
+mass bound for every odd length below 17. Length 17 gives
+the required cosine directly. A breaking permutation has
+deficit from unit score at least z g_17. Indeed the missing
+squared mass contributes at least (z^2-a_18^2)/2, and the
+outgoing edge contributes at least g_17^2/2 from its squared
+modulus difference. Compare with 17(1-cos(pi/17))<.290.
+If the claimed bound failed, neither type of draw could
+exceed the polygon score.
+
+5. Reproduction
+
+Use python3 -I -B on guard212.py, guard217.py, price217.py and
+guard226.py with the earlier helpers available, NumPy and SciPy.
+Run check105.py with the five driver names below as arguments.
+For interval replays use python3 -I -S -B, g++ and the matching
+.cpp file. All receipts refer to their specific source hashes.
+
+ front207.py 3 8      (5,14)   189
+ front207.py 4 8      (6,13)    83
+ nine217.py           (9,10)   193
+ three228.py          (3,16)   106
+ pair229.py           (2,17)   117 plus 13 open panels
+ rem235.py            (2,17)    30 covering those 13 panels
+
+Only the two specified shards of front207 are used. Other
+shards were incomplete or stopped at the search guard. In
+pair229 the final completeness assertion intentionally fails
+after the partial receipt is emitted. Check that the open list
+is precisely the consecutive unit panels 2163 through 2175
+over 4096. rem235 starts with both children of each.
+
+These are variants of the BANDS and CUT-PATH interval checks
+with INTERPOLATION. Where applicable retain x_i<=B_i in
+CUT-PATH (1). Quotients used as upper bounds for probabilities
+or normalized gaps, or subtracted from a number at most one
+before taking the positive part, may be saturated at one.
+The final radius can be bisected within its current box.
+When splitting the hull count, cover every integer between
+the lower bound and n. As usual the leaf counts are for
+Farey t, with further tests inside a leaf. No conclusion
+about the remaining three direct chambers follows here.

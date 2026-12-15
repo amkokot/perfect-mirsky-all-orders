@@ -1,0 +1,198 @@
+A separate angular shift on an inner block
+=========================================
+
+This extends REFERENCE-CUT and its dependencies, with the corrected
+reciprocal tilt in PROOF section 4. All arguments concern ordinary
+PM. Independent mathematical and implementation review is requested.
+
+1. One permutation, several angular prices
+------------------------------------------
+
+Take decreasing radii a_t<=1 with known positive floors l_t through
+rank h. Use the same random permutation P throughout. Use turns for
+angles, eps=1-|lambda|<=E, alpha=arg(lambda)/(2 pi), and g_i for
+the drop after rank i. Let L_I=sum a_t and Q_I=sum 1/a_t on I.
+Use the radial remainder R_i=eps L_[1,i]-U_i of REFERENCE-CUT,
+where U_i is expected unshifted angular loss on the prefix. Thus
+R_i>=g_i Pr(i breaks), and R_n=0.
+
+A general rule explains the choice of shifts. For nonincreasing
+positive prices c_t through rank h (zero thereafter) and shifts
+x_t turns, the expected shifted angular cost
+
+ E_P sum c_t a_P(t) (1-cos(theta_t+2 pi x_t))
+
+is exactly
+
+ eps sum c_t a_t + (1-eps) sum c_t a_t (1-cos(2 pi x_t))
+    - sum (c_i-c_(i+1)) R_i.                                        (1)
+
+Here theta_t is the principal mismatch of the arriving argument
+from the desired one, in radians. This follows by the complex row
+equations and summation by parts. On each interval I between
+preserved cuts the turns sum modulo one to
+
+ -|I| alpha + sum_I x_t.
+
+The same applies from the origin to the first preserved cut.
+With the shifts fixed, a lower price for the angular loss on I
+therefore follows from the distance of this number to the integers.
+We can use whichever preserved cuts we have, forgetting the rest.
+Pay for cuts that break from the R terms. This is the common
+mechanism behind the next test and several previous tests.
+
+2. A two-endpoint test
+-----------------------
+
+Take i<h, j=h-i, blocks 1 and 2 of sizes i,j. Assume rank h is
+full or g_h>G, the hypothesis of conditional descent. Put c=1+b,
+b>0, for the first block and use price 1 on the second. Set
+
+ u=dist(i alpha,Z),  w=dist(j alpha,Z),  x=1/2-u,
+ Qb=Q1/c+Q2,  p=Pr(i breaks).
+
+Shift the FIRST block alone by a total of x turns, in the direction
+taking its mismatch to a half turn, in proportions 1/(a_t Q1).
+This choice can depend on the witness, never on P. By (1) the cost
+plus R_h+b R_i is bounded above by
+
+ E(c L1+L2) + (1-E) 2 pi^2 c x^2/Q1.
+
+Indeed use the quadratic cosine bound and L1 Q1>=i^2, i>=12.
+
+If h and i are preserved, the two distances are now 1/2 and w.
+If only h is preserved, the distance for the whole is 1/2-w.
+Use the PROFILES section 4 factors s1,s2,sb on these three tests,
+with turn upper bounds 1/2, W>=w, 1/2 respectively. In the broken-i
+test use Qb by rearrangement. For clarity all slopes are <=.70.
+The two debit options there both follow directly by the tangent
+test. For the coarser one, with slope cap B, the relative loss
+B^2/12+B^4/(40(1-B^2)) is <=B^2/(12(1-B^2)). This works for
+short blocks too. If h is proper require
+
+ G >= 2 pi^2 (c/(4i)+W^2/j).
+
+This pays either price when h breaks, even ignoring all angular
+cost on such a draw, since Q1>=i and Qb>=i/c. Therefore
+
+ b p g_i <= J(p) := E(c L1+L2) - 2 pi^2 [
+   c ((1-p)s1/4-(1-E)x^2)/Q1
+     +(1-p)s2 w^2/Q2 + p sb (1/2-w)^2/Qb ].                          (2)
+
+Use a lower bound for u and separate lower and upper bounds for w.
+There is no integral return in the open Farey interval at these
+ranks. For the upper bound add the variation across the panel
+to the lower endpoint minimum, with outward rounding, and cap at
+1/2. No common orientation of the two unshifted blocks is needed.
+
+At p=0 and at a trial p=P0>0 require the first coefficient in
+brackets to be positive. The others are nonnegative. Maximize the
+resulting upper bound separately at both endpoints by scanning
+pairs of suffixes, one per block. In each block use ones followed
+by floors. Indeed at fixed block sum, filling the earliest ranks
+first gives the most spread vector, maximizing the reciprocal sum
+by convexity. This leaves at most one intermediate coordinate.
+On each such piece the objective is convex in both blocks jointly,
+since 1/Q for positive weights is concave by weighted Cauchy
+(or the minimum of a linear energy at fixed total). Thus endpoints
+suffice. Ignoring the ordering across the block boundary is safe.
+
+Call these upper bounds J0 and J1. If J0<0, p=0 is impossible.
+For 0<p<=P0 interpolate (2) at the same actual radii before dividing
+by p. For p>P0 use the separate cap R_i<=Rmax. In either case
+
+ g_i <= max( max(0,J1)/(b P0), Rmax/P0 ).
+
+This explains why one can shift just one block yet learn about
+the drop between the two. A single whole-prefix winding test need
+not see the second block's separate angular cost.
+
+3. Two changes to the phase estimate
+------------------------------------
+
+Use FLUX section 5 and its notation. For w=|U|<rho, Z=rho U/w,
+expand the square to obtain the exact identity
+
+ E_G |W-Z|^2 = (rho/w) E_G |W-U|^2
+               + (1-rho/w) (E_G |W|^2-rho w).
+
+The second term is nonpositive. Hence the factor multiplying v
+in that section can also be taken to be rho/(m b0^2). This works
+for w>=rho as well since then Z=U and m<=rho. Take the smaller
+of the two estimates.
+
+For the projected logarithm in PROFILES (2), add two ranges:
+
+   |arg z|<=1.80, |gamma|<=2 pi/17     constant .50
+   |arg z|<=2,    |gamma|<=2 pi/15     constant .56.
+
+Here are boundary details for that gradient proof. Write t for
+the indicated limiting angle, g for the gamma cap. On the unit
+circle the earlier quotient bound is largest at t,g, by the
+same monotonicities. On the bounding rays R>=1 the absolute
+derivatives of the direct and inverse projections are at most
+
+ D=max(1,sin(t) cos(g)+(1-cos(t))sin(g)).
+
+Indeed the direct derivative is sin(gamma)/R-sin(gamma+-t),
+affine in 1/R. For the inverse use the earlier triangle inequality
+and cos(t)<0. The expression with |gamma| is increasing to g.
+At 1.80 the circle quotient is below .495 and D<1.352. The slack
+at R=1 is greater than .005 times 2.454. At R=1+s the slack is
+at least that initial slack minus .125 s plus s^2/2, still positive.
+At 2 the quotient is below .556 and D<1.407, already smaller than
+1.12(1-cos(2)). These comparisons follow by Taylor through degree
+16 with next-term error. For example at 1.80 use sin in
+(.97384,.97385), cos in (-.22721,-.22720), and at 2 use sin in
+(.90929,.90930), cos in (-.41615,-.41614). For 2 pi/17 the sine
+and cosine are within .00001 of .36124 and .93247, and for
+2 pi/15 within .00001 of .40674 and .91355. The interior gradient
+argument is unchanged.
+
+4. Short returns, guards and replay
+-----------------------------------
+
+When e=d+1 the Farey pair is (d-1)/d and d/(d+1). The absolute
+reduced argument beta in radians is between 2 pi/(d+1) and 2 pi/d.
+Exteriority to Pi_d says r cos(beta-pi/d)>cos(pi/d). Thus
+(1/r-cos beta)/sin beta<tan(pi/d). Apply the one-step return
+slope argument and the vertex count in PROFILES section 3.
+The hull has strictly more than d vertices. Use this integer
+improvement separately from the numerical return slope.
+
+The guard rows are uniform from n=30, h>=15 up to order 34, with
+the following restrictions. At lower height below 20 apply only
+at actual heights below 20, so A=.108 works since 4sin^2(pi/19)
+exceeds .108. Otherwise A=.034 works by 4sin^2(pi/34)>.034.
+Class 10 keeps its exact height rule. For primed modes use the
+tested 4cos^2(s)>3.65, hence the factor 1/2.65. The area factor
+1/1.4 still works since 1/(2(1-1/3.65))<1/1.4, and the improved
+coefficient 3 in PROFILES still applies since s<pi/6. The extra
+3.3 check in the code is redundant.
+
+For d>=3 the common entry test can also use direct lower bounds
+on |1-lambda| and |1-lambda^2| as in PROFILES. It requires
+2 n^2 E <= min(6,14 |1-lambda|) and
+(3.5/80) 2 n^2 E <= |1-lambda^2|. Class-specific stronger tests
+are retained. In the normalized bins use the same class 9 units
+as in the direct test. The previous kernel's unscaled k0 in the
+bin calculation only enlarged that upper bound. Conditional passes
+may start at h=15, with up to 22 refinements.
+
+Run python3 -I -S -B block_tilt.py with g++ available. Earlier
+exploration with fewer guard rows left 135 dyadic intervals in
+(2,33). Those checks were incomplete. The replay below includes
+the extra rows, checks both normalized branches and starts from
+the whole interval in each chamber. One initial chord plus 108
+upper and 71 lower chambers gives 180 representatives. Only
+order 34 is claimed here.
+
+range 34 34
+guards 279 35 58627 109628
+block_tilt.cpp 0005a6e033afa9d1d6f4586917a20d2520d827991bda3749d672b1592d0b9bb1
+block_tilt.py 894283c30ee665d81685296c3c7a2d0c6daf0c120ce95426c6b9d5dfc1d5f31b
+upper incidences 108
+108 908 0 0 5c56d4e981e6
+lower from 34
+71 1567 0 0 71613484ded4
+complete 34 34

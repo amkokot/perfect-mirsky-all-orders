@@ -1,0 +1,250 @@
+GOAT | Third roots at eleven: all types except three triangles
+=============================================================
+14 December 2026. Partial computer-assisted ordinary PM result.
+This file does NOT close either sector. It excludes every winner
+type below except 3+3+3+2 and 3+3+3+1+1, in both sectors.
+
+1. Selector and ledger
+-----------------------
+
+As in RINGS-9 section 1, for a hypothetical exterior eigenvalue use
+the two strict projections with the following normals (units of pi)
+and heights cos(pi/m) for the displayed m. Let psi denote the normal
+for m=9. Entries of the first column are turns, not units of pi.
+
+   turns           L, m       R, m       psi     weight t on L
+   3/10 to 1/3     5/9, 9     7/10,10    5/9        .30
+   1/3 to 4/11     7/11,11    7/9, 9     7/9        .72
+
+The determinant-one neighbors have denominator sum >11. Use the
+closed triangle Z of the two endpoints and the intersection of
+the support lines, by the chord bound on permutation numerical
+ranges. On the same nonzero centered vector x with Bx=lambda x
+some permutation in a Birkhoff law for B has negative cost. On
+a length-h cycle in successor order its cost is sum g(h,k)|w_k|^2,
+
+   w_k=sum_j exp(-2 pi i kj/h)x_j/sqrt(h),
+   g(h,k)=t(cos(pi/m_L)-cos(2 pi k/h-L))
+       +(1-t)(cos(pi/m_R)-cos(2 pi k/h-R)).
+
+Include pi in the normals in all formulas. The negative modes
+are exactly (3,1), (6,2), (9,3), (11,4), and in the FIRST sector
+only (10,3). All other prices are positive. Retain all modes on
+the named cycles. The partition ledger in thirds.py checks:
+
+  retained     remaining labels                 partitions
+    11          none                                  1
+    10          singleton, rate 1.4                    1 or 0
+     9          two, rate .42                          2
+     6          five, projector below                  4
+     6+5        none                                   1
+     3          parts 1,2,4 at rate .08                9
+     3+5        three in parts 1,2 at rate .42         2
+     3+7        singleton, rate 1.4                    1
+     3+8        none                                   1
+     3+3        five, projector below                  4
+     3+3+5      none                                   1
+     3+6        two, rate .42                          2
+     3+3+3      TWO, STILL OPEN                        2
+
+On the five projected marks y use
+
+   .42 ||y||^2 - .34 |w_1(y_0,...,y_3)|^2.
+
+Place the four-cycle first in 4+1; the other modes cost >.42
+and its first mode costs >.08. Otherwise all five are in ones
+and twos and even the scalar .42 works. Rotate the first four
+cyclically and treat the last mark as a separate arrival type.
+In every treated case the relaxed total F is strictly negative.
+
+Use the price lemma of BALANCE-10 section 1 on F and the further
+nonpositive forms below. For each physical edge and each corner
+of Z add separately priced nonnegative multiples of those forms
+to (3) there; strict positivity contradicts the common eigenvector
+equation after averaging. Neither the selected winner nor any
+subsequent improving permutation is assumed to act by lambda.
+
+2. One profitable wave
+-----------------------
+
+Use projected directed prices (RINGS-8 section 2) at h=11 with
+k=4, normal 7 pi/11, shifts 1,9; at h=10 take k=3, normal 7 pi/10,
+shifts 1,8. The residues are 3,4, and the difference of shifts
+is a unit. For (3,10) all corners of Z exceed the 11-gon support
+by >.011. Thus no extra 11-gon assumption enters that argument.
+As usual rotate the receiving row to 0, testing every untied
+shift and every missing column for an outside arrival.
+
+For the third-root mode use the class test of RINGS-9 section 3
+with period three. On an active list of length h put w=w_{h/3},
+
+   S_ij=Re(exp(-i psi) conj(w exp(2 pi i i/3)) x_j).
+
+Here i in the numerator of the phase denotes the row index
+times the imaginary unit. Column j has reference S_{j-1,j}.
+Their sum sqrt(h) cos(pi/9)|w|^2 is beaten on the active rows
+by B and thus by some permutation, whenever w is nonzero. An
+active column beats its own reference, or an external arrival
+beats the reference of a missing column after bijective pairing.
+Rotate to receiving class 0. Check internal columns of residues
+0,2 and each outside type against all three missing residues.
+For a single repeated wave, a further rotation by three puts
+the cited column in the first copy. Every scalar tail and every
+separate retained cycle supplies one arrival type.
+
+In this section w cannot vanish by the signs of the costs. Use
+the class test directly at 9, 6 (both tails), 3, 3+5 and 3+h
+with h=7,8 except h equal to the other denominator minus three.
+For this exception write p=w_{h-5} on the h-cycle. Include the
+cap |p|^2-1.12^2|w|^2<=0 in the class test at low ratio. At
+|p/w|>=2.55 test F with the reverse cap. Use the four consecutive
+closed bands from 1.12,1.40,1.75,2.20,2.55 in between. Independent
+rotations generate all (3h)-th roots; impose only F and the disk
+centered at zero of half width pi/(3h). In general a band [l,r]
+and arc theta+[-eps,eps] permit the nonpositive form
+
+   |p|^2+lr |w|^2-(l+r) Re(exp(-i theta) conj(w)p)/cos(eps).
+
+This follows from (|p|-l|w|)(|p|-r|w|)<=0. No arrival is fixed
+after spending the independent rotations. Section 2 uses 76 or
+58 rows, including 27 or 9 primitive ring rows respectively.
+
+3. Two triangles
+-----------------
+
+Order their coefficients w,p by |w|>=|p|, so w is nonzero.
+Include minus the three costs obtained by concatenating the
+triangles starting at equal indices, keeping exactly the same
+projected or actual five-label tail. Section 2 has excluded
+negativity of these relaxed six-cycle costs for every labeling.
+
+At |p/w|<=.82 include this cap and test the first triangle as
+above. Otherwise keep |p|^2-|w|^2<=0 and rotate the second cycle
+to put the ratio argument in [-pi/3,pi/3]. Use disks with radial
+band [.82,1]. On the central arc of half width .14 pi, fuse the
+lists into one class test at h=6. Its coefficient (w+p)/sqrt(2)
+is nonzero. Simultaneous rotations normalize the receiving class;
+test BOTH possible copies of the active or missing column because
+the modulus ordering spends the interchange.
+
+On either remaining arc with sign s and absolute argument between
+.14 pi and pi/3, put A_j at 2j and B_j at 2j+s modulo six. Its
+first coefficient (w+exp(-i s pi/3)p)/sqrt(2) is nonzero. Project
+as in RINGS-8 but use the NINE-gon target H=cos(pi/9) times the
+squared modulus of that coefficient. The actual score beats H.
+Use shift 2 and shift 2+d where d=-1 for (3,10), +1 for (3,11).
+The projected shift sums equal cos(2 pi k/6-psi) times the squared
+modulus for shift k. The first ties; the other is strictly below H.
+Retain its gap divided by six in (3) of RINGS-9. Both right sides
+sum to H, both reduced costs are nonnegative, and the difference
+orbit is connected. Thus a negative defect (4) there is still
+necessary. Test receiving rows 0 and 1 by simultaneous rotation.
+This section costs 91 rows with the projector and 58 with a five.
+
+4. Mixed 3+6
+------------
+
+Let w be mode 1 on A of size three, p mode 2 on B of size six.
+At least one is nonzero. At |p|<=.90|w| use the A class test;
+at |p|>=2.30|w| use the B class test. Include the corresponding
+quadratic constraints, covering zero coefficients too. Both the
+other cycle and the two paid labels supply arrival types.
+
+In between, rotate B so the ratio argument is in [-pi/3,pi/3].
+Fuse A then B in the nine-label class test. The coefficient
+(w+sqrt(2)p)/sqrt(3) is nonzero. Test both the A and B copies;
+B can still rotate by three. Write a=2/15, c=.24, b=1/3 for
+absolute argument cuts in units of pi. On [0,a] use one central
+disk. On either signed arc s[a,b] use the full radial band for
+all defects except the following internal one E (reference
+minus score, receiving class 0):
+
+   sector       sigma    residue    copy for s=sigma   otherwise
+   (3,10)         +1        0               B              A
+   (3,11)         -1        2               B              A
+
+For E split radii at 1.40. In both bands test E on s[a,c].
+On s[c,b] for s=sigma test E directly in the higher band. In
+the lower band impose E and force a second improvement by the
+A-only test. The first negative defect has fixed the labels:
+now keep all three A receiving rows. Each has two wrong columns
+and each of three missing columns against all six B labels or
+one paid label. These 69 cases use F, the second defect, the
+disk and E. The two improving permutations need not coincide.
+
+5. An unequal-multiplicity potential
+------------------------------------
+
+For s=-sigma on s[c,b] discard E and use this test on each
+radial band. Form six groups: A_j in group 2j, both B_j,B_{j+3}
+in group 2j+s modulo six. Put
+
+   v=sum_q sum_{j in group q} exp(-i pi q/3) x_j / 3,
+   S(t,j)=Re(exp(-i psi-i pi t/3) conj(v) x_j).
+
+The two terms in 3v are sqrt(3)w and sqrt(6)exp(-i pi s/3)p,
+so v is nonzero. Column j in group q has reference S(q-2,j).
+These references sum to 3 cos(pi/9)|v|^2, strictly beaten by
+the actual score on the nine rows. Let D_q be the GROUP AVERAGE
+of S(q-2,j)-S(q-2-d,j), d as in section 3; G=sum_q D_q. If m_q
+is the group size, set row potentials by
+
+   A_0=0,    A_{q-2-d}=A_{q-2}-D_q+(m_q-1)G/3.
+
+There is one orbit and the increments sum to zero since exactly
+three groups are doubled. Set column price C_j=S(q-2,j)-A_{q-2}.
+As m_q=m_{q-2}, total row and column prices equal the reference
+sum. All reference edges have zero reduced cost. So do secondary
+edges with difference 2+d into SINGLETON groups. We make no sign
+claim for G, or any secondary edge into a double group: test those
+individually. A negative internal or paired external defect is
+necessary as before. Rotate both cycles simultaneously to row
+group 0 or 1; the potential differences are invariant up to the
+induced relabeling. B can still rotate by three to place the one
+cited active or missing column in the first copy. This gives 9
+internal and 12 external rows per band. The mixed ledger is
+
+   8+8 low/high, 10 central, 18 ordinary outer, 4 near, 1 far,
+   69 conditional A-only, 42 unequal-multiplicity: 160 total.
+
+6. Replay, errors and first open inequality
+------------------------------------------
+
+From the root, standard-library Python 3.10 or later:
+
+    python -I -S -B notes/winner-prices/thirds.py
+
+Inputs beside it: rings.py, balance.py, verify.py, thirds10.json,
+thirds11.json, mixed10.json, mixed11.json. The expected PARTIAL
+verdict is 752 rows, 93,248 strict checks, not sector closure.
+For optional numerical proposals only, use fit.py --third h or
+--mixed h followed by a new output path, h=10,11.
+
+Use RINGS-8 section 5. Both determinants exceed .42; errors below
+10^-21 per phase and 10^-18 per corner suffice. All disk cosines
+are >.90 and cross coefficients <5 (the 2.55 band has half width
+at most pi/21). Fourier row components are bounded by 4 with
+errors below 2*10^-20. In section 5 this holds for v too, giving
+score errors <10^-19, hence errors <2*10^-19 for each D and
+<2*10^-18 for G. Six steps and two potentials still cost below
+10^-15 per entry, as do all other forms. With at most seven
+multipliers <=10^6, bounded prices at the corners and rounding to
+10^-12, the entry error is <2*10^-8. The operator error in
+dimension ten is below the 10^-5 diagonal reserve of the exact
+Gaussian-integer leading-minor test.
+
+Separate direct FFT, successor-swap and least-squares diagnostics
+agreed within 5*10^-15 on 30,843 values. Rejected 78 corrupt price
+rows, 12 invalid support, orbit or rate tests, and -O/-OO. The
+plain outer fusion, a single nine-ring interlacing of 3+6 and
+uniform group payments alone did not give the mixed cover.
+
+Still needed: for three ordered triangles with coefficients w,p,q
+and last two marks y, exclude F<0 with the nine cycle-mode costs
+and either remaining partition. Simple simultaneous caps work in
+some numerical trials, but not a complete phase cover. For example,
+with |w| largest, an improving arrival from the second triangle
+can require S_{j-1,j}-S_{0,3}<0 in the A-only test of section 2,
+j=0,1,2. No claim of excluding this on the full ordered domain.
+These search limitations are not impossibility theorems. No
+sector, transfer or whole-order credit from this partial check.

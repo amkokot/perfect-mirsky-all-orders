@@ -1,0 +1,126 @@
+Charging the vertices with least radius
+========================================
+
+Private research proof for checking. Use LAST-PAIR and
+NESTED-ANGLES for (3,14) at 16. The following additions are
+used in slope559 and turn573. See also DROPS for turn573.
+
+1. A general bound on several ordered radii
+
+Write U for the minimum of the support function of the
+eigenvector hull K, normalized to maximum radius one. Let
+h be the vertex count, V the negative variation of log
+support over the circle, delta the positive d-step return
+angle of ORBIT-BUDGET, and Q an upper bound on
+(r^(-d)-cos delta)/sin delta. Set f(t)=log(1+t^2)/2.
+For 1<=j<=min(d,h), the radius a of the j-th smallest
+vertex satisfies
+
+ a >= r^(d-1) min(exp(-(h-j) f(Q)/d),1-delta^2/2).             (1)
+
+Indeed on the cone of normals of vertex i of radius v_i the
+derivative of log support is minus the tangent of the normal
+angle measured from the radius. Its negative variation there
+is at most f(max(t_i,0)), t_i the tangent at the outgoing
+normal, and also at most log(v_i/U). The first bound is at
+most f(Q) by HULL-RETURN. Thus
+
+ V <= (h-j) f(Q)+j log(a/U).
+
+By the disjoint-arc proof in ORBIT-BUDGET section 1,
+U>=r^(d-1) min(exp(-V/d),1-delta^2/2). For the exponential
+branch substitute the preceding estimate, use U<=a and
+d-j>=0. The other branch is immediate. There are at least
+h-j+1 labels of radius at least the bound in (1), even
+allowing repeated marks and interior labels.
+
+At known vertex count use (1) with j=1,2,3. Upper bound
+Q using the lower sine through degree three and lower cosine
+through degree six. For Q^2<=1/8 bound log(1+Q^2) above
+through the cubic term in Q^2 and the exponential below
+through degree three. All operations round outwards.
+
+2. A second bound on the probability of exit
+
+On the indicated subinterval 508<=1024t<=555 suppose the
+number of vertices is 12, E<=.0136 and a disk of radius H
+in K has H>z where z is the upper bound on a_13. The top
+twelve labels are then exactly the vertices. Use u as upper
+bound on a_12, r0 a lower bound on r^2. For the slope test
+suppose .28<=Q<=.30 and H>=.810.
+
+Let L>=f(Q) be the stated polynomial upper bound, and B
+the first six terms of -log(1-x) at x=max(0,1-u/r0).
+In the exponential branch above, V>=3 B. Put S=12 L-3 B.
+If S<0 stop. For l negative t_i, the corresponding cones
+give no negative variation, and Q-t_i<=1.03 by the disk
+condition, since cos alpha_i>=.81. On the other cones,
+L-f(t_i)>=.134(Q-t_i) by convexity on [0,.30] and the
+secant slope at .28. Thus
+
+ sum (Q-t_i) <= max_l [ 1.03 l+(S-l L)/.134 ],
+
+where l runs through integers from zero to twelve with
+l L<=S. Multiply by an upper bound on delta to get an upper
+bound G on the sum of normalized facet deficits at return,
+since r^3 sin delta<=delta. Use FIRST-EXIT section 2 with
+G H/(H-z)<1 to bound the probability of breaking at 12.
+The code bisects the cubic with upward rounding of the cube
+of the complementary probability.
+
+If only the other branch applies, u>=r0(1-delta^2/2).
+Here delta<.25 so B<.032 and L>.037. The slack is positive,
+the l=8 term is available and delta>.22, so the resulting
+quotient is above one and the test gives no bound. DROPS
+does not activate then either.
+
+On this subinterval each next vertex in angular order has
+radius at least .95 times the present one. For nonnegative
+alpha use the common support line and cos alpha>=.95 by
+guard564. For negative alpha the radius increases along the
+edge. Any proper initial set of the vertices by radius has
+an outgoing edge in the circular order. Thus consecutive
+ordered radii also obey this ratio. Apply the corresponding
+upper bounds backwards. Untracked early radii now use E
+times the current upper bound in the angular budget. In the
+first-arc penalty, the credit for unused budget is E times
+the difference between the upper bound and the radius.
+The function penalty(a)+E a is convex (a positive sum of
+inverse powers plus a linear term), so take its maximum at
+the endpoints and subtract E times the upper bound. Only
+one first arc occurs on any path.
+
+3. Refinements to the score of LAST-PAIR
+
+Split the Y band [160,260] at 195 and 225, still in
+thousandths. On the prefix before the final arc also take
+the radial loss from ARC-SCORE on each indecomposable block.
+By CYCLE-PRICE and WINNING-MODE the 3- and 5-block prices
+can add .640 and .239 respectively times squared radius
+spread. Indeed the variance sum dominates half this square
+and the spectral gaps are at least 1.28 and .478. For the
+14-block use the diagonal tests in guard564 as in LAST-PAIR,
+bounding each of the first four squared radii by one.
+
+One can also subtract t Im(conjugate(v_16) v_P(16)) from
+the deficit, for 0<=t<=1. Its expectation only improves
+strict negativity. It vanishes on a final singleton. On a
+last swap the combined two scores are at most
+
+ a_15 a_16 |1+t exp(i(11 pi/15+pi/2))|
+ <= (1-.24 t) a_15 a_16
+
+by convexity and the endpoint at t=1. This improves the
+swap deficit by .24 t a_15 a_16.
+
+For a longer final arc, the additional charge needed is
+at most t a_15 a_16. To see the point when P(16)=j<15,
+retain the unused radial loss from ARC-SCORE. The modified
+last left difference a_15 equals g_15+a_16. Only g_15
+is needed for adjacent products. The part a_16 paired with
+each right cut k=j,...,14 has loss coefficient one, since
+row 16 takes column j. These are off the diagonal, so this
+pays a_16(a_j-a_15) in addition to the earlier charges.
+That covers the entire excess. All other cases follow
+directly. The code uses t=.55,1,.25. Check the constants
+by python3 -I -B guard564.py, which includes guard546.

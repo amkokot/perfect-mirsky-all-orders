@@ -1,0 +1,133 @@
+Drops and recoveries in the radial function
+============================================
+
+Private PM proof for checking. This is a geometric refinement
+of HULL-RETURN and FIRST-EXIT, used in turn573. It also
+applies outside the chamber in which it was developed.
+
+1. Width lemma
+
+Let a polygon K contain zero in its interior. Write h for
+the number of vertices, rho for its radial function, and
+alpha_i for its outgoing normal angles as in HULL-RETURN.
+Suppose tan alpha_i<=Q, with eta=atan Q positive. Put
+
+ F(x)=-log cos x,     C(y)=arccos exp(-y),    f=F(eta),
+ Z=sum_i (eta-max(alpha_i,0)).
+
+Suppose there are d alternating peaks and troughs in circular
+order. We require each peak to be a vertex, each trough to
+be a vertex or the minimum-radius point inside an edge.
+They need not be local extrema at vertices. Suppose at most
+b troughs are interior to edges. Let D be the sum of log
+drops from the selected peaks to the following troughs.
+Assume D>=B>0. For some integer d<=k<=h-d+b, k f>=B, we have
+
+ 2 pi + Z <= h eta + k C(f-B/k)
+                  + (h-k+b) C(((h-k)f+B)/(h-k+b)).            (1)
+
+Here we use the bound in this form when B>=b f, so
+the first argument of C is at most the second.
+
+Proof. On an edge of angular width w with log radius
+increment v, the supporting line gives
+v=F(w-alpha)-F(alpha). For alpha>=0 this implies
+
+ w <= alpha+C(v+F(alpha)).
+
+For alpha<0 use w<=C(v), since F(w+|alpha|)-F(|alpha|)
+is at least F(w) by convexity. Split an edge containing a
+selected interior trough into two. On its initial portion
+use the usual inequality. Its second portion starts at
+normal angle zero. Thus each of the h original edges
+contributes one initial allowance at most eta, reduced by
+its term in Z, and each extra piece has allowance zero.
+Inside C the available addition to v is at most f on the
+original pieces and zero on the extra pieces.
+
+There are k original pieces on the descending paths and
+h-k on the ascending ones. All split-off terminal pieces
+are on ascending paths. Each descending path needs at least
+one piece, and each ascending path needs at least one piece
+of either type. Sum the inequalities by these two groups,
+padding the second with zero terms to h-k+b. The increments
+sum to -D and D respectively. Concavity of C gives the
+right hand side of (1) with D. Since C'(x)=1/sqrt(exp(2x)-1)
+decreases, replacing D by B can only increase the sum.
+This proves (1).
+
+If the two mean arguments at D are at most L then the left
+side may be increased by C'(L) times
+
+ sum_i [ f-F(max(alpha_i,0)) ].
+
+Indeed this is the amount saved inside the two concavity
+bounds, using the tangent at the larger budget in each.
+In particular when 0<=alpha_i<=eta the saving in brackets
+is at least (f/eta)(eta-alpha_i) by convexity.
+
+2. Three forced drops
+
+Take (3,14) at order 16 in VERTEX-LOSS with h=12. Work
+where the code uses the new bound. Write theta=(2 pi+delta)/3,
+0<delta<.25, r>=.9864, .28<=Q<=.30. The least vertex
+radius is at most u<=.880. Normalize a maximum vertex at
+argument zero. If beta is an argument of a least vertex,
+then the directions beta-j theta for j=0,1,2 have radii
+at most u/r^j, since lambda K is contained in K. The
+directions j theta have radii at least r^j.
+
+These two triples interlace. Indeed the derivative of
+log rho on each edge is tan(w-alpha) at angular distance w
+from its start and is at least -Q. Thus beta cannot be
+within delta forward of any j theta, since
+r^2 exp(-.30 delta)>.880. Write beta=l theta+s between
+successive high directions, with the final interval ending
+at 2 pi. Then s>delta. Reducing the three low directions
+modulo one turn puts one in each gap, with displacement s
+or s-delta from the preceding high direction. In the last
+gap the displacement is at most theta-delta.
+
+In each component between successive low directions take a
+maximum of rho. It is a vertex since log rho is convex on
+each edge and the intervening high exceeds both endpoint
+values. Keep beta as a trough. Between the other consecutive
+peaks take a minimum, which can only lower the corresponding
+low value. Hence (1) applies with b=2 and
+
+ B <= 3 log(r^2/u).
+
+This step uses the radial function. Replacing the radial
+value at a vertex by a support value in its own direction
+would require a separate argument.
+
+3. Conversion to an exit bound and exact checks
+
+turn573 uses a rounded lower B=3 base>.275. Its Q interval
+gives .27<eta<.30, .037<f<.044. Each mean argument in (1)
+at D is at most 12 f/3<.176 because k<=11 and the first
+mean is at most f. On that interval C'>1.5, as follows
+for example from exp(.352)<1.44 by the exponential series.
+Thus the extra saving in section 1 is at least
+1.5(.037/.30) Z. If the upper bound on the right of (1)
+minus 2 pi is s<.320, no alpha can be negative, since a
+single such vertex would cost eta+1.5 f>.325. Also
+
+ sum_i (Q-tan alpha_i) <= 1.09 Z <= .931 s.
+
+A negative s excludes the box outright. Multiply the last
+bound by delta and use FIRST-EXIT section 2 exactly as
+in VERTEX-LOSS.
+
+The program enlarges the range to k=1,...,11 and discards
+k only if k times the upper f is below B. It bounds eta
+above by Q-Q^3/3+Q^5/5. For C(x) it inverts the lower
+polynomial t^2/2+t^4/12+t^6/45 for F(t). This follows by
+integrating tan t >= t+t^3/3+2t^5/15, itself obtained by
+iterating tan'=1+tan^2 from tan t>=t. The program starts
+above the root by the square-root bound and uses at most
+three Newton steps from above. Each subtracted step uses
+a lower positive residual and an upper derivative. Convexity
+keeps the result above the root. All budgets use fixed-point
+outward rounding. A width bound alone makes no assertion
+of coverage or of the existence of an eigenvector.

@@ -1,0 +1,1851 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,microtype,enumitem,graphicx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black,citecolor=blue!55!black]{hyperref}
+\hypersetup{pdftitle={Perfect--Mirsky holds for every order N other than five}}
+\allowdisplaybreaks[2]
+\setlist{itemsep=2pt,topsep=4pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Pj}{\Pi}
+\newcommand{\Her}{\operatorname{Her}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\repo}{https://github.com/amkokot/perfect-mirsky-all-orders}
+\newcommand{\winner}{e18245e9bfcfe8d57a1a4d3faf4d7a2f26150405}
+\newcommand{\cuts}{0bdcfc0953a61464d492d0b83e1157a2e6f17018}
+\newcommand{\historical}{32f9b506b534d22be28de7f23408995024ceec11}
+\newcommand{\win}[2]{\href{\repo/blob/submission-draft-v1/proofs/winner-prices/#1}{#2}}
+\newcommand{\cut}[2]{\href{\repo/blob/submission-draft-v1/proofs/prefix-selection/#1}{#2}}
+\newcommand{\hist}[2]{\href{\repo/blob/submission-draft-v1/proofs/small-orders/#1}{#2}}
+\title{Perfect--Mirsky holds for every order $N\ne5$\thanks{%
+The exposition is being developed into a complete research draft,
+and work is ongoing to simplify the proofs. Proof sources,
+exact certificates and verification instructions are available at
+\url{https://github.com/amkokot/perfect-mirsky-all-orders}.}}
+% Replace the placeholder author names before depositing the manuscript.
+% Add or remove \and-separated names as needed.
+\author{[Author 1] \and [Author 2]}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Averaging powers of a cyclic permutation realizes the regular
+polygon spanned by its eigenvalues. The Perfect--Mirsky question
+asks whether the union of these polygons fills the eigenvalue
+region of doubly stochastic matrices, whose entries are
+nonnegative and whose row and column sums are one.
+We assemble a computer-assisted proof that this equality holds
+in every order except five. Between consecutive root directions,
+two polygons determine the boundary, with an explicit family
+of exceptions. Following this boundary as the order increases
+reduces the finite proof to the orders immediately before a
+change. We exclude the remaining sectors through constraints
+on permutation cycles and bounds on the cumulative loss of
+eigenvector magnitude. Rescaling the latter bounds covers
+arbitrarily large orders. The appendices give the common
+analytic estimates, the exact finite certificates, and the
+source dependencies for the complete sector assignment.
+\end{abstract}
+
+\section{The eigenvalue region}
+We study eigenvalues of real $n\times n$ matrices $B$ with
+\[
+             B_{ij}\ge0,\qquad
+             B\mathbf1=B^{\mathsf T}\mathbf1=\mathbf1.
+\]
+These are the \emph{doubly stochastic matrices}.
+Let $\D_n$ be the set of their individual eigenvalues.
+Write $\e(t)=\exp(2\pi it)$ and define
+\[
+   \Pj_m=\conv\{\e(j/m):0\le j<m\},
+   \qquad U_n=\bigcup_{m=1}^n\Pj_m.
+\]
+Thus $\Pj_1=\{1\}$, $\Pj_2=[-1,1]$, and the subsequent
+$\Pj_m$ are filled regular polygons anchored at $1$.
+Perfect and Mirsky asked whether these root polygons fill
+the eigenvalue region~\cite{perfect1965}. The counterexample at
+order five~\cite{mashreghi2007} leaves the following statement.
+
+\begin{theorem}\label{thm:main}
+For every positive integer $n\ne5$,
+\[
+                        \D_n=U_n.
+\]
+At $n=5$, $U_5$ is a strict subset of $\D_5$.
+\end{theorem}
+
+The inclusion $U_n\subseteq\D_n$ has a direct construction.
+A permutation matrix has one entry equal to one in each
+row and column and zeros elsewhere. We use the convention
+$(Px)_i=x_{P(i)}$, so an arrow $i\to P(i)$ denotes an
+assigned row and column pair.
+If $P$ is a cycle of length $m$ and $\omega=\e(1/m)$,
+choose $v\ne0$ with $Pv=\omega v$. For any convex weights $w_0,\dots,w_{m-1}$,
+\[
+   \left(\sum_{j=0}^{m-1}w_jP^j\right)v
+          =\left(\sum_{j=0}^{m-1}w_j\omega^j\right)v .
+\]
+Every point of $\Pj_m$ is therefore an eigenvalue of a
+doubly stochastic matrix. Adjoining an identity block preserves
+it at any order $n\ge m$, giving $U_n\subseteq\D_n$.
+
+Equality at order four was established by Levick,
+Pereira and Kribs~\cite{levick2015}. Verbeken and
+Ginis~\cite{verbeken2026} prove equality for all orders
+$n\ge450$ and determine the regions at orders five and six.
+The proof below combines the analytic estimates
+with computer-assisted sector exclusions to cover all
+orders other than five.
+Appendix~\ref{app:ledger} specifies their cases, source
+revisions, and verification commands. The
+\href{\repo}{companion repository} contains the complete proof
+inputs and a source inventory, with an entry point for each
+exact check.
+
+Birkhoff's theorem gives a natural first upper bound.
+It writes every doubly stochastic matrix as a convex
+combination of permutation matrices. Interpreting the
+weights as probabilities gives $B=\mathbb E P$ for
+a random permutation matrix $P$. Since $P^*P=I$, the spectral
+theorem puts $x^*Px/(x^*x)$ in the convex hull of its
+eigenvalues. For $Bx=\lambda x$, this gives
+\begin{equation}\label{eq:hull}
+   \lambda=\mathbb E\frac{x^*Px}{x^*x}
+      \in \conv U_n .
+\end{equation}
+The convex hull in \eqref{eq:hull} fills the inward
+corners of $U_n$, leaving room for additional eigenvalues.
+To exclude them, we retain a fixed eigenvector throughout
+each argument. Its coordinates must satisfy all the
+constraints imposed by the same averaging law.
+
+At small orders, the discrete Fourier basis on each
+permutation cycle identifies the components that could
+support an eigenvalue outside $U_n$. Bounds on individual
+arrows then rule out the remaining combinations.
+For larger orders, we sort the coordinates by magnitude.
+A permutation either exchanges some of the largest $h$
+labels with smaller coordinates or preserves the set
+and incurs angular loss around its cycles.
+The resulting bounds keep all coordinates positive
+until the full set yields a contradiction.
+
+\section{Polygon boundaries across orders}\label{sec:geometry}
+As the matrix order increases, many gaps in $U_n$
+retain the same boundary. An exclusion at the largest
+such order can then settle all the earlier ones.
+We first identify exactly when this transfer is valid.
+
+Throughout Sections 2--5, let $n\ge6$.
+A root of unity is \emph{available} if its order is
+at most $n$, and a polygon $\Pj_m$ is available if $m\le n$. A \emph{sector} consists of rays
+between consecutive available root directions.
+The hull bound already covers the real axis, the radial
+segments to available roots, and the first sector from
+$1$ to $\e(1/n)$ together with its reflection.
+On that first sector, $\Pj_n$ reaches its hull chord. Any remaining counterexample has modulus less than
+one and an angle strictly between two consecutive roots.
+
+Use conjugation to orient these consecutive roots as
+$\e(p/d)$ and $\e(q/e)$ with the smaller denominator first.
+The interval may then lie in either half-plane.
+Consecutive roots satisfy the \emph{Farey adjacency conditions}
+\begin{equation}\label{eq:farey}
+     2\le d<e,\qquad dq-ep=1,\qquad e\le n<d+e .
+\end{equation}
+These conditions imply $\gcd(d,e)=1$ and determine
+the sector up to reflection. The upper endpoint of
+the order range follows because
+a fraction $j/k$ strictly between $p/d$ and $q/e$ satisfies
+\[
+       k=e(dj-pk)+d(qk-ej)\ge d+e.
+\]
+The mediant $(p+q)/(d+e)$ attains this denominator. Conversely,
+the generation of Farey neighbors by mediants gives
+\eqref{eq:farey} for consecutive roots. Within this sector write
+\[
+             \lambda=r\e(\alpha),\qquad
+             \alpha=p/d+t/(de),\qquad 0<t<1.
+\]
+The parameter $t$ records the position between the two root
+directions. Call a polygon \emph{incident} to an endpoint
+when that endpoint is one of its vertices. Its \emph{facing side}
+is the edge met by rays in the sector. For $m\ge3$ that
+side has an inequality
+\[
+       \Re(\e(-\psi_m)z)\le\cos(\pi/m),
+\]
+where $\e(\psi_m)$ is its outward unit normal and $\psi_m$
+is measured in turns.
+
+\begin{lemma}[The two incident polygons]\label{lem:boundary}
+Put $M=d\lfloor n/d\rfloor$. On the sector in
+\eqref{eq:farey}, the radial boundary of $U_n$ is that of
+$\Pj_M\cup\Pj_e$ except when
+\begin{equation}\label{eq:clip}
+       e=d+1,\quad n=2d-1,
+       \qquad\text{or}\qquad (d,e,n)=(3,5,7).
+\end{equation}
+In either exceptional case $\Pj_n$ contributes a third side.
+\end{lemma}
+
+The largest available polygon incident to the $d$-root is
+$\Pj_M$. The only polygon incident to the $e$-root is
+$\Pj_e$, since $n<d+e<2e$. The proof compares their normalized supporting
+functionals along the chord between the roots.
+These functionals are affine on the chord, so a
+competing polygon changes the boundary exactly when
+it reaches past their crossing.
+Appendix~\ref{app:farey} gives the comparison.
+
+For fixed endpoints and fixed $M$, define the \emph{order block}
+to be the integer interval
+\begin{equation}\label{eq:block}
+    \max(M,e)\le n\le N,\qquad
+    N=\min(M+d,d+e)-1=\min(M,e)+d-1.
+\end{equation}
+At $N+1$ a new multiple of $d$ or the mediant changes the
+incident polygons. A third side can arrive only at the odd
+last order $N$. Within a block we therefore need the test
+at $N$ and, if a third side arrives there, a test at $N-1$
+using the original two sides.
+
+\begin{lemma}[Transfer within a block]\label{lem:transfer}
+Suppose $n\le L$ are in the same order block and the sector
+has no third-side change between them. A sector conclusion
+$\D_L\subseteq U_L$ implies $\D_n\subseteq U_n$ there.
+In particular, transfer to an even cutoff $L$ in the block
+is valid.
+\end{lemma}
+\begin{proof}
+If $B$ has order $n$ and eigenvalue $\lambda$, then
+$B\oplus I_{L-n}$ has the same eigenvalue at order $L$.
+By Lemma~\ref{lem:boundary}, $U_n$ and $U_L$ have the same
+radial boundary on the sector under the stated condition.
+\end{proof}
+
+For example, the sector $(d,e)=(5,9)$ has the same boundary
+at orders $10$ through $13$. One test at $13$ covers the
+block. For $(d,e)=(7,8)$, a side of $\Pj_{13}$ cuts the
+old corner at $13$. The test at $12$ must still exclude
+points outside $\Pj_7\cup\Pj_8$. Figure~\ref{fig:geometry}
+shows the gap left by the hull bound and this third-side change.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/perfect-mirsky-geometry.pdf}
+\caption{The geometry that determines the sector tests.
+Left, $U_6$ lies inside the convex hull of all available roots,
+leaving the shaded exterior gaps to exclude.
+Right, the $(7,8)$ sector has the same two incident sides at
+orders $8$ through $12$. At order $13$ a side of $\Pj_{13}$
+extends the boundary through the old corner. A proof for $13$
+therefore transfers to $12$ only if its exclusion also covers
+the original two-side exterior.}
+\label{fig:geometry}
+\end{figure}
+
+The angular exclusions can cover both tests at once.
+Along with the identity block, append zero coordinates
+to the eigenvector and keep the new labels fixed in
+every permutation.
+The angular arguments below use only the two original incident
+polygons and comparisons with $\Pj_h$ after proving that
+the $h$th largest coordinate is positive in modulus.
+Such an $h$ is at most the original order. Thus the
+padding preserves every polygon comparison used by those
+arguments, including before a third side appears.
+Each application below specifies when this stronger
+form of transfer is used.
+
+\section{Eigenvector constraints}\label{sec:tests}
+The sector reduction locates a possible exterior eigenvalue.
+Its exclusion now depends on whether one vector can satisfy
+all the permutation constraints at that point.
+Let $Bx=\lambda x$ with $\lambda\in\conv U_n\setminus U_n$.
+We call such a $\lambda$ \emph{exterior}. Since
+$\lambda\ne1$, the unit column sums give $\sum_i x_i=0$.
+We call the planar points $x_i$ the \emph{marks}.
+They span the plane because $B$ is real and $\lambda$ is
+nonreal. Their hull $K$ therefore contains zero in its
+interior. Row balance gives
+\[
+                              \lambda K\subseteq K.
+\]
+The hull inclusion controls the geometry of the marks.
+The Birkhoff decomposition also constrains each coordinate,
+as the following test makes precise.
+
+\begin{lemma}[Permutation transport test]\label{lem:transport}
+For fixed $\lambda$ and $x$, a doubly stochastic matrix
+with $Bx=\lambda x$ exists if and only if
+\begin{equation}\label{eq:assignment}
+  \ip{w}{\lambda x}\le\max_P\ip{w}{Px}
+  \quad\text{for every }w\in\mathbb C^n,\qquad
+  \ip{u}{v}=\Re(u^*v).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The possible images $Bx$ form $\conv\{Px:P\text{ a permutation}\}$.
+Membership gives \eqref{eq:assignment}. If $\lambda x$ is
+outside this convex hull, its displacement from the closest
+point gives a separating $w$ that violates the inequality.
+\end{proof}
+
+\subsection{Cycle modes and assignment prices}
+The violated polygon sides suggest directions in which
+to test the marks. A convex combination of selected
+side inequalities gives $\Re(u\lambda)>C$ for known $u,C$.
+Apply \eqref{eq:assignment} with $w=\bar u x$ to obtain
+a permutation with
+\begin{equation}\label{eq:negative}
+                         C\|x\|^2-\Re(u x^*Px)<0.
+\end{equation}
+On an $h$-cycle label the positions by $i_j$ so
+$P(i_j)=i_{j+1}$, with indices modulo $h$. The Fourier
+coefficients are
+\[
+   \widehat x_k=\frac1{\sqrt h}\sum_{j=0}^{h-1}
+                           \e(-kj/h)x_{i_j}.
+\]
+The corresponding basis vectors $j\mapsto\e(kj/h)$
+are the cycle's \emph{Fourier modes}. Its contribution
+to \eqref{eq:negative} is
+\[
+       \sum_{k=0}^{h-1}
+            \bigl(C-\Re(u\e(k/h))\bigr)|\widehat x_k|^2.
+\]
+At least one mode must have both a negative coefficient
+and $\widehat x_k\ne0$. This restricts the possible
+\emph{cycle types}, the collections of cycle lengths in
+$P$, and identifies which coefficients need further bounds.
+
+The same eigenvector equation supplies a second test on
+the selected coefficients. Let $Y\ne0$ be the orthogonal
+projection of $x$ onto selected modes on one cycle, extended
+by zero elsewhere. For a side written as
+$\Re(\e(-\psi)z)\le c$,
+\[
+  \mathbb E\sum_i
+      \Re\bigl(\e(-\psi)\overline{Y_i}x_{P(i)}\bigr)
+   =\Re(\e(-\psi)\lambda)\|Y\|^2>c\|Y\|^2 .
+\]
+The equality uses $Y^*x=\|Y\|^2$.
+To bound such an assignment score, give row $i$ and
+column $j$ prices $\beta_i,\gamma_j$. Any arrow bounds
+$S_{ij}\le\beta_i+\gamma_j$ imply
+\[
+       \sum_i S_{i,P(i)}\le\sum_i(\beta_i+\gamma_i)
+\]
+for every permutation. These are \emph{assignment prices}.
+If their total is $c\|Y\|^2$, the displayed strict score
+inequality forces at least one arrow to exceed its price.
+Each choice of an arrow whose score exceeds its price yields a further
+quadratic constraint on the same marks.
+
+The finite proofs enumerate these alternatives and exclude
+each by positive definite quadratic forms. Lemma
+\ref{lem:certificate} shows how an assignment certificate
+turns the inequalities into a contradiction. Its exact
+arithmetic verification and the $35$ Fourier sectors are
+given in Appendix~\ref{app:fourier}.
+
+\subsection{Loss across ordered prefixes}
+For larger orders, we control the loss incurred when
+a permutation sends a large mark to a smaller one. Normalize $\max_i|x_i|=1$
+and order the marks so that
+\[
+       x_i=a_i\exp(i\phi_i),\qquad
+       1=a_1\ge\cdots\ge a_n\ge0,\qquad
+       \theta=2\pi\alpha,\quad \lambda=r\exp(i\theta).
+\]
+A \emph{prefix} is the set $[h]=\{1,\dots,h\}$ of the
+largest $h$ magnitudes. A permutation preserves its
+\emph{cut} when $P([h])=[h]$, and breaks the cut otherwise.
+The cut is \emph{proper} when $h<n$.
+Let $p_h$ be its preservation probability and put
+$L_h=\sum_{i\le h}a_i$. In what follows, rank $h$
+means position in this ordering of magnitudes.
+
+\begin{lemma}[Radial and angular budget]\label{lem:budget}
+Under the single Birkhoff law $B=\mathbb E P$,
+\begin{align}
+  (1-r)L_h &= R_h+U_h,\label{eq:budget}\\
+  R_h&=\mathbb E\sum_{i\le h}(a_i-a_{P(i)}),\notag\\
+  U_h&=\mathbb E\sum_{i\le h}
+      a_{P(i)}[1-\cos(\phi_{P(i)}-\phi_i-\theta)] .\notag
+\end{align}
+The sums defining both losses are nonnegative on each draw.
+For $h<n$, a break costs at least $a_h-a_{h+1}$ in
+radial loss. On preservation, if $a_h>0$, angular loss is
+at least
+\[
+  h a_h\bigl[1-\cos(2\pi\nu_h/h)\bigr],
+                  \qquad \nu_h=\dist(h\alpha,\mathbb Z).
+\]
+Consequently,
+\begin{equation}\label{eq:basic-cut}
+ (a_h-a_{h+1})(1-p_h)
+   +h a_h[1-\cos(2\pi\nu_h/h)]p_h
+                         \le(1-r)L_h .
+\end{equation}
+At the full prefix $h=n$, $p_n=1$, so the angular
+term alone must fit within the budget.
+\end{lemma}
+\begin{proof}
+Project the $i$th row equation onto $\exp(i(\phi_i+\theta))$
+and sum over $i\le h$. Subtracting from $L_h$ gives
+\eqref{eq:budget}. The first $h$ moduli have maximal sum
+among all $h$ labels, proving nonnegativity of the radial
+loss. Pair each departing label with an incoming one
+to obtain its gap cost.
+
+On preservation, the principal angular errors sum to
+$-h\theta$ modulo $2\pi$. Their absolute sum is therefore
+at least $2\pi\nu_h\le\pi$. Reduce the absolute errors
+until this sum is exactly $2\pi\nu_h$, then pairwise average.
+For a pair of total angle at most $\pi$, the cosine
+addition formula shows that averaging does not increase
+$2-\cos u-\cos v$. Thus the minimum is attained at equal
+angles. Weighting by the smallest radius $a_h$ proves
+the angular bound and \eqref{eq:basic-cut}.
+\end{proof}
+
+The polygon boundary forces exterior eigenvalues close
+to the unit circle. The small budget $(1-r)L_h$ in
+\eqref{eq:basic-cut} therefore limits magnitude drops
+whenever $\nu_h$ is appreciable.
+If these bounds keep every coordinate positive through
+$h=n$, the certain preservation of the full set can
+force an angular cost above the budget.
+When $h\alpha$ is close to an integer, the angular bound
+becomes weak. There the violated side of $\Pj_h$ supplies
+a complementary bound. Relative to its outward normal,
+the angular errors of a preserving permutation sum to
+an odd multiple of $\pi$. Comparing draws whose sums are
+$+\pi$ and $-\pi$ forces a full turn around at least one
+cycle of their relative permutation. This yields a bound
+on changes in the radii along that cycle.
+
+To reach the full vector, we also control groups of cuts.
+Two preserved cuts trap a block of labels between them,
+while two adjacent broken cuts force an additional crossing.
+Accounting for these shared costs bounds the accumulated
+drop more sharply than summing the individual estimates.
+
+\section{Exclusion at large orders}\label{sec:upper}
+The two incident polygons give an explicit bound on
+the loss budget. Write $a_*=\min(M,e)$, so the block
+ends at $N=a_*+d-1$. Their sides imply
+\begin{equation}\label{eq:env}
+  1-r\le 2\pi^2X(t),\qquad
+  X(t)=\frac{\min\{t(de/M-t),(1-t)(d-1+t)\}}{c(de)^2},
+  \qquad c=1-\frac{9.87}{2a_*^2}.
+\end{equation}
+At fractional position $u$ within a side of $\Pj_m$, its
+radial boundary is $\cos(\pi/m)/\cos((1-2u)\pi/m)$.
+Subtracting the cosines and using $\sin v\le v$ bounds
+its deficit by $2\pi^2u(1-u)/(m^2\cos(\pi/m))$.
+Substitute $u=Mt/(de)$ and $u=(1-t)/d$ for the
+two sides to obtain \eqref{eq:env}.
+
+\begin{proposition}[Large-order block exclusion]\label{prop:upper}
+At every last order $N\ge90$, a sector admits no eigenvalue
+exterior to its available polygons. The exclusion also
+applies to the padded witnesses in the same block before
+an additional side appears.
+\end{proposition}
+\begin{proof}
+Multiplication by $\lambda^d$ rotates through only
+$2\pi t/e$, because $d\alpha=p+t/e$. This is a
+\emph{short return} of the mark hull to a nearby direction.
+Together with $\lambda K\subseteq K$, it gives a lower
+bound $H$ on every vertex
+magnitude and a lower bound on the number of vertices.
+Clip the moduli at $H$ and retain a positive lower bound,
+called a \emph{floor}, through the ordered prefixes. A positive clipped drop
+can occur only after all hull vertices have appeared.
+The angular gaps of that prefix are therefore controlled
+by the hull geometry.
+
+Appendix~\ref{app:angular} develops the induction.
+Rotating the row-test directions toward a half turn
+strengthens the angular bound. The complementary chord
+estimate controls the drop near integral turns.
+Stopped returns and groups of cuts then bound the
+accumulated loss. At each step the
+calculation verifies the hypotheses of the estimate used,
+updates the positive floor, and retains the moment bounds
+needed at the next prefix. The full prefix is then excluded
+by the tilt or chord estimate.
+
+For $90\le N\le191$, the induction is a finite rational
+calculation. The two quadratics in \eqref{eq:env} meet at
+$t_*=(d-1)/(d-2+de/M)$. No $h\alpha$ with $h\le N$
+crosses an integer inside the sector, since that would
+give an intervening root. Thus $\nu_h(1-\nu_h)$ is a
+single quadratic in $t$, and a corrected interpolation at
+$t_*$ bounds the positive cost difference needed by
+the tilt test throughout the sector.
+The calculation checks every admissible pair $(d,e)$
+and every rank, rounding lower bounds down and upper
+bounds up.
+
+For $N\ge192$, use the scale $a_*$ and the rank coordinate
+$s=h/a_*$. Since $N=a_*+d-1$ and $d\le a_*$, the whole
+induction takes place in $0<s<2$. When $a_*\ge8d$, bound the total drop over groups of
+consecutive cuts, called \emph{packets}. When $a_*<8d$,
+group cuts by the residue $hp\bmod d$. This collects
+prefixes with the same rational part of their rotation,
+with each residue recurring every $d$ positions.
+Bounding how often each charge can occur gives a bound
+on total radius loss. The calculation uses $29$
+\emph{parameter boxes}, each a product of intervals
+covering the rescaled geometric parameters. Each box
+has $112$ intervals in $s$ and includes the extra
+comparisons needed when the full prefix falls just
+beyond its endpoint. The bounds apply to every integer
+order represented by the box. The scalar certificates
+and their outward bounds appear at the end of
+Appendix~\ref{app:angular}.
+
+In both ranges a positive radius is established before
+a comparison with $\Pj_h$. With fixed zero padding this
+either contradicts a padded zero or uses a polygon
+available at the original order. The two incident sides
+in \eqref{eq:env} are present throughout the block.
+\end{proof}
+
+\section{Finite exclusions and completion}\label{sec:completion}
+Only finitely many orders remain after
+Proposition~\ref{prop:upper}. We can reuse that conclusion
+at smaller orders whenever the polygon boundary stays fixed.
+Call a triple $(n,d,e)$ a \emph{sector incidence} at its
+actual matrix order $n$. Divide the remaining incidences
+into layers $b\le n<L$ and compute their block end $N$ by
+\eqref{eq:block}. If $N\ge L$, Lemma~\ref{lem:transfer}
+moves the conclusion to the even cutoff $L$. If $N<L$,
+use the exclusion at that block end and retain the extra
+test before a third side appears.
+
+\begin{proposition}[Finite sector exclusions]\label{prop:finite}
+In each layer of Table~\ref{tab:layers}, every incidence
+with block end $N<L$ admits no doubly stochastic eigenvalue
+in $\conv U_n\setminus U_n$.
+\end{proposition}
+\begin{proof}
+The exact assignment is in Appendix~\ref{app:ledger}.
+For $40\le N<90$, the half-turn forward bounds exclude
+$1{,}399$ blocks, and the earlier finite angular proof
+excludes the remaining $781$. For $26\le N<40$,
+selection of a radial prefix supplies the $49$ blocks
+ending at $26$ through $28$, and a common chord comparison
+supplies the $253$ ending at $29$ through $39$.
+
+At $6\le N<26$, there are $190$ blocks and $11$ third-side
+changes. After separating the tests before those changes,
+the $201$ tests are assigned as follows:
+\[
+  \underbrace{35}_{\text{Fourier certificates}}
+  +\underbrace{30}_{\text{radial-prefix selection}}
+  +\underbrace{136}_{\text{finite cut arguments}}
+                          =201.
+\]
+They cover $56$, $123$, and $391$ original incidences,
+respectively. The Fourier tests are listed at their actual
+orders in Table~\ref{tab:fourier}. The other tests use the
+finite angular lemmas and exact runs at the revisions
+specified in Appendix~\ref{app:ledger}. The roster there
+checks that the tests cover each incidence once, including
+the orders before a third side arrives.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{$N<L$} &&
+   \multicolumn{2}{c}{Transfer to $L$}\\
+\cmidrule(lr){2-3}\cmidrule(l){5-6}
+Orders & Blocks & Incidences & $L$ & Groups & Incidences\\
+\midrule
+$40$--$89$ & $2{,}180$ & $19{,}897$ & $90$ & $1{,}151$ & $13{,}758$\\
+$26$--$39$ & $302$ & $1{,}224$ & $40$ & $206$ & $1{,}114$\\
+$6$--$25$ & $190$ & $570$ & $26$ & $81$ & $291$\\
+\bottomrule
+\end{tabular}
+\caption{Disjoint coverage of the lower orders. A block can cover
+several original orders. The block counts precede the separation
+of the tests at third-side changes.}
+\label{tab:layers}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Section~1 constructs $U_n\subseteq\D_n$ for every $n$.
+For $n\ge90$, take an exterior eigenvalue and apply
+Proposition~\ref{prop:upper} at the end of its block.
+The padding clause includes any earlier order before
+an additional side.
+
+Proceeding down Table~\ref{tab:layers}, the conclusion
+is already known at the upper cutoff $L$ of each layer. A sector either
+transfers to $L$ by Lemma~\ref{lem:transfer} or is excluded
+by Proposition~\ref{prop:finite}. The hull bound handles
+the real points, root rays, and initial chord. This proves
+$\D_n\subseteq U_n$ for all $n\ge6$.
+
+Orders one and two follow from the hull bound. At order
+three, a nonreal pair has $1+2\Re\lambda\ge0$ by nonnegative
+trace. The hull intersected with $\Re\lambda\ge-1/2$
+is $\Pj_3$, and real eigenvalues are in $\Pj_2$.
+At order four use Levick, Pereira, and Kribs
+\cite{levick2015}. Appendix~\ref{app:five} gives the
+order-five eigenvalue outside $U_5$.
+\end{proof}
+
+\clearpage
+\appendix
+\section*{Appendix contents}
+\addcontentsline{toc}{section}{Appendix contents}
+\begin{tabular}{@{}llr@{}}
+A & \hyperref[app:five]{The exception at order five} & \pageref{app:five}\\
+B & \hyperref[app:farey]{Comparison of the polygon sides} & \pageref{app:farey}\\
+C & \hyperref[app:angular]{Angular estimates and prefix induction} & \pageref{app:angular}\\
+D & \hyperref[app:fourier]{Fourier exclusions and assignment certificates} & \pageref{app:fourier}\\
+E & \hyperref[app:ledger]{Finite coverage and exact verification} & \pageref{app:ledger}
+\end{tabular}
+
+\section{The exception at order five}\label{app:five}
+The counterexample of Mashreghi and Rivard
+\cite{mashreghi2007} has a nonreal eigenvalue beyond all
+the candidate polygons. In the following labeling,
+a small disk certifies its location.
+\[
+ B=\tfrac12\begin{pmatrix}
+ 0&2&0&0&0\\
+ 0&0&2&0&0\\
+ 1&0&0&1&0\\
+ 1&0&0&0&1\\
+ 0&0&0&1&1
+ \end{pmatrix},
+ \qquad
+ 4\det(zI-B)=(z-1)q(z),
+ \qquad q(z)=4z^4+2z^3+z^2-z-1.
+\]
+Let $c=-.2793+.7635i$ and $s=.0005$. Direct substitution gives
+$|q(c)|<.001$, $|q'(c)|>5$, and $|c|<1$. On $|w|=s$, the
+terms of $q(c+w)$ besides $q'(c)w$ have magnitude at most
+$.001+31s^2+18s^3+4s^4<5s$. Rouch\'e's theorem gives
+a root $x+iy$ in this disk, with $-.280<x<-.278$ and $y>.763$.
+It violates the supporting inequalities
+\[
+     y\le 1+x,\qquad
+     \sqrt3\, y\le1-x,\qquad
+     \sqrt{10+2\sqrt5}\,y\le(1+x)\sqrt5+1-x
+\]
+of the square, triangle, and pentagon, respectively. It is
+nonreal and hence outside both $\Pj_1$ and $\Pj_2$.
+
+\section{Comparison of the polygon sides}\label{app:farey}
+To justify transfer between orders, we must determine
+whether any polygon reaches beyond the two incident sides.
+Their crossing reduces that question to one scalar comparison.
+We prove Lemma~\ref{lem:boundary} following
+\win{FAREY.txt}{\texttt{FAREY}}.
+
+Let $x,y$ be the unit endpoints of the sector. For $m\ge3$,
+normalize the facing-side functional by
+\[
+           L_m(z)=\frac{\Re(\e(-\psi_m)z)}{\cos(\pi/m)}.
+\]
+Thus the side is $L_m=1$, and the polygon lies in $L_m\le1$.
+At fractional position $u$ between its adjacent root directions,
+the excess of $L_m$ over one on the unit circle is
+\[
+       H_m(u)=\frac{2\sin(\pi u/m)\sin(\pi(1-u)/m)}{\cos(\pi/m)}.
+\]
+Each excess is affine on the chord $[x,y]$.
+Among the polygons incident to $x$, the largest, $\Pj_M$,
+reaches farthest. At displacement $v$ from $x$ their
+functionals are $\cos v+\tan(\pi/m)\sin v$.
+The only polygon incident to $y$ is $\Pj_e$, so the
+two incident excesses vanish at opposite endpoints.
+At their crossing a competing line has smaller excess
+exactly when
+\begin{equation}\label{eq:crossing}
+     \frac{L_m(x)-1}{H_e(1/d)}
+     +\frac{L_m(y)-1}{H_M(k/e)}<1,\qquad k=M/d.
+\end{equation}
+If the competing line does not improve the boundary at
+this crossing, it cannot do so on either side, since
+the comparison is affine toward the corresponding endpoint.
+For a nonincident $3\le m<e$ the first summand exceeds one,
+by symmetry of $H_m$ in $u$ and monotonicity in $m$.
+The sets $\Pj_1$ and $\Pj_2$ contribute no rays inside
+this nonreal sector.
+
+For a nonincident polygon first appearing at order $m>e$,
+begin with $n=m$. Write $i/d$
+and $j/e$ for the fractional positions of $x,y$ at that order.
+The gap contains no root of order $m$. Therefore, with
+$q_0=e/d$ and $p_0=\lfloor q_0\rfloor$,
+\[
+  m=jd-ie,\quad 1\le i\le d-2,\quad
+  j=\lceil(i+1)q_0\rceil,\quad
+  e-j=\lfloor(d-i-1)q_0\rfloor .
+\]
+For $z=\pi/m$ define
+$S_m(u)=\operatorname{sinc}(uz)\operatorname{sinc}((1-u)z)/\cos z$,
+where $\operatorname{sinc}(v)=\sin(v)/v$. The concavity of
+$\log\operatorname{sinc}$ gives
+$1\le\tan(z)/z\le S_m(u)\le\sec z$. Also $S_m(u)$ decreases
+strictly with $m$, since it equals the product of the
+two tangent-to-argument ratios divided by
+$1-\tan(uz)\tan((1-u)z)$.
+With
+\[
+        I_0=\frac{i(d-i)}{d-1},\qquad
+        J_0=\frac{j(e-j)}{e-k},
+\]
+the sum in \eqref{eq:crossing}, multiplied by $m^2$, is
+\[
+     e^2 I_0\frac{S_m(i/d)}{S_e(1/d)}
+     + k d^2 J_0\frac{S_m(j/e)}{S_M(k/e)}.
+\]
+The bound $\cos(\pi/m)>1-5/m^2$ reduces this
+trigonometric comparison to the integer inequality
+\begin{equation}\label{eq:Bint}
+           (e^2-5)I_0+(kd^2-5/k)J_0-m^2\ge0.
+\end{equation}
+
+\begin{itemize}[leftmargin=*]
+\item If $i=1$ and $k=1$, then $j=3$. The uncorrected
+difference $e^2I_0+kd^2J_0-m^2$ is
+$6de(e-d-1)/(e-1)$, exceeding the correction $5(I_0+J_0)<20$
+for $e\ge d+2$. At $e=d+1$, $m=2d-1$, the difference is
+zero and both sinc ratios are strictly less than one. For the
+second ratio use $\sec(\pi/m)<1+(\pi/d)^2/3\le
+\tan(\pi/d)/(\pi/d)$, using $m\ge5$ and $d/m\le3/5$.
+Thus the third side contributes. At the only later order $2d$,
+$k=2$ gives an uncorrected difference at least $6d$ and correction
+below $5(1+3/2)$.
+\item If $i=1$ and $k\ge2$, use $j\in\{2k,2k+1\}$ and
+$(e-j)/(e-k)\ge1-2/d$. Inequality~\eqref{eq:Bint} follows from
+\[
+   (k-5/(kd^2))(1-2/d)>j-2q_0+5/(jd^2).
+\]
+For $d\ge5$ the left side is at least $(2-5/50)3/5$ and the
+right side at most $1+5/100$. For $d=4$ and $d=3$ use
+$j-2q_0\le3/4$ and $2/3$, respectively. At $d=3, k=2$,
+$e=7$ also satisfies the inequality since $j-2q_0=1/3$.
+For $d=3,e=5,m=7$ the uncorrected difference is zero.
+Both sinc ratios are less than one, with
+$S_7(4/5)=S_7(1/5)<S_6(2/5)$. This gives the isolated
+third-side change.
+\item For $i=d-2\ge2$, use $e-j=p_0$, $m=2e-p_0d$, $k\ge p_0$,
+and $J_0\ge p_0$. The left side of \eqref{eq:Bint} is at least
+$2de[2p_0(d-1)-e]/(d-1)-15+10/(d-1)$.
+A positive integer bracket suffices because $d\ge4$.
+Otherwise $p_0=1$ and $e\in\{2d-2,2d-1\}$. Substituting
+$k=2$ and $J_0=1+1/(e-2)$ gives a lower bound
+$2de[2(d-1)-e]/(d-1)+d^2+2d^2/(e-2)-13$.
+It is positive at $e=2d-2$ and at $e=2d-1$ for $d\ge6$.
+In the remaining triples $(d,e,m)=(4,7,10),(5,9,13)$,
+lower bounds on the two summands in \eqref{eq:crossing} are
+$(.62690,.37405)$ and $(.70192,.33217)$, respectively.
+These follow from the degree $3$ and $5$ sine bounds and
+degree $6$ and $4$ cosine bounds with
+$3.1415926<\pi<3.1415927$.
+\item For $2\le i\le d-3$ and $k\ge2$, use $I_0\ge3/2$,
+$J_0\ge2$, and $m<e+d$. After division by $d^2$ the left
+side of \eqref{eq:Bint} exceeds $(q_0-2)^2/2+1/2$.
+If $k=1$, use $J_0\ge(i+2)(d-i-1)/d$,
+$e\ge d+1$, and $m\le2d-1$. The resulting bound is concave
+in $i$ and its endpoint values are at least $6d-25$ and
+$d^2+2d-41$ for $d\ge6$. At $d=5,i=2$, use $m=8$ if $e=6$
+and $e\ge7$ otherwise directly in \eqref{eq:Bint}.
+\end{itemize}
+This exhausts the candidates. Increasing $M$ only enlarges
+the union of the incident polygons, so an excluded
+candidate stays excluded. The candidate $m=2d-1$ that
+contributes a side is checked again at the next order
+$2d$, when $M$ changes.
+
+\section{Angular estimates and prefix induction}\label{app:angular}
+The induction must retain a positive magnitude through
+the final coordinate. The hull supplies an initial bound,
+the angular and chord tests limit individual drops, and
+transitions under $B$ control their cumulative cost.
+Together these estimates prove Proposition~\ref{prop:upper}.
+Let $N$ be the padded matrix order throughout this appendix.
+Write $I=2\pi^2$ and take $E\ge1-r$ with $dE<1$.
+At a positive prefix put
+\[
+  \mu_h=\frac1h\sum_{i\le h}a_i,\qquad
+  s_h^2=\frac1h\sum_{i\le h}a_i^2,\qquad
+  V=1/s_h^2,\qquad Z=\frac{s_h^2}{h}\sum_{i\le h}a_i^{-2}.
+\]
+Here $s_h$ is the prefix root mean square. After dividing
+by $s_h$, $V$ is the largest squared radius and $Z$ is the
+mean inverse squared radius. One has $Z\ge1$, with equality
+when the first $h$ radii are equal.
+We use $v_+=\max(v,0)$ and the same meaning for $[v]_+$.
+
+Let $H$ be a lower bound on every hull vertex magnitude.
+Clip the moduli at this height and set
+\[
+        \widetilde a_i=\min(a_i,H),\qquad
+        G_h=\frac{\widetilde a_h-\widetilde a_{h+1}}{s_h}.
+\]
+The normalized drop $G_h$ is measured in units of $s_h$.
+
+\subsection{The initial radius bound}\label{sub:hull}
+If the hull has at least $k$ vertices of magnitude at
+least $H$, its $k$th largest mark also has magnitude
+at least $H$. Thus a vertex count and a radius bound
+start the prefix induction. Both follow from
+$\lambda K\subseteq K$.
+
+For an angle $\vartheta$ in radians, define
+\[
+ \rho_K(\vartheta)=\max\{u\ge0:u\exp(i\vartheta)\in K\},
+                    \qquad \ell(\vartheta)=\log\rho_K(\vartheta).
+\]
+On an edge with outward normal at angle $\psi$,
+$\ell'(\vartheta)=\tan(\vartheta-\psi)$ and
+$\ell''(\vartheta)\ge1$. A short return bounds how
+negative the slope can be. If multiplication by $\lambda^m$
+advances through $2\pi u\in(0,\pi)$, testing the advanced
+point against that edge gives
+\[
+          \ell'(\vartheta)\ge
+          -\frac{r^{-m}-\cos(2\pi u)}{\sin(2\pi u)}.
+\]
+With $1-r\le I X(t)$ and $mE<1$, this is at least $-\pi T$
+for
+\[
+    T\ge\frac{u+mX(t)/[u(1-mE)]}{1-19.74u^2/3}
+\]
+when the denominator is positive. One can use the forward
+return with $(m,u)=(d,t/e)$ or the reflected return with
+$(m,u)=(e-d,1/d-(e-d)t/(de))$, using the corresponding
+orientation.
+
+Let $2b_i$ be the angular gaps between consecutive
+vertex rays. Integrating $\ell'$ over the edges and
+using the slope and curvature bounds gives
+$0>\sum_i 2b_i(b_i-\pi T)$, and hence
+$\sum_i b_i^2\le\pi^2T$. Cauchy--Schwarz gives strictly
+more than $1/T$ vertices. Subdividing the gaps by other
+rays preserves the bound. The total downward variation,
+$\int_0^{2\pi}(\ell'(\vartheta))_-\,d\vartheta$, is at most
+$N(\pi T)^2/2$, because on each edge the slope rises
+from at least $-\pi T$ at speed at least one.
+Here $u_-=\max(-u,0)$. Periodicity makes the total upward
+variation equal to the downward variation.
+
+For the radius bound, take the first $d$ iterates of a
+unit mark under multiplication by $\lambda$.
+Their radii are $r^j$, $0\le j<d$. Since $0<t<1$,
+their directions retain the cyclic order of the
+$d$th roots, with spacings differing by at most $t/e$ turns.
+Disjoint arcs from these iterates can be transported by the
+same rotation to the minimum direction. Averaging the variation
+bound over those arcs loses at most $N(\pi T)^2/(2d)$ in log
+radius, and transporting the iterates contributes at most
+$(d-1)(-\log r)$. If the minimum lies less than $t/e$ after
+an iterate, projections of that iterate and its $d$-step
+return give the same bound. The short-arc comparison in
+\win{FLOW.txt}{\texttt{FLOW}, Section 1} uses $T\ge1/e$,
+$9N\ge16d$ and $\cos(\pi/e)\ge3/4$. Thus one can take
+\begin{equation}\label{eq:H}
+                     H=1-(d-1)E-\frac{9.87NT^2}{2d}.
+\end{equation}
+
+\subsection{Tilted angular tests}\label{sub:tilt}
+To increase the angular cost on preserving draws, rotate
+the original test directions $\exp(i(\phi_i+\theta))$
+toward a half turn in the total mismatch. This is the
+\emph{tilt}. Allocate a total angle $2\pi y$ with a
+common sign. The gain must account for the cost of
+this extra rotation.
+
+Let $Q=\sum_{i\le h}1/a_i$, $\nu=\dist(h\alpha,\mathbb Z)$ and
+assume $h a_h\ge37$. For $z\in[0,1/2]$, the least cost of
+angular errors of total absolute size $2\pi z$ is
+\[
+ C(z)=\min_{\substack{0\le u_i\le\pi\\\sum_i u_i=2\pi z}}
+                    \sum_{i\le h}a_i(1-\cos u_i).
+\]
+At the minimizing angles the derivatives agree,
+$a_i\sin u_i=k$. The angles $u_i=\arcsin(k/a_i)$ satisfying
+the total constraint exist with $k\le2\pi z/Q$.
+At these slopes the tangent lines support the costs on
+$[0,\pi]$, since $k/a_i\le\pi/37$. Hence $C'(z)=2\pi k$.
+The trial angles $u_i=2\pi z/(Q a_i)$ also give
+$C(z)\le I z^2/Q$. The sine bound on these angles yields
+$k\ge(799/800)(2\pi z)/Q$. Moreover
+$1\le\mu_h Q/h\le1+(Z-1)/4$, by summing
+$v^2+v^{-2}-2\ge4(v+v^{-1}-2)$ over ratios of pairs of radii.
+
+For $0\le y\le1/2-\nu$, use the minimizing angles at $y$
+to tilt the row targets. The expected cost increases by
+$rC(y)$, while preservation now costs at least $C(\nu+y)$.
+Subtract $C(y)$ before integrating the lower bound on $C'$.
+A break still pays the clipped gap as in \eqref{eq:budget},
+giving
+\begin{equation}\label{eq:tilt}
+ \begin{split}
+ (G_h-D_y)(1-p_h)+W_y p_h&\le0,\\
+ D_y&=I(hX(t)+y^2/h),\\
+ W_y&=I(\eta\nu(\nu+2y)/h-hX(t)),\\
+ \eta&=\frac{799}{800[1+(Z-1)/4]} .
+ \end{split}
+\end{equation}
+At the full tilt $y=1/2-\nu$, $W_y$ has the sign of
+$F=\nu(1-\nu)-h^2X(t)/\eta$. If $F>0$, the full prefix
+is impossible. At a proper cut $p_h<1$, and retaining
+the preservation cost yields
+\[
+           G_h+\frac{W_y}{1-p_h}\le D_y+W_y\le\frac{I}{4h}.
+\]
+This form combines directly with the stopped return below.
+
+For the finite induction, put $D=de$ and $x_*=t_*$ from
+Section~\ref{sec:upper}. Both pieces of $F$ have the same
+quadratic coefficient $(1/(c\eta)-1)h^2/D^2$. Therefore the
+piecewise linear interpolant through
+\[
+     (0,F(0)),\qquad
+     \left(x_*,F(x_*)-(1/(c\eta)-1)
+                       \bigl[h\max(x_*,1-x_*)/D\bigr]^2\right),
+     \qquad(1,F(1))
+\]
+is a lower bound on the full sector. Indeed the deficit below
+each secant is its quadratic coefficient times the squared
+interval length times $u(1-u)$ at relative position $u$.
+Comparing this line with $\nu$ also bounds intermediate
+tilts. The checker uses the corrected value at the
+crossing to choose between the tilt and chord tests.
+
+\subsection{The local chord estimate}\label{sub:chord}
+Near an integral value of $h\alpha$, the angular mismatch
+in \eqref{eq:basic-cut} is small. If $a_h>0$, exteriority
+still gives a violated side of $\Pj_h$.
+The following estimate converts that violation into a
+gap bound.
+For this comparison divide the full vector by $s_h$,
+writing $v_i=x_i/s_h$. The first $h$ marks then have
+mean square one, and their last radius is
+$\rho=a_h/s_h$. At a proper cut the next drop in
+this scale is $\delta=(a_h-a_{h+1})/s_h$.
+The quantities $V,Z$ bound the largest squared radius
+and mean inverse squared radius as above.
+Set $b=1-r^2$, $L=hb/|1-\lambda|$, and choose $z,f_0$ with
+\[
+     2<z\le|1-\lambda^2|/b,\qquad
+     f_0\ge\frac{3.6(1+Vh/18)}{z(z-1.2)} .
+\]
+\begin{lemma}[Chord estimate, \win{AXIS.txt}{\texttt{AXIS}}]
+\label{lem:chord}
+Suppose $\lambda\notin\Pj_h$, $a_h>0$, and
+\[
+ h\ge45,\qquad Z\le17/15,\qquad V\le1.305,\qquad
+ f_0\le1/30,\qquad h\rho^2\ge24+128(V-1.18)_+ .
+\]
+Then $h<N$. At a proper cut let
+$\delta=\rho-a_{h+1}/s_h$ in the normalized scale. One has
+\begin{equation}\label{eq:axis}
+ h\delta(2\rho-.1\delta)
+     <K_h,\qquad
+ K_h=10+11(Z-1)+7.3L^2+.4hf_0 .
+\end{equation}
+\end{lemma}
+The condition $h<N$ excludes the full prefix.
+At a proper cut the left side increases on
+$0\le\delta\le\rho$, so a lower bound $0<q_0\le\rho$
+with $.1K_h<hq_0^2$ gives the gap cap
+\begin{equation}\label{eq:chord-cap}
+       G_h\le
+       \frac{K_h}{h\bigl(q_0+\sqrt{q_0^2-.1K_h/h}\bigr)} .
+\end{equation}
+Clipping the radii can only reduce the normalized gap.
+The induction can therefore use a lower bound on $\rho$
+and upper bounds on the moments and spectral ratios
+in $K_h$.
+
+To understand why this side comparison is stronger, rotate
+arrivals by the conjugate side normal so that the violated
+inequality is $\Re(\e(-\psi)\lambda)>\cos(\pi/h)$.
+On preservation the ratios of the rotated arrivals to
+their row marks have product $-1$. Their principal
+arguments therefore sum to an odd multiple of $\pi$.
+The proof first retains draws whose row errors lie in
+$[-1.30,1.30]$ and sum to $\pm\pi$. Draws with larger errors or additional half turns have
+enough squared displacement to be bounded directly. For two independent retained draws of opposite
+sign, the relative errors lie in $[-2.60,2.60]$ and sum to
+$2\pi$ after orientation. For a closed cycle, the sum of
+its principal phase increments is $2\pi$ times an integer,
+its \emph{winding number}. At least one cycle of the
+relative permutation therefore has positive winding.
+
+Unless the displacement is already large enough, the
+angular estimate forces this cycle to contain $qh$
+labels with $q>2/3$.
+Let $\mathcal C$ be this cycle and $\mathcal P$ its
+permutation. Define the omitted squared mass and the
+reciprocal sum by
+\[
+ Y=\frac1h\sum_{i\in[h]\setminus\mathcal C}|v_i|^2,\qquad
+ W=\frac1h\sum_{i\in\mathcal C}
+                      \frac1{|v_i||v_{\mathcal P(i)}|}.
+\]
+Keep these radii and assign auxiliary phase increments
+totaling $\pi$, proportional to the inverse adjacent
+products. The corresponding shift changes sign at the
+wrap and has lowest squared difference eigenvalue
+$4\sin^2(\pi/(2qh))$. Subtracting the cost of the
+auxiliary angles gives
+\[
+ \frac{1}{h\kappa_h}\sum_{i\in\mathcal C}
+          (|v_{\mathcal P(i)}|-|v_i|)^2
+ \ge \frac{1-Y}{4q^2}-\frac{(2\pi/h)^2}{4\kappa_h W},
+ \qquad \kappa_h=4\sin^2(\pi/h).
+\]
+The same bound applies in the comparison with a shift
+by one cycle step. If both squared differences are small,
+almost all mass lies on the winding cycle, concentrated
+in its first nonconstant Fourier modes $k=\pm1$.
+Their coefficient product is controlled by the complex
+second moment $h^{-1}\sum_{i\le h}v_i^2$.
+
+The variance comparison uses a fixed support axis for
+both signs. In the frame of a row mark, its weight correction is
+real. The mixed term in the variance expansion therefore uses
+only the imaginary displacement. Completing squares there
+costs at most $11(Z-1)/h^2$. An exit retains its real deficit
+$\delta$ and squared-radius loss
+$\rho^2-(\rho-\delta)^2$. The prefix mean and complex second moment are bounded
+using $|1-\lambda|$ and $|1-\lambda^2|$, respectively.
+Combining these bounds with the direct displacement
+estimates for the discarded draws gives \eqref{eq:axis}.
+The full pair estimates, variance decomposition and
+scalar checks are in
+\win{AXIS.txt}{\texttt{AXIS}, Sections 2--4}.
+
+\subsection{Stopped returns and groups of cuts}\label{sub:packets}
+Summing individual gap bounds can exhaust the initial
+magnitude before the induction reaches the full vector.
+To bound their combined loss, follow transitions under
+$B$ for $d$ steps, stopping at the first exit from the
+prefix. This \emph{stopped return} controls angular
+motion and exported magnitude simultaneously.
+
+Let $N_h$ be the expected number of departing labels
+under one permutation draw. At a positive clipped drop,
+the prefix contains every hull vertex.
+For each starting label $i\le h$, use a chain with
+$\Pr(X_{j+1}=k\mid X_j=l)=B_{lk}$ and stop at its first
+exit from $[h]$ or at time $d$.
+For a chain state $X_j$, the row equations give
+$\mathbb E[\lambda^{d-j-1}x_{X_{j+1}}\mid X_j]
+=\lambda^{d-j}x_{X_j}$. The stopped process is therefore a martingale.
+Let $2b_i$ be the forward gap to the next prefix ray,
+with zero at ties. In row $i$'s frame, test it with
+$\Re+\tan(\min(b_i,s))\Im$, where $0<s<\pi/2$. A surviving mark
+scores at most its modulus because there is no prefix ray in
+the open gap. A first exit at step $j+1$ can contribute at most
+$r^{d-j-1}a_{h+1}(\sec s-1)$ in excess. Surviving mass at
+any label is at most one by the column sums. Summing the drifts
+and the exit contributions yields, with $\Delta_0=2\pi t/e$,
+\[
+  U_h+(\sec s-1)a_{h+1}N_h\ge
+   \frac{r^d}{1+r+\cdots+r^{d-1}}
+   \left[\sin(\Delta_0)\sum_{i\le h}a_i\tan(\min(b_i,s))
+         -h\mu_h(1-\cos\Delta_0)\right]_+ .
+\]
+The gap sum bound and \eqref{eq:budget} turn this into
+\begin{equation}\label{eq:stopped}
+          G_h N_h\le R_h/s_h\le A N_h+B_0 ,
+\end{equation}
+for the explicit prices $A=I/(h^2-9(9.87)/2)$ and
+$B_0=I B'(t)$ of \win{FLOW.txt}{\texttt{FLOW}, Section 3}.
+In detail, if
+\[
+ \epsilon_0=\frac{Z-1}{(1+1/\sqrt V)^2},\qquad
+ c_0=(1-dE)(1-19.74/(3e^2))
+       \left[1-\frac{(hT-1)_+/4+\epsilon_0}{1-\epsilon_0/2}\right]_+,
+\]
+then $B'(t)=[hX(t)-(c_0t/e-ht^2/e^2)/d]_+$.
+If $G_h>A+B_0$, use $N_h\le R_h/(s_hG_h)$ in
+\eqref{eq:stopped} to obtain
+\[
+         R_h/s_h\le\frac{B_0G_h}{G_h-A}\le A+B_0.
+\]
+Call a cut \emph{active} if its drop exceeds $A+B_0$.
+The radial loss bound at the first active cut then
+restricts the cost available to all subsequent cuts
+in the interval.
+
+A draw that preserves many active cuts traps many disjoint
+sets of labels. We bound their combined angular cost by
+moving marks into a disk of radius $z_*>0$.
+Let $\mathcal Rv=v\min(1,z_*/|v|)$, with $\mathcal R0=0$,
+be the radial projection onto that disk. Its convex potential is
+\[
+     \Phi(v)=\frac{2\ip{\mathcal Rv}{v}-|\mathcal Rv|^2}{2z_*}.
+\]
+The projection inequality gives
+$\Phi(u)-\Phi(v)-\ip{\mathcal Rv}{u-v}/z_*
+\ge |\mathcal Ru-\mathcal Rv|^2/(2z_*)$.
+The expected prefix deficit of $\Phi$ is at most the deficit of
+the radii since $\Phi$ is increasing and $1$-Lipschitz in radius.
+Take the interval from the first active cut $i$ to
+an end $h$, with span $j=h-i$. Sum this inequality over
+rows $i+1,\dots,h$, testing against the row marks
+rotated by $\alpha+q_*$ turns.
+The expected squared displacement cost is at most
+$I(L_*+j q_*^2)$, where
+$L_*=\min(hX,R_i/I+jX)$ and $X\ge X(t)$.
+
+If $\ell$ active cuts are preserved, each consecutive pair
+$b<c$ traps the invariant set $\{b+1,\dots,c\}$.
+There are $(\ell-1)_+$ disjoint such blocks.
+Assume
+$\dist(m(\alpha+q_*),\mathbb Z)\ge u>0$ for every
+$1\le m\le j$. In each block, telescope around the cycle
+of its first mark, whose modulus is at least $z_*$.
+A cycle of length $m$ then costs at least
+$I z_* k_*u^2/m$, where
+$k_*=\max(.4,1-9.87u^2/3)$. This uses the chord between
+the first projected mark and its rotated return, and
+Cauchy--Schwarz along the cycle. Block lengths sum to at most
+$j$, so
+\[
+         \mathbb E(\ell-1)_+^2\le
+             \frac{j(L_*+j q_*^2)}{z_* k_* u^2}.
+\]
+Writing the right side as $t_0$ gives
+$\sum p_i=\mathbb E\ell\le1+\min(t_0,\sqrt{t_0})$
+over the active cuts. The two bounds use integrality
+and Cauchy--Schwarz, respectively.
+At the end of the vector, certain preservation of the
+full set supplies one of these cuts. The argument
+therefore also bounds the \emph{tail}, the labels
+beyond the current prefix, even when some marks vanish.
+
+\paragraph{Adjacent breaks.}
+Preservation is costly across several cuts, but adjacent
+breaks also impose a shared cost. Accounting for it
+improves the bound on a run of cuts with sufficiently
+large angular mismatch before tilting.
+The finite calculation uses the sufficient conditions
+\[
+ \nu_h(t_*)\ge \frac{2h}{de},\qquad
+ \eta\nu_h(t_*)^2\ge2h^2X(t_*).
+\]
+The radial bound \eqref{eq:env} and the Lipschitz bound on $\nu_h$
+then make the preserving cost at least twice the
+available budget throughout the sector. Hence
+$R_h\le h\mu_h E(1-2p_h)$ and hence $p_h\le1/2$.
+To quantify the extra radial cost of adjacent breaks, put
+$D_{ij}=\min(i,j)-|P([i])\cap[j]|$ for $[i]=\{1,\ldots,i\}$.
+The radial deficit at $i$ is $\sum_jD_{ij}(a_j-a_{j+1})$.
+If cuts $i$ and $i+1$ both break, then
+$D_{i,i+1}+D_{i+1,i}\ge1$. With neighboring gap products from
+these terms, summing squares and taking expectations cancels
+the $p_i$ in the bound. For a run $[b_0,h]$ satisfying these conditions, the result is
+\[
+       \frac{\widetilde a_{b_0}-\widetilde a_{h+1}}{s_{b_0}}
+                         \le \frac E2\left(\sum_{i=b_0}^h i+h\right).
+\]
+The bound halves the individual radial rate, at the
+expense of one endpoint charge. The probability
+allocation and the sum of squares argument are in
+\win{FLOW.txt}{\texttt{FLOW}, Sections 4--5}.
+
+\subsection{Finite prefix induction}
+\label{sub:finite-induction}
+We can now turn the gap bounds into a lower bound
+at the next coordinate. Each grouped cost was measured
+in units of the root mean square $s_b$ at its starting
+prefix. Retaining this scale lets the induction use
+the grouped estimate directly.
+For $90\le N\le191$, retain decreasing lower bounds $f_i$ on
+$\widetilde a_i$ and upper bounds $\sigma_i$ on $s_i f_i/\widetilde a_i$.
+Start at $H$ through $1+\lfloor1/T\rfloor$. A bound $Q_*$ on
+$(\widetilde a_b-\widetilde a_{h+1})/s_b$ gives
+$\widetilde a_{h+1}\ge(\widetilde a_b/f_b)(f_b-\sigma_b Q_*)$.
+Use the best allowed single-cut, packet or run bound, capped at
+$f_h$. For its start $b$, put $f=f_{h+1}$ and take
+\[
+      \sigma_{h+1}^2
+       =\frac{b\sigma_b^2+(h-b)(f_b/H)^2+(f/H)^2}{h+1}
+\]
+with outward rounding. This follows by splitting the mean
+square before and after rank $b$ and using
+$f/\widetilde a_{h+1}\le f_b/\widetilde a_b$ and $a_i\le \widetilde a_i/H$.
+At each step use
+\[
+ V\le\left(\frac1h\sum_{i\le h}f_i^2\right)^{-1},
+ \qquad
+ Z\le
+ \min_{u\in\{.98,.90,.80\}}
+ \left(1+\frac{1}{2uh}\sum_{i\le h}
+             \max\{(1-u)^2,(f_i^2-u)^2/f_i^2\}\right)^2.
+\]
+The bound on $Z$ uses the arithmetic--geometric mean inequality on $s_h^2$ and
+$u^2h^{-1}\sum a_i^{-2}$, followed by convexity of
+$v+u^2/v$ on $[f_i^2,1]$. Together with the rank and spectral bounds, these estimates
+verify the hypotheses of \eqref{eq:tilt} or \eqref{eq:axis}.
+Either estimate excludes the full prefix.
+
+\subsection{Uniform prefix induction}\label{sub:uniform}
+The number of coordinates grows with $N$, but the
+rescaled index $s=h/a_*$ stays in $(0,2)$, where
+$a_*=\min(M,e)$. Bounding how often each charge can
+occur in this interval gives one calculation valid
+at arbitrarily large orders.
+
+Let $f(s)$ be a decreasing piecewise constant floor for
+$\widetilde a_i$ at $s=(i-1)/a_*$.
+A \emph{price} here is an upper bound on the scaled drop
+$a_*(\widetilde a_h-\widetilde a_{h+1})$ or on a grouped
+sum of such drops. A \emph{visit} is an index at which
+that price is charged. Suppose successive charges of one
+type are at least $j$ positions apart and at least
+$\delta_*>0$ apart in $s$. In any left-open time interval
+of length $x>0$, the number of visits divided by $a_*$ is at most
+\begin{equation}\label{eq:clock}
+   \mathcal N(x)=\min\!\left\{
+      \max\!\left(\frac{k}{A},\left(1+\frac1k\right)\frac{x}{j}\right),
+      \frac{\lceil x/\delta_*\rceil}{A}\right\},
+   \qquad k=\lceil Ax/j\rceil ,
+\end{equation}
+where $A\le a_*$ is fixed on the parameter box. Omit the
+second term if $\delta_*=0$ and set $\mathcal N(0)=0$. For at most $k$ visits, division by $a_*$ gives a count
+at most $k/A$. For $m>k$ visits, their separation gives
+$(m-1)j<a_*x$. A price increase of $c_*$ starting at
+time $l$ and expiring at $s_*$ thus costs at most
+$c_*\mathcal N((\min(y,s_*)-l)_+)$ through time $y$. This charges
+each increase only for the visits that can use it.
+
+Divide the normalized rank interval into $112$ equal
+subintervals, called cells. To price one cell $(l,l+w]$,
+use a prospective radius floor
+$z_*=(f(l)^2-K_{\max}w/l)^{1/2}$. Verify the moment hypotheses using this prospective floor.
+There are fewer than $a_*w$ cuts before any later rank
+in the cell. Induction with the chord bound
+\eqref{eq:axis} then limits each squared-radius drop
+to $K_{\max}/(a_*l)$, keeping the radius above $z_*$. The moment bounds
+follow from integral averages of the decreasing
+squared floors and increasing reciprocal fees. After pricing
+the cell, the permanent floor is $H$ minus the cumulative
+price increases weighted by \eqref{eq:clock}. This is
+a floor for every integer rank represented by the cell.
+In a residue-return box use
+$y=(s^2X_{\rm sc}/(\eta\nu)-\nu)_+/2$ with
+$X_{\rm sc}=a_*^2X(t)$. The positive part vanishes beyond
+a finite residue threshold, providing a finite list
+of excess prices. In the packet boxes the spacing is
+the packet length, and the preceding bound on $\sum p_i$ limits its total
+excess price. Table~\ref{tab:clock} gives the outward
+extrema. Each cell and end extension checks the joint condition
+on $h a_h^2$ and $V$.
+
+\paragraph{Parameter cover.}
+The ratios $u=d/a_*$, $v=e/a_*$ and $m=M/a_*$
+place the admissible geometry in bounded intervals.
+For packet prices, where $d/a_*\le1/8$, divide $d$
+into consecutive ranges starting at
+\[
+                2,3,4,5,7,11,15,18,21,24,
+\]
+with the last range unbounded. For a range $D\le d\le F$,
+use $A=\max(193-F,8D)$ and $U=\min(1/8,F/A)$.
+For the unbounded range use $A=8D$ and $U=1/8$.
+These are bounds $A\le a_*$ and $u\le U$ because
+$a_*+d=N+1\ge193$. The price formulas are in
+\win{CLOCK.txt}{\texttt{CLOCK}, Section 3}.
+
+For $u>1/8$, exactly one of $M=a_*$ and $e=a_*$
+holds. They are unequal since $\gcd(d,e)=1$.
+If $M=a_*$, then $u=1/k$, $1\le k\le7$, and
+$1\le v\le1+1/k$. Split the $k=1$ range at
+$v=9/8$ and $3/2$, producing nine boxes.
+If $e=a_*$, then $v=1$, $2\le k\le8$ and
+$1/k\le u\le1/(k-1)$. Split $k=2$ at $5/8$ and
+$3/4$, and $k=3$ at $5/12$, producing ten boxes.
+For each such box $u_0\le u\le U$, one can take
+\[
+        D=\left\lceil\frac{193u_0}{1+u_0}\right\rceil,
+        \qquad
+        A=\max\{D/U,193/(1+U)\}.
+\]
+The two incident-side estimates give the prices of
+\win{CLOCK.txt}{\texttt{CLOCK}, Section 4}.
+This accounts for all $19$ residue-return boxes.
+
+The scaled radial bound uses $X_{\rm sc}=a_*^2X(t)$.
+In each box it gives $1-r\le I W_*/(d a_*^2)$
+with $W_*\le.376$ for $d=2$ and $W_*\le.501$ otherwise.
+The root separation bounds used in the chord estimate are
+\[
+   d|1-\lambda|\ge3.6,\qquad
+   z\ge
+   \begin{cases}
+       .314\,a_*,&d=2,\\
+       .19\,a_*^2,&d\ge3.
+   \end{cases}
+\]
+They imply $f_0\le1/30$ and
+$7.3L^2+.4hf_0<K_0-10$, with $K_0=11.2$ for $d=2$
+and $K_0=10.1$ otherwise. Thus take
+$K_{\max}=K_0+22/15$ in the prospective floor.
+The same cell verifies $V\le1.305$, $Z\le17/15$,
+$h a_h\ge37$, and $h a_h^2\ge24+128(V-1.18)_+$.
+The floor starts after the guaranteed hull vertices.
+For the nine bounded packet ranges, the full prefix can
+fall beyond the chosen time endpoint by at most $1/A$.
+Extend the last certified floor constantly over that
+length when bounding the moments, then check the full
+prefix. These are the nine \emph{end extensions}.
+All $112$ cell updates and these extensions satisfy the
+joint conditions in \win{clock.py}{\texttt{clock.py}}.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Charge rule & Boxes & Cells & $h a_h^2\ge$ & $V\le$ & $Z\le$\\
+\midrule
+Packets & $10$ & $1{,}120$ & $29.997330$ & $1.158394$ & $1.132158$\\
+Residue returns & $19$ & $2{,}128$ & $55.264270$ & $1.298480$ & $1.127807$\\
+\bottomrule
+\end{tabular}
+\caption{Outward rank and moment bounds in the uniform calculation.}
+\label{tab:clock}
+\end{table}
+
+\section{Fourier exclusions and assignment certificates}\label{app:fourier}
+At small orders, the cycle calculation reduces exteriority
+to finitely many alternatives for the marks.
+Each \emph{case} consists of quadratic inequalities on
+$x$ and a convex polygon enclosing $\lambda$.
+The inequalities record the cycle modes and arrows
+required by Section~\ref{sec:tests}. A positive definite
+certificate will exclude each such case.
+
+For each actual order in Table~\ref{tab:fourier}, restrict
+$\conv U_n$ to the sector and intersect it with the
+exterior half-planes of the facing sides. The closure
+is a polygonal \emph{cell} containing any exterior
+witness in the case. Its vertices are intersections of
+the side lines and the sector boundary.
+Using the sides at the actual order gives the correct
+cell for each test before or after a third-side change.
+
+A mode with zero coefficient $C-\Re(u\e(k/h))$ in
+\eqref{eq:negative} is \emph{neutral}. It can persist
+as $\lambda$ approaches a polygon side, so the prices
+must allow equality there.
+On a regular cycle mode, call a cyclic shift \emph{tight}
+if it attains the side's support value. Choose prices
+that agree exactly with the scores of these shifts.
+
+Express the scores in the selected Fourier coefficients.
+For shift $j$ the row and column prices combine as
+$A+Z_j^*DZ_j$, where
+$Z_j=\operatorname{diag}(\e(jk/h))$ is the action of that
+shift on the selected Fourier indices $k$.
+Agreement on two tight shifts determines the prices
+entry by entry. Shifts giving the same phase on a
+repeated mode have conjugate price conditions.
+Pair arrivals from outside the cycle with missing columns
+and bound them using the remaining positive cycle costs.
+This yields the $50$ \emph{joint assignments} of
+\win{JOINT.txt}{\texttt{JOINT}, Sections 1--4}, each
+a common assignment bound on the selected modes.
+The other cases identify an arrow exceeding its price
+in a second permutation, as in Section~\ref{sec:tests}.
+Each resulting system of quadratic constraints is
+excluded by the following certificate.
+
+\begin{lemma}[Assignment certificate]\label{lem:certificate}
+Let $X$ be the $n\times(n-1)$ matrix whose first
+$n-1$ rows form $I_{n-1}$ and whose last row is
+$-\mathbf1^{\mathsf T}$. Write $x=Xy$, $y\ne0$.
+Suppose a case has $y^*H_s y\le0$ and
+$\lambda\in\conv Z_0$ for a finite set $Z_0$.
+Either of the following certificates excludes the case.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item A nonnegative combination of the $H_s$ is positive definite.
+\item There is a complex $n\times(n-1)$ matrix $W$ and
+Hermitian $(n-1)\times(n-1)$ prices $A_i,D_j$ such that
+each matrix below becomes positive definite on adding
+its own nonnegative combination of the $H_s$:
+\begin{align}
+ A_i+D_j-\Her(W_i^*X_j),&\qquad 1\le i,j\le n,\notag\\
+ \Her(zW^*X)-\sum_i(A_i+D_i),&\qquad z\in Z_0 .
+ \label{eq:price}
+\end{align}
+Here $W_i,X_j$ are rows and $\Her(S)=(S+S^*)/2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+A positive definite nonnegative combination of the
+$H_s$ contradicts $y^*H_s y\le0$.
+Under (ii), the forms in \eqref{eq:price} are strictly
+positive on $y$ even before the combinations are added,
+because each added form is nonpositive there.
+Evaluating on $y$ and averaging the first family
+against $B_{ij}$ gives
+\[
+     \Re((Wy)^*Bx)<\sum_i y^*(A_i+D_i)y.
+\]
+Summing the second family against convex weights for $\lambda$
+gives
+\[
+     \sum_i y^*(A_i+D_i)y<\Re((Wy)^*\lambda x).
+\]
+The unit row and column sums give the common middle term.
+Together the inequalities contradict $Bx=\lambda x$.
+\end{proof}
+
+\paragraph{Verification of strictness.}
+The certificate requires strict positivity of the exact
+matrices. A numerical search proposes the prices and the
+nonnegative coefficients, or \emph{multipliers}, of the
+forms $H_s$. The verifier reconstructs each hypothesis
+and checks positivity by integer operations with
+explicit bounds on the trigonometric inputs. In
+\win{verify.py}{\texttt{verify.py}}, evaluate Machin's identity
+\[
+           \pi=16\arctan(1/5)-4\arctan(1/239)
+\]
+with $24$ alternating terms per arctangent. This bounds
+$\pi$ within $2\cdot10^{-24}$. After angle reduction, the cosine
+series through degree $48$ has remainder less than $10^{-30}$.
+Together with grid rounding this gives error less than
+$10^{-22}$ per real component. Inverse square roots come
+from integer bounds. For a required reciprocal of a sine, cosine, or
+$2\times2$ determinant used to intersect side lines,
+the denominator is greater than $.24$ in absolute value
+after accounting for error.
+
+The basic trigonometric and algebraic quantities have
+modulus at most one and absolute error below $10^{-21}$.
+Define a polynomial's \emph{mass} as the sum of absolute
+coefficients. Expanding products in the input errors
+gives reconstruction error below $10^{-12}$ for degree
+at most eight and mass at most $10^8$. The degree and mass bounds in
+\win{PAPER.txt}{\texttt{PAPER}, Appendix B}
+apply to the reconstructed hypotheses as well as to the
+price forms. In particular, if $\mu_*$ is the largest
+multiplier sum for any one form and $w_*$ bounds the real
+and imaginary components of $W$, the replay checks
+$1000\mu_*+160w_*\le10^8$. A zero mode cost is recognized by equality of its angles
+modulo a full turn. The signs of the other costs are
+decided from their enclosing rational intervals.
+
+For the price matrices, build the upper triangular entries at
+grid scale $10^{12}$ and complete them by conjugation.
+Subtract $(10^7+2m)I$ in these units when the dimension
+is $m$. The $10^7$ reserve pays for reconstruction error and
+$2m$ pays for grid rounding.
+Remove one row and column at a time using
+\[
+  \begin{pmatrix}A&b\\b^*&p\end{pmatrix}>0
+       \quad\Longleftrightarrow\quad
+             p>0\ \text{ and }\ A-bb^*/p>0 .
+\]
+The matrix $A-bb^*/p$ is the \emph{Schur complement},
+and $p$ is the pivot.
+Round each component of the quotient down, then subtract
+$2kI$ at the new dimension $k$. The result bounds the
+exact Schur complement from below in Hermitian order,
+since the component errors have operator norm at most
+$2k$. Positive pivots through dimension zero therefore
+certify strict positivity.
+For the two-form combinations and auxiliary Fourier
+inequalities, exact leading principal minors provide
+an alternative positivity check.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}rlrrr@{}}
+\toprule
+Order & Pairs $d:e$ & Joint & Rows & Strict checks\\
+\midrule
+$6$ & $2:5,3:4,3:5,4:5$ & $3$ & $81$ & $2{,}597$\\
+$7$ & $2:7,3:5,4:5,4:7$ & $5$ & $209$ & $9{,}298$\\
+$8$ & $2:7,3:7,3:8,4:5,5:6$ & $8$ & $259$ & $12{,}819$\\
+$9$ & $2:9,3:7,5:6,5:7,5:8,5:9$ & $11$ & $491$ & $28{,}696$\\
+$10$ & $2:9,3:8,4:7,5:6,6:7$ & $7$ & $431$ & $35{,}672$\\
+$11$ & $2:11,3:10,3:11,4:9,4:11,5:7,6:7,6:11$ &
+  $14$ & $1{,}521$ & $187{,}241$\\
+$12$ & $2:11,5:8$ & $1$ & $248$ & $36{,}331$\\
+$13$ & $5:9$ & $1$ & $243$ & $41{,}646$\\
+\midrule
+& $35$ sectors & $50$ & $3{,}483$ & $354{,}300$\\
+\bottomrule
+\end{tabular}
+\caption{Fourier sectors at the actual tested order. Rows include
+joint assignments. Additional matching checks and auxiliary
+Fourier inequalities are counted separately.}
+\label{tab:fourier}
+\end{table}
+
+\paragraph{Case construction.}
+The certificate is valid only with the hypotheses of its
+case. The following modules reconstruct those hypotheses
+and supply the auxiliary inequalities.
+For orders $6$ through $10$ use
+\win{UNIFIED.txt}{\texttt{UNIFIED}} and
+\win{UNIFIED-10.txt}{\texttt{UNIFIED-10}}. These give the cycle-mode case decompositions and the
+assignment inequalities, including contributions from
+labels outside the selected cycles.
+At order $11$ use, in the order of the pairs in
+Table~\ref{tab:fourier},
+\win{BALANCE-11.txt}{\texttt{BALANCE-11}},
+\win{THIRDS.txt}{\texttt{THIRDS}} with
+\win{TRIPLE.txt}{\texttt{TRIPLE}} for both third-root sectors,
+\win{FOURTHS.txt}{\texttt{FOURTHS}} for the two fourth-root
+sectors, then \win{RELAY.txt}{\texttt{RELAY}},
+\win{SIXTHS-7.txt}{\texttt{SIXTHS-7}} and
+\win{SIXTHS-11.txt}{\texttt{SIXTHS-11}}. Keep the $11$-gon
+side in the hypotheses of \texttt{SIXTHS-7} even though
+the price vertices can use the enclosing larger triangle.
+For cases involving three third-root modes at ten and
+eleven, keep the auxiliary Fourier coefficient bound
+of \texttt{UNIFIED-10}, Section 7, using the directions
+specified there. At $12$ and $13$ use
+\win{BALANCE-12.txt}{\texttt{BALANCE-12}},
+\win{RINGS-8.txt}{\texttt{RINGS-8}},
+and \win{PENTAGONS-13.txt}{\texttt{PENTAGONS-13}}. Use the
+price lemma of \win{RINGS-9.txt}{\texttt{RINGS-9}} but
+generate the cases in the current sector.
+The \texttt{BALANCE} cases use $5{,}442$ additional
+checks of quadratic bounds for matchings and the three
+auxiliary Fourier inequalities in
+\win{PROOF.txt}{\texttt{PROOF}}. Those prerequisites
+are local inequalities on Fourier coefficients.
+The current checker generates and checks every Fourier case in
+the table, including the displayed arithmetic reserve.
+
+\section{Finite coverage and exact verification}\label{app:ledger}
+Each sector needs a valid exclusion at its actual order.
+The index and source revisions below specify this
+coverage. A \emph{replay} reruns an exact checker
+on the fixed inputs.
+
+\subsection{Enumeration of boundary changes}
+The Farey pairs in \eqref{eq:farey} enumerate every sector
+at one order. Enumerating instead the next root to change
+its boundary groups all the unchanged orders together. At $t_0=N+1$ take
+$\e(j/t_0)$, $1\le j<t_0$, and put $g=\gcd(j,t_0)$.
+A \emph{split} inserts a new root between the old endpoints.
+Here $g=1$. Up to reflection keep
+$2\le j<t_0/2$. If $q=j^{-1}\pmod {t_0}$, the parent
+denominators are $q$ and $t_0-q$. The omitted outermost
+split has denominator one. A \emph{multiple change} adds a larger polygon with an
+old endpoint as vertex. Here $g>1$, so use all $j$. Set $d=t_0/g$, $p=j/g$ and
+$e=t_0-(p^{-1}\bmod d)$. This gives the forward old
+neighbor of $p/d$ and accounts for both sides up to reflection.
+Let $\varphi(t_0)$ count the integers from $1$ to $t_0$
+coprime to $t_0$. There are $\varphi(t_0)/2-1$ splits
+and $t_0-1-\varphi(t_0)$ multiple changes. A test just before
+a third side is added is attached to $j=t_0-2$ at even $t_0$
+and to $j=3$ also when $t_0=8$. That earlier test is at
+$t_0-2$. In particular the indices distinguish the block end
+from the actual order at a change.
+
+For a direct check at each original order, enumerate
+all coprime pairs satisfying \eqref{eq:farey}.
+After identifying reflections and removing the first chord,
+the number is $\tfrac12\sum_{k\le n}\varphi(k)-1$.
+Group them by $(N,d,e)$ or transfer to the next even cutoff
+as in Section~\ref{sec:completion}. The exact roster in
+\win{roots.py}{\texttt{roots.py}} uses the inverse
+construction and independently compares the incidences.
+The $6$--$25$ ledger in
+\win{paper.py}{\texttt{paper.py} \texttt{--index}} splits
+the groups where the polygon boundary changes. It computes
+the original order interval for each test and removes each
+incidence from the roster once. It also checks the transfer
+inequalities for the added polygons against the two original
+sides. These comparisons prove that the selected tests leave
+no sector unassigned.
+
+\subsection{Finite proof inputs}
+For each indexed exclusion, retain the bounds and
+parameter choices under which its proof was established.
+The dependencies of Proposition~\ref{prop:finite}
+are linked below at fixed Git commits.
+
+The \href{\repo}{companion repository} includes the proof
+sources in three frozen directories and gives the original
+file identities in \texttt{PROVENANCE.json}.
+The commands in \href{\repo/blob/submission-draft-v1/REPRODUCING.md}
+{\texttt{REPRODUCING.md}} run these copies directly.
+
+The upper-order and Fourier proofs use the
+\win{PAPER.txt}{all-order composition at \texttt{e18245e9}}.
+For the earlier cut proofs, let T denote
+\texttt{0bdcfc09} and H denote \texttt{32f9b506}
+in \texttt{notes/stopped-angular-cuts}.
+The monospaced names below identify the linked proof
+files, checkers, and settings.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rllr@{}}
+\toprule
+End orders & Method & Proof input & Groups used\\
+\midrule
+$40$--$89$ & Half-turn forward bound &
+ \win{HALFTURN.txt}{\texttt{HALFTURN}} with \win{bridge.py}{\texttt{bridge.py}} & $1{,}399$\\
+$40$--$89$ & Finite angular proof &
+ \cut{PM-FROM-40.md}{\texttt{PM-FROM-40}, T} & $781$\\
+$29$--$39$ & One chord test &
+ \cut{ONE-CHORD-TEST-FROM-TWENTY-NINE.md}{\texttt{ONE-CHORD-TEST}, T} & $253$\\
+$26$--$28$ & Selected radial prefix &
+ \cut{SELECTING-A-RADIAL-PREFIX.md}{\texttt{SELECTING-A-RADIAL-PREFIX}, T} & $49$\\
+$23$--$25$ & Selected radial prefix &
+ \cut{SELECTING-A-RADIAL-PREFIX.md}{\texttt{SELECTING-A-RADIAL-PREFIX}, T} & $30$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The finite cut arguments use the angular budget in
+\eqref{eq:budget} with the rescaling and estimates of \cut{SMALL-ORDERS.md}{\texttt{SMALL-ORDERS}}
+and \cut{THROUGH-TWENTY-NINE.md}{\texttt{THROUGH-TWENTY-NINE}}.
+For example, a trial gap $g>l>1-H$ identifies a prefix
+containing all vertices. A stopped return simultaneously
+bounds the expected radial loss and the omitted mass.
+Here the omitted labels form a \emph{band}, and a
+permutation that stays within this band has cycle lengths
+at most its size. Let $R$ bound the radial loss of the
+selected prefix, let $S$ be the sum of squared omitted
+radii, and let $1-c$ bound the projection of the convex
+hull of these possible permutation roots in a chosen
+direction. The band test uses
+\[
+                  [c(1-R/l)-o]S\le a_{h+1}R
+\]
+when the eigenvalue's projection in that direction is
+at least $1-o$. The prefix test uses
+$\Pj_h$ only after certifying $a_h>0$. This distinction
+is essential before an additional side appears. The
+calculation checks all angle panels of each selected group.
+For the half-turn forward bound keep the B2--B4 estimates of T.
+For the one-chord test keep the denser setting at $(29,2,29)$.
+
+The common tests apply to every last block from $26$ onward.
+Below $26$ the exceptions are all blocks ending from $6$
+through $22$, all ending at $23$ except
+$(8,17),(12,17),(12,19),(12,23)$,
+only $(2,23),(4,21),(12,13)$ ending at $24$, and
+$(13,14),(13,15)$ ending at $25$.
+These are $160$ blocks. Including their $11$ before-change
+tests, Appendix~\ref{app:fourier} discharges $35$ and the
+following finite cut inputs from H discharge $136$.
+
+\begin{description}[leftmargin=2.2em,style=nextline]
+\item[Order 12.]
+\hist{DIRECT-12.txt}{\texttt{DIRECT-12}} for $(3,10),(4,9)$ and
+\hist{SIX-SEVEN-12.txt}{\texttt{SIX-SEVEN-12}} for $(6,7)$.
+\item[Order 13.]
+\hist{NEGATIVE-PHASE-13.txt}{\texttt{NEGATIVE-PHASE-13}} for $(2,13)$,
+\hist{FIXED-TAIL-PHASE.txt}{\texttt{FIXED-TAIL-PHASE}} for $(3,11)$,
+and \hist{THREE-NORMALS-13.txt}{\texttt{THREE-NORMALS-13}} for $(7,8)$.
+Use \hist{SEVEN-NINE-COVER.txt}{\texttt{SEVEN-NINE-COVER}}
+and \hist{SEVEN-TEN-13.txt}{\texttt{SEVEN-TEN-13}} for $(7,9)$ and
+$(7,10)$. Use \hist{THREE-SEVENS-13.txt}{\texttt{THREE-SEVENS-13}}
+for $(7,11)$, $(7,12)$, and $(7,13)$.
+Follow \win{ORDER-13.txt}{\texttt{ORDER-13}}, Section 3, including
+\texttt{extra919}, the $.625$ boundary, and the complementary
+regions of $(7,9)$.
+\item[Orders 14--21.]
+Use the direct parts of the corresponding \texttt{ORDER-}$n$
+proofs at H, starting with \hist{ORDER-14.txt}{\texttt{ORDER-14}}.
+Keep \texttt{test896}, the overlapping hull-vertex-count
+cases at $18$,
+the \hist{PREFIX-CYCLE.txt}{\texttt{PREFIX-CYCLE}}
+normalization in Section 3, and both direct cases in
+\hist{TWENTY.txt}{\texttt{TWENTY}}.
+\item[Orders 22--25.]
+At $22$ use \hist{BACKWARD.txt}{\texttt{BACKWARD}} with
+\hist{DESCENT.txt}{\texttt{DESCENT}} and
+\hist{ROTATION.txt}{\texttt{ROTATION}}.
+At $23$ use \hist{TWO-POINT.txt}{\texttt{TWO-POINT}}. At $24$
+and $25$ use \hist{CHAIN-ENERGY.txt}{\texttt{CHAIN-ENERGY}}
+and \hist{ODD-BLOCKS.txt}{\texttt{ODD-BLOCKS}}.
+\end{description}
+
+The direct cut proofs use the same radial and angular budgets
+with additional restrictions available at small ranks.
+For example, in the backward test suppose two cuts $i<j$
+have gaps at least $X_0,Y_0>0$ and their intervening block
+costs at least $Y_0$ when both cuts are preserved. Every draw
+breaks at least one cut or pays that angular cost. Therefore
+\[
+  1\le \frac{R_i}{X_0}+\frac{R_j}{Y_0}
+          +\frac{U_j-U_i}{Y_0}
+    \le E\mu_i\left(\frac{i-w_i}{X_0}+\frac{j-w_i}{Y_0}\right),
+  \qquad w_i=\frac{U_i}{E\mu_i}.
+\]
+The term $U_j$ cancels by \eqref{eq:budget}.
+Since $\mu_i\le1$, the two hypothetical gaps bound
+the angular loss at every earlier cut:
+$w_l\le(iY_0+jX_0-X_0Y_0/E)/(X_0+Y_0)$ for $l\le i$.
+Near the negative axis, an odd preserving block also constrains
+the costs on breaking draws. One odd cycle must wind around
+the circle of directions modulo $\pi$. Its antipodal errors
+cover the spacings of that circle, so a small cost on
+preservation forces the spacings to be close to equal. The
+resulting spacing bounds give a cost for rows staying inside
+on a breaking draw. The estimates in \texttt{BACKWARD} and \texttt{ODD-BLOCKS}
+use these restrictions to strengthen the local radius bounds.
+
+The four earlier tests before a third side are Fourier cases
+at actual orders $6$ for $(3,5),(4,5)$, $8$ for $(5,6)$, and
+$10$ for $(6,7)$. The other seven have
+$d=n/2+1$ and $e=d+1$ at the actual order $n$.
+At $12$ use \hist{FIRST-ROOT-RATIOS.txt}{\texttt{FIRST-ROOT-RATIOS}},
+Sections 1, 2 and 4, with \texttt{step1199} index 4.
+At $24$ use the full actual-order checker.
+At $14$ use \hist{EIGHT-NINE-15.txt}{\texttt{EIGHT-NINE-15}},
+Section 2, with \texttt{guard824} and only the final zero
+removed. At $16$ use \hist{ORDER-17.txt}{\texttt{ORDER-17}},
+Section 2, with \texttt{guard543}. At $18$ use the zero
+branch of \hist{COMPATIBILITY.txt}{\texttt{COMPATIBILITY}}.
+At $20$ use \hist{ORDER-21.txt}{\texttt{ORDER-21}},
+Section 6, with \hist{BANDS.txt}{\texttt{BANDS}}. At $22$
+use \texttt{TWO-POINT} at $23$ with \texttt{DESCENT}.
+Keep the horizon and constants of these stronger arguments
+when a zero has been appended. The original matrix and
+the padded matrix have the same eigenvalue, and each
+permutation in the padded law fixes the zero labels.
+
+\subsection{Verification commands}
+From the public companion repository, the packaged commands are
+\begin{verbatim}
+python3 -I -S -B tools/verify.py inventory
+python3 -I -S -B tools/verify.py geometry
+python3 -I -S -B tools/verify.py index
+python3 -I -S -B tools/verify.py fourier
+python3 -I -S -B tools/verify.py upper
+python3 -I -S -B tools/verify.py bridge
+python3 -I -S -B tools/verify.py selection
+python3 -I -S -B tools/verify.py chord
+python3 -I -S -B tools/verify.py legacy-cuts
+\end{verbatim}
+The index entry point reads the exact vendored receipt files
+in place of fetching their original Git blobs.
+The finite checkers also support individual cases or shards,
+as described in \href{\repo/blob/submission-draft-v1/REPRODUCING.md}
+{\texttt{REPRODUCING.md}}.
+The following original commands identify the corresponding
+entry points in the source snapshots.
+
+The geometric and index checks verify coverage.
+The matrix and angular checks verify the exclusions
+assigned to those cases.
+From the root of commit \texttt{e18245e9}, use
+Python 3.10 or later and omit \texttt{-O} and \texttt{-OO}
+so that every assertion is checked.
+\begin{verbatim}
+python3 -I -S -B notes/winner-prices/farey.py
+python3 -I -S -B notes/winner-prices/roots.py
+python3 -I -S -B notes/winner-prices/clock.py
+python3 -I -S -B notes/winner-prices/bridge.py --emit residual
+python3 -I -S -B notes/winner-prices/paper.py --index
+python3 -I -S -B notes/winner-prices/paper.py
+\end{verbatim}
+The first command is a redundant geometric check through
+order $32$. The roots and index commands verify the
+coverage and the case identifiers for the earlier proofs.
+The index reads source files at revision T, which must
+be present in the local Git repository.
+The clock command checks both upper-order ranges. The bridge
+command checks the forward bounds and emits the $781$ residual
+triples, one per line. The final command verifies the Fourier
+cases, arithmetic bounds, two-form inequalities and
+auxiliary Fourier bounds.
+
+
+For the finite cut cases, use the programs at T from
+\texttt{notes/stopped-angular-cuts} with a C++17 compiler.
+\begin{verbatim}
+python3 -X utf8 -I -S -B select1486-replay.py
+python3 -X utf8 -I -S -B one1459-replay.py
+python3 -X utf8 -I -S -B replay1376.py
+\end{verbatim}
+The first command checks all $79$ needed groups using their
+retained settings. For the second, the full replay covers
+$459$ groups, including the $253$ needed ones. Use
+\texttt{roots.py --emit 1459} at \texttt{e18245e9} for
+their list and \texttt{--one N d e} at T to run a single
+group. The third command checks a superset of the needed
+residual groups. To replay only those, intersect its
+\texttt{roster(40)} with the emitted residual list. Retain
+\texttt{guard1376} and the checked source build, and require
+the check to return no open groups in every batch. The older
+scaled calculation in that checker has no role in this
+composition. At H, use the complete commands with the
+listed case proofs at $12$ through $22$, and
+\hist{turn23.py}{\texttt{turn23.py}},
+\hist{odd24.py}{\texttt{odd24.py}}, and
+\hist{odd25.py}{\texttt{odd25.py}} at $23$ through $25$.
+
+\paragraph{Computational evidence.}
+When assembling the proof, the Fourier, upper-order
+and half-turn forward replays, and the lower source
+index, passed on the fixed snapshots. A bounded
+finite-cut replay completed fourteen selection groups, and the
+separate replay of $(27,14,15)$ passed, including the zero-padded
+witnesses before the third side. The other finite cut results
+use the cited proof modules and their recorded exact runs.
+
+\paragraph{AI assistance.}
+AI systems assisted the research and preparation of the manuscript
+and its verification material.
+
+\begin{thebibliography}{9}
+\bibitem{perfect1965}
+H. Perfect and L. Mirsky.
+Spectral properties of doubly-stochastic matrices.
+\emph{Monatshefte f\"ur Mathematik}, 69, 35--57, 1965.
+\href{https://doi.org/10.1007/BF01313442}{DOI}.
+
+\bibitem{mashreghi2007}
+J. Mashreghi and R. Rivard.
+On a conjecture about the eigenvalues of doubly stochastic matrices.
+\emph{Linear and Multilinear Algebra}, 55, 491--498, 2007.
+\href{https://doi.org/10.1080/03081080600899296}{DOI}.
+
+\bibitem{levick2015}
+J. Levick, R. Pereira, and D. W. Kribs.
+The four-dimensional Perfect--Mirsky conjecture.
+\emph{Proceedings of the American Mathematical Society},
+143, 1951--1956, 2015.
+\href{https://doi.org/10.1090/S0002-9939-2014-12412-9}{DOI}.
+
+\bibitem{verbeken2026}
+B. Verbeken and V. Ginis.
+Eigenvalues of doubly stochastic matrices in large orders.
+\href{https://arxiv.org/abs/2611.30905v2}{arXiv:2611.30905v2},
+2026.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,119 @@
+GOAT | (6,7) at eleven: retain the weak mode on the same ring
+============================================================
+14 December 2026. Ordinary PM, computer-assisted proof candidate.
+
+Claim. No eigenvalue of an eleven by eleven real doubly stochastic
+matrix can be exterior to the union of the 6-, 7- and 11-gons
+between 1/7 and 1/6 turns. This is an actual-order proof. In
+particular we use the 11-gon here, not just the 6/7 triangle.
+
+1. Inventory
+------------
+
+Use the argument and notation of SIXTHS-11.txt section 1, now
+with determinant-one endpoints of denominator sum 13 and
+
+  L=pi/6, c=cos(pi/6),    R=3 pi/7, D=cos(pi/7),    t=.56.
+
+The chord and the two support lines give the closed triangle Z.
+Exteriority on the open sector implies both strict projections
+above c,D respectively. Both bounding rays are already covered.
+Thus some permutation has strictly negative cost with mode prices
+
+  g(h,k)=t(c-cos(2 pi k/h-L))+(1-t)(D-cos(2 pi k/h-R)).
+
+Check all signs: precisely (h,1), h=6,...,10, and (11,2) are
+negative. No two such cycles can occur together. Retain all the
+modes on the indicated cycles. The parts of size at most three
+pay >.298 times squared mass, by the same spectral check. Use .298
+on those parts and call the resulting still negative cost F.
+
+   retain        tail                     partitions   price rows
+      6          5 in parts <=3                 5           10
+      6+4        1                              1           16
+      6+5        none                           1           17
+      7          4 in parts <=3                 4           12
+      7+4        none                           1           12
+      8          any partition of 3             3           14
+      9          any partition of 2             2           16
+     10          1                              1           18
+     11          none                           1           12
+
+In every row the profitable coefficient w is nonzero. Use the
+physical common-vector price criterion of RINGS-9.txt section 1
+on F and the further nonpositive forms below. The prices concern
+the actual matrix, not just the selected permutation.
+
+2. Projected shifts
+-------------------
+
+Use the projected test of SIXTHS-11 section 2, also derived in
+RINGS-8 section 2. The mode projection on the active h-cycle is
+W_i=w exp(2 pi i ki/h)/sqrt(h). Use
+
+   h       k     normal psi      shifts
+   6       1        pi/6         1,0
+   7..10   1      3 pi/h         1,2
+   11      2      3 pi/11        1,6
+
+The hypothesis Re(exp(-i psi) lambda)>cos(pi/h) at h=8,9,10
+already follows on the entire triangle: each corner exceeds the
+height by more than .013. At h=11 the intersection corner falls
+short by about .00193. Instead the open sector is contained in
+the angular interval (1/11,2/11) of the 11-gon facet, so use the
+actual exteriority hypothesis. The prices still use all of Z.
+
+The two residues k times the shifts are the endpoints of the
+supporting facet, so their two score sums equal cos(pi/h)|w|^2.
+Their difference of shifts generates the ring. Solve (3) of
+RINGS-9 and take the forced negative defect (4). Rotate its row
+to zero. Check each untied shift, and for each outside arrival
+type check every possible missing active column. A retained
+4- or 5-cycle can be rotated independently; the scalar tail is
+permutable. These are separate types when both occur.
+
+3. Two ratio tests
+-------------------
+
+For 6+5 let p be the pentagon's unitary mode 1. For the 11-cycle
+let p be its own weak mode 1, with w its mode 2. Put r=|p/w|.
+Use the following cuts:
+
+    6+5   .57   .62   .68   .77   .87   1.00   1.15
+     11   .25   .40   .60   .90
+
+Up to the first cut a include |p|^2-a^2|w|^2<=0 in section 2.
+This is ten rows for 6+5, nine for 11. At r>=1.15 for 6+5
+check F with the reverse cap. For 11 the last cut cannot be
+reached, since g(11,2)+.90^2 g(11,1)>.0006 and all other
+modes have positive cost.
+
+On each intervening closed band [l,u] use F and the single disk
+of SIXTHS-11 section 2. There is no specified row in these tests.
+For 6+5 the rotations give all thirtieth roots, hence half width
+pi/30. On the 11-cycle the two modes rotate TOGETHER. The ratio
+changes by exp(-2 pi i/11) per step, so half width pi/11 suffices.
+The six and three disk rows respectively finish the table.
+
+4. Replay
+---------
+
+From the tree root with standard-library Python 3.10 or later:
+
+    python -I -S -B notes/winner-prices/sixths7.py
+
+Inputs alongside: sixths7.json, rings.py, balance.py, verify.py.
+Expected: 19 winning partitions, 127 rows, 15,748 strict checks.
+For untrusted discovery use fit.propose on sixths7.cases() with
+the same mixes by form count as in SIXTHS-11. The determinant
+exceeds .73, all disk cross coefficients are <2.3 and the tie
+recurrences have at most ten steps. The same entry and operator
+error estimates there apply unchanged, in particular <2*10^-8
+per entry versus a 10^-5 diagonal reserve in dimension ten.
+
+Controls: 36 damaged rows and -O/-OO rejected. Numerical checks
+only: independent FFT and least-squares evaluations agreed on
+2,457 values within 2*10^-15. Earlier searches with t=.45 left
+two 11-cycle defects, and a .27 tail rate at .56 was too weak
+in the search at seven and eight. Those trials do not prove
+nonexistence of certificates. No independent audit is claimed.

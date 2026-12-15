@@ -1,0 +1,273 @@
+GOAT | Keep the support axis fixed
+==================================
+15 December 2026. Ordinary Perfect--Mirsky, issue 3, claim 7742780253.
+Research proof for review. One local chord lemma for both ranges of
+clock.py. This is a replacement, not a further condition on HALFTURN.
+
+Two ideas shorten the comparison. Interpolate the ALLOWED maximum
+radius against the minimum one, rather than testing a table of
+prefixes. In the variance identity keep the real support axis,
+not the direction of the mean rotation. The error then sees only
+imaginary displacements in each row's frame. Almost the entire
+radial displacement of each exit is still available.
+
+1. Statement
+------------
+Av=lambda v, A doubly stochastic of size n, 0<|lambda|<1. Order v
+by decreasing modulus and normalize its first h coordinates to mean
+square one. Brackets and squared norms below are sums divided by h,
+also on subsets. Put r_i=|v_i|, rho=r_h, x=1-|lambda|^2,
+
+  V>=r_1^2,  Z>=<r_i^(-2)>,  L=h x/|1-lambda|,
+  2<z<=|1-lambda^2|/x,    f>=3.6(1+Vh/18)/(z(z-1.2)).
+
+Assume
+
+  h>=45,  Z<=17/15,  V<=1.305,  f<=1/30,
+  h rho^2 >= 24 + 128 (V-1.18)_+.                              (1)
+
+If lambda is outside the filled regular h-gon then h<n and, with
+delta=rho-r_{h+1}, Delta=rho^2-r_{h+1}^2,
+
+  h(Delta+.9 delta^2)=h delta(2rho-.1 delta)
+       < K=10+11(Z-1)+7.3 L^2+.4 h f.                          (2)
+
+Write u=8(V-1.18)_+ in [0,1], U=1.18+u/8, R=24+16u, C=.3R.
+Thus V<=U and h rho^2>=R. Put m=<v>, M=<v^2>, s=pi/h<.07,
+c=cos s, g=2s, a=4 sin^2 s. We prove the only pair estimate needed.
+
+2. A winding cycle
+-------------------
+Suppose P permutes the prefix, with angles theta_i of (Pv)_i/v_i
+in [-2.60,2.60] summing to 2 pi. Define
+
+  J=||Pv-v||^2/a,    D=J-1+40|m|^2,
+  tau=||Pv-exp(ig)v||^2/a,    sigma=||Pv-exp(-ig)v||^2/a.
+
+Then
+             J>=5/6,    D>=0,    tau<=C D+3|M|^2.              (3)
+
+Choose a positive-winding cycle, of length qh=(1-t)h. Write
+w_i=r_i r_{P(i)}, p=.131>pi/R, B=s^2+(2/15)(3s^2+2sp+p^2).
+For (d_i,j,b)=(theta_i,1,.35) or (theta_i+g,1.8,4), on any subset
+
+   <2 w_i(1-cos d_i)>/g^2 >= 2j<d_i>/g-j^2<1/w_i>-b B.          (4)
+
+Indeed use slopes y=jg/w_i<=2jp<1/2. For |d|<=pi,
+2(1-cos d)>=2yd-y^2[1+y^2/12+y^4/(40(1-y^2))]. Maximize
+yd+cos d-1: endpoints are negative, the maximum is the integral
+of arcsin from 0 to y. After division by y^2/2 its series in y^2
+has decreasing coefficients 2 binom(2k,k)/(4^k(2k+1)(2k+2)).
+Now 4j^4[1/12+(2jp)^2/(40(1-(2jp)^2))]<b. By AM-GM
+s^2<w_i^(-3)> <= s^2<l_i^3> <= B on the full prefix: expand about
+one with l_i=r_i^(-2)<=h/R, <(l_i-1)^2/l_i><=2/15.
+
+Put A0=1/34, e=2/15+.35B, l=.04+3.24(2/15)+4B-3.3s^2.
+At s=.07, hence throughout, e-A0<.108 and l-A0<.475.
+Use (4) first on the cycle then on all labels. Since g^2>=a,
+
+   J>=1-e+t/U>5/6,   sigma>=4-l-3.3s^2,   tau<=2D+l.
+
+Here tau+sigma=2+2 cos(g)J and 2(1-cos g)J>=3.3s^2.
+If tau<=C D then also D>=0 and we are done. Otherwise D<l/(C-2), so
+t<U(e+l/(C-2))<1/3.
+
+Let Y be the omitted squared mass and W=<1/w_i> on the cycle.
+Then Y<=Ut and 1/2<=q/U<=W<=17/15-t^2/Y<=w=17/15-t/U by
+AM-GM and Cauchy (take 0/0 as zero here). Give the SAME cycle
+radii artificial phase increments pi/(hW w_i). Their sum is pi.
+The auxiliary vector returns to its negative. The shift with a
+minus sign at the wrap has frequencies (2j+1)pi/(qh), so its
+squared difference is at least 4 sin^2(s/(2q))(1-Y). Its angular
+part is at most g^2/(4W). Thus the actual radial energy divided
+by a is at least
+
+                 (1-Y)/(4q^2) - g^2/(4aW),
+
+using sin(s/(2q))>=sin(s)/(2q). Add this to (4) on the cycle
+for BOTH estimates. The coefficient of g^2/a is now at least
+2j d-j^2 W-1/(4W)-b B with d=1,1+q respectively. It is positive
+and decreasing in W, so drop g^2/a. The omitted cycles contribute
+at least Y to sigma: the closest frequency to -g there is zero.
+We can replace W,Y by w,Ut: at j=1.8 the derivative in W is
+<=-2.24 and w-W>=(Ut-Y)/U^2, paying for the increase of Y.
+
+Both estimates therefore gain the correction
+
+  [(1-Ut)/(1-t)^2-1/w]/4 >= A0.
+
+It decreases with U since Uw>=1-t. At U=1.305 check 0 and 1/3:
+after clearing 4(1-t)^2 w the difference is linear minus a positive
+multiple of the convex function (1-t)^2 w. Substitution gives
+
+  D>=t/U-.108,   tau<=2D+.475-(1.8-U)^2 t/U.
+
+In particular
+
+  t < U[.108(C-2)+.475]/[C-2+(1.8-U)^2] < T=.22-.02u.          (5)
+
+3. Two harmonics
+----------------
+On the cycle use Fourier coefficients c_j scaled so their squared
+moduli sum to 1-Y (positive frequency advances by 2s/q). Put
+
+  Lambda_j=sin^2(js/q)/sin^2 s,   Lambda=Lambda_1,
+  W0=Y+|c_0|^2,   D0=Lambda(1-W0)-1+40|m|^2,
+  I(t)=(1-t)^2+.004t,   H(t)=.95 U/(.95-t),   N(t)=2-t-.004-H(t).
+
+Then 1<=Lambda<=1/q^2 and 1/Lambda<=I(t). Indeed sinc decreases,
+and sinc^2(sqrt(x)) has derivative of modulus <=1/3 by integrating
+cosines, so the excess over q^2 is <=(1-q^2)s^2/(3 sinc^2(s/q)).
+Apart from 0,1,-1 all multipliers Lambda_j>=4 cos^2(s/q)Lambda
+>=3.9 Lambda. Thus D is D0 plus the primed energy
+sum' (Lambda_j-Lambda)|c_j|^2 and the omitted energy in J.
+
+For 0<=d<=2, the omitted mean has modulus <=sqrt(U)t, so
+  d W0-40|m|^2 <= d[Ut+(|m|+sqrt(U)t)^2/q]-40|m|^2 <= d t H(t)
+by completing the square. Taking d=Lambda gives D0>=Lambda t N(t).
+
+With b=1/7 we use just
+
+  (C-2)t N(t) > (.475-.18t) I(t)    at t=b,T,
+  C N(b) > 3 I(b) H(b).                                        (6)
+
+Here are all scalar checks for (5),(6). After clearing the positive
+denominator in (5), the four margins at u=0 and u=1 exceed
+
+                 (5)       (6) at b     at T     last
+     0          .005          .014      .009      .27
+     1          .019          .122      .004      .41
+
+All are concave in u. This is immediate by expansion except possibly
+in the third column. There N(T)>0, N(T)'<-.09 and N(T)''<.007 (differentiate
+.95 U/(.73+.02u)). The factor (C-2)T is concave, <=2 with derivative
+>=.76. Thus the product is concave; the subtracted term is a product
+of positive increasing convex functions. The first inequality of
+(6) now holds throughout [b,T] by concavity in t of the left and
+convexity of the right. This excludes t>=b by (5), tau>C D and
+(1.8-U)^2/U>.18.
+
+Thus t<b, N(t)>0 and D>=0. I/N increases since I>=N and
+-N'>=2>=-I'. By (6), C D0>=3t H(t). Taking d=Lambda+3/C<2
+in the completed square also gives W0<=C D0/3. With P1=|c_1|^2,
+P2=|c_{-1}|^2, it follows that
+
+     B0=1-P1-P2 <= C D/3,           tau <= C D/2+4P2/q.
+
+Indeed the positive first multiplier in tau is <=t^2/(q sinc s)^2
+<=t H(t)/2; the negative one exceeds it by at most 4/q by subtracting
+the sine squares. The constant mode costs |c_0|^2. The primed modes
+cost <=3.2 times their primed energy by (sqrt(3.9)+1)/(sqrt(3.9)-1)
+and the triangle inequality. The omitted cost is at most Y plus
+(1+pi t/2)^2 times the omitted J since nonzero chords there are
+at least 4/(th).
+
+Now C D<tau<.475 C/(C-2)<.66, so B0<.22. The negative multiplier
+is >=4c^2>3.98, so P2<.166 and P1>.61. Parseval and Cauchy give
+|M-2c_1 c_{-1}|<=B0, hence
+
+  4P2/q <= (|M|+B0)^2/(q P1) <= 3|M|^2+3 B0^2/(3q P1-1)
+         <= 3|M|^2+.4 C D.
+
+This proves (3).
+
+4. Two draws and one fixed axis
+-------------------------------
+Suppose the prefix is full or (2) fails. Write A as an expectation
+of permutations P. Rotate arrivals on the prefix by the conjugate
+normal to a violated side, giving X with E X=lambda' v, Re lambda'>c.
+Let ell be expected exits divided by h, Gamma=1-E||X||^2. Then
+
+  9 ell/h <= Gamma,   |(1-lambda)m|<=2 sqrt(V) ell,
+  |E<(Pv)^2>-M|<=2V ell.                                      (7)
+
+Compare missing and incoming labels. Each exit pays Delta/h:
+if h Delta<9 then sqrt(h) delta<sqrt(24)-sqrt(15)<1.03, contrary
+to failure of (2). For a full prefix ell=0.
+
+A good draw preserves the prefix, has angles arg(X_i/v_i) in
+[-1.30,1.30] and their sum is +/-pi. On preservation the product
+of these ratios is -1. Write q,p for good and bad probabilities,
+E_G for conditional good expectation, E_B for unconditional bad
+integral, Y=E_B||X-v||^2. On good draws put zeta=exp(+/-is)
+with the same sign as the sum, W=X/zeta, b=E_G zeta, w=E_G X-bv.
+If q=0 take b=c and quantities multiplied by q as zero.
+
+For two independent good draws let I indicate opposite signs.
+Set B=q a E_G I, J=q Var_G X-B/2+20B|m|^2, U=q Var_G W.
+With the positive draw second, reorder by first arrivals. The
+relative permutation in (3) has angles given by subtraction.
+Equal signs give identical squared distances for X and W. Hence
+by half the expected squared distance of two copies,
+
+   J>=0,   B<=2.4 q Var_G X,   U<=C J+1.5 B|M|^2.
+
+Put D=x-Gamma-q Var_G X>=0, the remaining variance. Evaluating
+total variance about bv and using |1-b|<=s gives
+D<=3Y+1.5p s^2+q||w||^2. The same decomposition for complex
+squares has remainder bounded by D (within bad and between means).
+Since both good draws preserve M, for omega=zeta_2/zeta_1,
+
+ <(P_2v-P_1v)^2>-a I M=omega^(-1)<(P_2v-omega P_1v)^2>.
+
+Consequently |1-lambda^2-B/2| |M|<=U+D+2V ell by (7), while
+|1-lambda^2| |M|<=x-Gamma+2V ell by total variance. Multiply
+these bounds, using B<=2.4(x-Gamma), (x-Gamma)ell<=h x^2/36:
+
+  U <= (C J+f(D+2V ell))/(1-f),    20 B |m|^2/c<=7.3 L^2 ell/h.
+
+Indeed 1.5 B |M|^2<=f(U+D+2V ell) since B/2<=1.2x and
+(x-Gamma)(x-Gamma+2V ell)<=x^2(1+Vh/18). For the second
+estimate use (7) and 48 V/(9c)<7.3.
+
+Here is where the fixed axis helps. Put d=<conj(v) w> and
+z_i=v_i-1/conj(v_i), so z is orthogonal to v and ||z||^2<=Z-1.
+Expanding the good mean, using Re b=c and B/2=q(1-|b|^2), gives
+
+  2qc Re d = -J+20 B|m|^2-q||w||^2-2q Im b Im d.
+
+Split d=<conj(z) w>+<w/v>. The first term times q equals
+-E_B<conj(z)(X-v)>. For the second, on every good draw the
+logarithms of y_i=W_i/v_i sum to zero in both parts. Use
+
+  min(1,|y|)^2 |Im[zeta(log y-y+1)]| <= |y-1|^2/2.
+
+On the unit circle this follows from |arg y|<=1.37 and
+|t-sin t|<=|t|(1-cos t)/2 there. Outside use u=y, inside u=1/y.
+Starting at the last point of modulus one on the segment from
+1 to u, the complex derivative of the bracket has modulus
+|u-1|/|u| or |u-1|/|u|^2, at most |u-1|. Integrate along the
+segment to get the bound |u-1|^2/2.
+
+Thus 2|Im b Im<w/v>|<=sin(s) E_G||W-v||^2/rho^2. Covariance
+of zeta and W gives |b|^2 E_G||W-v||^2 <= u+||w||^2+2s sqrt(u)||w||
+with u=Var_G W. Bound the cross term by .01u+.49||w||^2.
+The resulting payment is <=k u+||w||^2/2 for k=3.2/R.
+Since k C=.96<=1-f and k/[c(1-f)]<.14, substitution absorbs J
+and q||w||^2. Add the bad support excess 2p(1-c)-Gamma-Y.
+Strict exteriority gives, with dX=X-v,
+
+  Gamma+E_B[.98||dX||^2-2 tan(s)|Im<conj(z) dX>|]
+      < 7.3 L^2 ell/h + .4 f ell + 10p/h^2.
+
+Indeed .42f<.02, 2V(.14)<.4 and pi^2(1+.21f)<10.
+In each row's own frame z_i is real, so the mixed term uses ONLY
+the imaginary component. Completing squares there costs at most
+11(Z-1)/h^2 since (h tan s)^2/.98<11. In an exiting row the real
+part of dX is at most -delta. Each exit still pays .9 delta^2/h
+besides Delta/h. Thus (2) failing pays the entire right side on
+leaking draws: K/h^2 per exit covers even the once-per-draw cost.
+
+On a preserving bad draw X0=h^2||dX||^2>=30: one angle above 1.30
+in modulus costs >=1.45R, or at least three half turns cost
+>=9 pi^2 sinc^2(.65)/Z by Cauchy with weights |X_i v_i| as in (4).
+Then .98 X0-2h tan(s) sqrt((Z-1)X0)>10, also sufficient. This
+contradicts the strict inequality, proving (2).
+
+Sources and scope. This reorganizes PM-FROM-40 B2--B4 at 0bdcfc09,
+HALFTURN at ffdf47a3 and the exit splitting of WHOLE-TAIL section 3
+at 42729742 (notes/stopped-angular-cuts for the two Markdown notes).
+The argument here needs none of their numerical tables or replays.
+Run python -I -S -B notes/winner-prices/clock.py from the repository
+root. See CLOCK for both ranges. The default bridge.py still runs
+the older comparison, needed separately below 90.

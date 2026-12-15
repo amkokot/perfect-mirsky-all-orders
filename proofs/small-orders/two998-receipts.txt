@@ -1,0 +1,1 @@
+receipt {"pair":[14,2,13],"pin":["1de2900d3bf91213839bf14bd61862a28cea29ff917a8c6e4a79e2be9e9bc4cb","8fa3634088bebc064b53ea7c1d3646605090e484bf91d1d2aa7edea7f70837bf"],"paid":624,"digest":"82fdeb9c779500635d7af59c7f802c5f5a2de2bc4557119fb7c23e252348ae90","residual":[]}

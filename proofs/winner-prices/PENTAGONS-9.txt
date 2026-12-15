@@ -1,0 +1,182 @@
+GOAT | The two sides of 2/5 at actual order nine
+================================================
+14 December 2026. Computer-assisted ordinary PM proof candidates.
+
+There is no eigenvalue lambda of a real doubly stochastic matrix
+B on nine labels with BOTH strict excesses in either row:
+
+    Re(exp(-iL) lambda)>cos(pi/m), Re(exp(-iR) lambda)>cos(pi/j).
+
+    pair     turns          L/pi   m     R/pi   j      t
+    (5,7)    2/5 to 3/7      5/7   7       1   5     .75
+    (5,8)    3/8 to 2/5      3/5   5     7/8   8     .24
+
+These are precisely the facing polygon sides; in the indicated
+open sectors both excesses are necessary for exteriority. The
+root rays themselves are covered. Neither proof uses Pi_10.
+
+1. Winning permutation and physical prices
+------------------------------------------
+
+Both Farey determinants are one and the denominator sums exceed
+nine. Thus every permutation eigenvalue lies on the inner side
+of the chord through the two endpoints. The same holds for the
+numerical range of B by normality of permutations and Birkhoff.
+Together with the two excesses this bounds lambda by the closed
+triangle Z with those endpoints and the intersection of the two
+side lines (RINGS-9.txt, section 1).
+
+Write e(a)=exp(2 pi i a), u=t exp(-iL)+(1-t) exp(-iR) and
+C=t cos(pi/m)+(1-t) cos(pi/j). The eigenvector x is nonzero
+and centered by column sums. Some Birkhoff permutation P has
+
+    C ||x||^2 - Re(u x^* P x) < 0,      (Px)_i=x_{P(i)}.
+
+In successor order an h-cycle contributes g(h,k)=C-Re(u e(k/h))
+times |w_k|^2 for each k, with w_k=sum_i e(-ki/h)x_i/sqrt(h).
+The verifier checks all 45 signs in each sector. The only
+negative modes are (5,2), (7,3), (8,3) and, ONLY for (5,8),
+(9,4). There can be only one profitable cycle. In particular
+its profitable coefficient w is nonzero.
+
+Keep the following cycles in full. Scalar fees multiply squared
+tail mass. F denotes this lower bound on the cost, so F<0.
+The counts are of integer partitions of nine containing a
+profitable cycle, not of labeled permutations.
+
+    retained   remaining charge             partitions     price rows
+                                          (5,7) (5,8)    (5,7) (5,8)
+       9       none                          -     1        -     1
+       8       1.58 on singleton             1     1       14    14
+       7       .15 or .118 on parts <=2      2     2       12    12
+       5+4     none                          1     1        8     8
+       5+3     1.58 on singleton             1     1       18    13
+       5       two transpositions            3     3       10     8
+                                             8     9       62    56
+
+For 7 use .15 on (5,7), .118 on (5,8). The scalar inequalities
+are checked mode by mode. In the last line keep each actual
+pair, pairing any leftover singletons arbitrarily. Two fixed
+points pay g(1,0)=g(2,0) in both orthogonal directions, whereas
+the transposition pays less in its alternating direction since
+g(2,0)-g(2,1)=-2 Re(u)>0. This relaxation covers all three
+tails 2+2, 2+1+1 and 1+1+1+1.
+
+Each price row uses F and other indicated nonpositive Hermitian
+forms on v, where x=Xv and X=[I_8;-1^t]. As in BALANCE-10.txt
+section 1, add a separate nonnegative combination of the forms
+to each comparison
+
+    A_i+B_j-Her(W_i^* X_j),                     all 81 edges,
+    Her(z W^* X)-sum_i(A_i+B_i),                all z in Z.
+
+Here B_j are column prices, not columns of B. The resulting
+matrices are strictly positive definite. The base comparisons
+are therefore positive on v. Average respectively with the
+actual entries of B and barycentric weights of lambda in Z.
+The prices cancel by both sets of sum constraints, giving
+Re((Wv)^*(lambda x-Bx))>0, a contradiction. P need not act
+by lambda. The nine-cycle row uses F alone.
+
+2. Projected comparisons
+-------------------------
+
+Use the following two shifts on the profitable h-cycle:
+
+    sector     h    k    psi/pi    r    s
+    both       8    3      7/8     1    4
+    both       7    3      5/7     1    3
+    (5,7)      5    2        1     1    4
+    (5,8)      5    2      3/5     1    3
+
+We need Re(exp(-i psi) lambda)>cos(pi/h). For h=8 in (5,7)
+and h=7 in (5,8), the verifier checks the three vertices of
+Z with computed surplus >.017. Otherwise this is an assumption.
+
+With w=w_k, let Y_i=w e(ki/h)/sqrt(h) and put
+S_ij=Re(exp(-i psi) conj(Y_i)x_j). The actual score of these
+h rows is Re(exp(-i psi) lambda)|w|^2>H=cos(pi/h)|w|^2.
+Both shifts have sum H by orthogonality; s-r is a unit modulo
+h. Solve a_i+b_{i+d}=S_{i,i+d} for d=r,s by subtracting the
+equations and walking that single orbit from b_0=0. Consistency
+follows from equality of sums, and sum_i(a_i+b_i)=H.
+
+Some permutation has active score above H. Pair its outside
+arrivals bijectively with the missing active columns. At least
+one defect a_i+b_j-S_{i,l} is negative: l=j for a wrong
+internal shift, or l outside and j a missing column. Include
+this defect as a nonpositive form. Rotate the ring to i=0.
+The potentials may change by a common gauge but the defects
+are equivariant. Test every wrong shift and every missing j.
+For scalar tails all labels are interchangeable. For a retained
+square or triple rotate it to the cited arrival; in 5+3+1 the
+singleton is a separate type. In the two-pair case swap pairs
+and their endpoints freely. All these relabelings preserve the
+relaxed conditions, including the low caps below.
+
+3. Two ratio covers only for (5,7)
+------------------------------------
+
+For (5,8) apply section 2 without caps. For (5,7) do likewise
+except for the last two lines of the inventory. There:
+
+* For 5+3+1 let p be the triple's first coefficient. At
+  |p|<=.50|w| use section 2 with |p|^2-.50^2|w|^2<=0.
+  Otherwise use consecutive closed radial bands with endpoints
+  .50,.60,.78,1.05,1.47,2.10. Independent rotations give all
+  fifteenth-root phases of p/w, so take |arg(p/w)|<=pi/15.
+  Higher ratios cannot win: g(5,2)+2.10^2 g(3,1)>.002.
+
+* For two pairs let p,q be their unitary alternating coefficients.
+  When both moduli are <=.45|w| use section 2 with BOTH squared
+  caps. Otherwise put a pair exceeding the threshold first,
+  calling its coefficient p. No ordering of the two moduli is
+  used. Rotating the pentagon and switching this pair gives
+  all tenth-root phases of p/w. Split [-pi/10,pi/10] at zero.
+  Use [.45,.55] on both arcs; g(5,2)+.55^2 g(2,1)>.001.
+  There is no phase restriction on q.
+
+On each band [l,r] of angle center theta and half width eps
+use F and just
+
+    |p|^2+lr |w|^2-(l+r) Re(conj(w) exp(-i theta)p)/cos(eps) <= 0.
+
+This follows by comparison with (|p|-l|w|)(|p|-r|w|).
+No arrival is fixed in a disk case. The parameters are
+(theta,eps)=(0,pi/15) or (+/-pi/20,pi/20), respectively.
+Thus no rotation is spent twice.
+
+4. Exact replay
+----------------
+
+From the tree root with standard-library Python 3.10 or later:
+
+    python -I -S -B notes/winner-prices/pentagons9.py
+
+Inputs: pentagons9-7.json, pentagons9-8.json, rings.py,
+balance.py and verify.py. Expect 62 rows / 5,208 strict checks
+and 56 rows / 4,704 strict checks. A row with k forms uses
+1296+84k integers. Optional untrusted proposal from here:
+python -B fit.py --pentagons9 7 NEW_OUTPUT.json (or 8 instead).
+The lower .65 weight left unpaid pair defects in the numerical
+search. At .75 a single full-width pair disk still failed;
+the two half-arcs above suffice. These failures are not lower
+bounds on any method.
+
+Apply the error bounds of TEN.txt section 4 and RINGS-9.txt
+section 6. The rational Machin/Taylor cosine error is <10^-22;
+the sign tests allow twice this. The two determinants exceed
+.76, so corner errors are <10^-18. Fourier entries have modulus
+<4 and error <2*10^-20 (phase error <10^-21, inverse root error
+<10^-24). For the disks l+r<=3.57, lr<3.09 and cos(eps)>.97;
+expanding the products gives entry error <10^-15. The same
+bound applies to costs, caps and projected defects: each
+projected entry has modulus <=1 and error <3*10^-20, and
+the computed shift gaps divided by h, differences along at
+most eight steps and final subtraction are included as in TEN.
+With at most four forms, decoded components bounded by 10^6
+and final rounding at 10^-12, the total comparison entry error
+is <2*10^-8. In dimension eight its operator bound is smaller
+than the subtracted 10^-5 identity reserve. Fraction-free
+Gaussian-integer elimination checks all leading minors strictly.
+No floating-point search result is an input to the argument.

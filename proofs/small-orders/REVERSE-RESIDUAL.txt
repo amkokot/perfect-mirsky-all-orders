@@ -1,0 +1,146 @@
+A reverse transport bound for deleting structured marks
+=======================================================
+
+Private theorem for review. This strengthens CENSOR-RESIDUAL.
+It is an application of convex transport duality and stochastic
+complementation. There is no priority claim. All vectors below
+have finitely many complex entries. Costs sum complex moduli.
+
+1. Directed distance and gluing
+
+For equally long vectors u,v write
+
+        D(u,v) = min over doubly stochastic C of ||u-Cv||_1.
+
+Here u is the target. For a retained pair u,v and another pair
+s,t to be removed (concatenation denoted by + below),
+
+        D(u,v) <= D(u+s,v+t) + D(t,s).                    (1)
+
+Note the reversed arguments in the last term. Thus a right
+eigenpair on marks x,y yields
+
+        D(lambda x,x) <= D(y,lambda y).                     (2)
+
+The right side uses the best simultaneous return law on the
+omitted marks. The identity law recovers the old l1 charge.
+
+For a constructive proof take a minimizing matrix A for the
+combined problem and a minimizing matrix T for D(t,s).
+Let the first output be A applied to (v,t), with residuals
+e,f after subtracting (u,s). Apply diag(I,T) to these outputs.
+The resulting doubly stochastic matrix has residuals
+
+                  e,   T f + T s - t
+
+against target (u,t). Their summed norm is at most the right
+side of (1). Censor each final coordinate as in CENSOR-RESIDUAL,
+now with identical input and target in that coordinate. The
+new error is the old retained error plus a probability column
+times the last error, or just the retained error at a fixed
+point. No norm increase is possible. This constructs a retained
+doubly stochastic matrix and proves (1).
+
+Equivalently D(u,v) is the maximum of sum f(u_i)-sum f(v_i)
+over convex 1-Lipschitz real functions on the plane. Jensen
+and the norm bound prove one direction. For the other, express
+the norm as a maximum over vectors of real linear functionals
+p_i of norm at most one. Bilinear minimax gives a maximizing
+choice with value sum p_i(u_i) minus the maximum assignment
+sum p_i(v_P(i)). Take assignment dual prices a_i,b_j with
+a_i+b_j>=p_i(v_j) and sum of all prices equal to that maximum.
+Then f(z)=max_i (p_i(z)-a_i) attains at least this value in
+the asserted formula. In particular (1) also follows by using
+one common maximizing f on the retained difference.
+
+2. Exact cost on aligned orbits
+
+Let Pi_q be the convex hull of q-th roots of unity, including
+q=1,2. Suppose y consists of whole regular q-gons centered at
+zero with a common orientation, arbitrary radii and possible
+zeros. For any complex lambda,
+
+   D(y,lambda y) = dist(1,lambda Pi_q) sum |y_i|.            (3)
+
+The upper bound follows by the same mixture of cyclic shifts
+on every ring, realizing the nearest point to 1 in lambda Pi_q.
+For the lower bound multiply each output residual by the
+conjugate of its target unit phase. For zero targets choose
+any unit phase from the same angular grid. The sum of the
+demodulated residuals is sum |y_i| times 1 minus a point of
+lambda Pi_q scaled by that same sum. Indeed all phase ratios
+are q-th roots and the weights for each source sum to its
+radius by the column equations. Taking moduli proves (3).
+This lower bound alone holds on any subset of the angular
+grid. Whole rings suffice to realize it.
+
+For different orientations or different q, add the individual
+upper bounds by using a direct sum of return laws. Equality
+of that sum is not asserted. If y is replaced by a perturbation
+y+d, add at most (1+|lambda|)||d||_1 by contraction. Thus this
+test does not require the marks of an application to have
+exact symmetry.
+
+3. When the loss is only radial
+
+For 0<r=|lambda|<1 the smallest possible right side relative
+to sum |y_i| is bounded below by 1-r, by the reverse triangle
+inequality and contraction. Equality for a nonzero y holds
+precisely under the following condition.
+
+For each nonempty target ray, the source ray that rotates
+onto it under lambda has the same number of nonzero labels.
+For each k the sum of the k smallest target radii is at least
+r times the sum of the k smallest source radii on that ray.
+
+Indeed equality requires no cancellation when averaging
+the rotated sources, and the output at each target must be
+a nonnegative multiple of its target with no larger modulus.
+Zero targets can then receive only zeros, using all zero
+sources. Each positive source can serve only its matching
+ray. The mass constraints now imply the counts and the
+smallest-k inequalities. Conversely, on each ray these
+inequalities allow a doubly stochastic mixture of the
+scaled source radii dominated coordinatewise by the targets.
+To see this, add the nonnegative orthant to the permutahedron
+of the scaled source vector. A separating functional bounded
+below on this sum has nonnegative coefficients. Sort these
+in decreasing order. Its minimum is the pairing with the
+increasing scaled source vector by rearrangement. The target
+pairing is at least this minimum by summation by parts on
+the smallest-k inequalities. Hence no separator exists.
+Assembling the ray laws proves equality. This characterization
+forces the angular rotation to have finite order on the
+nonzero rays. Radii need not be constant along an orbit.
+
+4. An order-independent consequence for (3,11)
+
+Take any twelve selected labels of a hypothetical exact
+doubly stochastic eigenpair at the angles and projections of
+CENSOR-RESIDUAL. Normalize their peak to one. If the eleventh
+and twelfth selected radii satisfy its two bounds, then the
+omitted vector y in that normalization must satisfy
+
+                  D(y,lambda y) > .0182.                    (4)
+
+For example if the omitted marks consist of whole equilateral
+triangles and zeros then their total radius exceeds .094.
+Take the single backward shift by one third on each triangle.
+Its cost per unit mass is |1-r exp(i t)| with 0<=t<=2pi/33.
+Using r>.9782 as below, its square is at most
+.0218^2+(2pi/33)^2 < .193^2 and .094 times .193 < .0182.
+
+Whenever the omitted set is a union of whole q-gons
+with q>=24 (allowing mixed orientations and orders), its
+summed radius must exceed .6. Indeed projection on the
+midpoint normal gives r >= (cos(pi/11)+cos(pi/12)) /
+(2 cos((9/12-7/11) pi/2)) > .9782. Also cos(pi/24)>.9914.
+Both comparisons follow using the cosine bounds of weak1232.
+The inscribed disk gives dist(1,lambda Pi_q) <= 1-r cos(pi/q)
+< 1-(.9782 times .9914). Explicitly .6 (1-.9782*.9914) = .018127512 < .0182.
+The earlier identity return alone guaranteed only .010.
+
+The latter example illustrates the transfer at arbitrary
+dimension. At order 13 a single omitted label gives exactly
+the old charge. These arguments do not imply that a nonzero
+residual can always be repaired at the selected eigenvalue.

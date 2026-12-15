@@ -1,0 +1,336 @@
+Local physical prefix implication used in PROOF.txt
+==================================================
+
+Sources and scope. We reuse the ordinary approach of Verbeken and Ginis,
+arXiv:2611.30905v2, Appendix A, as developed in this repository. For the
+full underlying P0--P11 derivation see
+
+  629815579fa390a065f5def87ebb742b5eaeeea0
+  experiments/pm-fixed-orders/descent-rank/standalone-prefix-419-449.txt
+  26c098028186eddbd57d37ee0748a4eaf825c872
+  notes/block-sectors-and-quartic-rigidity/block/proof.txt section 3
+  notes/uniform-order-degree-reductions/REPORT.txt section 2.
+
+This note spells out the implication we need, in particular the analytic
+changes and the scalar tests below the old rank ranges. The use of actual
+reached moments follows the radius-profile work b9edcf36 and a50f974e.
+There is no appeal to the large-order conclusion below its stated range.
+
+A. Statement
+------------
+
+Use physical marks as in PROOF.txt. Write x=1-r^2, S=mean of a_i^2 on
+the prefix h, V=1/S and Z=S mean(1/a_i^2) there. Use any row of guard.py,
+read as h>=h0, a_h>=rho, Z<=Z1, V<=V1, angular tolerance theta0. Assume
+n>=160, h<=n, and the following simultaneous bounds.
+
+  case       X>=n^2 x    L>=n h x/|1-lambda|   zz<=|1-lambda^2|/x
+  d=2         7.7            4                   .315 n
+  d>=3        5.8           13                   3.8 n^2/80
+
+At least .56 of the prefix must be >=.96. In general.cpp the high count
+is at least .75n at .96 in the first case, .56n at .97 in the second.
+The other tests follow from x<=2E and these chord bounds. When d>=3,
+the distances of alpha,2 alpha to the integers are at least
+(1-1/e)/d,(1-2/e)/d respectively. Hence
+
+ d|1-lambda| >= 2r pi(1-1/e)(1-pi^2/(6d^2)),
+ d|1-lambda^2| >= 4r^2(1-2/e).
+
+Use the checked d n^2 x<80 for the second. At d=2 use instead
+|1-lambda|>=1+r cos(delta/2) and |1-lambda^2|>=r^2 sin(delta).
+The kernel compares the latter lower bound divided by t against
+.315 n times 2f, valid all the way to the open end. All assumptions
+are local to the same panel and the same prefix.
+
+Conclusion under exteriority. Necessarily h<n and
+
+ h(a_h^2-a_(h+1)^2) < S K,       K=11+15(Z-1).                          (A)
+
+In the proof assume h=n or the reverse weak inequality. Good Birkhoff
+draws preserve the prefix and all h angular errors D_i are at most
+theta0 in absolute principal value. Write p,q for bad, good probabilities.
+
+B. Bad mass
+-----------
+
+Here is the strengthened P0 step. Set m=a_h, u=mean a_i, D=u-1/mean(1/a_i).
+Let H(s) be the maximum of sum a_i cos(t_i) subject to total twist s
+modulo 2pi, 0<=s<=pi. As in section 4 of PROOF.txt all optimizing angles
+have one sign with a_i sin t_i equal to the same k, and t_i<=aa where
+aa=asin(pi/(h0 rho))<.037. Put G(s)=H(s)-hu cos(s/h). Then
+
+ D sin(s/h) <= G'(s) <= (1+tan^2(aa)/2) D sin(s/h).
+
+Indeed G'=u sin(s/h)-k. Jensen gives k mean(1/a_i)<=sin(s/h).
+The difference is at most (k/m) Var(t_i)/2 by Taylor, and the arcsine
+Lipschitz bound gives Var(t_i)<=k^2 Var(1/a_i)/cos^2(aa).
+With c=1/mean(1/a_i), Var(1/a_i)<=D/(mc^2) by expanding
+mean((a_i-c)^2/a_i). These inequalities give the stated derivative.
+
+Set b=pi-dist(h arg lambda,2pi Z), R=cos(pi/h)/cos(b/h). Choose row
+phase offsets t_i of total pi modulo 2pi such that t_i+arg lambda
+optimize H(b), with sign chosen to match that total. Score each draw by
+sum a_P(i) cos(phi_P(i)-phi_i+t_i). Its expectation is r H(b), and a
+preserving draw scores at most H(pi). The expected slack relative to
+H(pi) is at most G(pi)-R G(b) by exteriority at Pi_h. Integrating on
+[0,b] and [b,pi] gives at most 9.89 D/(2h), since
+(1+tan^2(aa)/2)pi^2<9.89. A preserving bad draw loses at least
+m(1-cos(theta0-aa))-pi^2 u/(2h). A leaking draw loses at least
+(K S/m-pi^2 u)/(2h) by the assumed squared gap and H(pi)>=hu cos(pi/h).
+
+For the first ratio use D<=D/u<=.085/4, h>=120. For the second set
+w=D/u. The pair expansion gives Z-1>=4(u mean(1/a_i)-1)>=4w since
+(a+b)^2>=4ab. Also D<= (1-sqrt(m))^2 by evaluating the minimum
+mean((a_i-c)^2/a_i) at c=sqrt(m). Finally
+
+ S/(m u) >= 1+.56(.96)(.96/m-1)_+,
+ u >= m+.56(.96-m)_+.
+
+Thus the leaking ratio is at most
+
+ 9.89 w / [(11+60w)(1+.56(.96)(.96/m-1)_+)-9.87].
+
+It increases with w. guard.py bounds it on the 470 thousandth intervals
+from .53 to 1 by endpoint monotonicity of the factors just given. Both
+ratios are <.05. Every bad draw loses at least the smaller of the two
+positive slacks, so p<=.05, without adding the two bounds.
+
+C. Winding and on-cycle energy
+-------------------------------
+
+For the remainder rescale all marks by 1/sqrt(S), writing v for the
+result, and use prefix means <.> and mean square norms. Set g=2pi/h,
+a=4sin^2(pi/h). For independent good P,Q use lifts of the phase increases
+within theta0 of arg lambda. Their sums are 2pi k_P and 2pi k_Q. Write
+
+ k=k_Q-k_P, E'=||v_Q-v_P||^2, e'=E'/a, B=<(v_Q-v_P)^2>,
+ T=||v_Q-exp(igk)v_P||^2, M2=<v^2>, m1=<v>,
+ I=indicator of |k|=1 and e'<1+y, y=.044,
+ D'=E'-a|k|+1000 I a |m1|^2.
+
+The scalar tests give
+
+ D'>=0,    a(k^2-|k|)<=4D',    |B-IaM2|<=cb D',
+ T<=ct D'+3.6 I a |M2|^2.                                              (B)
+
+For details, let u_i be the lifted differences, mean gk, and weights
+w_i=|v_Q(i)v_P(i)|. Then <w><=1, <1/w><=Z. If chi bounds sinc^2(u_i/2)
+from below, weighted Cauchy gives e'>=chi k^2/Z and T<=ZE'/chi.
+For the latter, the squared operator norm of subtracting the unweighted
+mean in the weighted norm is <=<w><1/w> by restricting to the span of
+1,1/w. Radial energy is unchanged. With ch=sinc^2(theta0), ch/Z1>.625.
+At |k|=2 the hypothetical e'<2.5 bounds every |u_i| by
+2 asin(sqrt(2.5 pi^2/(h0 rho^2))) by the single-edge cost, contradicting
+the tested 4 chi/Z1>2.70 for this opening. Thus for |k|>=2, e'>=2.5
+at 2 and e'>k^2/2 above 2. Hence E'<=5D' and T<=8D'. This is why the
+constant 8 suffices. The case k=0 is immediate.
+
+Take k=1 by conjugation for the remaining pairs. Projection onto 1/w
+gives <wu>>=g/Z-sqrt(1-1/Z)sqrt(E'/chi-g^2/Z). Expand T using the sine
+of u_i, and use |sin u_i-u_i|<=u_* u_i^2/6 for |u_i|<=u_*. Then T/a
+is at most
+
+ Phi(e')=e'+1-grid/Z1+2 sqrt((1-1/Z1)(e'/chi-1/Z1))
+                          +sin(2pi/h0) u_* e'/(3chi),
+
+where grid<=g cot(g/2). Use u_*=uc=2 asin(sqrt(1.12 pi^2/(h0 rho^2)))
+and chi=sinc^2(uc/2) through e'=1.12, then 2theta0 and ch. Each Phi
+increases in e' and Phi(e')/(e'-1) decreases above 1 by differentiation.
+The two pp tests therefore suffice outside the near case, and also in
+the near case if Y'=D'/a>=y, using |B-aM2|<=(2+y)a in that case.
+
+Here is why D'>=0 in the near case and why the remaining estimates hold.
+The relative permutation sending P(i) to Q(i) has cycle windings summing
+to 1. Each cycle of winding k_C costs at least a chi k_C^2/u_C where
+u_C=sum_C |v_i|^(-2)/h, by weighted Cauchy and AM-GM. Since
+2chi>(1+y)Z1 there is just one nonzero winding. Its omitted fraction t'
+satisfies u_C<=Z1-t'/V1. The simple test (1+y)(Z1-.22/V1)<chi forces
+t'<.22 in EVERY row. The rational checker therefore dispenses with the
+longer excursion quadratic entirely.
+
+Write Qc=1-t', l=Qc h, d_j for Fourier coefficients on this cycle,
+a_j=4sin^2(pi j/l), and omit 0,+1,-1 in primed sums. Let V_o,E_o be
+off-cycle mass and energy, normalized by h. Then V_o<=V1 t' and
+
+ D'=E_o + Qc sum' (a_j-a_1)|d_j|^2
+       + a_1(1-V_o-Qc|d_0|^2)-a+1000a|m1|^2.
+
+Use Qc|d_0|^2<=[1.007 V1 t'^2+(1+1/.007)|m1|^2]/Qc. Integrating
+the logarithmic derivative of sin^2 on [Qc pi/l,pi/l] gives
+Qc^2<=a/a_1<=Qc^2+eps t', where eps>=2-2gl cot gl,
+gl=pi/(.78h0). Here -Qc log Qc<=1-Qc. Primed modes have a_j>=3.9a_1.
+Consequently
+
+ D'>=E_o+Qc sum' (a_j-a_1)|d_j|^2+600a|m1|^2+a_1 t' bb(t'),
+ bb(t)=2-t-V1-1.007 V1 t/(1-t)-eps.
+
+The endpoint tests at .10 and .22, by concavity of
+t bb(t)-y((1-t)^2+eps t), and monotonicity of bb, imply D'>=0 and
+t'<.10 whenever Y'<y. For those pairs define ct0=1/bb(.10), vo=V1 ct0,
+co=(sqrt(.10 vo)+1/sqrt(600))^2/.90, ce=vo+co+.367. Then
+
+ t'<=ct0 Y', V_o<=vo Y', Qc |d_0|^2<=co Y', Qc sum'|d_j|^2<=.367 Y',
+ |M2-2 Qc d_1 d_(-1)|<=ce Y'.
+
+The signed area <Im(conj(v_P)v_Q)>/g is at least area in guard.py, by
+the same projection and cubic sine bound as for Phi. Off the cycle its
+absolute contribution is <=t' E_o/a. On primed modes it is <=Qc Y'/1.4.
+These follow on a cycle of length j from the ratio of the sine multiplier
+to 4sin^2(pi k/j), at most j/(2pi) and j/(4pi) on primed modes.
+The first-mode mass and its signed difference now give
+Qc|d_1|^2>=m0=[1-ce y+.90(area-(.10+1/1.4)y)]/2>.59.
+
+For T the negative mode costs <=4.47 a Qc|d_(-1)|^2. With
+cm=4.47/(3.6 m0), pm=3.6/cm-1, Young bounds this by
+3.6a|M2|^2 + cm(1+1/pm)ce^2 y D'. The positive mode costs at most
+1.25 a t'^2, and the constant mode at most co D'. Crucially, primed
+modes cost <=3.1 Qc sum' (a_j-a_1)|d_j|^2 by the multiplier ratio
+(1+1/sqrt(3.9))^2/(1-1/3.9)<3.1. Off-cycle cost is <=2E_o+2a V_o.
+The first two energy charges here are disjoint in D', so their common
+coefficient is 3.1. This saves two units in the old near bound.
+For B-aM2 the bilinear multipliers are a_j-a. The first modes cost
+<=2.4 a t' by a_1/a<=Qc^-2. The others cost at most
+Qc sum'(a_j+a)|d_j|^2+a Qc|d_0|^2+E_o+a V_o. These are precisely the
+near, ct and cb tests in guard.py, proving (B).
+
+D. From good pairs to the facet
+--------------------------------
+
+All means and norms below are in the same normalization. Write s_l for
+the expected fraction of leaving labels, Gamma=1-E||v_P||^2, mu_G for
+the conditional good mean, z_G=<conj(v) mu_G>, V_G for the good variance
+and D for the total variance except q V_G. Then
+
+ x=Gamma+D+q V_G,     Gamma>=K s_l/h,
+ |(1-lambda)m1|<=2 sqrt(V) s_l.
+
+Indeed sum the omitted and incoming marks for the latter bounds. The
+change in mean squared complex mark has modulus <=2V s_l. For independent
+good pairs set J=q E_G D'/2, b=q a E_G I and G=2Z1/chi, where chi is
+the near-pair bound. Then b<=G(x-Gamma). Put E_G k_P=j+u with j integer
+and 0<=u<1, and define
+
+ zeta=exp(igj)(1-u+u exp(ig)), b_G=E_G exp(ig k_P),
+ W=a(E_G|k_Q-k_P|/2-u(1-u)).
+
+W>=0 by minimizing the half mean distance on integers at fixed mean.
+It is concave in the law by the sum of F_i(1-F_i) for cumulative masses
+F_i. A two-point minimizer with distances A,B has value AB/(A+B),
+minimized at adjacent integers (a point mass for integer mean).
+Telescoping second differences of the root grid, bounded by a, gives
+|b_G-zeta|<=a(Var_G k_P-u(1-u))/2<=W/2+2J/q using (B).
+Real and bilinear variances give
+
+ q(V_G-1+|zeta|^2)=J+q W-500 b |m1|^2,
+ |(1-lambda^2-b/2)M2|<=cb J+D+2V s_l.
+
+For the second, the good bilinear variance is q E_G B/2. Alternatively
+the unsplit identity gives |1-lambda^2| |M2|<=x-Gamma+2V s_l.
+Multiply by x-Gamma and use Gamma(x-Gamma)<=x^2/4. Combining the two
+bounds on M2, and using the first-moment estimate, yields
+
+ q E_G T<=2ct J+F(cb J+D+2V s_l),
+ F=3.6 G (1+V1 n/22)/(zz(zz-G/2)),
+ 500 b |m1|^2<=500 G V1 (L/(11n))^2 Gamma.
+
+In the last line use b<=G x, s_l<=h Gamma/K, Gamma<=x. This is the
+ordinary corrected resolvent coefficient, retaining the V1 n term.
+
+Here are the phase bounds with the scalar names from guard.py. Use
+q0=.95, r0=sqrt(1-X/n^2), e0=sqrt(.05 X/(n q0)), es=e0/sqrt(n).
+Conditional variance gives max_i |mu_G,i-lambda v_i|<=e0 and
+|z_G-lambda|<=es. Weighted Cauchy applied to the angular errors gives
+
+ E_G(g k_P-arg lambda)^2<=v0=Z1 X/(n^2 q0 r0 sinc^2(theta0/2)).
+
+Thus |b_G|>=b0=1-v0/2 and the argument error of b_G is <=sqrt(v0)/b0.
+Set U=mu_G/b_G, W_P=exp(-ig k_P)v_P, xi_P=exp(ig k_P)/b_G.
+Their coordinate moduli (U and W_P) are at least m=rho-e0-.0002
+since r0>.9998. Lifting phases relative to v, the difference between
+W_P and U is at most angle=2theta0+asin(e0/(r0 rho))+sqrt(v0)/b0<2.
+The lifted coordinate log ratios of W_P to v sum to zero. Since
+E_G xi_P=1 and E_G xi_P W_P=U, the weighted linear log term vanishes.
+The remainder for w=W_P,i/U_i satisfies
+
+ min(1,|w|)^2 |log w-(w-1)| <= Klog |w-1|^2,
+ Klog=atanh(sin(angle/2))/(2 sin(angle/2)).
+
+Indeed the divided difference is minus the integral on [0,infinity)
+of 1/((1+s)^2(w+s)). Scale s by |w| and use
+min(1,|w|)/(1+|w|t)<=1/(1+t). The remaining integral at the extreme
+angle evaluates as stated by the substitution 1/(1+t).
+The variance of W_P is E_G T/2. Cauchy on xi_P-1 gives
+E_G||W_P-U||^2<=E_G T/(2b0^2). Thus the average lifted phase of
+mu_G/v differs from arg b_G by at most C E_G T, C=Klog/(2m^2 b0^3).
+Both b_G and zeta lie within sqrt(v0)+g^2 of exp(i arg lambda),
+by the mean estimate and linear chord interpolation. Integrate along
+their segment, using la=1/(1-sqrt(v0)-g^2). The error relative to
+arg zeta is <=dphase=C E_G T+la(W/2+2J/q).
+
+Finally take a violated side with unit normal exp(i psi) closest in
+angle to lambda, s=pi/h, c=cos s, sh=2tan s. Write Y for the
+unconditional expectation restricted to bad draws of
+||v_P-exp(i psi)v||^2. The residual w=mu_G-z_G v satisfies
+q^2||w||^2<=p Y by projection. Taylor along the segment from z_G to
+mu_G,i/v_i gives an average phase error from arg z_G at most
+
+ sqrt(Z-1)||w||/|z_G| + ||w||^2/(2rho^2(r0-e0/rho-2es)^2).
+
+The linear term uses orthogonality to v. The squared radial boundary
+of Pi_h has angular Lipschitz constant sh. Since |z_G|^2=1-V_G-||w||^2,
+the quadratic term is absorbed by the checked Taylor coefficient.
+A positive support excess times 2c is bounded by the positive squared
+radial excess on that ray. The bad contribution to twice the support
+excess is exactly 2p(1-c)-Gamma-Y. Combining and applying Young to
+the linear term with dt=.333 gives
+
+ Gamma+dt Y < (q/c)[sh dphase-V_G+1-|zeta|^2]_+
+             +p[2(1-c)+tan^2(s)(Z-1)/((1-dt)c^2|z_G|^2)].
+
+Test sh[C(2ct+cb F)+2la]<1 and sh la/2<1. The J and W terms are
+then absorbed by the real variance identity. Set
+
+ A=sh C F/c,    eps0=500 G V1 (L/(11n))^2/c,
+ Mc=(h tan s)^2/((1-dt)c^2(r0-es)^2).
+
+Since D<=2(Y+10 p/h^2)/q by conditioning and
+|lambda-exp(i psi)|^2<=s^4/4+s^2<10/h^2, it follows that
+
+ (1-eps0-2V1 h A/K) Gamma + (dt-2A/q0) Y
+       < [pi^2+Mc(Z-1)+20A/q0] p/h^2.
+
+A leaking draw contributes at least K/h^2 to Gamma. A nonleaking bad
+draw contributes at least 4 rho^2 sin^2((theta0-s)/2)/h to Y.
+The two tests rl,rn in guard.py make each contribution sufficient to
+contradict the last strict inequality. Indeed Mc<15 cancels the actual
+15(Z-1) against the matching term in K. The coefficients are positive,
+also if p=0, in which case strict exteriority already gives a contradiction.
+This proves (A).
+
+E. Quantifiers in the rational check
+-------------------------------------
+
+For each row freeze its rho,Z1,V1 and angular tolerance and check the
+two cases at n=160, h=h0. These corners need not occur simultaneously.
+All decreases in n of e0, es, v0 and F are favorable. For F use the
+fact that zz grows at least linearly, so even (1+V1 n/22)/zz decreases.
+As h increases, s, g, aa, gl, uc decrease. Freeze eps at an upper
+bound at h0 and grid at a lower bound there. The sinc bounds improve,
+the smaller uc lowers the upper errors, and h tan s, h sh/c and
+h^2(s^4/4+s^2) decrease. In particular use h sh/c as one product in
+the leakage test. These monotonicities justify the rational check on
+the entire specified local domain. The smallest certified margins in
+millionths across 18 rows for 1-S_test, rn and rl are 26506, 25374
+and 290171 respectively.
+
+guard.py uses exact fractions. It brackets pi by the alternating Machin
+series, takes integer square roots and uses alternating sine and cosine
+bounds on [0,1]. For arcsine use the nonnegative Taylor coefficients
+bounded by one with a geometric tail. For Klog the series is
+sum x^i/(2(2i+1)), x=sin^2(angle/2), again with geometric tail.
+The .72 upper input guard applies to arcsine arguments. Every scalar
+floor or ceiling on the 10^22 grid is directed explicitly. This proof
+bypasses both the earlier leaking-mass subinterval test and the P5
+quadratic. It provides an independent arithmetic route to the local
+inequalities, without a second independent review of the analytic proof.

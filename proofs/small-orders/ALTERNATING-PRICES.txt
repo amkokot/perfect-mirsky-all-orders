@@ -1,0 +1,154 @@
+An oriented cycle bound with unequal row multipliers
+====================================================
+
+Private ordinary PM research. This strengthens CYCLE-PRICE.
+The lemma is general. The example below covers a profile
+only. No whole-order assertion follows from the example.
+
+1. Alternating row multipliers
+
+Write a_i for the decreasing radii of the marks z_i.
+Use arbitrary real angles psi_i, positive multipliers w_i
+and row score
+
+  w_i Re(exp(-i psi_i) conjugate(z_i) z_P(i)).
+
+Fix one parity p in {0,1}. Require b_i=w_i a_i decreasing
+weakly, and for each cut k between k and k+1 require
+
+  w_k >= w_(k+1) if k has parity p,
+  w_k <= w_(k+1) otherwise.                                  (1)
+
+Equality is allowed everywhere. In particular w may drop
+at a single arbitrary cut. It can RISE at a cut of the
+other parity where we know the radius drops. For a_1=1
+and g_k>=d it suffices to check (1-d)w_(k+1)<=w_k.
+
+Split P at all preserved prefixes. On each resulting
+block (l,t] its total score is at most that of ONE cycle
+with the same radii, multipliers and prices, allowing
+new arguments of the marks. In local indices use
+
+  1,3,5,..., (largest odd), (largest even), ...,4,2
+
+as a cycle when l has parity p. Use its inverse otherwise.
+
+Proof. First take positive radii. For any real s write
+f(u)=(log u-s)_+ and A_ij=f(b_i a_j). Its adjacent mixed
+differences D_ij=A_ij-A_(i+1,j)-A_(i,j+1)+A_(i+1,j+1)
+are nonnegative by convexity in log u and both orderings.
+In addition,
+
+  D_(k,k+1) >= D_(k+1,k)    for k of parity p,              (2)
+
+with the reverse inequality at the other parity. Indeed
+put x=a_k,y=a_(k+1),z=a_(k+2), U=w_k,V=w_(k+1),W=w_(k+2).
+The difference in (2) is
+
+  [f(Uxy)-f(Vxy)] - [f(Uxz)-f(Vxz)]
+ +[f(Wxz)-f(Vxz)] - [f(Wyz)-f(Vyz)].
+
+When U,W>=V each line is nonnegative, since
+f(cu)-f(Vu) increases weakly with u if c>=V.
+When U,W<=V both signs reverse.
+
+For indices internal to the block let N(i,j) count the
+rows through i mapping to columns through j, counting
+only this block. The variable part of the sum of A over
+the permutation equals sum D_ij N(i,j) by telescoping.
+Each N is at most min(i,j)-l and the diagonal bound drops
+by one since each interior cut breaks. Of N(k,k+1) and
+N(k+1,k) at least one must lose a unit as in CYCLE-PRICE.
+Our oriented cycle attains all the bounds away from the
+two adjacent diagonals and sacrifices just the smaller
+coefficient in each pair there. In fact N(k,k+1)=k-l
+exactly when k has parity p. To see it, the edge from
+k to k+2 is present precisely at the other parity.
+The reverse edge is present at parity p. There are no
+longer jumps and each cut is crossed once in each direction.
+
+Thus the proposed cycle maximizes the sum of positive
+parts for every s. The sum of log products is fixed.
+Apply the majorization and angular realization proof in
+CYCLE-PRICE section 1 to these log products. For zero
+radii perturb a by adding epsilon times a positive rapidly
+decreasing geometric sequence so both orderings hold and
+pass to the limit. This proves the score upper bound.
+It makes no assertion about an eigenpair for the cycle.
+
+2. Arithmetic
+
+For a doubly stochastic eigenpair, expected row score
+is w_i X_i Re(exp(-i psi_i) lambda), X_i=a_i^2. Therefore
+use RANK-PRICES with the same multipliers on the target.
+Every list may choose its own parity. For the upper bound
+on a block use a diagonal majorant for the oriented cycle
+in section 1. Here d_i and b_i now denote INTEGERS, with
+d_i/F the candidate diagonal and b_i/F the row multiplier,
+listed in oriented cycle order. Write T=sum psi_i.
+
+For length one require d_1>b_1 cos T. Otherwise let K be
+the path continuant on entries 2d_i with the k-th edge
+of modulus b_k, and K' the interior path continuant with
+empty value one. For length m the determinant after scaling
+the difference of the diagonal and the Hermitian score by
+2F is
+
+  K - b_m^2 K' - 2 cos(T) product b_i.
+
+This follows by the determinant expansion into matchings
+and the two directed full cycles. At m=2 it follows from
+the squared modulus of the sum of the two edge terms.
+Check positivity of all proper leading path minors and
+this determinant using the cosine upper bound. The backup
+bound charges each endpoint half the weight of each
+incident edge by 2xy<=x^2+y^2. At constant weight one
+may scale the usual cycle spectral bound instead.
+The conflict rule in PROFILE-CLAUSES applies without change.
+
+For a lower gap d<=g_k and a_k>=L>=d, X_(k+1) is at most
+(sqrt(X_k)-d)^2. This convex function is bounded above
+on [L^2,1] by its chord, of slope 1-2d/(1+L) and value
+(1-d)^2 at one. Also reduce all later radius ceilings by
+the lower gap, starting at one and summing distinct gaps.
+
+3. A proof on an order-14 profile
+
+At (4,11) use theta=2 pi(1/4+t/44). Let B be the midpoint
+of 5 pi/11 and 7 pi/12, from Pi_11 and Pi_12. In the B
+frame (.982750,.016008) lies inside both corresponding
+half-planes as checked in setup(4). Thus use its projection
+at every shift between -.202 and .202. Use the same pi
+rounding and cosine and sine errors as RANK-PRICES.
+The total positive twist is below 26. The numerical search
+in tt only proposes the next list. The checker uses
+the actual rounded list in trial and the integer tests above.
+
+In thousandths of the largest radius the hypotheses are
+
+  a_1..a_12 >= 1000 980 960 940 920 900 880 860 775 775 775 510
+  220 <= g_11 <= 270,   340 <= g_12 <= 400.
+
+Run python3 -I -B guard841.py. The fourteen lists in
+guard841-run.txt excluded this domain with 1367 calls.
+A warning about a clipped optimizer step concerns proposals
+only. No exhaustion or tolerance decision gives a PASS.
+The two opposite choices of parity allow a rise after
+11 or after 12. The actual tests use both.
+
+4. An order-15 application still being tested
+
+Use PROFILE-CLAUSES section 3. records844.json contains
+the successful results for guard785 indices 1..5, guard801
+indices 0..6 and guard793 indices 1..4. The first profile
+is complete. The last domain of the second profile is
+g_9>=11/45, a_15<=.120 with the other stated hypotheses.
+guard830 uses the chord above at rank 9 and conflict
+learning on the two-target test. guard840 uses alternating
+multipliers, the chord and just the inner cone. Its
+multipliers allow a rise at 9 based on the weaker .244.
+Use python3 -I -B NAME.py 0 for each candidate. Success
+of either suffices for this remaining domain. No success
+on it is assumed here. The earlier guard811 was superseded
+before execution because its intended seed lists were not
+being loaded.

@@ -1,0 +1,121 @@
+One missing row suffices for the short-cycle estimates
+=====================================================
+
+Private ordinary PM research for independent review. This
+extends PREFIX-FIFTH to all nine noninitial denominator
+pairs at order 9 with smaller denominator at most five.
+It also eliminates the enumeration of partial injections.
+The result is a necessary radius profile, valid at any
+ambient order. No whole-sector conclusion follows here.
+
+1. Additional radii
+
+Use d active labels, H a multiple of d, and write
+
+ t=2 pi a/d, p=pi/H, q=pi/e, v=2q/d, arg lambda=t+s u, 0<=u<=v.
+
+Use the same notation and normalization as PREFIX-FIFTH.
+For an eigenvalue outside both Pi_H and Pi_e the additional
+strict lower bounds are as follows. Here a=1. The four
+rows of PREFIX-FIFTH have d=H=5, with a as given there.
+
+ d e H s    a_2 through a_(d+1), in thousandths
+ 2 9 8 -1   950 810
+ 3 7 9 -1   952 906 730
+ 3 8 9 +1   959 919 755
+ 4 7 8 +1   958 917 879 615
+ 4 9 8 -1   970 940 912 695
+
+ d e    x0     r     delta    A      S
+ 2 9   .154   .950   .320   .9377   .972
+ 3 7   .182   .952   .280   .9483   .948
+ 3 8   .144   .959   .280   .9509   .956
+ 4 7   .124   .958   .210   .9546   .925
+ 4 9   .080   .970   .280   .9515   .949
+
+Apply PREFIX-FIFTH sections 1 and 2, using powers zero
+through d-1 with no angular adjustment in these five rows.
+The two normal angles are still t+s p and t+s(v-q).
+The strict first projection is above r, so use r itself
+at rank two. Use the loss condition z(z-T)>d(1-A),
+where T is the proposed last bound. All roots of order
+less than d project below A at psi=t+s delta. The winning
+restriction is one d-cycle with a single winning mode.
+Use section 3 there with omega=exp(2 pi i/d), Fourier
+normalization 1/d and gamma=t+s p. We give a shorter
+argument for its final assignment inequalities.
+
+2. A general reduction
+
+Put c=cos p, B=c-T/S, and w=G/min g_k on the complementary
+modes. Call an active edge tight if its shift j-i equals
+a modulo d, also allowing a+s when H=d. The other shifts
+lose at least d eta in the projection on gamma, where
+
+ d eta = c-cos(2 pi/d-p) if H>d,   c-cos(3p) if H=d.
+
+Here H>d implies H>=2d. Use H=d only for d>=3.
+For m escapes and l nontight retained edges, the slack
+after paying for tail marks but before Fourier error is
+
+ c-N_gamma(C_1)-m T/(d S) >= m B/d + l eta.                        (1)
+
+The error is at most sqrt(G sum_(k!=1) |C_k|^2/g_k).
+Since the retained columns are distinct, Parseval gives
+sum |C_k|^2=(d-m)/d. Thus in either case if m,l>=1
+it suffices that
+
+ B>0,     (eta+B/d)^2 > w (d-1)/d.
+
+If H>d and m=0, any wrong shift entails at least two
+wrong shifts by bijectivity. Use 4 eta^2>w. If all kept
+edges are tight, complete by the unique uniform shift.
+The missing m terms bound every |C_k| for k!=1 by m/d.
+It suffices that B^2>G sum_(k!=1) 1/g_k. The full uniform
+shift gives equality. This needs no assignment enumeration.
+
+If H=d, handle m>=2 at once by
+
+                   (2 B/d)^2 > w (d-2)/d.
+
+For m=0 we have C_0=0. If l>0 set y=c-N_gamma(C_1)>=eta.
+Then the squared error is bounded by
+
+       [G/min_(k!=0,1) g_k] [1-(c-y)^2].
+
+Use y^2/[1-(c-y)^2] increasing on its domain for y>0,
+by differentiation, with zero denominator handled directly.
+It suffices to check at y=eta. A full permutation with
+l=0 is one of the two uniform shifts.
+
+It remains to test m=1, l=0. Rotate both index lists by
+the same amount to put the escaping row at zero. This
+preserves |C_k| and C_1. For s=1 on the open chain of
+rows 1 through d-1 the shift a+1 cannot be followed by a.
+Hence use shift a up to h, then a+1. For s=-1 use a-1
+up to h, then a. There are only d possible h, from zero
+through d-1. Compare B^2 with
+
+  G sum_(k!=1) |sum_(i=1 to d-1) omega^(k j(i)-i)|^2 / g_k.
+
+This is the same forward adjacency rule as BROKEN-PATHS.
+It applies without any bound on the number of tail labels.
+
+3. Exact checks
+
+Run python3 -I -S -B one1168.py. All nine rows passed
+with the scales S stated here and in PREFIX-FIFTH. Each
+scalar test above charges its coefficient errors as in
+that note. In the y
+test keep y defined with the true c. It exceeds the
+rounded lower bound eta0 used for eta. At y=eta0 the
+code checks with c rounded down to c0>eta0, enlarging
+1-(c-eta0)^2 and so giving a safe upper bound.
+
+As a separate cross-check short1166.py tests the literal
+partial injections for these five rows. It found 6,33,33,
+208,208 strict cases and one equality in each row. Together
+with five1164.py this gives 6664 strict comparisons plus
+13 equalities, now replaced by scalar inequalities and
+20 chain comparisons. The two replays share the same
+geometry and rounding conventions.

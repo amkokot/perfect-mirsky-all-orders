@@ -1,0 +1,58 @@
+Order 12 between the first sixth and seventh roots
+===================================================
+
+Private ordinary PM proof candidate for (6,7), subject
+to independent review. This gives 19/22 at 12 and leaves
+(2,11), (5,8), (5,9). No implication to order 11 here
+because the first line uses the 12-gon.
+
+1. Common constraints
+
+Take theta=2 pi(1/6-t/42), 0<t<1. Use L=3 pi/12 and
+R=3 pi/7. Apply FIRST-ROOT-RATIOS with d=6 and H=12
+to get five ratios .9780, then .9659. Square to obtain
+the six base rows. Use the resulting floors and the new
+eighth floor from DIRECTED-ONE-EXIT in thousandths
+
+            1000 978 956 934 913 892 861 340.
+
+In particular the gap at seven is <=.694, also a
+consequence of the prefix test. Use the GAP-SLOPE rows
+at seven through eleven with parameters
+
+      .820/.694  .800/.609  .820/.547  .820/.520  .820/.496.
+
+Use the corrected slope of FIVE-NINE-9 at seven. All
+strides are one. See extra1020 and check105. Apply the
+full-height result of WEIGHTED-INTERPOLATION at twelve.
+
+2. Prices
+
+Use the same argument as DIRECT-12 section 2, starting
+with both spectral tie tests. The interior target in the
+(L+R)/2 frame is (.971409,-.117320), checked by setup.
+The two side allowances .262 and .449 suffice by
+0<=theta-L<=pi/12 and 0<=R-theta<=pi/7. Shifts run from
+-.750 to .800 radians. All angles are positive and within
+1.4 of both normals, and total twists are less than 48.
+Keep the rise alternatives, both side tests and the two
+last-block columns with kappa=2 as in SHORTER-PROFILES.
+
+3. Exact execution
+
+Use the preceding dependencies with assertions enabled.
+Run ratios1204.py and one1211.py as in DIRECTED-ONE-EXIT.
+Then use python3 -I -B script.py i as follows.
+
+    a_12 in thousandths     script          i     calls
+           0 to 120         ratio1210       0     27907
+         120 to 240         ratio1210       1     28160
+         240 to 410         ratio1210       2     15225
+         410 to 790         ratio1203       8      3011
+
+The last calculation asks for only .167 at eight in the
+initial vector, automatically satisfied even by sorting.
+All four use the same seven-rank floors and six ratios.
+See records1215.json. Other indices and the additional
+subdivisions of the middle interval are not needed.
+The case count in map1215.py now has 23 direct tasks.

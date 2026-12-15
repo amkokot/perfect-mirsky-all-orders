@@ -1,0 +1,51 @@
+Order 14, the (7,8) sector
+===========================
+
+Private research proof candidate. Together with
+CONSECUTIVE-DROPS the count is now 29/31. This sector
+uses the polygon at 14 and does not descend.
+
+Use the angular baseline of both767 with the lower start
+at eight justified by RELATIVE-EXIT section 3. Here the
+reflected stride at eight is one. Add the joint861 bound
+.609 at floor .800. The reduced branch allowance can only
+leave a node open. Use WEIGHTED-INTERPOLATION at a_14>=.790.
+
+Take the complex conjugate so theta=2 pi(1/7-t/56).
+Use BOTH-NORMALS with L=3 pi/14 and R=3 pi/8, midpoint B,
+A=(.980479,-.102188) in that frame and cap .252. At
+1024t>=450 we have theta-L=pi/14-pi t/28<.176. Hence
+for the lists with shifts down to -.600 use the extra
+target (cos(pi/14),.176) in the L frame, with the sign
+test of FIVE-THIRTEEN-FOURTEEN. All twists lie between
+zero and 17. At the two exact normals reject a partition
+if dist(3k,2h Z)>=k for every block length k, using h=14
+and 8 respectively. No such restriction applies at other
+lists. The GAP-SLOPE rows from 8 to 13 all have reflected
+stride one, with caps from joint861 and check105.
+
+Use thousandths. At 1024t>=450 the profile test excludes
+the following union with floors 1000 985 970 955 940 925
+910 830 on the first eight radii.
+
+       min g8   max g8    max g9   implied floors 9,10
+          0       240       185           590 405
+        200       430       155           400 245
+        400       610       150           220  70
+
+Use the chord of ALTERNATING-PRICES section 2 at rank
+eight for the lower gap bound. Split a_14 at 0,170,345,790
+and truncate by 1000 minus that bound. The lower endpoints
+also apply to earlier radii. All weights are one.
+
+Keeping the angular dependencies and assertions enabled,
+run with one BLAS thread.
+
+  python3 -I -B check105.py seven930.py
+  python3 -I -S -B seven930.py 0 1
+  python3 -I -B test929.py i       0 through 8
+
+The profile checks passed with 31726 recursive calls.
+See records952.json. The angular driver covered all angles
+in 305 leaves. The separate receipt check uses seven930.py
+join seven930-receipts.txt. Independent review is pending.

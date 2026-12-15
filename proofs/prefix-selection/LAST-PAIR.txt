@@ -1,0 +1,145 @@
+Charging the last two rows together
+====================================
+
+Private proof for checking. Use FIVE-16 and NESTED-ANGLES,
+with SEVEN-17, ROW-RESOLVENT, ARC-SCORE and their dependencies.
+This gives the other new inequalities used by three545 on
+(3,14) at 16. The present note does not claim full coverage.
+
+1. Notation and sharper inverse estimate
+
+For the three545 tail inequalities assume E<=.015 and take
+the t interval of NESTED-ANGLES. Put lambda=r exp(i theta)
+=-C+iS. Then r>=.985, .5<=C<=.58, S>=.80,
+1+cos theta>=.42, r cos(2 theta)<=-.32, |lambda-1|<=1.78.
+These follow from the angle endpoints and guard546. Use the
+final two rows and columns, writing
+
+   B=[x b; c y],   y=1-p,   p=p_15,   z=a_15,   w=a_16.
+
+Here b,c<=p by the column and row sums. Every entry of
+(lambda I-B)^(-1) has modulus at most 1/.970.
+
+For the off-diagonal entries bound the modulus of
+(lambda-x)(lambda-y)-bc below by r^2 when the real part
+of the product is nonpositive. Otherwise the imaginary
+part has magnitude S(2C+x+y)>=2S^2 by AM-GM.
+For a diagonal entry consider the reciprocal
+
+   lambda-x-t(lambda_bar-y),    t=bc/|lambda-y|^2.
+
+If t(C+y)>=C its imaginary part is at least
+S(1+C/(C+y))>=.8(1+1/3). Otherwise its modulus is smallest
+over x>=0 at x=0. Minimize the square there over t>=0.
+The result is
+
+   r^2 - [(C+y)C-S^2]_+^2 / |lambda-y|^2.
+
+The subtracted fraction is at most
+[.58y-.3036]_+^2/(.97+y+y^2), increasing up to y=1
+by differentiation. The remaining lower bound exceeds
+.970^2. The same proof applies with the diagonals exchanged.
+
+2. A common input budget
+
+Let M_i be the sum of input magnitudes from the first 14
+columns on row i, including matrix weights. Set M=M_15+M_16,
+R=R_14, g=g_14, P=p_14. Write q for the expected number of
+crossings in one direction at 14. For a lower bound D>0 on g
+and a lower bound J>=0 on g_13+g_15, ROW-RESOLVENT gives
+
+   .970 z <= M <= R+q z <= R(1+z/D),
+   R >= D q + J(q-P).
+
+Keep its rectangular plane and multiplicity row. Additionally
+
+   M <= R+P z+(q-P)w
+     <= R+P z+w(R-D P)/(D+J).
+
+Indeed two incoming tail labels pay at most z+w and a
+single one at most z. Round the multiplier of R-D P upwards.
+
+The singleton equation gives M_16=R_15+p w-c z. Also
+M_15>=r z-b w by the first row, since |lambda-x|>=r.
+Consequently M>=r z+R_15-p z.
+
+A second version projects the first input in the lambda
+direction relative to mark 15, and the second input in
+the direction opposite mark 15. Use the latter projection
+for half of M_16 and its identity for the other half. The
+c z terms cancel. With arbitrary phase at a zero mark,
+
+ M >= r z + R_15/2 + p w/2
+       - w | b exp(-i theta) + (lambda-1+p)/2 |
+   >= r z + R_15/2 - .90 w + .40 p w.
+
+Indeed the norm is at most .90+.10 p on 0<=b<=p<=1 by
+convexity. At (b,p)=(0,0) use |lambda-1|/2. At (0,1)
+use r/2 and at (1,1) use the square 1+r^2/4+r cos(2 theta).
+The code optionally restricts this inequality to a subbox.
+
+Finally row 16 has off-diagonal mass p. Replacing every
+off-diagonal mark there by mark 15 costs at most
+
+   (1+2z/D)(R_15-p(z-w))
+
+in absolute value. Each j<=14 has |v_j-v_15|<=a_j+z,
+and a_j-z>=D. Hence
+
+   p z <= (1.78-.78p)w+(1+2z/D)(R_15-p(z-w)),
+
+by interpolating |lambda-1+p|. All these forms are relaxed
+by radius or gap endpoints in the LP.
+
+3. A complementary angular price for the final swap
+
+Price rows after any retained stop through 15 at theta and
+row 16 at pi-theta with weight beta>=0. Here we include
+only stops through 14. A last swap arc (14,16] pays at
+least 2 min(w,beta z) in angular loss since the two cosine
+terms have opposite signs. A final singleton pays at least
+.42 beta w. For row 16 the budget is at most
+
+   beta (R_15+.68 w)
+
+by the bound on r cos(2 theta). Set beta to the upward
+rounded ratio of the two lower floors for w and z, with
+positive z floor. Thus the swap pays twice the floor on w.
+On rows through 15 charge the wholly contained arcs as
+usual, including NESTED-ANGLES. The swap charge uses only
+the two rows of its own arc and so does not overlap those
+charges. This gives the extra path rows with coefficient
+1-beta at R_15.
+
+4. Proper prefixes
+
+Use TWO-WINNERS at 14 with stride 4, projection in
+[.785,.88] and deviation 1/6+t/3. guard546 checks the
+proper gap threshold .394 with floors in thousandths
+
+   1000 984 968 952 936 920 904 888 872 760 760 760 720 720.
+
+At 15 use B=11 pi/15 and the PREFIX-CYCLE bound. With the
+same first twelve floors and .580 for each of the next
+three, the spectral recurrence gives g_15 a_15<.328.
+The code also uses ARC-SCORE (1) on an arbitrary box, with
+the following improvements. On the prefix through the last
+retained preserved cut x preceding 16, use the spectral
+recurrence on its full partition. The five 13-block diagonal
+bounds of guard546 use diag(c+weight), with c=cos(pi/15).
+Thus the negative charges multiply upper squared radii.
+The suffix through 15 contributes minus .021853 times
+its upper squared mass plus the radial losses. Include also
+g_14 g_15 if both cuts are internal to the final arc.
+Indeed in the expansion of ARC-SCORE the modified last
+left difference a_15 dominates g_15. Either adjacent
+crossing orientation pays at least this product. If x=15
+the suffix contributes zero. Take the expectation using
+the probabilities of the final arcs.
+
+Use assertions throughout. Run guard546.py with python3 -I -B
+and check105.py three545.py with the same options. The driver
+uses python3 -I -S -B three545.py i 16 with 0<=i<16.
+The checks start at the 201 indices [409,610) left by
+below395. Only intervals with successful receipts after
+excluding the listed residuals may be credited.

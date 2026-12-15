@@ -1,0 +1,152 @@
+Local comparisons on the regular grid
+=====================================
+
+Private analytic argument with small rational checks. Independent
+review requested. This is separate from the stopped-cut kernels.
+
+Let h be odd, 9<=h<=21. Write b=pi/h. Suppose an order h doubly
+stochastic matrix has a right eigenvector with largest modulus 1.
+Then the following conclusions hold.
+
+* If the smallest modulus is >=3/4, Re(lambda)>=-cos b.
+* If the smallest modulus is >=.80 for h<=15 or >=.85 for h>=17,
+  every facet of Pi_h for which both endpoints have exact order h
+  is satisfied.
+
+For the first conclusion only one facet is asserted. For example
+at 21 this allows a drop of 1/4 where BOTH-WINDINGS allowed 1/21,
+but on a specified side. The statements also apply to a larger
+ambient order if these h largest marks are separated from the
+rest by a gap >=h(1-cos b). In this last version impose the
+additional exterior-price condition in section 4 below.
+
+1. Information in a single draw
+
+Use the notation of BOTH-WINDINGS, but let z be the stated modulus
+floor. Assume strict violation of the facet at (2p+1)b. Use a
+common direction, taking t_i=b in the draw score there. A draw
+beating the reference has loss <h(1-cos b). In the proper-prefix
+version it preserves the prefix by the gap. All absolute principal
+errors v_i from the facet normal are <1.4. Their sum is an odd
+multiple of pi and their absolute sum is <3 pi by Cauchy, using
+1-cos v>=.4 v^2. The signed sum is therefore pi or -pi. Write
+v_i=delta+e_i with delta equal to b or -b. The lift has stride
+m=p+1 or p respectively. Write a'_i for the arriving radius.
+
+For any current absolute cap V on v_i, the Taylor inequality in
+BOTH-WINDINGS gives, with s=sin b,
+
+ J sum a'_i e_i^2 <= -sin(delta) sum a'_i e_i,
+ J=1/2-(V^2+2 V b+3 b^2)/24.
+
+The sum of e_i is zero. Subtract sqrt(z) from a'_i in the linear
+term, use weighted Cauchy and
+(a-sqrt(z))^2/a <= (1-sqrt(z))^2 on [z,1]. Consequently
+
+ ||e||_2 <= x=s sqrt(h) (1/sqrt(z)-1)/J.
+
+Replace V by min(V,b+x) and repeat. Keep the final J and x.
+
+2. A directional bound after sorting
+
+The sorting argument in SORTED (1) actually makes the centered
+jump vector a doubly stochastic average of permutations of e.
+Indeed in the periodic lift, swapping a destination inversion
+moves the two jump values strictly towards each other, keeping
+their sum and both within their old range. Source angles and
+destination angles are ordered on the line. Thus the change on
+those two entries is a convex combination of keeping and swapping.
+The seam obeys the same rule by periodicity. Repeated adjacent
+swaps terminate for distinct angles by strict quadratic decrease
+and finiteness of the possible lifts of bounded cost. Take a
+limit with the lifted indices fixed for tied angles. Compactness
+of the doubly stochastic matrices suffices.
+
+In cyclic angular order write the arguments as phi0+2bj+w_j
+with sum w_j=0. Put E_j=w_(j+m)-w_j. For any coefficients C_j
+we have C.E<=x ||C||_2. Here is a stronger test. For any t>0
+and any d,
+
+ C.E <= s/(4 J t) sum_i max_{a in {z,1}} (t C_i+d-a)^2/a              (1)
+
+when delta=b. Indeed apply the previous quadratic inequality to
+the unsorted errors, add d times their zero sum, and maximize a
+concave quadratic independently on each row. The displayed
+function of a is convex, and summing the endpoint maxima makes
+the result independent of the permutation of C. For delta=-b
+use -C on the right, by negating e. Equivalently, conjugate the
+configuration so that delta=b and the stride changes sign.
+
+The orientation matters in (1). When testing facet p with strides
+p and p+1 we therefore need the two oriented strides -p and p+1.
+For the negative real side both give (h+1)/2 modulo h.
+
+3. Checking columns
+
+For a coprime oriented stride m the coefficient vector expressing
+w_j in terms of E has entries
+
+ R(j,k)=[ ((k-j) m^(-1) mod h) - (h-1)/2 ] /h.
+
+Substitute the differences and telescope, using sum w_i=0.
+Use the bounds of SORTED and ASSIGNMENT, with
+
+ D=x sqrt((h^2-1)/(12h)),
+ H=[(1-z)/2+D^2/6] x/(2 sin b sqrt(h) z cos D),   W=D+H.
+
+After the rotation of ASSIGNMENT the new offsets v'_i=w_i+theta
+satisfy |theta|<=H, |v'_i|<=W and sum a_i sin v'_i=0. The row
+and column prices there match the scores on both adjacent rows.
+To cover a row t further steps away from an adjacent row in
+either direction, 1<=t<=(h-1)/2, the old global estimate works if
+
+ z[cos b-cos((2t+1)b)] >= tan W [|sin((2t+1)b)-sin b|+2t sin b].      (2)
+
+Use the new argument through the last t for which the estimate
+was not certified. Moving one row farther at step l changes
+the score of column j by 2 sin b times a_j sin(v'_j-2lb) in the
+forward direction. The row price changes by 2 sin b times
+a_(j+l) sin v'_(j+l). Thus it suffices to prove
+
+ a_j sin(v'_j-2lb) <= a_(j+l) sin v'_(j+l).                           (3)
+
+The backward comparison has offsets negated and indices reversed.
+
+Take q0<=z sin(W)/W and q1>=1 with q1 W<pi/2 and
+sin(q1 W)>=sin(W)/z. Require (1+q1)W+2lb<=pi. It suffices that
+
+ w_j-q w_(j+l) <= 2lb-H|1-q|                  (q=q0,q1).            (4)
+
+Indeed put u=v'_j-2lb, v=v'_(j+l). We get
+-pi+q1 W<=u<=min(q0 v,q1 v). If v>=0, sin u<=q0 v when
+u>=0, and otherwise sin u<=0. This gives (3). For v<0,
+sin u<=sin(q1 v)<=sin(v)/z. For the last step use that
+sin(q1 x)/sin x decreases for 0<x<=W, by monotonicity of
+x cot x. The lower limit on u deals with the other side of
+-pi/2. This proves (3) and summing the price changes suffices.
+
+For (4) use the coefficient list R(0,k)-q R(l,k) with (1) or
+Cauchy. For the backward comparison the list is its permutation
+by k -> -k-m. This follows directly from the centered residues.
+This closes the assignment proof at full height.
+
+4. Scope and verification
+
+At a proper prefix use the additional sufficient gap bound
+
+ 1-cos b cos W + sin b sqrt(h) [x/(2 sin b)+sqrt(h) H]
+
+from ASSIGNMENT for each possible stride. This ensures exterior
+arrivals are covered. Without this check the result in this note
+is only used for full height.
+
+Run python3 -I -S -B local_grid.py. Fractions are exact. The two
+bounds on pi are the ones in BITONIC. Integer square root plus
+one unit gives an upper bound. The initial V, W and the range
+for the sine comparisons are checked explicitly. The global
+estimate uses the cosine upper polynomial through degree eight
+at a lower angle and sin a<=min(1,pi-a) on [0,pi]. Upper and
+lower sine bounds use the degree five and three polynomials.
+The dual choices in (1) are only trials, all tested exactly.
+The all-eligible checks cover only facets with both endpoints
+primitive. An empty or missed test has no converse.

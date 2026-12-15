@@ -1,0 +1,185 @@
+Sorting the lifted jumps
+=========================
+
+1. An angular comparison that works for every permutation
+
+Let h>=3 and b=pi/h. A preserving permutation on h marks
+has lifted jumps d_i=phi_P(i)-phi_i modulo 2 pi with sum
+2 pi p. Write x^2=sum (d_i-2bp)^2. Order the mark arguments
+phi_i around the circle and extend by phi_(i+h)=phi_i+2 pi.
+Then
+
+ sum (phi_(i+p)-phi_i-2bp)^2 <= x^2.                                 (1)
+
+Indeed use periodic assignments i -> l_i with l_(i+h)=l_i+h,
+distinct residues, and sum over a period of (l_i-i) equal to hp.
+These represent the specified winding. Minimize the left cost
+over assignments. There are finitely many below any cost cap.
+For strictly ordered angles an adjacent inversion of l_i on the
+infinite line admits a swap repeated every period, strictly lowering
+the cost by the rearrangement inequality. This includes the seam
+between periods. With no inversion, adjacent increments are positive
+integers summing to h, hence all one. The assignment is i -> i+p.
+Use continuity with the original lifted indices held fixed for ties.
+
+If gcd(p,h)=1, set phi_i=phi0+2bi+v_i with sum v_i=0. Then
+
+ ||v||_2 <= x/(2 sin b),      max |v_i| <= sqrt((h^2-1)/(12h)) x.    (2)
+
+The first follows by diagonalizing the cyclic difference of
+stride p. For the second, along that cycle write v_i as the
+average of v_i-v_j. The coefficients of the successive differences
+are 0,1/h,...,(h-1)/h up to sign and reordering. Subtract their
+mean and use Cauchy. These are unnormalized norms.
+
+Take a facet normal psi=(2j+1)b. On any l rows of any permutation
+with their arrivals inside this set of marks, let r_i be absolute
+principal deviations from psi capped at b. Then
+
+ ||r||_2 >= [sqrt(l) b - x/sin b]_+.                                  (3)
+
+The ideal grid jump misses psi by at least b, and moving the two
+ends changes circular distance by at most |v_target-v_source|.
+Both index lists are injective. This also applies to a second
+permutation, with no assumption that its lift is close to optimal.
+
+A stronger variant uses only the bracketing marks. Set
+E_i(q)=v_(i+q)-v_i. In the increasing lift, the q=j and q=j+1
+destinations differ from the desired target angle by
+-b+E_i(j) and b+E_i(j+1). Thus
+
+ r_i >= b-max(0,E_i(j),-E_i(j+1)).                                  (5)
+
+If the right side is positive the target lies between those
+two consecutive lifted marks. Sum over the selected l rows
+and use that each difference sequence has mean zero. The
+sum of the subtractions is bounded above by
+
+ sqrt(h) (||E(j)||_2+||E(j+1)||_2)/2.
+
+One of these norms is <=x by (1) when p=j or p=j+1. The
+other is <=x times the maximum, over 1<=k<h, of
+|sin(pi k q/h)/sin(pi k p/h)| for the other stride q.
+This follows by Fourier expansion and requires coprimality
+only of p with h. There is no requirement on the ordering of
+targets of the draw being charged.
+
+2. A flux bound at height 15
+
+Use the notation of ONE-WINDING and let h=15, psi=3 pi/15.
+The radial loss R is nonnegative, the gap is at least G=.300,
+all fifteen radii are in [.900,1] and R<=.080. If lambda violates
+that facet, or lies on its line, then
+
+ R<.005.                                                              (4)
+
+Set f(t)=1-cos t, C=h f(b)<.328, and let mu be the mean radius.
+The loss L=sum a_P(i) f(delta_i) over this prefix, at principal
+deviations delta_i from psi, satisfies R+E L<=C mu. The break
+probability is at most R/G<=4/15. The minimum loss L0 among
+preserving draws in the support satisfies
+
+ L0-C mu <= (.328-G)4/11 <.0102.
+
+Hence every absolute deviation in that draw is below .90 by
+.9 f(.90)>.339. Their sum is an odd multiple of pi, and the sum
+of their absolute values is below 3.6 by Cauchy and
+f(t)>=.46 t^2 on this range. Their mean is therefore b or -b.
+For their variance sum x^2, the Taylor argument of ODD-BLOCKS
+gives
+
+ L0-C mu >= D=.390 x^2-.0403 x.
+
+Indeed .9[1/2-(.90^2+2(.90)b+3b^2)/24]>.390 and
+.05 sqrt(15) sin b<.0403. Crucially, both possible windings
+1 and 2 are coprime to 15. In (5) the ratio is
+at most 2 when p=1 and at most 1/(2 sin(pi/30)) when p=2.
+Thus the total subtraction is <=11.21 x. On one exit, use
+14 b>2.932, .9 f(b)/b^2>.448 and Cauchy over the 14 rows.
+Their combined angular loss is at least
+
+ J=.032 [2.932-11.21 x]_+^2.
+
+If .005<=R<=.080 put r=R/G. As in ONE-WINDING, spending the
+radial budget on the better of single and multiple exits gives
+
+ 0 >= min((1-r) D+r(G-.328+J), (1-r/2) D+r(G-.164)).
+
+Indeed the alternative of no saving costs D+R, which is no
+smaller than the second expression. It suffices to check both
+R endpoints by affinity. The second expression is positive
+by D>=-.0403^2/1.56. For the first, the quadratic with the
+positive part removed has its minimum before 2.932/11.21 at
+both endpoints, and beyond there D increases. The minimum is
+
+ r(G-.328+.032(2.932)^2)
+ - ((1-r).0403+2r(.032)(2.932)(11.21))^2
+   / (4((1-r).390+r(.032)(11.21)^2)).
+
+It exceeds .001 at .005 and .0017 at .080. This proves (4).
+For (8,15) the angle in turns is 1/8+w/120, so psi is exactly
+the required normal. Use R<=15 E for entry. All elementary
+trigonometric comparisons in this note can use 3.14159<pi<
+3.14160 and series through degree 14 with next-term error.
+
+3. Multiple exits at height 12
+
+Use ONE-WINDING with k=12, b=pi/12, g=2b, t=b-.013.
+Assume z>=.92, G=.230, R<=.055, and 0<=u<=.4(2 pi)/132.
+Then R<.009. In particular (11,12) with w>=3/5 in our
+orientation meets the angular requirement after reflection.
+
+The proof is as follows. Now C=12 f(t)<.370 and the slack in
+(1) of ONE-WINDING is below .0031 by 12(.013)u/cos b.
+Thus L0-C mu<.0482, using break probability at most .055/.230.
+This gives absolute deviations below 1.1 and absolute sum below
+3.6 by Cauchy and f(v)>=.45 v^2. The two possible means are
+-t and b+.013. The latter raises the constant term by at least
+24(.92) sin b sin(.013)>.074. Its quadratic coefficient exceeds
+.38 and its linear cost coefficient is below .038, excluding it.
+For the former the corresponding lower quadratic is
+
+ D=.385 x^2-.0342 x.
+
+Indeed use .92[1/2-(1.1^2+2(1.1)t+3t^2)/24] and
+.04 sqrt(12) sin t as in ONE-WINDING. Hence x<.41, the
+jumps are positive and sum to 2 pi.
+
+For m=1,2,3 exits repeat the incidence argument there with
+r=12-m rows. If l double terms are used, 0<=l<=r, put
+
+ v=min(6,r-3l),    q=ceil(1000 sqrt(v+6l-v^2/12))/1000,
+ a=.24879 r+.026 l,    c=.457/r.
+
+The sum of capped distances is at least a-q x, positive for
+x<=.41 throughout this list. Thus their loss is at least
+c(a-q x)^2 by .92 f(t)/t^2>.457. For at least four exits use
+zero. Allocate all radial budget to a best type as above.
+For R=.009 and .055, m=1,2,3 and 0<=l<=12-m, the minimum
+over x of the resulting quadratic is, with p=R/(mG),
+
+ p(mG-.370+c a^2)-((1-p).0342+2p c a q)^2
+                  /(4((1-p).385+p c q^2)) > .0037.
+
+Here is a short exact check including the multiple-exit bound.
+
+ from fractions import Fraction as Q
+ from math import isqrt
+ for R in [9,55]:
+     for m in range(1,5):
+         p=Q(R,230*m)
+         r=12-m
+         for l in range(r+1):
+             v=min(6,r-3*l)
+             d=10**6*(v+6*l-Q(v*v,12))
+             k=isqrt(d.numerator//d.denominator)
+             q=Q(k+int(k*k<d),1000)
+             a=Q(24879*r+2600*l,100000)
+             assert a>q*Q(41,100) or m==4
+             c=Q(457,1000*r) if m<4 else 0
+             A=(1-p)*Q(385,1000)+p*c*q*q
+             B=(1-p)*Q(342,10000)+2*p*c*a*q
+             assert p*(Q(230*m-370,1000)+c*a*a)-B*B/(4*A)>Q(37,10000)
+
+Affinity for each fixed x gives the contradiction to the
+slack .0031 throughout the interval, proving the bound.

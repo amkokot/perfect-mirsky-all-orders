@@ -1,0 +1,71 @@
+Order nine between the fifth and ninth roots
+=============================================
+
+Private ordinary PM proof candidate for independent review.
+This removes the direct task (9,5,9) of DIRECT-WORK, bringing
+the order-9 count to 5/13 and leaving 27 highest-order tasks
+on that route. See map1181.py. This is a separate calculation
+from the higher-order (5,9) task where Pi_10 is available.
+
+1. A global inequality for a conditional gap
+
+Extend GAP-SLOPE to the case z^2<=c<z. Suppose the gap after
+rank k is <=c whenever a_k>=z. Write X_i=a_i^2. Then
+
+        X_k <= z^2 + [z^2/(z^2-c^2)] X_(k+1).
+
+It suffices for x=a_k>=z to use a_(k+1)>=x-c and
+
+  z^2 (x-c)^2 - (z^2-c^2)(x^2-z^2) = (cx-z^2)^2.
+
+The new slope is sharp at x=z^2/c. Use the original slope
+for c<z^2. In particular use extra1020 with (z,c)=(.820,.694)
+at height seven and (.800,.609) at height eight. The earlier
+endpoint slope alone would be insufficient at seven.
+
+2. Three profiles
+
+Assume exteriority. Use the geometry of THREE-SEVENS-13
+section 1, with t in [0,1] and angles in the table. The
+first row is the full sector. For the other rows this note
+requires the additional assumption a_9>=.240.
+
+ pair    theta/(2 pi)    L/pi     R/pi    floors after a_1=1
+ (5,9)   1/5+t/45        3/9      3/5     970 940 912 885 520
+ (5,8)   2/5-t/40        3/5      7/8     963 927 893 860 520
+ (4,9)   1/4-t/36        3/8      5/9     970 940 912 695
+
+The floors in thousandths come from PREFIX-FIFTH plus
+FIVE-SUPPORT on the first two rows and ONE-MISSING on the
+third. At heights seven and eight the reflected strides
+are (1,1), (2,3), (1,1) respectively in the open sectors.
+Endpoints on root rays cannot be exterior. At full height
+use WEIGHTED-INTERPOLATION to assume a_9<=.790.
+
+Take H,J to be the displayed denominators of L/pi,R/pi.
+The respective angular distances theta-L and R-theta are
+between zero and pi/H, pi/J. Use shifts [-.650,.800] about
+the midpoint, side constants ceil(3142/H)/1000 and
+ceil(3142/J)/1000, and the two exact normal tie tests.
+All directions are positive and within 1.4 of both normals.
+Every total twist is below 48. Setup checks the interior
+target. Apply SHORTER-PROFILES section 2 with the same
+alternating prices, rise alternatives and FINAL-BLOCK
+columns with kappa=2. The gap rows are as in section 1.
+No upward angular transfer is used.
+
+3. Replay
+
+Use python3 -I -B nine1177.py i with the dependencies of
+SHORTER-PROFILES. The four successive closed intervals
+for a_9 have endpoints 0,.125,.240,.410,.790.
+
+            indices         calls in order
+ (5,9)      4,5,6,7         45 635 1089 426
+ (5,8)          2,3               479  19
+ (4,9)        10,11              2705 114
+
+The last two rows cover only the last two intervals.
+See records1181.json for the successful run metadata.
+No other indices are used. In particular no unresolved
+optimizer profile provides a counterexample.

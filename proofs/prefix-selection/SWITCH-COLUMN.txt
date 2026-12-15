@@ -1,0 +1,111 @@
+The column cost at a Farey switch
+===================================
+
+Private necessary tests, with no change in sector coverage.
+Use FAREY-SWITCH. The row argument there uses no column
+information after the generic perturbation. Here is a
+way to charge column conflicts at that same switch.
+
+1. An assignment budget with no choice of decomposition
+
+At angle psi set A=Re(exp(-i psi) lambda)>0. On every
+row in the union define
+
+  s_ij = Re(exp(-i psi) conj(x_i) x_j),
+  M_i = max_j s_ij,   eta_i=M_i/|x_i|^2,
+  c_ij = 1 - s_ij/M_i,     D_i=1-A/eta_i.
+
+Take the maximum over ALL n marks. Both cycles use these
+same maxima even at the split. Thus M_i>0, 0<=D_i<1,
+c_ij>=0 and, writing P for the given matrix,
+
+                      sum_j P_ij c_ij=D_i.                         (1)
+
+For either maximizing cycle C of length l and lifted
+rotation a/l put gamma=cos(2 pi a/l-psi). Let V_C be
+the sum of squares of deviations of its lifted increments
+from 2 pi a/l. Then
+
+ sum_(i in C) -log(1-D_i) + V_C/2 <= l log(gamma/A).              (2)
+
+Indeed the product of eta_i is the product of the cosines
+of the angular deviations from psi since the radii cancel.
+Taylor bound log cosine by the tangent at the mean minus
+one half squared distance. This proves (2). In particular
+the loss from a nonmaximizing arrival and the angular
+distortion spend the SAME allowance.
+
+Write B_C=l log(gamma/A)-V_C/2. For every subset S of r
+rows of C, r>0, convexity gives
+
+            sum_(i in S) D_i <= r (1-exp(-B_C/r)).                (3)
+
+For each cycle choose such a subset and a nonnegative
+weight. Let w_i be the sum of the incident weights. Then
+
+ min_injection J sum_i w_i c_(i,J(i))
+           <= sum_C weight_C r_C (1-exp(-B_C/r_C)).             (4)
+
+The injection uses the union as domain and all n labels
+as columns. This follows by averaging (1) with the
+original matrix and applying Birkhoff, or directly from
+the assignment polytope. Additional choices of subsets
+and additional support angles can use the same sum of
+cost matrices before minimizing. In the latter case use
+the corresponding cycles, enlarge the domain to their
+union, and put zero cost on unused rows.
+
+2. A two-row obstruction in 95 of the 148 patterns
+
+If t>max(h,k), neither branch can consist of the direct
+edge from the split to the merge. Therefore the two
+predecessors i,j of the merge m are distinct, are not
+the split, and each occurs only on its respective cycle.
+This includes the case where the merge is the split.
+For a generic witness both strictly prefer the same m.
+
+Let delta_i=min_(b!=m) c_ib, and similarly for j.
+Both are positive. The column sum at m forces
+
+    1 <= D_i/delta_i+D_j/delta_j
+      <= (1-exp(-B_left))/delta_i+(1-exp(-B_right))/delta_j.    (5)
+
+In fact D_i>=delta_i(1-P_im), and similarly on the
+other branch. This is also the two-row assignment
+inequality at reciprocal weights. A quick version drops
+both V terms and uses exp(-B_C)>=(A/gamma)^l. Thus if
+both rotation budgets are small, at least one of the
+two predecessors must have an almost tied alternative.
+It may be an outside label. No positive lower bound on
+the two margins is assumed.
+
+In the 23-task list every one of the 53 candidate pairs
+has a graph at t=max(h,k). The other 95 graphs all
+satisfy the premise of (5). For a direct check run
+conflict1219.py with fan1217.py and map1215.py. At the
+smallest t the longer cycle already covers the union by
+a maximizing injection and (4) at that angle alone has
+zero left side. These 53 patterns require extra information.
+
+3. A quadratic version for fixed angles
+
+For a cycle C let Z_C be its squared norm and let b_j be
+its coefficients in the orthonormal Fourier basis in
+traversal order, with forward lookup. For any number G,
+
+ sum_(i in C,r) P_ir (M_i-s_ir)
+ + sum_j [G-cos(2 pi j/l-psi)] |b_j|^2  = (G-A) Z_C.             (6)
+
+The first sum equals the cyclic score minus A Z_C. This
+proves (6) by diagonalizing the cyclic shift. Taking G
+equal to the largest cosine makes all terms nonnegative.
+One must not assume the lifted rotation necessarily
+achieves that largest cosine. Unlike (2), (6) retains
+Hermitian quadratic forms at fixed angle and fixed
+assignment. The first loss on rows i,j in (5) with
+unit weights is at least min(M_i delta_i,M_j delta_j).
+More generally one may use any feasible assignment dual
+for the sum of the losses in (6). The outstanding step
+is to control the alternative labels and angular ranges
+uniformly. These necessary inequalities alone establish
+no exclusion of a whole graph.

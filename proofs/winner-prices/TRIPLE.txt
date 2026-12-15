@@ -1,0 +1,225 @@
+GOAT | Three independently phased triangles at eleven
+=====================================================
+14 December 2026. Computer-assisted ordinary PM proof candidate.
+Use THIRDS.txt and its replay at 51ad35350d849388ef54bf3aca7b5e25d81291ab
+as a prerequisite. We resolve its two remaining partitions in
+BOTH sectors without changing the selectors. This also gives
+(3,10) at ten. Independent review is needed.
+
+1. Setup
+--------
+
+Use the notation, projections, closed triangle Z, Fourier costs g
+and common centered eigenvector x of THIRDS section 1. In units
+of pi the strict projections have normals L,R with offsets
+cos(pi/m) for the indicated m. The weight t is on L, not on
+the same polygon in both rows. Write psi for the 9-gon normal.
+
+  sector    turns             L,m       R,m        t    psi
+  (3,10)    3/10 to 1/3       5/9,9     7/10,10   .30    5/9
+  (3,11)    1/3 to 4/11       7/11,11   7/9,9     .72    7/9
+
+Some permutation has negative selector cost. By THIRDS only
+three disjoint triangles remain, with two labels left over.
+Write A,B,C for their lists in successor order, y for the last
+two marks and z=(w,p,q) for the three frequency-one coefficients,
+using unitary Fourier normalization. Retain every triangle cost
+and use this cost for y, defining F by their sum:
+
+  g(2,0) |y_0+y_1|^2/2 + g(2,1) |y_0-y_1|^2/2.
+
+This is exact for a transposition. For two singletons both rates
+would be g(1,0)=g(2,0), with g(2,0)-g(2,1)>.9 by the checked
+rates. Thus F<0 in either case. By their signs S=||z||^2>0.
+
+2. Select the best shape, not just a large coefficient
+------------------------------------------------------
+
+Let xi=exp(-i pi/9). A pattern a of length m uses the first m
+triangles, with coefficient v_a=sum_j xi^(a_j) z_j / sqrt(m).
+Put E_a=|v_a|^2. Include all permutations of triangles and all
+independent rotations of the three lists. Thus we can add
+0,6,12 to the indices independently modulo 18. Remove a common
+phase by setting the first occupied index to zero. An inactive
+position has coefficient zero (index -1 in the program).
+
+   k    pattern a     weight c_k   directions   competitors   defects
+   0    0                 .500          3           66           8
+   1    0,0               .740          9           34           8
+   2    0,3               .799          9           28          16
+   3    0,0,0             .820          9           36           5
+   4    0,3,3             .915         27           40          21
+   5    0,2,4             .912         18           39          16
+
+Maximize E_a/c_k over the 75 directions. By the cover below this
+maximum exceeds S. Relabel the winner as the displayed pattern;
+F is unchanged. This time there is NO ordering of moduli and no
+phase interval to preserve. Use all the following nonpositive
+forms, including ties, on the very same physical vector:
+
+    c_k S - E_a,         E_b/c_l - E_a/c_k.                     (1)
+
+The second forms compare to other directions b of family l.
+Only a subset is needed. The code filters by absolute inner
+product of the two unit coefficient rows at least .54, using
+a rational cosine approximation. Filter accuracy is immaterial:
+every retained comparison follows from global maximality. After
+any further symmetry of the chosen energy, the FULL comparison
+list is valid again, so we can filter after reducing the defect.
+
+3. Integer check of the energy cover
+------------------------------------
+
+For this lemma alone permute the largest entry first and divide
+by it. Rotate the remaining entries independently by cube roots
+into the right half plane. The family of energies is invariant
+under these actions up to the common squared scale. It suffices
+to cover z=(1,x+iy,u+iv) with x,u in [0,1], y,v in [-1,1].
+There is no exclusion of the boundary or of zero components.
+
+Round the real and imaginary parts of the unnormalized phases
+to integers at scale T=10^10 using verify.unit. Leave inactive
+coefficients exactly zero. With integer phases denoted by
+a+ib,c+ie,f+ig and D=m c_k T^2 (integer), the test is
+
+  |a+ib+(c+ie)(x+iy)+(f+ig)(u+iv)|^2 - D ||z||^2 > 10^13.      (2)
+
+Each rounded phase divided by T differs from the true value
+by <10^-10, including the <10^-21 unit error. The unrounded sum
+has modulus <=1+2 sqrt(2)<4 and changes by <4*10^-10 at unit
+scale. Thus the squared modulus error is <4*10^-9, below the
+10^-7 reserve in (2) after division by T^2. This proves E_a>c_k S
+for a passing direction, including the normalization by m.
+
+Start with four boxes of half-width 1/2. On a box of common
+half-width 1/d write X,Y,U,V for the center times d and r+is
+for the complex sum in (2) evaluated at the center times d.
+Multiply (2) by d^2. Each centered perturbation now has absolute
+value <=1. Drop the nonnegative square of the perturbation in
+the complex sum. The negative quadratic remainder costs at most
+4D; subtract twice the sum of absolute linear coefficients
+
+  rc+se-DX, sc-re-DY, rf+sg-DU, sf-rg-DV.
+
+This gives exactly the lower test in triple.cover. Accept the
+whole closed box if one direction passes; otherwise bisect in
+all four coordinates and check all 16 children. An unresolved
+box at d=1024 would fail. The check terminates at d<=256 with
+56,974 leaves. No price search or floating point enters this test.
+
+4. A forced defect for each shape
+----------------------------------
+
+The selected v_a is nonzero. In each case project at psi and
+use Bx=lambda x (B here denotes the doubly stochastic matrix).
+An assignment on the active rows beats the reference since the
+score is a positive multiple of Re(exp(-i psi) lambda)|v_a|^2
+and the reference has cos(pi/9) in place of that projection.
+As in RINGS-9 sections 2-3, take a permutation in a Birkhoff
+law beating the reference there. Pair outside arrivals bijectively
+with missing active columns. With row and column prices summing
+to the reference, at least one price minus actual score H is
+negative, using the missing column price on an outside arrival.
+The permutation need not be the selector winner.
+
+* k=0,1,3. Concatenate the active lists and use the period-three
+  class test of THIRDS section 2. The repeated-wave coefficient
+  equals v_a. All rows in a class have identical scores; the
+  column reference is the score from the preceding class. Rotate
+  together to receiving class zero. Permute the active triangles
+  to put the one cited internal or missing column in the first.
+  This gives two wrong residues and three missing residues per
+  arrival type. An inactive triangle, if present, gives one
+  type by interchange and independent rotation. The last two
+  marks give one further type by their free swap.
+
+* k=2,5. Interlace the m active lists, putting mark i of list j
+  at mi+j on h=3m labels (indices start at zero). The coefficient
+  at frequency one is v_a. Use THIRDS section 3 for h=6, or
+  RINGS-8 section 2 for h=9. Explicitly let W_i=v_a exp(2 pi i i/h)
+  divided by sqrt(h), and score Re(exp(-i psi) conj(W_i) x_j)
+  in the new order. Take shifts m,m+delta with delta=-1,+1
+  for (3,10),(3,11) respectively. The reference is
+  cos(pi/9)|v_a|^2. For each shift the sum is its cosine at
+  angle 2 pi times the shift over h minus psi, times |v_a|^2.
+  The first ties and the second ties at h=9 or falls short at
+  h=6. Add each deficit divided by h to its shift equations
+  as in RINGS-9 (3). The difference orbit is connected and the
+  two shifts cannot lose. Rotation by ONE position preserves the
+  selector (successor step m), multiplies v_a by a unit, and
+  changes potentials only by gauge after relabeling. Test row
+  zero, h-2 wrong internal columns and every missing column for
+  each arrival type as above: 4+12 and 7+9 respectively.
+
+* k=4. Use THIRDS section 5 with side +1. The groups are A_i at
+  2i and B_i,C_i both at 2i+1 modulo six. The coefficient there
+  is v_a: that proof only uses the groups, not a successor rule
+  connecting B and C. The group averages, singleton secondary
+  ties and distribution of the mismatch over doubled groups
+  apply verbatim. Rotate the three triangles together to receiving
+  group 0 or 1. Swap B,C to put a cited doubled column in B.
+  Do not omit secondary comparisons into double groups. This
+  leaves nine internal and twelve external cases (one arrival
+  type, six missing groups, two receiving groups).
+
+All these relabelings preserve the chosen energy and hence (1)
+as explained above. The sorting and rotations in the proof of
+the cover are not retained as restrictions on the vector.
+
+5. Price certificates, errors, replay and transfer
+--------------------------------------------------
+
+Apply BALANCE-10 section 1 to F,H and (1). Write x=Xy with the
+ten-row identity followed by a row of minus ones. The data give
+W, Hermitian row and column prices A_i,C_j, and separate
+nonnegative multipliers of the assumed forms for each of
+
+  A_i+C_j-Her(W_i^* X_j),              Her(z W^* X)-sum_i(A_i+C_i)
+
+for 121 physical edges and three corners z of Z. The augmented
+forms are positive definite. Thus on y the base forms are
+positive too. Average by the actual matrix entries and by
+barycentric weights of lambda. The prices cancel, leaving
+Re((Wy)^*(lambda x-Bx))>0, impossible.
+
+Use the error estimates of THIRDS section 6. In (1) the individual
+Fourier rows have entry modulus <1 and error <2*10^-20; summing
+at most three after phase multiplication costs <10^-19. Squaring
+and dividing by m, summing the three squares for S, and dividing
+energies by weights >=.5 keep entry errors <10^-15. The same
+bound holds for F,H. Even 69 multipliers bounded by 10^6 cost
+<7*10^-8 per entry. Including W against the corners (error
+<10^-18 per corner), and component rounding at 10^12, the error
+is <10^-7 per entry. In dimension ten this is below the 10^-5
+diagonal reserve of verify.positive. Prices are integers in units
+of 10^-8. The final leading-minor test uses Gaussian integers.
+
+From the root with standard-library Python 3.10 or later:
+
+    python -I -S -B notes/winner-prices/thirds.py
+    python -I -S -B notes/winner-prices/triple.py
+
+The first checks 752 rows / 93,248 comparisons excluding the
+two partitions left here. The second uses triple10.json and
+triple11.json, thirds.py, rings.py, balance.py and verify.py.
+It checks the common cover and 74 rows / 9,176 comparisons
+per sector. Together: 900 rows / 111,600 strict comparisons,
+31 and 30 profitable partitions respectively. Optional numerical
+proposals: from this directory run python -B fit.py --triple h
+NEW_OUTPUT.json with h=10 or 11. Not needed for replay.
+
+Diagnostics: independent enumeration of phase classes and of
+1,149 labeled defects per sector gave precisely the reductions
+above. FFT and least-squares evaluations agreed within 4*10^-15
+on 56,052 values. Rejected 108 corrupted records, both disabled
+assertion modes and an overlarge threshold vector. Earlier broad
+caps alone, fitted Hermitian cuts and reference-tight assignment
+prices did not produce this cover. These are search failures,
+not impossibility statements.
+
+For (3,10) only Pi_9 and Pi_10 are assumed. In particular the
+11-gon projection in THIRDS section 2 follows at all corners
+with surplus >.011. Add a singleton identity and a zero mark
+to any putative order-ten eigenpair violating the two inequalities.
+It still violates them at eleven, a contradiction. This is not
+descent of ordinary PM in general; (3,11) needs Pi_11.

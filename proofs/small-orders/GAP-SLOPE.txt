@@ -1,0 +1,115 @@
+Conditional gap ceilings as global inequalities
+==============================================
+
+Private ordinary PM, subject to independent review. Use
+FIVE-THIRTEEN-FOURTEEN and its dependencies. Write a_i for
+normalized decreasing radii, X_i=a_i^2, g_i=a_i-a_(i+1).
+
+1. A useful conversion
+
+Suppose g_k<=c whenever a_k>=z and 0<c<z^2<1.
+One may use, without branching on a_k,
+
+      X_k <= z^2 + r X_(k+1),     r=(1-z^2)/(1-c)^2.
+
+For x=a_k>=z the ratio (x^2-z^2)/(x-c)^2 has derivative
+2(z^2-cx)/(x-c)^3>0. Its maximum is at one. For x<z the
+inequality is immediate. The slope is sharp if we use
+just this ceiling and fix the intercept z^2. The point
+is to keep constraints on the same squared radii across
+all the winning partitions, even at a cut where the
+angular driver never reached the threshold z.
+
+The profile guards below round r upward and check these
+inequalities in integers. Their tables in data list
+(k,1000 z,1000 c,1000 r_rounded). The reflected strides
+for k=10,11,12,13 are 4,4,4,5 at (5,12) and 1,2,2,2 at
+(5,11). The ceilings come from WEIGHTED-INTERPOLATION
+and the 147 original grid rows of check105. For the
+angular driver at (5,12) extra893.py also verifies the
+stride-four bound .490 at z=.790 on ten rows using the
+same proof. The other added angular ceilings are rows
+of joint861. The reduced recursion allowances only
+affect the ability to close a node.
+
+2. Direction lists
+
+Use the construction and error allowances of
+FIVE-THIRTEEN-FOURTEEN. In both cases B=(L+R)/2, the
+individual shifts from B are in [-.600,cap] and the
+second target in the L frame is (cos(pi/h),s) where
+L supports Pi_h. Use the sign test for omitting the
+second target. Total prices are positive and below 40.
+
+(5,12). Take theta=2 pi(2/5+t/60), L=9 pi/12, R=9 pi/10,
+cap=.235, A=(.985724,-.031848). Use these guards only
+for 1024t<=590. Then theta-L<=pi/20+590 pi/(30*1024)
+<.220=s. The first list is the exact normal L. Ignore
+a partition at that list if each block length k has
+dist(9 k,24 Z)>=k.
+
+(5,11). Conjugate and take theta=2 pi(1/5-t/55),
+L=3 pi/10, R=5 pi/11, cap=.242, A=(.984129,.017548).
+Use only for 1024t>=225. Then theta-L<=pi/10-
+450 pi/(55*1024)<.290=s. At the exact normal L ignore
+partitions with dist(3 k,20 Z)>=k for every block.
+For the guard starting with R instead use dist(5 k,22 Z)
+>=k for every block. Both are spectral tie tests. All
+subsequent lists allow every partition.
+
+3. Profiles
+
+Use units of .001. The first ten floors are
+
+  e=12   1000 985 970 955 940 910 820 790 790 790
+  e=11   1000 983 966 949 932 905 790 790 790 790.
+
+Take a_14<=790 in these units by WEIGHTED-INTERPOLATION.
+Use the same chord for a lower gap bound as before.
+
+ e     min g10      floors 11,12      max g10,g11
+12        0            510 350           280 160
+12      255            340 185           450 152
+12      425            155   0           635 143
+11        0            510   0           280 1000
+11      210            380   0           410 1000
+11      385            210   0           580 1000
+
+The third e=12 domain is used only with stronger angular
+conditions a_11>=300, a_12>=150 and g_10<=490.
+In each chamber take the three rows in order and repeat
+them across three successive closed ranges of a_14. At
+e=12 the breakpoints are 0,148,325,790. At e=11 use
+0,170,345,790. Truncate the upper endpoint by 1000
+minus the gap floor. Each lower endpoint also gives a
+floor for all earlier radii.
+
+4. Execution
+
+Use the former dependencies, assertions on and one BLAS
+thread. Run from this directory.
+
+  python3 -I -B extra893.py
+  python3 -I -B check105.py fifth889.py sixth895.py
+  python3 -I -S -B fifth889.py 0 1
+  python3 -I -S -B sixth895.py 0 1
+  python3 -I -B guard887.py i       0 through 8
+  python3 -I -B test896.py 0
+  python3 -I -B guard894.py i       1 through 8
+
+The angular checks used 291 and 449 successful terminal
+leaves respectively. The matching -receipts.txt files
+are for join, separate from replay. The first (5,11)
+domain at the smallest tail remained open with the L
+initialization of guard894.py index zero. That run does
+not enter the proof. Starting at R in test896.py on
+exactly that domain passed in 1606 calls.
+
+All eighteen required profiles passed. See records887.json
+and records896.json. With FIVE-THIRTEEN-FOURTEEN this
+gives 26/31 at order 14, leaving (2,13), (3,13), (3,14),
+(4,11) and (7,8). Both new chambers descend as far as
+their endpoint polygons allow by DESCENT. In section 1
+the extra rows at a rank beyond the physical order hold
+automatically because X_k=0, and a padded zero prevents
+the full-height obstruction at 14. No HJL claim.

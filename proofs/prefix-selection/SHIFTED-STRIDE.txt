@@ -1,0 +1,194 @@
+A single shifted stride pays for a missing arrival
+==================================================
+
+Private research proof candidate, ordinary PM. Independent
+checking requested. This works at arbitrary ambient order.
+We use two exterior facets, the prefix floors and no other
+information about the tail. No replacement claim is needed.
+
+Normalize the largest eigenvector mark to modulus one. Write
+a_i for decreasing moduli. Work after conjugation in the
+(7,9) or (5,9) chamber of SHORTER-PROFILES, exterior to both
+specified facets. Use h=9, b=pi/h, c=cos b, s=sin b,
+psi=(2p+1)b. Require these floors on ranks one to nine.
+
+ p=-4  (7,9)    1000 980 960 940 920 900 795 795 590
+ p=-2  (5,9)    1000 977 955 933 910 765 765 765 765
+
+Then a_9>=z implies a_10>x for each column below, in
+thousandths. A missing tenth mark has radius zero.
+
+ p=-4     z  700 730 765 780 795 850 870
+          x  365 410 450 475 490 565 595
+ p=-2     z  765 800 850 935
+          x  445 505 575 680
+
+1. Correct both ends of a jump at once
+
+Here and below sums without limits run over the head of nine
+marks. Put S=sum a_i, mu=S/h, V=sum (a_i-mu)^2/a_i. Use
+INTERPOLATION to choose t_i=b+d_i=asin(K/a_i) with
+sum a_i sin d_i=0. Thus S'=sum a_i cos d_i=hK/s. Write
+Y for an upper bound on sum a_i d_i^2. By WEIGHTED-INTERPOLATION
+and SHIFT-BEFORE-SORTING we may take
+
+ T>=asin(s mu/z),   Y>=s^2 V/cos(T)^2,
+ S'>=S-Y/2,   R>=max(T-b,b-s(S-Y/2)/h)>=max |d_i|,
+ K sum d_i <= (c+s R/3)Y.
+
+The variance lemma's hypothesis s^2/(2z(1-(s/z)^2))<=1
+holds at z>=.700. Keep q_i=arg z_i+d_i fixed throughout,
+where z_i denotes the actual mark. Sort THESE arguments
+and center their offsets v_i from the regular grid. Set
+
+ X >= ||v_(i+p)-v_i||_2.
+
+Initially we need no estimate on X. At each step select one
+tilt 0<y<=.22 and score arrivals on head rows at directions
+q_i+psi-y with unit amplitude. Give zero price to other rows.
+The mean score exceeds S'[c cos y+(s-A)sin y] with
+A=.06025 for p=-4 and .06751 for p=-2. Indeed the two
+normals are psi and psi-D with (D,J)=(2pi/9,7),(pi/6,10)
+respectively. The indicated comparison point projects to c
+and strictly below cos(pi/J), checked by trig. Use positive
+linear combinations. Some permutation thus has loss from S
+less than
+
+ B=S-c S'-G,     G=S'[(s-A)sin y-c(1-cos y)].
+
+2. When this draw preserves the head
+
+For an arrival at j from i let w be its principal signed
+angular error, arrival minus price. Then
+
+ w = q_j-q_i-2pb-t_j+y  modulo a turn.
+
+We have B<=S(1-c)+cY/2<.83z. Thus |w|<1.4 by cosine,
+sum |w|<=sqrt(9B/(.4z))<2pi. Since y<K and T<=.52, the
+sum of w is either -sum t_j+hy or 2pi-sum t_j+hy.
+In the latter case the tangent of 1-cos at t_j gives loss
+at least S-cS'+K(hy-2 sum d_i). This is impossible when
+
+                 2(c+s R/3)Y-hK y < G.                       (1)
+
+In the former case e=w+t_j-y sums to zero. Expand at
+-t_j+y. The constant terms sum to S-S' cos(b-y). The
+derivatives after weighting are -K cos y+a_j cos(t_j) sin y.
+For N^2=sum a_j e^2, Cauchy after subtracting the constant
+sqrt(mu^2-K^2) from a_j cos t_j gives
+
+     J0 N^2 <= S A y + sin(y) sqrt(V) N/cos T.                (2)
+
+Indeed sqrt(a^2-K^2) is sec(T)-Lipschitz on this interval.
+For the Taylor coefficient take J0=.30 initially by
+1/2-(1.4^2+2(1.4)T+3T^2)/24. If |e|<=U, also use
+
+        1/2-(6(T-y)^2+4(T-y)U+U^2)/24
+
+by integrating cos t>=1-t^2/2. Bound N/sqrt(z) by the
+upper root divided by sqrt(z) and iterate this improvement.
+It bounds ||e||_2 and hence X can be replaced by it by
+SORTED, applied to the q list with lift of stride p.
+The exact cancellation of K cos y uses the same shift of
+the source and destination. The only remaining linear
+cost is proportional to sin y.
+
+3. When this draw breaks the head
+
+Assume a_10<=x. Two or more missing arrivals cost at least
+2(z-x). One missing arrival of modulus a costs at least a-x
+plus angular losses on the other eight internal arrivals.
+For these take q as both source and destination for a moment.
+By PARTIAL-ASSIGNMENT (2) their sum of absolute principal
+errors at angle 2pb+b-y is at least
+
+       L=max(0,min_j [8(b-y)+2jy-w_j X]),  0<=j<=8.
+
+Here w_j is exactly the centered path norm there. Returning
+to the true destinations costs at most sqrt(Q Y0) by the
+triangle inequality and Cauchy, with
+
+ Q >= (V+S)/mu^2-1/a,       Y0 >= Y-a(K/a-s)_+^2.
+
+Indeed |d|>=sin t-s. With L0=(L-sqrt(Q Y0))_+, add
+.484 L0^2/Q to the radial charge. To see this take
+m=.96 L0/Q. Since Q>=8 and L<=8b, m/z<=.48. The proof
+of FIXED-TAIL-PHASE (4) gives the coefficient
+.5+.48^2/16 for the quadratic penalty. Thus the loss is
+at least m L0-(.5+.48^2/16)m^2 Q as required.
+
+Whenever both breaking bounds exceed B and (1) holds, (2)
+improves the bound on X, or the test can stop if it gives
+no improvement. All steps concern exactly the same q list.
+
+4. End with a single assignment
+
+Let D=.860662966 X, E=X/(2s), so max |v_i|<=D and
+||v||<=E by SORTED and coprimality. Use the q order for the
+actual marks too, even if it is not their angular order.
+The actual offsets are v_i-d_i+theta after rotation to
+make the weighted sine sum zero. We may take
+
+ |theta|<=H=[sqrt(V) E+D Y/2+E^2 D/6+sqrt(Y) E D/2]
+                 /[S cos(D+R)].
+
+Expand sin(v_i-d_i) using sum a_i sin d_i=0, sum v_i=0,
+|sin v-v|<=D v^2/6 and 1-cos v<=D |v|/2. Bound the
+weighted v term after subtracting mu. The denominator
+bounds the real part from below. Put W=D+H+R. The internal
+ASSIGNMENT condition holds if c W<=z s cos W.
+
+For the exterior condition take each cyclic indicator g
+ending with a half weight on its last element, with 0..8
+preceding ones. Write tau=sum a_i g_i/S. Then
+sum a_i(g_i-tau)^2<=2 by comparison to 1/2. With
+B_i=a_i sin(v_i+theta-d_i) and m=D+H, Z=E^2+9H^2,
+
+  sum g_i B_i <= mu P X + sqrt(V) E + sqrt(2Y)
+                   + Y m/2 + sqrt(Y Z) m/2 + m Z/6.           (3)
+
+Indeed subtract tau from g and expand the sine as
+v_i+theta-sin d_i plus the three indicated errors.
+The theta term cancels, the varying part of a_i on v_i
+costs sqrt(V) E, and P is the largest centered coefficient
+norm expressing g.v through stride-p differences. Compute
+it by taking successive cumulative sums of the centered g
+in stride order and centering that list. Sign and cyclic
+shift do not affect the norm. This explains coeff.
+By ASSIGNMENT the exterior price needed is exactly
+c times a real component minus twice s times such a sum.
+Thus c z cos W minus twice s times (3) at least x suffices.
+This contradicts strict exteriority without requiring a
+second winning winding or an invariant principal submatrix.
+
+5. Exact replay
+
+  python3 -I -S -B turn1253.py
+
+514 mean intervals, at most 69 successive improvements.
+At fixed S use the majorizing profile of SHIFT-BEFORE-SORTING,
+subdividing its moving entry in steps of .020. Bound V
+by its endpoint maximum. For (V+S)/mu^2 use the lower S
+after maximizing V. Divide the missing radius into intervals
+of width at most .020. The code rounds every bound outward
+on scale 10^9, using integer roots, co=1-x^2/2 and
+si=x-x^3/6 as lower estimates, including inverse sine by
+bisection. The initial trig checks use cosine through degree
+22 with 10^-12 allowance for remainder and pi errors.
+The search for y in steps of .0001 uses bisection only
+to propose tested values. It never credits a missed tilt.
+All finishing checks use X<=.35, hence D+R<.57 and a
+positive cosine denominator. All price and root tests
+use bounds in their favorable direction only after rounding
+against the proof.
+
+In the desktop 1221 grid this removes at least the following
+previously unresolved original boxes at order 13, independent
+of their internal subdivisions.
+
+ (5,9) 14 22 30 34 70 74 94 102 114 118 130 142 198 218
+       238 262 278 298 302 326
+ (7,9) 76 100 116 120 176 240 244 272 304 312 316 324
+       358 359 372 374 383
+
+Neither nine-head sector is complete.

@@ -1,0 +1,112 @@
+A forced one-step ordering from a nearly sharp return
+=====================================================
+
+Private ordinary PM research for independent review. This
+is a geometric constraint on the (7,9) profile, independent
+of both the profile solver and the endpoint score method.
+
+1. General observation
+
+Let K be the convex hull of the marks, normalized to
+maximum modulus one, with zero interior and m vertices.
+Suppose lambda K is contained in K. Index the vertices
+cyclically in a chosen orientation. Suppose lambda^k turns
+by delta in (0,pi) in that orientation. Put r=|lambda|,
+
+ w >= (r^(-k)-cos delta)/sin delta, eta=atan w,
+ T=w(2m eta-2 pi), L=2 pi/m,
+ D_j=sqrt(2 T j(m-j)/m), l=L-D_1.
+
+Take the angle of lambda in the chosen orientation to be
+2 pi p/m + eps modulo a turn. Suppose l>0 and
+
+ beta=min(eta-T/l, l-eta)>0,
+ |eps|+D_p <= 2 beta,    1<=p<m.
+
+Then for the vertex radii in cyclic order one has
+
+                 R_(i+p) >= r R_i.                              (1)
+
+In particular for coprime p,m the decreasing radii of the
+marks satisfy a_j>=r^(j-1) for every j through m. The
+conclusion holds without assuming those m vertices occupy
+the first m ranks.
+
+Indeed HULL-RETURN (1) gives a sum of squared deviations of
+the angular spacings from L of at most 2T. Their deviations
+sum to zero. A consecutive sum of j deviations therefore
+has magnitude at most D_j by centered Cauchy. Every edge
+has width at least l. Its outward normal lies at angle
+alpha in [eta-T/l,eta] from its initial vertex radius.
+From the other vertex this normal lies on the other side
+at distance at least l-eta. Thus at vertex i+p the two
+incident supporting normals bracket the radius by at
+least beta on each side.
+
+The angular error from that radius to lambda times vertex
+i is at most |eps|+D_p. On the side of this error choose
+the incident normal, at distance gamma>=beta from the
+radius. Projection of the rotated ray onto this normal
+is at least cos gamma, since the error is at most 2 gamma.
+As cos gamma>0 the supporting inequality proves (1).
+Iterate from a maximum vertex for the last assertion.
+
+2. A dichotomy in the (7,9) chamber
+
+Consider theta=2 pi(3/7+t/63), 0<=t<=1, and an eigenvalue
+outside Pi_7 and Pi_9. For any order with these polygons
+available we have
+
+                  a_8>=.795  OR  a_7>=.891.                      (2)
+
+Use a zero padded eighth mark if needed. The eigenvector
+convex hull is invariant by row stochasticity. For the
+following calculations identify a mark of modulus one
+with 1. In the 8 pi/9 frame, A=(.979392,-.056610) lies
+on the inner side of both supporting lines at 7 pi/9
+and pi and its direction lies between them. Projection
+in that direction gives r>|A|>.981.
+
+First the hull contains the disk of radius .795. Use
+iterates 0 through 8 of 1. Their circular order, allowing
+ties at t=0, is
+
+ 0,7,5,3,1,8,6,4,2, back to 0.
+
+Write u=2 pi t/63. The gaps are 7u or 2 pi/7-2u.
+If t<=.30 then r>=cos(pi/7)/cos(pi/7-u)>.986,
+so .986^8 cos(pi/7)>.795 suffices. Otherwise the gaps
+7u are at most 2 pi/9 and .981^8 cos(pi/9)>.795.
+Each remaining gap is below .838, joining indices two
+apart. The earlier index in time is at most six. Its
+radius exceeds .891 and that of the other exceeds .857.
+Since .891 cos(.460) and .857 cos(.378) both exceed .795,
+every intervening direction has support at least .795.
+Consequently eight or more vertices imply the first
+alternative of (2).
+
+Now reverse orientation and take k=2, rho=pi-theta,
+delta=2 rho. One can use w=.486. Indeed set x=tan rho.
+For rho<=.406 use
+
+ ((.981^(-2)-1)/x+(.981^(-2)+1)x)/2.
+
+This is increasing from tan(pi/9) through tan(.406)
+and below .484 at the upper end. For rho>=.406 use
+r>=cos(pi/7)/cos rho to get the upper bound
+
+ (tan(pi/7)^2/x+x)/2,
+
+decreasing through tan(pi/7), below .485 at the lower end.
+All scalar trig comparisons here may use the alternating
+Taylor sums through degree 12 for cosine and 13 for sine
+with next-term errors and the pi bounds of FIXED-FACTORS.
+
+With .4523<eta<.4524, HULL-RETURN forces m>=7. For m=7
+we have T<.02451, D_1<.206, D_4<.291, l>.691,
+beta>.238. The reversed one-step angle is 2 pi(4/7)-u,
+so p=4 and u+D_4<.391<2 beta. Apply (1) to obtain
+a_7>=r^6>.891. This proves (2). In the second branch
+of the profile with a_8<=.795, g_7<=.215 also gives
+a_8>=.676. In the first branch g_8<=.205 implies
+a_9>=.590. No closure of the full chamber is asserted.

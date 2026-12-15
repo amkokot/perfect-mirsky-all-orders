@@ -1,0 +1,158 @@
+A weighted angular principle and the descent to order 70
+=========================================================
+
+Ordinary PM proof candidate for independent review. This extends
+COUPLED.txt and its dependencies to 70..79. Use the corrected
+reciprocal tilt in PROOF.txt section 4. Here we give a general
+inequality, its one-step implementation, and exact replay details.
+
+1. The weighted inequality
+---------------------------
+
+Fix a rank h with physical radii 1=a_1>=...>=a_h>=z>0. Write
+R_i=epsilon L_i-U_i for the expected missing-minus-incoming sum at
+rank i and P_i for the probability of preservation, as in PROOF.
+In particular R_h=0 at full order. Put
+
+ c_1>=c_2>=...>=c_h=1,   Lc=sum c_j a_j,   Qc=sum 1/(c_j a_j),
+ N_c=sum 1/c_j,           x=1/2-dist(h alpha,Z).
+
+Assume pi^2<2z N_c, and put y=pi/(z N_c)<1 and
+sigma=1-y^2/(12(1-y^2)). Then for any such weights
+
+ sum_{i<h} (c_i-c_(i+1)) R_i + R_h
+     <= E Lc - (2 pi^2/Qc) (P_h sigma/4 - x^2).                           (1)
+
+Here E is any upper bound on epsilon, common to all ranks on the
+given panel. The key is that the very same sorted radii simultaneously
+maximize the reciprocal cost denominator and minimize the tilt expense
+for this choice of row weights.
+
+Proof. Multiply the row losses by c_j and tilt to the nearest half
+turn. Distribute the signed total tilt in proportion to 1/(c_j a_j).
+The row equations before conditioning give a weighted cost increase
+at most 2 pi^2 x^2/Qc. On any preserving draw P the cost weights are
+c_j a_P(j). Their reciprocal sum satisfies
+
+ N_c <= sum 1/(c_j a_P(j)) <= Qc
+
+by a_j<=1 and rearrangement of the two increasing reciprocal sequences.
+The minimizing angles have a common sign and absolute sum pi. A trial
+allocation proportional to reciprocal weights costs <=pi^2/(2 N_c)<z,
+so at the minimum each angle has magnitude <pi/2. Their weighted sines
+are equal and the common value is <=pi/N_c. Hence the same sinc bound
+as in PROOF section 4 gives a cost >=2 pi^2 (sigma/4)/Qc.
+The untilted weighted loss equals
+
+ epsilon Lc - R_h - sum_{i<h}(c_i-c_(i+1))R_i
+
+by summation by parts. These estimates give (1).
+
+Suppose now that h is full or g_h>G, and in the proper case
+G N_c>=pi^2/2. Since R_h>=G(1-P_h) in the proper case, (1) gives
+
+ sum_{i<h}(c_i-c_(i+1))R_i <= E Lc - D/Qc,
+ D=2 pi^2 max(0,sigma/4-x^2).                                            (2)
+
+The zero alternative follows from the untilted cost alone. In particular
+this also bounds the weighted sum of g_i(1-P_i). No condition on the
+shape of the support graph, uniqueness or eigenvalue multiplicity was
+needed. The formula can use many steps of c simultaneously. The present
+code uses just a single step, of size b>0 after rank i, so that the
+left side of (2) is b R_i.
+
+The right side is bounded uniformly over known floors by the suffix
+scan. Indeed as a function of one positive radius s the negative
+reciprocal term is -D s/(A s+B) for positive A,B, hence convex. The
+full positive linear term makes the maximum occur at an endpoint even
+for D=0. Sorting into decreasing order preserves feasibility and can
+only increase both Lc and Qc by rearrangement. If D>0 separate strict
+convexity still forces each sorted coordinate to be 1 or its own floor.
+Thus the sorted maximizing vector consists of ones followed by floors.
+In the kernel count is a lower bound for N_c and need a lower bound
+for D. The maximum over these suffixes divided by b gives Rmax.
+
+2. A second constraint from the intervening labels
+-----------------------------------------------------
+
+For the same full-or-large-gap hypothesis take the unweighted reciprocal
+tilt of total x. Put j=h-i, u=dist(j alpha,Z), and
+
+ t=max(0,u-x j/(j+i z)),    B0=sigma_unweighted/4,
+ B1=h j z (1-cos(2 pi t/j))/(2 pi^2).
+
+On simultaneous preservation of i and h the last j labels within h
+are a permutation block. Their share of the total tilt is at most
+j/(j+i z), so the absolute distance of their sum from an integer
+is at least t. By the cyclic shift argument in COUPLED section 3,
+this block alone costs at least B1 after scaling by Q_h/(2 pi^2).
+All draws preserving h cost at least B0. If B1>B0, the expectation,
+the full-or-large-gap assumption G h>=pi^2/2, and the union bound give
+
+ P_i <= (A+x^2-B0)/(B1-B0) + (1-P_h),
+ A>=E L_h Q_h/(2 pi^2).
+
+Use zero for the last term at full order and h E/G otherwise. A
+negative numerator would itself be contradictory and is clipped to
+zero. Take downward estimates of both B0 and B1 as independent lower
+bounds on the two costs before this calculation. This is compatible
+with the beyond-half-turn constraint of COUPLED section 1. Both give
+necessary conditions, so take the stronger one.
+
+3. Exact conditional descent
+-----------------------------
+
+The new test is called only if the ordinary rank tests have not passed.
+Here N is the largest group order, G=.245 for d>=16 and .320 otherwise.
+Keep the earlier unconditional gap caps and floors. Assume the actual
+order is >=h and h is full or g_h>G. Use the preceding inequalities to
+give leakage floors and Rmax for the earlier ranks. When h=N the full
+case is forced. When h<N a full actual rank is included by using the
+weaker estimates valid also for a proper rank.
+
+Repeat the descent from the start under this hypothesis, up to h.
+At each earlier i the original caps and floors are still valid, and
+the state bin gives R_i<=E(i-w0). Intersect with Rmax in applications
+using the actual missing-minus-incoming budget, including the tilt,
+price, short-tail and adjacent-break estimates. For the stopped-return
+ratio in PROOF (3) retain E(i-w0) since that argument uses R_i divided
+by the prefix mean. The extra leakage floor gives g_i<=R_i/(1-P_i).
+Before h no new full-rank test is required in this conditional pass
+since those ranks are proper by hypothesis. At h require the actual
+exclusion of a full rank and, for h<N, a physical cap <=G, exactly
+as in COUPLED. A success therefore contradicts the hypothesis and
+returns cap G to the unconditional calculation.
+
+On a refusal the improved earlier floors are valid under the very
+same hypothesis, so we may take their coordinatewise maximum with
+the old ones and repeat. The code tries at most four times. No
+conditional floor is retained outside this argument. Keeping the
+initial A and B0 in section 2 is safe throughout. This refinement
+is separate from the outer cover by subdivision of the angle.
+
+4. Constants and replay
+------------------------
+
+Use COUPLED with the entry lower bound 3.7 n^2/80 replacing 3.8 n^2/80
+in classes 2,3,4, checked in both kernel and guard. The smaller ranks
+are checked anew. No step relies on extrapolating a guard to a smaller
+height. For this range run python3 -I -S -B weighted.py with g++ on
+PATH. This checks the scalar guards by fractions, compiles weighted.cpp
+with assertions and undefined behavior checks, then tests all required
+intervals. Receipt format follows SHIFT section 6.
+
+The ten orders contribute 10 first chords, 710 small-denominator and
+7846 larger-denominator representatives, total 8566. No incomplete leaf
+is accepted. Independent analytic and implementation checks requested.
+
+range 70 79
+guards 154 354 370600 2073
+weighted.cpp 46180e3805808cc0373e26c1d0f9fa17ebf0272ee6dad8976c8d68bd44ee7328
+weighted.py 72558ab5ddafd8c00b5c2d4f538893975e9f0c79ef41c6a4cd5ad3b245f0aa30
+upper incidences 7846
+1179 4180 0 0 0a6ccd7c15808e67887cbae3068db9cdf0f7b156252d634e0fcebfa825691deb
+lower from 70
+355 3948 0 0 042bed6fd5c481492adb6edde79a589254eb78f62b6bc0710188041dd260de49
+lower from 75
+355 3613 0 0 cd1ffc2c6f5f2a24b0ba43cf858e6b29c7921652797232c162c08b80d9ed38e8
+complete 70 79

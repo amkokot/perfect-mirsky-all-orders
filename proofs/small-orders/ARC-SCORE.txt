@@ -1,0 +1,171 @@
+A quadratic score on the same path of cuts
+=========================================
+
+Private research proof for checking. Use SEVEN-17 and
+its dependencies. This adds (2,17) and (3,16) at order
+17. The new path and transfer estimates are general.
+
+1. Charge the actual random partition
+
+Write the doubly stochastic matrix as a random permutation.
+Use the CUT-PATH partition with stops 0, all preserved cuts
+at or above start, and n. Let a_1=1>=...>=a_n be the sorted
+moduli and g_i=a_i-a_(i+1). For a price B on rows 1 through
+n-1 suppose Re(exp(-iB) lambda)>c. Thus
+
+    c sum a_i^2 - Re sum exp(-iB) conjugate(v_i) v_P(i)
+
+on those rows has strictly negative expectation. Any lower
+bound on its contribution on each successive arc is a price
+for the existing path variables. Enforce that the sum of
+these prices times the arc probabilities is at most zero.
+Also stop directly if the shortest complete path is
+nonnegative, which exploits strictness at the boundary.
+
+Here is a price for arc (x,j]. Put y=min(j,n-1). The arc
+from n-1 to n costs zero. On every other arc charge
+
+  -(1-c) sum_(x<i<=y) a_i^2
+  + sum_(max(x+1,start)<=i<y) g_i^2
+  + sum_(max(x+1,start)<=i<j-1) g_i g_(i+1)
+  + [j=n] a_(n-1) g_(n-1).                                   (1)
+
+Proof. Drop phase for the upper bound on the score. Compare
+the resulting scalar product with the identity match on
+this block. For the left factors use the radii, with the
+last changed to zero if j=n. For the right factors use
+the original radii. Expand both monotone lists in initial
+segment indicators. Each pair of cuts i,k has a nonnegative
+loss coefficient, the smaller segment size minus its actual
+intersection count. At every broken cut the diagonal
+coefficient is at least one. For two adjacent broken cuts
+one of the two off-diagonal coefficients is positive.
+Otherwise crossing the first uses only the intervening
+index and crossing the second cannot use the first segment,
+in either direction. This forces the intervening row or
+column twice. More explicitly, all rows through i map
+inside i+1, and all columns through i come from inside
+i+1. If cut i breaks, row i+1 maps into the first i and
+cut i+1 is preserved. The last left difference, when
+modified, is a_(n-1)>=g_(n-1). Retaining exactly these
+nonnegative charges proves (1).
+
+In odd335 take B=17 pi/16 and use the exact cosine
+c=cos(pi/16) in the argument. Its lower bound .980785
+suffices in arithmetic. On arcs ending before 17 improve
+(1) as follows.
+
+* For x>0 the block has no internal preserved cut. For
+  even length l the twist distance is l pi/16, so by
+  CYCLE-PRICE the deficit is nonnegative. At length two
+  the swap pays at least c g_(x+1)^2. A singleton pays
+  2c times its mass.
+* For (0,14] with a_14>=.765 the deficit is nonnegative.
+  In the full CYCLE-PRICE partition the only possible
+  favorable lengths are 9,11,13. Such a length needs
+  another odd length l<=5. That other length alone pays
+  at least l(.765)^2(c-cos(pi/l-pi/16)), more than the
+  possible gain (14-l)(1-c). All remaining blocks have
+  nonnegative deficit. This uses the indecomposable blocks
+  of the refinement, even when cuts below start are hidden.
+* For (0,16] use guard335 at the two listed boxes having
+  last floor .390 and last ceilings .680 and .640. This
+  is the unshifted recurrence from ORDER-18. At even
+  lengths the common cosine bound is exact. Different
+  guards in price16 have floor .450. On those boxes,
+  preserving 16 never wins, and a breaking draw loses at
+  least a_16 g_16. Hence a_16 g_16<.308, since
+  16(1-c)<.308. The remaining price16 caps use TWO-WINNERS
+  as checked by guard335 with the prescribed floors. In
+  this chamber the deviation is -.5+8t/17. The bound at
+  each call is used only inside its parameter range.
+
+2. Additional necessary conditions in odd335
+
+Use ODD-19 at n=17, with the eight upper thresholds verified
+in guard335. For each trial floor on the last coordinate
+use that floor on all earlier ranks as well. If the odd
+tails all reach threshold, we can cap a_17 there. In
+particular at start=17 the initial .720 floor already
+exceeds every trial and even .691 uniform suffices.
+
+For any cut i put p_i equal to its breaking probability.
+Its expected radial loss R_i is at most p_i times the
+difference between the heaviest and lightest min(i,n-i)
+radii sums, by rearrangement. For the last cut the
+singleton row also gives
+
+      R_16 >= (1.95-2 p_16) a_17.
+
+Indeed its diagonal is 1-p_16 and the missing radius input
+is at least |lambda-1+p_16| a_17. Use -Re lambda>.95 and
+subtract the outgoing contribution p_16 a_17. Linearize
+the product by both upper planes on the current rectangle.
+
+There is also a way to retain the common profile on an arc
+starting at zero. At each rank before start the LP charged
+E times one for the radial budget. The excess over the
+true budget is at least E(1-a_i). Credit this against the
+angular penalty on that first arc. In the CUT-PATH tangent
+bound for total twist T use any admissible s and subtract
+per arrival
+
+    f(a)=s^2/(2a) [1+(s/a)^2/12+(s/a)^4/20].
+
+For each rank below start one can replace this penalty by
+the maximum of f(a)-E(1-a) at the two radius endpoints by
+convexity. This is safe even if only some first arcs are
+charged in an inequality, since their probabilities sum
+to at most one. Every use here includes the whole initial
+radial budget when using the corrected first arc. Choose
+the best of the old cost and three trial values of s.
+
+3. The 14-vertex branch
+
+For .43<=t<=.50 use FIRST-EXIT with k=2, return angle
+2 pi t/17. The two chords supply
+
+ r >= max(cos(pi/16)/cos(pi/16-pi t/17),
+          cos(pi/17)/cos(pi t/17)).
+
+In steps of .0001 guard335 verifies r>=.9866, tau<=.2444
+and sin(delta)<=.185. The cubic in ORBIT-BUDGET (1) gives
+disk radius .798. FIRST-EXIT gives total deficit at most
+.065554. Use the actual rational upper bound in the script
+to check these implications in thousandths.
+
+    upper a_15    600 625 650 675 690 700 710 720 730
+    upper R_14     57  62  69  79  88  96 106 120 141
+
+The table applies only in the final conditional branch
+where both hull limits and start are 14.
+
+4. The other chamber
+
+On the open panels of (3,16) from wing312, use TWO-WINNERS
+at 15 and 16 with stride ten and the floor list in
+guard340. The deviations are -.5+15t/48 and 1/6+t/3.
+Both gaps have upper bound .400 under the corresponding
+hypotheses. In the six remaining panels use guard344,
+which reduces the eleventh floor from .880 to .750.
+No hull assumption beyond the original verifier is needed.
+
+5. Replay
+
+Run python3 -I -B on guard335.py, guard340.py, guard344.py
+and check105.py followed by the four driver filenames.
+Use python3 -I -S -B with each paired interval driver
+and the arguments below. Compare to the receipts in this
+directory. Include the SEVEN-17 dependencies. Shards
+with residuals fail the final assertion after the receipt.
+
+  odd335.py     no args     (2,17)    292 paid, complete
+  wing312.py    6 8         (3,16)    146 paid, 463..558 open
+  rem340.py     no args                 90 paid, 483..488 open
+  rem344.py     no args                  6 paid, complete
+
+The open indices are left endpoints in units of 1/1024.
+With SEVEN-17 this gives 43/47 noninitial chambers at
+order 17, including the 34 inherited ones. These two new
+ones add three incidences by DESCENT for 423/565 overall.
+Four chambers remain open at 17. No claim for general HJL.

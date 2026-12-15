@@ -1,0 +1,838 @@
+GOAT | Ordinary Perfect--Mirsky: follow the boundary, not the order
+==================================================================
+15 December 2026. Research proof for review. Issue 3, claims
+7719089402, 7719954547, 7720432646, 7721759408, 7722919301,
+7723394831, 7723931127, 7724369879, 7725474882, 7741668339,
+7742780253, 7743711272 and 7744916082.
+
+Write e(t)=exp(2 pi i t), Pi_m=conv{e(j/m): 0<=j<m}, and let D_n
+be the set of individual eigenvalues of real doubly stochastic matrices
+of size n. The proposed result, conditional on the sector lemmas and
+computer-assisted exclusions specified below, is
+
+           D_n = U_n := UNION_{m<=n} Pi_m       (n other than 5),
+           D_5 strictly contains U_5.
+
+The organizing question is: which root of the NEXT polygon can
+matter to a last counterexample? There are just two kinds of root
+to test. From order 90 we never have to subdivide the angle. From
+192 we need not enumerate orders or even individual ranks.
+Two preserved prefixes trap a block between them. Two broken
+neighboring prefixes force a jump across a label. Either way we
+can price several cuts together. From 90 the proof needs only
+FLOW, AXIS and CLOCK and one standalone calculation. The angular
+framework supplies every test from order 26 on, and some earlier
+ones. Section 2 gives its exception rule. The appendices specify
+the proof inputs.
+
+1. Where to look
+----------------
+Mix powers of an m-cycle on its first Fourier vector and adjoin fixed
+states. This realizes Pi_m whenever m<=n. Conversely let Bx=lambda x,
+x nonzero. Write B=E P by Birkhoff, with (Px)_i=x_{P(i)}. A permutation
+is normal, with eigenvalues among the roots used in U_n. Taking the
+Rayleigh quotient puts lambda in the convex HULL of those roots.
+This distinction between hull and union is the whole problem.
+
+One and two are immediate. At three, a nonreal pair has real part
+at least -1/2 by nonnegative trace, cutting the outer hull down to
+the triangle there. At four use Levick, Pereira and Kribs (2015),
+doi:10.1090/S0002-9939-2014-12412-9. The single exception is in A.
+
+Take n>=6. The real segment, the radial segments to all roots, and
+the first interval of turns [0,1/n] up to the hull chord are already
+in U_n. Use conjugation below the real axis. The remaining open
+intervals between successive roots are indexed once by
+
+            2<=d<e<=n,   gcd(d,e)=1,   n<d+e.
+
+Indeed orient the smaller denominator first, solve bd-ae=1 with
+0<a<d, and reflect the interval a/d,b/e if needed. This is Farey
+adjacency. The same interval is present from order e through d+e-1.
+
+2. When to stop
+---------------
+Boundary lemma (FAREY.txt). Put M=d floor(n/d). On this interval
+the union reaches exactly as far as Pi_M and Pi_e together, except
+that one must also take Pi_n when
+
+           e=d+1 and n=2d-1,   or   (d,e,n)=(3,5,7).           (1)
+
+The lemma is analytic. The key is to normalize the facing lines to
+height one and compare them on the outer chord. Their values are
+affine, and the smaller value gives the farther boundary. The two
+incident lines cross once. Any competing line can be tested at that
+ONE point, since it cannot win at either endpoint. The integer
+estimate and the two exact ties resolved by sine bounds are in the
+lemma. Appendix C also gives a finite route needing only the first
+two sections of that geometric proof.
+
+Now increase the matrix size by one, adjoining a fixed state. The
+eigenvalue is unchanged. Thus a sector conclusion at n+1 implies the
+same conclusion at n UNLESS one of the following happens:
+
+  S   d+e=n+1          a root splits the interval;
+  M   d divides n+1    the incident multiple changes;
+  C   (1) at n+1       the new side clips the old corner.
+
+These are disjoint. In their absence the two unions agree on every
+ray of the interval. This argument uses the conclusion at n+1, not
+its proof. At a change one cannot use this inference: each event
+strictly enlarges the union somewhere. A stronger sector lemma may
+still handle both sides of the change.
+
+For example (5,9) uses Pi_10 and Pi_9 throughout orders 10..13.
+Only the proof at thirteen is needed. In contrast (7,8) has the same
+two incident polygons at twelve and thirteen but gains a side of
+Pi_13. We use a genuine two-polygon exclusion at twelve.
+
+Group by the NEXT ROOT, not by a truncation of the order range.
+The same d,e and incident polygons persist from an order m through
+
+            N = min(d+e, d(floor(m/d)+1))-1.
+
+In fact, with b the first multiple of d exceeding e, the two blocks
+for this pair are [e,b-1] and [b,d+e-1]. They end in M and S
+respectively. A clip can occur only at N itself: just before
+doubling d, or just before the mediant at eight. Thus a block
+requires one test at N and, if clipped, also the test at N-1
+without the new side. A single exclusion valid on padded witnesses
+can supply both. We call a last order before S, M or C a terminal.
+
+Here is a bijection, giving the inputs directly. Put t=N+1. Use
+the roots e(j/t), 1<=j<t, and write g=gcd(j,t).
+
+  S. For g=1 keep only 2<=j<t/2. Take q=j^(-1) mod t. The
+     denominators are q,t-q in increasing order. Indeed the left
+     parent p/q satisfies jq-tp=1, the two denominators sum to t,
+     and conversely the mediant recovers exactly this root up to
+     reflection. The omitted outermost split has parent 1.
+
+  M. For g>1 keep EVERY j. Set d=t/g, a=j/g and
+     e=t-(a^(-1) mod d), using the least positive inverse. This
+     is the forward neighbor of a/d: t-d<e<t and ae=-1 mod d.
+     Conversely d|t and these conditions recover a and j uniquely.
+     We want both incident sides of an old nonreal root: conjugation
+     exchanges forward and backward. The root -1 occurs only once.
+
+Thus there are phi(t)/2-1 splits and t-1-phi(t) multiple changes.
+Attach C to j=t-2 for even t, and also to j=3 at t=8, by (1).
+The extra test is at t-2, not t-1.
+
+Exception rule for the common angular proof. In the following list
+N is the true end of the block, NOT necessarily the original order.
+Only the following blocks need another proof:
+
+   N=6..22   all
+   N=23      all except (8,17), (12,17), (12,19), (12,23)
+   N=24      (2,23), (4,21), (12,13)
+   N=25      (13,14), (13,15).
+
+These are 160 blocks. All eleven clips below 26 belong to them.
+For example order 24 sees five exceptions, not three: both blocks
+ending at 25 are already present and (13,14) needs the test before
+the clip. No impossibility for other versions of the method is
+asserted. With an upper result at 26 the 861 noninitial incidences
+at 6..25 are assigned as follows:
+
+   terminal proof              S     M    C   terminals   incidences
+   Fourier, 6..13             14    17    4       35          56
+   common cut, 23..25         11    19    0       30         123
+   other cuts, 12..25         55    74    7      136         391
+   unchanged through 26        -     -    -       81         291
+
+The table assigns sources of whole-sector conclusions. There is
+a sharper way to state what a proof must exclude (ENTRY.txt).
+Pad an exterior eigenvalue until the FIRST polygon containing it
+appears, say at n+1. At n it lies outside U_n but inside Pi_{n+1}.
+This defines a convex cell under the outer hull chord, after taking
+closures. Its inner edges lie on the old union.
+
+It suffices to test only those old edges, and only for POSITIVE
+matrices. Indeed contract to the old boundary by mixing with the
+matrix J of entries 1/n. This makes the witness positive. Conversely
+at a positive nonreal contact, B+u(I-J)+v(B-J) changes the eigenvalue
+by u+v lambda for arbitrary small real u,v. We can move into the
+cell. An edge on a line through 1 can be dropped: mix with I towards
+the neighboring corner and then move onto the next edge. Of course
+ordinary nonnegative matrices do realize the old boundary.
+
+3. One transport test, two ways to use it
+-----------------------------------------
+Suppose lambda is exterior. Then |lambda|<1 by the hull bound, and
+sum x_i=0 by column balance. Regard complex vectors as real vectors
+with inner product <u,v>=Re(u* v). The following is an exact test
+for a fixed nonzero marking x:
+
+       <w,lambda x> <= max_P <w,Px>       for every w.           (2)
+
+Necessity follows by averaging. Conversely if lambda x is outside
+the convex hull of the finitely many Px, take w from its nearest
+point in the hull to lambda x. The projection inequality violates
+(2). Inside the hull, the convex weights give B itself. In particular
+different tests can choose different permutations, but they have to
+work on the SAME x. We use either the marks on cycles or their order
+by modulus. Neither requires the chosen permutation to have eigenvalue
+lambda.
+
+For the contact formulation, let V be the vertices of the retained
+chain. For each centered x spanning the plane, one w must satisfy
+
+         max_P <w,Px> <= 1 <= min_{z in V} <w,zx>.
+
+This is necessary and sufficient for exclusion: positive matrices
+give precisely the interior of the permutation hull in the centered
+space. Separate that interior from (conv V)x, still inside the closed
+cell. ENTRY.txt gives the proof, assignment prices, explicit vertices
+and a zero-coordinate rule combining each clip with the next event.
+It leaves 80 split and 110 multiple groups below 26, with eleven of
+these testing a different chain if a mark vanishes. This does not
+erase a branch of an existing certificate. The following two methods
+can simply work on the original strict exterior before contraction.
+
+Angular test. Write x_j=a_j exp(i phi_j) in decreasing order of a_j,
+a_1=1, and lambda=r exp(i theta). Take arbitrary phases at zeros.
+Test the first h rows against exp(i(phi_i+theta)). In the same law
+of P, with L_h=sum_{i<=h} a_i, one has the exact budget
+
+  (1-r)L_h = E sum_{i<=h} (a_i-a_{P(i)})
+           + E sum_{i<=h} a_{P(i)}(1-cos(phi_{P(i)}-phi_i-theta))
+           = R + U.
+
+For each draw both sums are nonnegative. If the prefix breaks,
+the first costs at least g_h=a_h-a_{h+1}. Otherwise the phase
+errors add to -h theta modulo 2 pi, so the second costs at least
+
+            h a_h (1-cos(dist(h theta,2 pi Z)/h)).
+
+Indeed shrink the absolute principal errors to the required total
+at most pi and average pairs; cosine addition shows the cost can
+only decrease. Thus if the latter bound exceeds the budget, the
+gap is at most the budget, and at h=n there is a contradiction:
+the last prefix cannot break. The same winding argument applies
+between two preserved prefixes.
+
+Where to start. The mark hull contains its image under multiplication
+by lambda. A near return bounds one side of the slope of the log
+radial function. On each edge the slope grows at least at unit
+speed. Integrating around the hull therefore bounds both the sum
+of squared angular gaps and the total decrease of log radius.
+The former forces many vertices. Spread the latter over disjoint
+arcs from the first d iterates of a unit mark, rotating their ends
+to the same minimum direction. For a shorter arc bracket that
+direction by two iterates d steps apart. FLOW section 1 gives one
+starting height H for all vertices. Price drops only after clipping
+all radii to H: a positive drop now guarantees that the prefix
+contains every vertex.
+
+One angle for each prefix. Tilt the row targets toward a half turn,
+distributing the added angles at a common marginal cost. Subtract
+the minimum cost of the tilt itself from the increased minimum
+on preservation BEFORE estimating either. At full tilt test
+
+      nu(1-nu) - h^2 X(t)/eta,
+
+where nu is the distance of h turns to an integer, 2 pi^2 X(t)
+bounds 1-r and eta is a positive correction for unequal radii
+and the sine estimate. A positive sign forces a break with
+positive probability, and bounds the gap. Near an integral turn
+one can instead apply the chord comparison to the prefix: the
+exterior eigenvalue violates a side of Pi_h if a_h>0.
+
+Write the turn as p/d+t/(de), with pe=-1 mod d and 0<t<1.
+The two incident sides give an upper bound X(t) proportional to
+
+          min{ t(de/M-t), (1-t)(d-1+t) }.
+
+Both quadratics have the same curvature. They meet at the rational
+point (d-1)/(d-2+de/M). And h(p/d+t/(de)) never meets an integer
+in the interior, so nu(1-nu) is a SINGLE quadratic even across
+a half turn. Its curvature almost cancels the other one. Subtract
+the small interpolation error at the crossing. The two straight
+lines joining this corrected value to the ends then give a lower
+bound everywhere. FLOW section 5 uses it both for a full tilt
+and to choose a cheaper intermediate target.
+
+The chord comparison also has a winding proof. Rotate the violated
+side to face right. Two preserving draws with small errors totalling
+opposite half turns differ by one turn. Some cycle of their relative
+permutation winds positively. On that cycle give the SAME radii
+artificial angular increments totalling pi, inversely proportional
+to adjacent radius products. The vector now returns to its negative.
+Its least possible frequency is half the usual first frequency, not
+zero. Subtract the angular cost of this construction to recover a
+lower bound for the radial energy discarded by angle estimates alone.
+
+Apply this bound to the relative permutation and to its translate
+by one mesh step. Unless one of these costs is large, almost the
+entire prefix must be on the winding cycle. Only its two first
+harmonics can then be cheap. The complex second moment controls
+their product.
+
+Keep the violated side facing right, even when the two signs of
+the half turn have different probabilities. In the variance of
+these draws the mixed error now involves just the imaginary part
+of each displacement relative to its starting mark. Complete the
+square there. The real component still pays for crossing the gap.
+In units of prefix mean square one, let rho be the last radius,
+delta the next drop, V the largest squared radius and Z the mean
+reciprocal square. AXIS.txt bounds
+
+          h [rho^2-(rho-delta)^2+.9 delta^2]
+
+and excludes a full prefix. Its key condition is a trade:
+h rho^2 >= 24+128(V-1.18)_+. It permits more variation at a
+large rank mass. The same line, with the size, Z and root
+separation bounds there, works in both upper calculations.
+
+From single cuts to intervals. Start the chain B at each prefix
+label. Stop at first exit or at the d-step return. A surviving
+mark avoids the open gap to the next prefix ray. Test it in the
+direction of the gap bisector, capping the angle. An exit can
+cost extra but surviving mass at each label is at most one by
+column balance. In units of prefix root mean square, write G for
+the clipped drop, R' for the radial debit, C for the expected
+number of exits. FLOW section 3 gives two prices A,B' with
+
+           G C <= R' <= A C+B'.
+
+Pay A+B' everywhere. If the actual drop G exceeds this allowance
+then R'<=B' G/(G-A)<=A+B'. Thus the FIRST drop needing any extra
+payment gives a small upper bound for the radial debit available
+to the whole remaining interval. This is a statement about one
+fixed eigenvector, not about a conditioned random permutation.
+
+Count only such expensive cuts. If a draw preserves k of them,
+it traps (k-1)_+ disjoint blocks. Project the marks to a disk.
+A convex function, quadratic inside the disk and linear outside,
+pays the squared displacements of the rotated and arriving
+projections. Its deficit at the start is at most the radial
+debit just bounded. Telescope on a cycle anchored at one mark
+reaching the disk boundary. Cauchy charges the SQUARE of the
+number of trapped blocks. Taking the certain preservation of
+the full set as the last cut gives the same proof for the unseen
+tail, even if some marks vanish.
+
+Conversely, when neighboring cuts both break, a jump must skip
+the middle label. Weight each radial debit by its clipped gap
+divided by rank. The skip pays the cross term of adjacent gaps,
+so one can complete squares. When preservation costs at least
+twice the available budget, the preservation probabilities cancel
+from this estimate. A whole run then costs half the usual radial
+rate plus one endpoint. Use each interval as one step forward,
+retaining the scale at its start (FLOW sections 4--6).
+
+One clock for every N>=192. Put a=min(M,e). Since N=a+d-1,
+time s=h/a lies below two. Price a times the drop. When a price
+rises, only visits AFTER the increase and BEFORE the last possible
+visit pay that increment. In an interval of length x, visits
+separated by j ranks occur at most ceil(ax/j) times. Divide by a
+to recover a radius loss. CLOCK (3) bounds this ratio uniformly:
+compare just the smallest possible scale and the next jump of
+the ceiling. Sum these layers to get one decreasing radius floor.
+
+Each cut pays a base. If a>=8d, group the excesses backwards
+into packets of D<=d consecutive cuts. The invariant blocks above
+limit their sum; successive packet ends are D ranks apart.
+Otherwise group excesses by the nearer integer and the residue
+of hp modulo d. Each such return is at least d ranks apart. The
+key is to tilt only as far as necessary: in the units of CLOCK,
+the added angle in turns is (s^2 X/(eta nu)-nu)_+/2. The two
+polygon sides bound X/nu directly. Keeping the subtraction makes
+the entire excess ZERO beyond a finite residue threshold. There
+is no need to locate individual returns or sum a tail.
+
+Fourier test. At an interior turn t each polygon of size m>=3 gives
+Re(exp(-i psi) lambda)>c, where c=cos(pi/m) and the facing normal
+has angle psi=pi(2 floor(mt)+1)/m. Combine such tests with convex
+weights, writing Re(u lambda)>C. By (2) some P wins:
+
+    F=C||x||^2-Re(u x*Px)<0.
+
+In successor order on an h-cycle its contribution is
+
+    sum_k (C-Re(u e(k/h))) |w_k|^2,    w_k=sum_j e(-kj/h)x_j/sqrt(h).
+
+Hence a negative-cost mode is present. Retain the full cost or a
+lower bound. First try an assignment on the whole winning cycle.
+On its Fourier coefficients y_l, charge a row by a quadratic form A
+and a column by B', each rotated to that label. A shift j therefore
+costs A+Z_j* B' Z_j for Z_j=diag(e(jl/h)). Two consecutive shifts
+determine all these prices by a geometric sum. An arrival from
+outside can be paired with a missing column; only the cost of that
+ONE arrival is needed. A centered harmonic mean supplies it.
+
+The point is to allow equality. A regular wave on a polygon side
+can realize that side by mixing shifts. Force exact agreement with
+the score on the tight shifts and test only the other modes there.
+If the wave repeats, shifts differing by its period are conjugate.
+JOINT.txt derives this test and uses 50 such assignments below.
+
+When one assignment does not suffice, name a single arrow of a
+second permutation. Project x onto a nonzero mode Y on a list of
+labels, extending Y by zero. Against any available side normal psi,
+
+    E sum_i Re(exp(-i psi) conj(Y_i) x_{P(i)}) > c ||Y||^2.
+
+This follows from Y* x=||Y||^2. Assign prices of total c||Y||^2
+to the active rows and columns. On a winning draw, pair each arrival
+from outside with one missing active column. Some score exceeds its
+row price plus the price of its assigned column. This names just one
+arrow and possibly one missing column. Reference shifts make many
+such defects identically zero. With competing modes one can first
+select a large projection by comparing their energies.
+
+How far can this reasoning go without matrix prices? With just one
+profitable primitive wave on a long cycle (h>n/2), all the internal
+arrows reduce to ONE adjacent comparison. Cauchy pays for an outside
+arrival using the harmonic mean of its cycle costs. For example,
+join the two neighbors of a primitive h-root among roots of orders
+up to n. At n>=7, throughout the outer three quarters of the cap
+(depth measured normally from the root), this test forces membership
+in Pi_h. WAVE.txt gives the argument and a sharp limitation: every
+boundary change has an old corner at which no such scalar selector
+works. This optional shortcut does not remove an input below.
+
+Here is the final certificate for the remaining cases. Write x=Xy,
+where X is the identity with a last row of minus ones. Let y*H_s y<=0
+be the hypotheses of a case and Z a list enclosing lambda in its convex
+hull. A positive definite nonnegative combination of the hypotheses
+is impossible. Otherwise take a complex W of the shape of X, and
+Hermitian row and column prices A_i,D_j. Require each matrix
+
+    A_i+D_j-Her(W_i* X_j)                         (all i,j),
+    Her(z W* X)-sum_i(A_i+D_i)                    (all z in Z)
+
+to be positive definite after adding its own nonnegative combination
+of H_s, with Her(T)=(T+T*)/2. Even before addition the forms are
+strictly positive on y. Average the first line against B_ij and the
+second against convex weights of lambda. Both unit sums cancel the
+prices, giving <Wy,lambda x-Bx> > 0, a contradiction.
+
+4. Conclusion
+-------------
+Assume the inputs of B and C. If there is a failure at n>=6,
+choose the LARGEST such n. It is below 90 by FLOW and AXIS,
+using the CLOCK rescaling at true block ends from 192.
+Pad once. By maximality the eigenvalue is now in the new polygon,
+so section 2 gives S, M or C. Thus n=N, or n=N-1 with N odd and
+N<=89. In either case the root list 7<=t<=90 contains the test.
+Apply the common exclusion in C unless the block is on the exception
+list. There B supplies 35 terminals and C supplies 136: all 160+11.
+This contradicts failure. Section 1 and A finish the implication.
+It neither assumes that ordinary PM descends in general nor asserts
+an unrestricted HJL result.
+
+
+Appendix A. The exception (Mashreghi--Rivard, 2007)
+---------------------------------------------------
+In the labelling of COMPOSITION.txt section 2, the rows of 2B are
+02000, 00200, 10010, 10001, 00011. This gives a doubly stochastic B
+with 4 det(zI-B)=(z-1)q(z), q=4z^4+2z^3+z^2-z-1. At c=-.2793+.7635i,
+|q(c)|<.001, |q'(c)|>5, |c|<1. For |w|=s=.0005, the terms of q(c+w)
+other than q'(c)w have total modulus at most
+.001+31s^2+18s^3+4s^4<5s. By Rouche there is a root x+iy in the disk.
+It has -.280<x<-.278 and y>.763, violating the square, triangle
+and pentagon bounds y<=1+x, sqrt(3)y<=1-x and
+sqrt(10+2 sqrt(5)) y<=(1+x)sqrt(5)+1-x. See doi:10.1080/03081080600899296.
+
+Appendix B. The short Fourier appendix
+--------------------------------------
+Use this directory, not the complete legacy order ledgers. Below
+d:e means the unordered pair. All cases are at their ACTUAL order.
+
+   n     pairs                                   joint    rows    checks
+   6     2:5 3:4 3:5 4:5                            3       81      2597
+   7     2:7 3:5 4:5 4:7                            5      209      9298
+   8     2:7 3:7 3:8 4:5 5:6                        8      259     12819
+   9     2:9 3:7 5:6 5:7 5:8 5:9                   11      491     28696
+  10     2:9 3:8 4:7 5:6 6:7                        7      431     35672
+  11     2:11 3:10 3:11 4:9 4:11 5:7 6:7 6:11      14     1521    187241
+  12     2:11 5:8                                   1      248     36331
+  13     5:9                                        1      243     41646
+         35 terminals                              50     3483    354300
+
+Rows INCLUDE the joint assignments. Use JOINT sections 1-4 for
+the indicated single-wave families BEFORE pooling unused labels.
+For all other families keep the following inputs and prerequisites.
+
+* 6..10: use UNIFIED and UNIFIED-10, including the minimizing choice
+  at the negative ray, disks, paired waves, and charges on unused
+  labels. Rebuild the cell on the terminal alone. Thus a projected
+  support test never needs to be transported to a smaller order.
+  The clips at seven and nine use the actual polygon in (1).
+* 11: in table order use BALANCE-11, THIRDS with TRIPLE twice,
+  FOURTHS twice, RELAY, SIXTHS-7 and SIXTHS-11. Keep the 11-gon
+  hypothesis in SIXTHS-7 even though the price vertices use the
+  larger triangle. For all three-triangle cases at ten and eleven
+  use the one coefficient lemma in UNIFIED-10 section 7 (337 pairs
+  of triangles); retain the same physical directions. Within a
+  sector use exclusions in their stated logical order even if the
+  certificates are stored differently.
+* 12..13: use BALANCE-12, RINGS-8 and PENTAGONS-13. Retain the price
+  lemma of RINGS-9 but not its 12-dimensional sector search. No
+  order-eight archive or standalone order-seven catalogue is used.
+
+The 50 joint rows use 525 matrix and 744 scalar checks, replacing
+703 rows and 40,579 checks. The remaining 3,433 rows include 332
+two-form pencils. The other 3,101 test every edge and every enclosing
+vertex. These counts include neither bookkeeping nor scalar setup
+inequalities. In addition BALANCE-11 uses 5,442
+matching pencils, and the harmonic prerequisites 10-7, 12-7, 12-9
+of PROOF.txt give 9+9+11 more checks for the two BALANCE proofs.
+These are not hypotheses about PM in the named dimensions.
+
+One arithmetic lemma for the entire table (also the 6..10 alternative).
+The error in reconstructing ANY tested matrix, before the final grid
+rounding, is less than one unit of 10^-12 per complex entry. This
+replaces the separate roundoff budgets, not the case arguments. No
+solver is trusted. Here is the proof.
+
+Use atoms of modulus <=1, each known to absolute error <a=10^-21.
+Give a polynomial in the atoms and their conjugates mass equal to
+the sum of absolute coefficients, without needing cancellation.
+For entries, take a common upper bound. Add masses on addition,
+multiply on scalar or outer products; taking Her costs nothing.
+At degree <=8 the error for mass <=M is at most
+
+                 M ((1+a)^8-1) < M 10^-20              (M>0)
+
+by expanding in the errors. No independence is assumed. It suffices
+to give the uncertain part of every entry mass <=10^8.
+
+Atoms. In verify.py, Machin's identity with 24 alternating terms
+per arctangent gives pi to 2*10^-24. Reduce in rational units of pi
+to [-1,1]; the degree-49 cosine polynomial (last term of degree 48)
+has remainder <=3.142^50/50! <10^-30. Including argument error and
+rounding to 10^-24 gives error <b=10^-22 per real component. Thus
+cosines and complex phases qualify, as does 1/sqrt(j) from the
+integer floor of 10^24/sqrt(j). For division take ONE more kind of
+atom, 1/(10t). Here t is a two-by-two crossing determinant, the
+western sine, or the cosine of a disk half-width <=pi/4. In rings.py
+and balance.py the computed t exceeds 1/4. Its error is at most
+2(2b+b^2)<5b, so both denominators t exceed .24 and the atom error
+is <5b/(10*.24^2)<a. Each crossing coordinate is a difference of
+two products times 10/(10t), so the complex vertex has mass <=40
+and degree <=3. This also bounds (-D,(1-D)c/s) and the root vertices.
+Extra-side and redundant-projection sign tests at vertices have
+mass <=41, hence error <10^-18 against margins of at least .0006.
+
+Choices are not perturbed. The mode costs are convex averages of
+cosine differences: use both endpoints +/-2b for signs and the
+lower endpoint as an EXACT rational fee. For the two-cycle gap
+in triple.cases compare the lower rate with the other rate's
+UPPER endpoint, 4b above its stored lower rate. Recognize neutral
+modes by angle congruences, not by rounding. The western winning angles
+are exact too. Positive lower rates give lower harmonic means;
+the radius guards use these rates, inverse root plus b and cosine
+minus b. The two- and three-wave coefficient tests use lower
+cosines (and downward rounding in the triangle cover). The distance
+filter in triple.comparisons merely omits optional comparisons.
+These decisions do not consume the matrix reserve.
+
+For the joint assignments the count in JOINT section 5 uses the
+same atoms and lemma, including the geometric interpolation. Here
+is the full mass count for the other generated hypotheses H_s.
+In X each column has only two signed entries. Thus a Fourier row
+on any reordered sublist has mass <=2 and degree <=2, including
+the alternating rows and the nine terms with factor 1/3 in
+thirds.doubled. Rotating and multiplying by another inverse root
+raises the degree to at most four. The only larger factor, sqrt(r)
+in cubic10, is r times the inverse root, r=1 or 2. Hence even sums
+of three rotated waves or the weighted pair have mass <=6. Squaring
+gives degree <=8; the following counts use no higher degree.
+
+  * Costs (rings.Sector.cost, balance.winner) cost <=2 per label,
+    including tail fees. A swap costs <=4; a reserved discount
+    costs <=2 times a square of mass <=4. Even two such corrections
+    and a swap give <=26+16+4. Negated costs for merges or splits
+    obey the same bound. In balance.defects an alternating potential
+    costs <=13/2, so the edge plus a fraction of the gap costs
+    <=14+13+13^2. The third-neighbor identity uses only X.
+  * A cap costs <=4(1+9). A disk with radii <=3 costs
+    <=4(1+9+6*10)=280, including its rotated cross term. Energy
+    comparisons cost <=4*36 since the weights are in [1/2,1];
+    a weighted sum of up to three single energies minus a competing
+    energy costs <=12+36. The western real-mode bounds add at most
+    13 exact unit squares.
+  * In rings.directed each score costs <=2. The target divided
+    by h costs <=4, so a score corrected by the mean gap costs
+    <=2+4+2=8. A column potential sums at most 12 differences.
+    Even subtracting two rotated defects costs at most
+    2(2*12*16+8+2)=788. Projected arrows and the relay use at most
+    four scores, possibly scaled by an inverse root. In thirds.doubled
+    each group difference costs <=4, the six-group sum <=24 and
+    a potential increment <=4+24/3. Two potentials and two scores
+    cost <=2*6*12+4. Closure in these recurrences is algebraic:
+    the corrected shift totals agree, respectively the three
+    double groups distribute exactly the sum of differences.
+  * In odd.opposite a physical entry costs <=4 before centering,
+    <=16 afterwards. Even adding (1.0001-D) times a cap gives
+    <=16+3*40. The additional 5,442 pencils have weights summing
+    to 100, so cost <=10^5.
+
+Thus 1000 suffices for every H_s. For each physical price row let w bound
+the absolute real and imaginary components of W and let mu be the
+LARGEST sum of multipliers in any one inequality, all decoded from
+integers in units 10^-8. By the two entries per column, W* X costs
+<=4w. The prices themselves are exact. For a two-form pencil use
+w=0 and its two weights. After the sign and length checks, paper.py
+checks on every row, with integers,
+
+                     1000 mu + 160 w <= 10^8.
+
+Finally in the three harmonic rows of verify.check there are no
+exceptional columns, g or singleton term. Here h<=9; p,q, every
+stored component and each multiplier are bounded by 1000. Thus w
+in PROOF.txt costs <=2000, the reconstructed B diagonal <=3000,
+each f_k <=18 and its multiplier <=2000 (including beta). Even
+adding A, rotated B, the score and this last term costs at most
+2000+3000+2000+18*2000. The outside column uses w/2 and beta
+times a fee <1. Degree is at most two. This proves the lemma.
+
+Complete upper triangles by conjugation. Rounding each component
+to nearest at 10^-12 adds <10^-12 per complex entry. Operator error
+is at most dimension times maximum entry error, hence <24*10^-12
+in dimensions <=12, well below the unchanged 10^-5 diagonal reserve.
+For the faster test below, the grid error is paid separately.
+
+One short integer test for all physical prices (price_grid.py).
+For each case take a common denominator D of the rational H_s and Z.
+Form the two lines of section 3 in units 1/(2 D 10^8), including
+each matrix's own multipliers. The 2 clears Her. In particular
+(W* X)_ij is the conjugate of W_ji minus W_last,i, with the
+conjugation applied to the difference. Thus a stored component v
+becomes floor(5000 v/D) in units 10^-12. Only upper triangles are
+needed; complete by conjugation.
+
+In dimension m subtract (10^7+2m)I from this integer matrix. The
+first term is the reserve. The second makes it a LOWER bound on
+the reserved rational matrix in grid units: the error on each
+complex entry is <2, so its operator norm is <2m. Given last
+diagonal p>0 and last column (b,p), take the leading block and
+subtract bb*/p, rounding the two components of each upper entry
+of this quotient down. In the resulting dimension k subtract 2k I
+again. This is a lower bound on the exact Schur complement by the
+same norm estimate. Iterate to dimension zero. Positive pivots
+therefore suffice by induction; a failure gets no credit. The
+alternative rational calculation and the shorter pencils use
+verify.py's fraction-free leading minors.
+
+Appendix C. Angular inputs
+---------------------------
+From 90 use FLOW sections 1--4 and AXIS in this directory.
+The same one-sided slope, starting height, angular calibration
+and interval payment serve both lines. Four scalar comparisons
+at the ends of one line segment suffice for the spectral estimate.
+
+   N          proof here                    exact calculation
+   90..191    FLOW 5--6                     9,854 groups, 673,399 ranks
+   >=192      CLOCK, all d                  29 boxes x 112 rank cells
+
+Use the TRUE end N, so no transfer at 192 is needed. Include
+all nine full-rank extensions. Neither line uses PM-FROM-40 or
+an earlier successful run as an input. The older CLOCK summation
+is at 9810607122a70095e4c6a1c4a03f26f548bf3eb7; BRIDGE with
+AXIS is at 671a7f80860c094e8d2e3de9070681562335f6a1.
+
+Below 90 retain the arguments AND the checked runs, including
+their prerequisites. T and H refer to notes/stopped-angular-cuts
+in this repository at
+
+   T  0bdcfc0953a61464d492d0b83e1157a2e6f17018
+   H  32f9b506b534d22be28de7f23408995024ceec11
+
+Keep the C1 correction in APEX section 1 if using part C of T
+separately. Each line below means WHOLE groups (N,d,e);
+a successful trial on only part of a turn interval would not suffice.
+
+   N         finite proof                             needed / run
+   40..89    BRIDGE with HALFTURN                        1399 successes
+   40..89    PM-FROM-40, finite at T                      781 / 99631
+   29..39    ONE-CHORD-TEST-FROM-TWENTY-NINE             253 /   459
+   26..28    SELECTING-A-RADIAL-PREFIX                   49 /    49
+   23..25    same, off the exception list                30 /    30
+   native inputs at T after HALFTURN                    1113 / 100169
+
+Together 1,399+1,113 are the 2,672 S/M blocks ending at 6..89
+less the 160 exceptions. Of the 19,897 original incidences in the
+genuine 40..89 blocks, 15,783 use BRIDGE and 4,114 the native proof.
+At the former cutoff 98 the same test covers 1,907 of 2,688 groups.
+The 781 misses are a subset of the previous 1,282 native inputs:
+501 more groups (4,253 incidences) have been removed. Keep the
+original guards and case lemmas on all remaining native inputs.
+In particular retain B2--B4 of T as specified by HALFTURN below
+90. Substituting AXIS there would lose 593 of the 1,399 successes.
+In the two selection lines keep the successful setting per
+group. At 29..39 keep both search resolutions, including the denser
+one for (29,2,29). Keep SMALL-ORDERS, THROUGH-TWENTY-NINE and their
+prerequisites for the mathematics (including band scores, relative
+scaling and guards), not the prior three lists of successful groups
+or saved chord rectangles. The two newer runs alone give exactly
+the reported common 538 of 696 groups at 7..39 BEFORE trimming.
+
+Separate improvement, not used in these counts. ALTERNATING-RUNS.md
+at 29d38dcb879a6f3ddb0a7fe9ae21bfe927007bc2 reports 2,128 of 2,180
+groups at 40..89, including all from terminal order 46. That replay
+is independent of the change to the upper proof here.
+
+Why these groups include the clips. In the common proof apply A1
+to the original exterior witness with fixed states and zeros
+appended up to N. Both Pi_M and Pi_e are available at its ORIGINAL
+order. The mark hull already contains zero. A physical prefix using
+Pi_h must first have proved a_h>0, so h cannot exceed the original
+order. The band test uses the convex hull of permutation roots on
+the band, not exteriority to another polygon. This also applies to
+the new vertex-selection test (SELECTING, section 3). Thus all 32
+incoming clips in the finite table are included, notably (14,15) at 26
+and (15,16) at 28. This would not follow from ordinary PM at 27
+and 29 alone.
+
+Why not stop a group at 39 or 89? If m<L<=N with L EVEN, the
+incident polygons are unchanged up to L and a clip could only be
+at the odd last order of the block. Hence U_m and U_L agree here.
+Pad to L and use its conclusion, with NO condition on how it was
+proved. For example at 39 only 30 of 236 groups end there. Here
+is the disjoint count when applying the result from the top down:
+
+  original m   N<L: blocks / incidences    pad to L: groups / incidences
+  40..89            2180     19897               90    1151     13758
+  26..39             302      1224               40     206      1114
+   6..25             190       570               26      81       291
+
+The first column of counts does not split clips. In the middle
+line use the 29..39 proof on padded marks also when m<29; the
+preceding argument uses only the block's two incident polygons
+and the positive-rank condition, not a lower bound m>=29.
+
+Finite alternative to the full boundary classification. Below 26
+use farey.py, comparing every facing line. In the two higher layers
+the common proof handles the entire block whenever N<L. For the
+remaining transfers compare just the ADDED polygons. With
+k=floor(L/d), a=-e^(-1) mod d, each new size b from m+1 through L
+is greater than both kd and e. Its endpoint fractions are i/d,j/e,
+where i=ab mod d, j=(b+ie)/d by Farey adjacency. By FAREY sections
+1-2 it cannot improve on the two incident sides if
+
+  k(e-k)(e^2-5)i(d-i) + (d-1)((kd)^2-5)j(e-j)
+                                       > k(d-1)(e-k)b^2.
+
+This is (6) after clearing positive denominators. Check each added
+size just once per transfer group, starting at the first m in the
+layer. roots.layer checks all 15,163 comparisons including those
+at 26. Thus this second proof uses no classification at large odd
+orders at all. Either way the transfer through an even cutoff is
+independent of the machinery in the next layer.
+
+For H read the following entry points (.txt) only for the selected
+pairs, retaining their dependencies and corrections:
+
+  12     DIRECT-12 for (3,10),(4,9); SIX-SEVEN-12 for (6,7).
+  13     NEGATIVE-PHASE-13, FIXED-TAIL-PHASE, THREE-NORMALS-13,
+         SEVEN-NINE-COVER, SEVEN-TEN-13 and THREE-SEVENS-13.
+         See ORDER-13 here, section 3: include extra919, the .625
+         boundary and the earlier complementary regions of (7,9).
+  14..21 ORDER-n direct parts. Include test896, not failed guard894
+         index 0; retain the hull-size joins at 18, PREFIX-CYCLE
+         section 3's normalization and the two direct TWENTY cases.
+  22     BACKWARD with DESCENT and ROTATION.
+  23     TWO-POINT. At 24,25 use CHAIN-ENERGY and ODD-BLOCKS.
+
+Here are all seven H terminals immediately before a clip. In each
+case d=n/2+1, e=d+1. Two have actual-order checks: at 12 use
+FIRST-ROOT-RATIOS sections 1,2,4 with step1199 index 4; at 24
+use the full order-24 driver above at n itself. For the other
+five use the following stronger arguments, NOT plain descent:
+
+  14   EIGHT-NINE-15 section 2: remove just the final fixed zero;
+       use guard824 on fourteen labels, with Pi_8 and Pi_9.
+  16   ORDER-17 section 2: guard543, not guard484. A final fixed
+       zero cannot end a long block.
+  18   COMPATIBILITY: zero branch only; no Pi_19 projection.
+  20   ORDER-21 section 6 and BANDS: an export to the new score
+       checks would require a positive last radius.
+  22   TWO-POINT at 23 with DESCENT.
+
+For such transfers keep the larger constants and horizon. Append
+an identity block and zero marks, fixed on every draw and sorted
+last even among zeros. The mark hull already contains zero by
+centering. Both original endpoint polygons remain available. A
+positive physical prefix ends at rank <=n. Forced positivity later
+is a contradiction, not permission to normalize a zero or invoke
+an unavailable polygon. Keep the common marking across all tests.
+
+Appendix D. Replay boundary
+--------------------------
+From this research tree's root, Python 3.10+, standard library:
+
+   python -I -S -B notes/winner-prices/farey.py
+   python -I -S -B notes/winner-prices/entry.py
+   python -I -S -B notes/winner-prices/roots.py
+   python -I -S -B notes/winner-prices/clock.py
+   python -I -S -B notes/winner-prices/bridge.py --emit residual
+   python -I -S -B notes/winner-prices/paper.py --index
+   python -I -S -B notes/winner-prices/paper.py
+
+First: all facing-line comparisons through 32. Second: the first-entry
+regions through the cutoff 26 (add --cells for the contact vertices).
+Third: the baseline root keys, interval lengths and transfer
+inequalities (including the former 450 cutoff).
+The generated intervals are disjoint by uniqueness of d,e,M and
+their end; check their count at each m against the number of upper
+intervals less the first, (sum_{b<=m} phi(b))/2-1.
+Fourth: the AXIS scalar checks and uniform clock (--tail for those
+alone), then FLOW at 90..191. This file runs by itself.
+Fifth: the original HALFTURN calculation at 40..89
+and the transfer to 90, printing only the 781 remaining triples.
+These use the stated lemmas, not a replay of the native programs.
+Sixth: the complete lower assignment and
+comparison to the keys in select1486-receipt.txt and
+one1459-receipt.txt at T (requires
+these Git blobs locally; no automatic fetch). A receipt is NOT a
+proof input. Seventh: geometry, A and B, including the actual case
+generators, polynomial mass check, matching ledger and harmonic
+tests. It needs
+no Git objects or optional scientific packages. It does NOT run C.
+Add --reference to either price replay to use the slower original
+balance.py construction and leading-minor test instead of the grid
+test for the physical prices. Both paths use the same case lemmas.
+
+For a standalone 6..10 proof without any larger-order input:
+
+   python -I -S -B notes/winner-prices/paper.py --ten
+
+Here stop at ten, so use ALL fifteen sectors there. The 51 pairs
+use 34 terminals, 2,144 rows and 128,719 strict checks. This includes
+34 joint assignments (345 matrix and 507 scalar checks) in place of
+522 rows. Before JOINT the same route required 2,632 rows and 144,484
+checks. The two replays are alternatives, not additive.
+
+For C at T, in the cuts directory with g++ and the stated checks:
+
+   python3 -X utf8 -I -S -B select1486-replay.py
+   python3 -X utf8 -I -S -B one1459-replay.py
+   python3 -X utf8 -I -S -B replay1376.py
+
+These original commands check supersets. Use UTF-8 even on hosts
+whose default text encoding differs, to reproduce the hashes.
+To print just the needed triples N d e, use roots.py --emit 1486,
+roots.py --emit 1459 and bridge.py --emit residual respectively.
+Use every 1486 row; each 1459 triple can be passed to that driver's
+--one. The 253 retained 1459 rows report 5,048 of 6,103 panels.
+For 1376 start with roster(40) and keep only the 781 emitted
+triples. Keep guard1376 and build; check must return no open groups
+on every batch. The original call to windows runs scaled1321.cpp;
+that result is no longer used. The original aggregate visit counts apply
+only to the full replay. The subset counts here are proof dependencies,
+not a claim of a fresh native run or a timing improvement.
+
+At H use the named proofs' full commands, including the individual
+sector and profile checks at 12..22. For 23..25 the corresponding
+drivers are turn23.py, odd24.py and odd25.py with their matching
+C++ sources. The old 26..28 drivers are no longer entry points.
+Setup, roster, receipt and cover-only checks are not full replays.
+
+This is a shorter composition of research results, not an independent
+audit of the angular packages, a formalization, or a proof that every
+historical attempt succeeded. The older route and its qualifications
+remain in COMPOSITION.txt.

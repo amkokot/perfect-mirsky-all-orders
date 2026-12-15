@@ -1,0 +1,45 @@
+Five sufficient profile exclusions at 13
+========================================
+
+Private research. This is a conditional reduction. No sector
+is credited for the computations in this file. The four direct
+sectors in THREE-SEVENS-13 with SEVEN-TEN-13 and the nineteen
+transfers in ORDER-14 remain the established candidate count.
+
+Run the angular baseline of THREE-SEVENS-13 with the earlier
+height exit relaxed from .635 to .610. This just lets more
+boxes into the same exclusion tests. Require the complete
+profile antecedent below before excluding a box and use the
+.790 full-height test as there. Angles use the same Farey
+coordinates. For each of the five remaining sectors this
+suffices over the entire interval. All floors and ceilings
+below are in thousandths. Each profile is a separate open
+task. The guards in first1044 implement assumptions here,
+not proofs of them.
+
+ (3,11)  1000 977 955 932 911 890 870 850 827 710 710
+ (7,9)   1000 980 960 940 920 900 795 580 375
+         g7<=215 and g8<=205
+ (7,8)   1000 976 952 928 904 780 780 780
+ (5,9)   1000 977 955 933 910 765 765 765 765
+ (2,13)  1000 976 948 925 898 877 851 829 805 785 625 390
+         either g11<=265 or a12>=625
+
+For (3,11) the new SHIFT-BEFORE-SORTING result gives g11<=475
+and thus a12>=235. At a11>=720 it gives g11<=446. For (7,8)
+it gives g8<=609, hence a9>=171. For (5,9) it gives g9<=543,
+hence a10>=222. At (7,9) with a9>=730 use g9<=553. No claim
+that profile exclusion is necessary for PM. If a box is too
+broad, tighten it or introduce conditional estimates and run
+the angular check again.
+
+With the earlier dependencies, assertions and sanitizer use
+
+  python3 -I -B check105.py first1044.py
+  python3 -I -S -B first1044.py i 5     0<=i<=4
+
+The 483,573,538,624,585 leaves, respectively, give 2803
+conditional terminal checks. Use first1044.py join with
+first1044-receipts.txt for the separate record check.
+The associated profile searches are exploratory and no
+negative optimizer value is evidence against PM.

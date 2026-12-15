@@ -1,0 +1,252 @@
+Two refinements of the radius floor
+====================================
+
+Use the notation of PROOF section 1 and HULL-COUNT. These arguments
+are independent of order. Upper bounds on the vertex count apply
+even when the count has not been determined exactly.
+
+Use the orientation correction in HULL-COUNT throughout.
+The variation in (1) is the same in either direction. For the
+strengthened tangent use the chosen traversal from the maximal
+mark, and for angular reach also reflect the orbit when the
+(e-d)-step return wins. This supersedes the d5c4e753 receipt.
+The replay used local basename directed_orbit and is listed
+below under the repository basename with unchanged byte hashes.
+
+1. Average the transport lengths
+--------------------------------
+
+Let u be the support function. If K has at most m vertices,
+the total negative variation of log u is at most m tau^2/2.
+Write delta=2 pi t/e for the positive d-step return angle and
+theta=2 pi alpha. Then in every direction beta
+
+ u(beta) >= (1-E)^(d-1) min(exp(-m tau^2/(2d)), 1-delta^2/2).           (1)
+
+Here is why only d-1 powers are lost. Use the first d orbit
+directions j theta, 0<=j<d. Their largest and smallest circular
+spacings differ by at most delta, by PROOF. Let l theta be the
+last one at or before beta, with forward gap s to beta. If
+s<=delta or s exceeds the smallest spacing, project this or the
+next orbit point, at distance at most delta. Otherwise use arcs
+starting at j theta, of length s for j<=l and s-delta for j>l.
+All lengths are nonnegative and at most the smallest spacing,
+so the interiors are disjoint.
+
+The initial support of each arc is at least r^j. Transport its
+end by l-j further steps if j<=l and by l-j+d if j>l. Both
+land at beta modulo 2 pi. Adding the resulting d logarithmic
+inequalities costs at most m tau^2/2 in variation and exactly
+
+ (l+1) l + (d-l-1)(l+d) = d(d-1)
+
+powers of r. Divide by d and exponentiate. In the verifier the
+exponential is bounded below by the cubic Taylor polynomial
+through debit .2 and by 1 minus the debit otherwise.
+
+2. A nearly minimal polygon has little room for radial change
+--------------------------------------------------------------
+
+Take m at least the vertex count. Pad the circular list of
+vertices with repeated copies if necessary so there are m edges,
+allowing zero angular widths. Write eta0=atan(tau), w_l for
+the widths, and Delta=2m eta0-2 pi. The strengthened tangent
+from HULL-COUNT gives
+
+ sum (2 eta0-w_l)^2 <= 2 tau Delta.
+
+Indeed the log increments telescope. A repeated vertex satisfies
+the inequality too since tau>=eta0. Along the first k edges
+starting from the maximal mark, put S=sum (2 eta0-w_l).
+Subtract the global mean and use Cauchy with the indicator of
+these k edges minus k/m to obtain
+
+ S <= k Delta/m + sqrt(2 tau Delta k(m-k)/m).
+
+The log drop along this path is at most tau S-S^2/(2k) by
+the same strengthened tangent. Evaluate that quadratic at the
+lesser of the displayed upper bound and k tau. The largest of
+these bounds for 1<=k<m, or zero, bounds every vertex log drop.
+Thus 1 minus that maximum is a floor for every vertex radius.
+This second conclusion concerns vertices only. That suffices
+for the initial rank and for the restart argument of PROOF.
+
+Both bounds can use the current vertex count within each
+conditional replay. The code rounds Delta up. For d<=9 on a
+panel with t0>0 one can additionally bound tau directly by
+((1-E)^(-d)-1+delta_max^2/2)/[delta_min(1-delta_max^2/6)].
+The code computes the power by d downward multiplications.
+
+A half turn that survives a broken cut
+======================================
+
+Use HULL-COUNT and its dependencies. The following two inequalities
+are independent of order. They are useful when the angular errors
+on a prefix and its complement point in opposite directions.
+
+1. Cancel the first turn
+-------------------------
+
+Suppose cut k breaks with probability p<=P, using the large-gap
+branch of JOINT-FLUX. Write L1,Q1,L2,Q2 for sums of radii and
+reciprocals on the two blocks. Assume k>=6 and j=n-k>=3.
+Shift the first block so that its mismatch sums to zero modulo
+one turn, and the second so that its mismatch sums to half a turn.
+Use shifts proportional to reciprocal radius within each block.
+This costs absolute total shifts at most u,v on the two blocks,
+where u bounds dist(k alpha,Z) above and v bounds
+1/2-dist(j alpha,Z) above. The first bound can use distance at
+the left endpoint plus interval width times k, capped at 1/2.
+
+If the cut is preserved the second block owes half a turn.
+If broken the WHOLE permutation owes half a turn. In the notation
+of INTERVAL-PRICE section 2 let A2,A bound the corresponding
+numerators below for that target. Then
+
+ (1-p) A2/Q2 + p A/(Q1+Q2)
+     <= E(L1+L2) + 2 pi^2(1-E)(u^2/Q1+v^2/Q2).                       (1)
+
+Indeed take expectations before conditioning, using BLOCK-TILT
+(1) with all prices one. Replacement of the deficit by E is
+valid separately on each block by L_i Q_i>=size_i^2>pi^2/2.
+Use the relative-radius lower bound for a_n Q2 and add k z for
+the whole test, where z is the floor on a_n. The same chosen
+shifts apply to both events. No independence is involved.
+
+For a contradiction it suffices to beat the right hand side for
+p=0 and p=P, by affinity. Bound L1 by k, Q1 by k from below for
+the cost and by the sum of reciprocal floors from above for the
+price. On the second block keep the net nonnegative coefficient of
+1/Q2 on the left. If negative, bound the expense by using
+1/Q2<=H/j where H is the ceiling after cut k. For the remaining
+terms scan all suffixes of floors with an initial block at H.
+Indeed for fixed L2 increase Q2 by packing deficits to the right.
+With one varying radius a, both negative reciprocal terms have
+the convex form -b/(q+1/a) with b,q>=0. A strict reversal for
+every test excludes the branch.
+
+2. Transfer the terminal charge to every intervening cut
+--------------------------------------------------------
+
+Now let k<i<n, j=n-k>=3, R_k<=D, p<=P. On k+1,...,i use
+price c=1+b>1 and on i+1,...,n use 1. Put Lc=sum c_l a_l and
+Qc=sum 1/(c_l a_l) on this suffix. Shift just the suffix to half
+a turn, in proportions 1/(c_l a_l Qc), with total size <=v as
+above. The interval identity and R_n=0 give
+
+ b R_i <= c D + E Lc - [(1-P) Ac - 2 pi^2 (1-E) v^2]/Qc.            (2)
+
+To see this, the price jump at k contributes c R_k, and the
+internal jump subtracts b R_i. Use Lc Qc>=j^2. When k is
+preserved, the sum of 1/(c_l a_{P(l)}) is at most Qc by
+rearrangement, since the two sequences of reciprocals in Qc
+are similarly ordered. Thus use INTERVAL-PRICE section 2 with
+slopes pi lambda/(Qc c_l a_{P(l)}) and numerator Ac at t=1/2.
+In that formula use the weighted relative bound
+
+ a_n Qc >= sum z/[c_l min(H,z+d_l)],
+
+with d_l the sum of gap caps to n. This gives the required
+upper bound on slopes even for a very small last radius.
+
+Use (2) only with a positive bracket. Moving mass from a later
+smaller radius to an earlier larger one increases both Lc and
+Qc, or leaves them unchanged. At fixed unweighted sum the
+maximum is therefore bounded by the same extremal profiles as
+in section 1. Between successive profiles the only nonlinear
+term has form -b0/(q+1/(c_l a_l)) with b0>=0. Convexity
+again gives the endpoints. Every R_i estimate can be used in
+the conditional sweep at full rank. Never apply the resulting
+bound outside the branch with the required k and D.
+
+3. Exact small heights
+-----------------------
+
+For h=14 or 15 require equality with the actual height. Use
+4 sin^2(pi/h) rounded down for the gap and the integer omitted
+counts of JOINT-FLUX. Retain all other height restrictions,
+including the exact rule for classes 10 and 12. Class 12 can
+also be applied to normalized bins at its own height. Here one
+only uses the squared displacement bound, discarding the extra
+nonnegative term. As in BLOCK-TILT use .108 for heights
+16 through 19.
+
+For the projected logarithm at h=14 use constant .565 through
+angle 2, |gamma|<=pi/7. In BLOCK-TILT section 3 the circle
+quotient is at most
+
+ cos(pi/7)(2-sin 2)/(2-2 cos 2) + sin(pi/7)/2 < .565.
+
+The quotient increases in both variables up to those endpoints
+since (2-sin 2)/(2-2 cos 2)<.386 and tan(pi/7)<.482.
+The bounding-ray derivative is at most 1.44, smaller than
+1.13(1-cos 2). The same gradient proof applies. Use the
+Taylor bounds of BLOCK-TILT and .43388<sin(pi/7)<.43389,
+.90096<cos(pi/7)<.90098 by Taylor through degree twelve.
+
+In addition to the common entry test the following rows require
+d>=3, 2 n^2 E<=X, 2 n h E<=L |1-lambda|, and
+(zz/n^2) 2 n^2 E<=|1-lambda^2| by the direct lower estimates.
+
+ class       h        X       L        zz/n^2
+ 13         14       4.5      2         .28
+ 14         15       5.1      6.5       .15
+
+Use the mean parameters of class 4, k0 in thousandths and
+REFERENCE-CUT section 1 with t=.75, thus 1-t=.25 in the
+direct smaller-root bound. As for class 9, the extra displacement
+term may also be discarded. The guard checks dt-2A/q>t.
+
+Two further exact-height rows are allowed, with the same mean
+parameters and units for k0 but t=.65 in REFERENCE-CUT (thus
+.35 in the direct smaller-root bound). Take integer omitted
+counts and 4 sin^2(pi/h) rounded down.
+
+ class       h        X       L        zz/n^2
+ 15        exact     6.6      4         .20
+ 16        exact     5.2      4.5       .15
+
+Class 15 uses the same entry test as class 7, including the
+stronger n^2 in place of n h for the L test. Class 16 uses the
+three tests above with the common guard. Other guards above
+height 19 can use .053 since 4 sin^2(pi/27)>.053 by the cubic
+lower sine estimate.
+
+4. Coverage and reproduction
+-----------------------------
+
+Use the two vertex bounds above in the same initial sweep.
+When replaying a fixed vertex count one may try the four-way
+split of REFERENCE-CUT at that count. As before all four
+possibilities for the same split have to succeed. The adaptive
+two-cut rectangles of JOINT-FLUX now use the following thresholds
+in thousandths before division by the rank, rounded up:
+
+ 0 600 800 900 1000 1100 1200 1300 1400 1500 1600 1700
+ 1800 1900 2000 2200 2400 2700 3000 3300 3600 3900 4000 4100
+ 4200 4300 4400 4500 4600 4700 4800 4935 5200 5700 6400 50000
+
+For (14,15) the code never bisects the first coordinate, so
+each leaf in this test retains its entire first interval.
+In fact M=14 is before the first rank by BLOCK-TILT.
+
+Fresh computer-assisted ordinary PM proof candidate for order 27.
+Independent mathematical and implementation review needed.
+No unrestricted HJL or all-orders claim. Earlier exploratory
+versions including short_chord and two_turns supply no coverage.
+Run python3 -I -S -B orbit_budget.py with g++ available. Both
+branches of all 167 scalar rows, assertions and UBSan enabled.
+One first chord plus 45 upper and 69 lower incidences. The
+2,786 terminal intervals include both children of the final
+(14,15) interval [492,493]/1024. Intermediate diagnostic lines
+omitted.
+
+range 27 27
+guards 167 279 2095 48526
+orbit_budget.cpp e2dffdfdeab7fb94519e5b2185bbeb30a5daf6930b6c0a621bccd11234270ddb
+orbit_budget.py defd5c7f3193705e89ffdd4bd46919dad8753788abd0a634d47ca445dd9b8414
+upper incidences 45
+45 507 0 0 7118554d04aa
+lower from 27
+69 2279 0 0 536e907b2a75
+complete 27 27

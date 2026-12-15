@@ -1,0 +1,340 @@
+GOAT | One rank clock for ordinary Perfect--Mirsky
+=================================================
+15 December 2026. Issue 3, claims 7741668339, 7742780253,
+7743711272 and 7744916082.
+Research proof for review. Earlier versions: HALFTURN at 96abfa24,
+AXIS at 671a7f80, FLOW with the lattice summation at 98106071.
+
+Every genuine block ending at n>=192 has the following uniform
+exclusion, INCLUDING its earlier orders. There is no test at 450.
+Keep the geometric, tilt, stop and chord lemmas below; replace both
+upper summations and the intervening sector runs. We do not infer
+the infinite claim by testing a list of orders.
+
+Measure time in units of a=min(M,e), the smaller incident polygon.
+Count only visits AFTER a price increases and BEFORE its last
+possible use. The same interval count pays for individual ranks,
+packets of consecutive ranks and returns of a circle rotation.
+The tilt cost above a linear rate vanishes outside a finite set
+of residues. Neither a catalogue of lifts nor a series is needed.
+
+1. Units and common estimates
+-----------------------------
+Use FLOW sections 1--4 and AXIS for the local chord estimate.
+Here X is scaled by a^2 and T by a relative to FLOW. Take an exterior
+witness, pad with fixed zeros to the TRUE endpoint n=a+d-1,
+sort the moduli 1=a_1>=...>=a_n and write
+
+  lambda=r exp(2 pi i alpha),   alpha=p/d+t/(de),   0<t<1,
+  pe=-1 mod d,  2<=d<e,  M=d floor(n/d),  a=min(M,e).
+
+The two original polygons Pi_M and Pi_e are available even before a
+clip. Invoke Pi_h only after proving a_h>0. Thus zero padding cannot
+license a new polygon. Put
+
+  u=d/a,  v=e/a,  m=M/a,  s=h/a,  I=2 pi^2,  J=19.74,  P=J/2.
+
+In a parameter box use A<=a, D<=d, u<=U<=1, G=1/(1-5/A^2).
+We give two ways of pricing cuts below. Both supply
+
+  1-r <= I W/(d a^2),  T0=(1-JW/A^2)(1-J/(3A^2)),
+  log-radial derivative bound pi T/a,  1<T<1.51,
+  H=1-JW/A^2-P(1+U)T^2/(2DA).
+
+Indeed T/a>=1/e, so FLOW (2) gives this height, with STRICTLY
+more than a/T vertices. Use t_i=min(a_i,H). Only the quantities
+
+                 x_h=a(t_h-t_{h+1}),     s>s0=1/T
+
+need pricing. For x_h>0 all vertices are in the prefix, irrespective
+of interior marks and ties. Write S=mean a_i^2, V=1/S,
+Z=S mean a_i^(-2), with prefix means. In every box certify
+
+  h>=60,   h a_h^2 >= R=24+128(V-1.18)_+,   V<=1.305,   Z<=17/15.
+
+This suffices for AXIS (1) since its rho is a_h/sqrt(S)>=a_h,
+once f<=1/30. By the root separation bounds in FLOW section 6,
+d|1-lambda|>=3.6, and for d>=3, d|1-lambda^2|>=3.8.
+For d=2 cancel t before estimating as there. Thus with L,z of
+AXIS use L<=2(1+U)JW/(3.6a) and the following lower bounds z0:
+
+         a >=    1+U <=     W <=     z0       K0
+ d=2     191     1.011      .376     .314a    11.2
+ d>=3     96     2          .501     .19a^2   10.1
+
+Substitute h<=(1+U)a, V<=1.305 into f=3.6(1+Vh/18)/(z0(z0-1.2)).
+Both upper envelopes for f and a f decrease in a. At the left
+ends f<1/30 and 7.3 L^2+.4 h f<K0-10. These checks and the
+AXIS endpoints are in constants(). With K=K0+11(Z-1), full rank is
+impossible and the loss of squared radius is <=K/h. On a clock
+cell l<s<=b with a_h>=z>0 we also have
+
+          x_h <= D* = K/[l(z+sqrt(z^2-.1 K/(Al)))].             (1)
+
+Indeed scale AXIS (2) back by S<=1 and take the smaller root.
+Clipping cannot increase either loss.
+
+Use FLOW (4) with eta=(799/800)/(1+(Z-1)/4). Check Alz>=37.
+With nu=dist(h alpha,Z), a tilt by y turns towards the
+half turn, 0<=y<=1/2-nu, and p_h the preservation probability,
+
+   (x_h-D_y)(1-p_h)+W_y p_h<=0,
+   D_y=I(s X+y^2/s),    W_y=I(eta nu(nu+2y)/s-s X),            (2)
+
+whenever 1-r<=I X/a^2. This uses the difference of calibrated
+costs, not separate estimates. FLOW uses the gap divided by
+sqrt(S), so gives (2) also for the smaller unnormalized gap here.
+
+2. Count the layers of a price
+------------------------------
+Suppose successive charges of one kind are separated by at least
+j ranks and at least delta units of time. In ANY left-open interval
+of length x>0 their number DIVIDED BY a is at most
+
+  C(x) = min{max(k/A,(1+1/k)x/j), ceil(x/delta)/A},            (3)
+  k=ceil(A x/j).
+
+Omit the second bound if delta=0; put C(0)=0. Indeed if there
+are m<=k visits use m/a<=k/A. Otherwise (m-1)j<a x, so
+m/a<(1+1/k)x/j. The other bound just uses time separation.
+C is nondecreasing: at a jump of k the old second term of the
+maximum meets the new first term.
+
+Divide (s0,end] into 112 equal cells (l,b] of width w. Bound the
+total of the x_h through any proper cut by sums of charges at
+rank times. For each kind take the running maximum of its cell
+price, initially zero. An increase by c on (l,b] contributes
+
+                  c C((min(y,stop)-l)_+)
+
+to the bound for the loss of radius through cell endpoint y>=b.
+Here stop is the last possible time for THIS kind, rounded UP to
+a cell endpoint and capped at end. Indeed every visit earning
+that increase is in (l,min(y,stop)]. This sums the layers of the
+price, not a new maximum for each cell. Expiry stops further
+visits but does not erase previous costs. The division by a in
+(3) converts the bound on sum x_h back to a radius loss.
+
+Use (j,delta)=(1,0) for a base paid on every cut. For the excess
+we will either group cuts backwards into packets of D, charging
+at their right ends, or charge returns of each signed residue.
+The packets may be regrouped for each prefix: even with a shorter
+first packet the right ends are D ranks apart. Bounds must hold
+for packets crossing cell boundaries. Empty cells cost no extra
+visits; ties and missing visits need no adjustments.
+
+Keep a decreasing floor f for t_i at (i-1)/a, initially H through
+s0. To PRICE the next cell (l,b] use
+
+          z=sqrt(f(l)^2-Kmax w/l),    Kmax=K0+22/15.           (4)
+
+The first rank in the cell has radius >=f(l). Before any later
+rank in it fewer than aw cuts in the cell have been crossed.
+Each costs <=Kmax/(al) in SQUARED radius by section 1. This proves
+the bound z inductively, without using the new cell prices.
+
+For the moment tests only, extend the old floor by z.
+Use integral averages through b. In fact the samples (i-1)/a
+are LEFT sums through h/a<=b. For decreasing squared floors they
+bound S below, and for the increasing fees below they bound the
+corresponding means above. Use
+
+  V<=1/mean f^2,   Z<=min_c (1+mean fee_c(f)/(2c))^2,
+  fee_c(x)=max{(1-c)^2,(x^2-c)^2/x^2},   c=.98,.90,.80.
+
+This is AM-GM and convexity on [f^2,1] as in FLOW section 6.
+Check Al z^2>=R, the other guards and positivity of floors and
+radicands. Full rank here ends the argument. Otherwise price the
+cell. The permanent f on (l,b] is H minus the sum of the layer
+bounds at b. This controls t_{h+1} whenever h/a is in that cell.
+
+3. Packet prices: many periods, a/d>=8
+--------------------------------------
+Group the periods into consecutive integer ranges [D,F] starting
+at 2,3,4,5,7,11,15,18,21,24; the last has F=infinity. Use
+
+  A=max(193-F,8D),  U=min(1/8,F/A),  beta=1/(2F),
+  end=1+U(1-4 beta).
+
+Indeed a+d>=193, a>=8d and every proper cut has s<=1+u(1-2/d).
+In the nine bounded ranges n/a can exceed end by at most 1/A.
+In that case use the permanent last floor f at rank n: extend
+by f for 1/A in the moment tests and check the mass with 192 f^2.
+
+Set X'=t/v and q=min(X',1-X'). By the two incident sides
+
+   X=G q(1-q/d)/d,   W=G(1-beta)/2,   T=G(1.5-beta)/T0
+
+work in sections 1--2. The normalized polygon losses, in units
+G/d, are bounded by X'(1/m-X'/d) and (1-t)(1-(1-t)/d)/v^2.
+Use m,v>=1, 1-t<=1-X' and monotonicity of y(1-y/d) on [0,1].
+For T apply the d-step return of FLOW (1):
+X'+q(1-q/d)/X' increases to 1.5-1/(2d) then decreases.
+
+One clipped angle suffices for both debits. In a cell (l,b] put
+
+   eps=(Z-1)/(1+1/sqrt(V))^2,
+   C=T0 [1-((T b-1)/4+eps)/(1-eps/2)]_+,
+   A0=4P/(2A l^2-9P/A),   B0=G b(1.5-beta)-C.
+
+Check B0>=2(G b-C)_+. Then with q*=min(X',1/2),
+
+     (x_h-A0)(1-p_h) <= (I/d) B0 q*.                            (5)
+
+Indeed multiply FLOW (6) by a. Before the
+positive part, its loss bracket in units I/d is at most
+  G b q(1-q/d)+b X'^2-C X' <= (G b-C)X'+G b(1-1/d)q^2.
+For X'<=1/2 this is at most B0 q*. On the other half it is
+convex, bounded at both ends by B0/2. The cap and C use
+a/(h^2-9P/2)<=1/(A l^2-9P/(2A)) and h/a<=b respectively.
+
+If eta>G b take the full tilt y=1/2-nu in (2). Then
+
+                W_y >= (I/d)(eta-G b)q*.                       (6)
+
+Indeed 1/2<s<1. Since d nu>=w0=min(sX',1-sX'), we have
+w0>=s q+(1-s)(2X'-1)_+ and w0+s q<=1. In w0(1-w0/d)
+the gain over s q(1-s q/d) is therefore at least
+(1-s)(2X'-1)_+/2. Subtract s^2 X after multiplying by eta/d.
+After division by s/d the first term net of the loss is at
+least (eta-G b)q, since G>=eta. The gain covers the rest by
+eta(1-s)>=s(eta-G b). This gives (6). Since D_y+W_y<=I/(4s),
+keep W_y as in FLOW (7) and cancel the SAME positive q* in
+(5),(6). Reduce D* to the minimum with
+
+              A0+[J/(4l)-A0]_+ B0/(B0+eta-G b).
+
+Use base B=A0+L, L=J B0/(2D). By (5) the excess is at most
+min(E,L p_h/(1-p_h)) where E=(D*-B)_+; use E at one.
+In any D or fewer consecutive cuts ending in this cell, each
+cycle length i<D has mismatch at least (1-(D-1)/A)/d by the
+nonintegral i p/d. Use this lower distance in FLOW (9)--(10)
+with zero shift, span <=D-1, disk radius z and just the global
+energy I W b/(d a). Thus
+
+ sum_active p_i <= 1+min(t0,sqrt(t0)),    k=max(.4,1-P/(3D^2)),
+ t0=W b U(D-1)/[k z (1-(D-1)/A)^2].
+
+Use SEPARATE running maxima for L, E and the probability bound.
+Apply the allocation of FLOW section 4 with at most D terms.
+This prices the packet excess with (j,delta)=(D,0) in (3).
+There is no localization at the first active cut needed here.
+
+4. Rotation prices: few periods, a/d<8
+---------------------------------------
+Use a box u in [u0,U], v in [v0,v1], m=k u>=m0=k u0, where
+k=M/d. Set D=ceil(193u0/(1+u0)), A=max(D/U,193/(1+U)),
+end=1+U. Write B=v(m+v), B0=v0(m0+v0), L=D B0. Now take
+
+  W=G/B0,   Y=JW/D,   T=min{G(1/m0+m0/B0)/T0,
+        [1+(1-u0/v1)(v1 G/(m0(1-Y v1/A))-1)_+]/[u0(1-J/(3D^2))]}.
+
+Indeed drop the quadratic terms from the two polygon bounds:
+
+  X=G c,    d c=min(t/(mv),(1-t)/v^2)<=1/B,    0<c<=1/L.
+
+The forward derivative bound uses max_t[t/v+min(1/m,
+(1-t)/(v t))]=1/m+m/B, decreasing in both variables. The second
+is precisely FLOW (11) scaled by a, using (e-d)JW/(d a^2)<=Y v1/A
+and 1/(1-P/(2a^2))<=G. In particular the negative linear term
+of the angle has been retained before maximizing.
+
+Put r=h p mod d and q=d-r. Then q e is congruent to h mod d
+and >=h since h<e+d. At the ACTUAL angle take the nearer of
+the two integers (either on a tie). For a cell (l,b] we have
+
+                    d nu             lower bound w on nu/c
+  lower r>=0      r+s t/v            r B0+l m0
+  upper q>=1      q-s t/v            q v0^2+m0(q v0-b)_+ .    (7)
+
+Indeed use t/v>=m d c. For the second line write
+q(1-t)+(q v-s)t/v, with both terms nonnegative. In both lines
+reduce w to min(w,L/2).
+
+Finite support. Put omega=G/eta, H_s=omega s^2/w. Pay Y b on
+each cut and price the excess by (D*-Y b)_+. If H_b+w/L<1
+reduce that excess bound to the minimum with
+
+                      J (H_b-w/L)_+^2/(4b).                   (8)
+
+In fact nu(1-nu)>=w c(1-w c)>omega s^2 c, so (2) at full tilt
+forces p_h<1. Now tilt by y=(omega s^2 c/nu-nu)_+/2, in the
+permitted range and with W_y>=0. Hence
+
+        x_h <= D_y <= (I/s)[G s^2 c+(H_s-w c)_+^2/4].
+
+The bracket increases in c: its derivative is at least
+omega s^2(eta-1/2)>0. Use c=1/L. The first term costs <=Y s,
+and (H_s-w/L)_+^2/s is increasing. This proves (8). Keeping
+the subtraction in y, rather than dropping nu, is essential.
+
+Pair lower r=i with upper q=i+1 for i>=0. Before clipping, both
+w are >=2i since b<=2. For i^2>1.05 L even the clipped w has
+w^2>4.2 L, since L>=44. Thus H_b<w/L<=1/2 (check omega<1.05),
+the strict test holds and (8) is ZERO. Only the pairs through
+floor(sqrt(1.05 L)) need pricing, independently of d.
+
+Timing. Each signed residue occurs in one congruence class mod d,
+since p is invertible. Use (j,delta)=(D,u0) in (3), once for
+each sign and residue. For r=0 stop at k U since M is the last
+multiple of d. For upper q stop at q v1-(q-1)u0: the integer
+(q e-h)/d is >=q-1 since e>d and h<e+d. All other prices run
+through end. We never need the first visit or the integer lift.
+
+The cover uses exactly the following intervals. If M=a then
+u=1/k, 1<=k<=7, v in [1,1+1/k]. Only for k=1 split the latter
+at 9/8 and 3/2. If e=a then v=1, 2<=k<=8 and u in [1/k,1/(k-1)];
+split at 5/8 and 3/4 for k=2, at 5/12 for k=3, nowhere else.
+This follows from n=a+d-1 and M<=n<M+d. No angular subdivision.
+
+5. Verification
+---------------
+Run from the research tree (Python 3.10+, standard library):
+
+    python -I -S -B notes/winner-prices/clock.py --tail
+    python -I -S -B notes/winner-prices/clock.py
+
+The first checks all boxes. Use rationals; round heights and square
+roots down on the 10^-12 grid (add one unit for an upper root).
+Round fees, moment bounds, caps, prices and (3) up. Use the rounded
+A0 and L consistently in section 3. Difference successive maxima
+of rounded prices, NOT rounded differences of unrounded prices.
+Products of increments and counts have denominator 10^24 before
+rounding total loss up. No samples of t, input files of prices,
+floating-point comparisons or numerical optimizers are needed.
+
+                   boxes   cells    h a_h^2 >=    V <=       Z <=
+   packets           10    1120      29.997330   1.158394   1.132158
+   rotations         19    2128      55.264270   1.298480   1.127807
+
+These are outward summaries. Check the joint rank condition in
+each cell and on all nine extensions, not by combining extrema.
+
+Failures of simpler bounds, not counterexamples. Replacing (3) by
+x/j+1/A in section 3 fails for d=3 on the full-rank extension
+(Z bound 1.142656407611); so do 96 cells with (3) (1.136103713146).
+On the 19 rotation boxes, ignoring the stops loses nine, ignoring
+delta loses three, and omitting the subtraction in (8) just on
+the retained indices loses six. For example, with M=a, k=1 and
+1<=v<=9/8 the first change fails in cell 99 (1.136361989025).
+Leaving e=a, k=3 unsplit fails in cell 107 (1.134059869582).
+
+Earlier unsuccessful coarsenings at 98106071 (67 boxes, 7,504
+cells, 23 extensions). With only four parts on the e=a,k=2
+line, the box 5/8<=u<=3/4 fails in cell 107: Z upper bound
+1.133633396655>17/15. With only 96 cells, d=3 fails on the final
+extension (Z upper bound 1.137129024807). Using W b without the
+first-active bound fails there even at 112 cells (1.134391178171).
+For comparison, the earlier 128-cell version at 671a7f80 missed
+with four parts at cell 125 (1.13581437767) and with 96 cells at
+the d=3 extension (1.138895680714). The failures at 96abfa24 use
+the older guard. These are not counterexamples or evidence of optimality.
+
+The second also runs FLOW with AXIS at 90..191:
+9,854 genuine groups, 673,399 ranks, 9,729 full chords and 125
+full tilts. No transfer at 192: use the clock whenever the true
+endpoint reaches it. At 192..449 it replaces 57,229 groups and
+9,105,649 rank visits in ffdf47a3. That earlier proof and its
+two estimates beyond 449 remain alternatives. The present proof
+does not use their successful runs or any part of PM-FROM-40 as an input.
+It is not a replay below 90, an independent audit or an HJL claim.

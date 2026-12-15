@@ -1,0 +1,353 @@
+A local quadratic bound for the drop over any chain of ranks
+==============================================================
+
+Use LAST-ANCHOR and its dependencies, including the corrected
+orientation in HULL-COUNT and reciprocal tilt in PROOF.
+The next two arguments work independently of the order.
+
+1. Neighboring cuts
+-------------------
+
+Write g_i for the gap and R_i for its radial flux. On a given
+path of bins, let B_i bound R_i above, p_i bound the probability
+of breaking cut i below, and G_i bound g_i above. All three are
+the existing estimates cost, brk and lim. Use any consecutive
+window of cuts with a zero gap on each side.
+
+FLUX (1) before taking the last Cauchy bound gives
+
+ sum B_i g_i >= sum p_i g_i^2 + sum r_i g_i g_(i+1),
+ r_i = max(0,p_i+p_(i+1)-1).
+
+Indeed the adjacency term is charged on the intersection of the
+two break events. This keeps the diagonal expectation linear in
+the break probability, even when that probability is small.
+
+For M>0 form this price for a neighboring pair i,l=i+1:
+
+ max [ (M+B_i)x+(M+B_l)y-p_i x^2-p_l y^2-2 r_i x y ] / (2 M),        (1)
+
+over 0<=x<=G_i, 0<=y<=G_l. Include the two end pairs with the
+exterior argument fixed at zero. Adding (1) bounds the sum of
+the gaps above, by inserting the true gaps and applying the
+preceding inequality. There is no independence hypothesis and no
+need to select the same maximizing gap in two different pairs.
+
+Evaluation. With r=r_i, split off -r(x+y)^2. For every d>=0
+replace it by r d^2-2r d(x+y). The remaining two concave
+quadratics have coefficients -(p_i-r), -(p_l-r). Their maxima
+on the two intervals are elementary, including zero coefficients.
+Choose any trial d or take the smallest upper bound. The bisection
+only proposes trials. The initial bound drops the mixed term.
+
+In the integer implementation one unit is 1/S, S=10000. Use
+ceilings for B,G and floors for p. With lengths in these units
+and probabilities in units of 1/S, side(a,p,X) bounds
+
+ max_{0<=x<=X} a x - p x^2/S.
+
+It rounds the value up at X or at the free optimum, or returns
+zero for a<=0. Round the linear subtraction 2rd/S down and the
+constant rd^2/S up. Divide by twice the integer M, up, and
+convert back to the main scale. The choices 450,650,850 are
+in these length units. Quantization never restricts the true
+gap to a lattice.
+
+2. Updating over a window
+-------------------------
+
+On the actual nondecreasing bin path use the preceding bound
+starting at any rank s>=max(start,14), adding an upper bound
+on the positive part of H-a_s at the start. Leave off the
+right end pair for now. Store an upper bound on the minimum
+of these open sums over s, for each ending bin and M. At the
+next rank either start a new window or add one pair to the
+open sum. Thus:
+
+ * A new window costs the left endpoint price plus a bound on
+   the incoming deficit. Take the positive part of the smaller
+   of H-z and the prefix maximum of the immediately previous
+   best array. Here z is the current unconditional radius floor.
+ * For extension take the maximum over allowable predecessor
+   bins of the old open bound plus the connecting pair price.
+ * Keep the smaller of restart and extension. On the first rank
+   only restart is used. Adding the missing right endpoint
+   gives a valid bound for the current best update.
+
+Induction proves this for each realized path, since its actual
+predecessor occurs among the alternatives. All prices are
+nonnegative, and an unavailable path can only weaken a maximum.
+This argument uses the actual gaps between successive ranks and
+does not require that all hull vertices have already appeared.
+
+The same update is used for the coarser FLUX (2) in radius
+rather than deficit units. For M=.024,.027,...,.105 take the
+minimum of the previous wd over allowed bins, or start with
+the larger incoming radius floor from z and H minus the previous
+prefix maximum, less M/2. Keep the larger of continuation and
+restart. Subtract M/2 plus G_i[1+B_i/M-2p_i]_+. This is the
+window bound including its endpoint cost. Initialization -1
+is harmless because restarting always gives at least -M/2
+before the subtraction. Both recursions use the preceding
+rank's best, before it is overwritten.
+
+3. When the exterior cut can break
+----------------------------------
+
+Extend ORBIT-BUDGET (1) to k<h<n. Use k>=6, j=h-k>=3.
+Suppose the first cut breaks with probability at most P<1.
+Shift the first block to zero total mismatch and the second
+to distance at least t<=1/2, in reciprocal proportions. If
+already at distance >=t leave the second block alone. The
+absolute second shift is <=t-u for u a lower bound for the
+actual distance with u<=t.
+
+Let b be the probability that h breaks, and p the probability
+that h holds but k breaks. With the notation of ORBIT-BUDGET
+and the INTERVAL-PRICE lower prices A2,A at target t, one has
+
+ b g_h + (1-b-p) A2/Q2 + p A/(Q1+Q2)
+     <= E(L1+L2) + 2 pi^2(1-E)(v^2/Q1+(t-u)^2/Q2) = D,                (2)
+
+where v bounds the first absolute shift. The row identity gives
+the radial remainder R_h>=b g_h. The two angular terms are
+owed by the second and the whole block respectively. Replacing
+the actual deficit by E is safe as in ORBIT-BUDGET.
+
+The domain b,p>=0, b+p<=1, p<=P has four vertices. Exclude both
+vertices with b=0 by strict reversal of (2) as in ORBIT-BUDGET.
+Then g_h cannot exceed the larger of the two bounds from
+(b,p)=(1,0) and (1-P,P). Otherwise all vertices would violate
+(2). This needs no division by the actual break probability.
+
+For b=0 scan the same suffixes as in ORBIT-BUDGET. For the other
+vertices upper bound the tilt cost on block two by using Q2>=j/H2
+where H2 is its radius ceiling. For b=1 use L2<=j H2. For b=1-P
+the remaining nonconstant expression is
+
+ E L2 - P A/(Q1+Q2).
+
+Take the upper bound on Q1 and scan the same suffixes by convexity.
+Divide the nonnegative part of the resulting bound by 1-P.
+Every successful cap is usable for gref without inferring any
+further probability bound.
+
+4. Scalar guards
+----------------
+
+Use the LAST-ANCHOR bad-draw bound also at height 13. Heights
+13 through 15 in the kernel require equality. Extend class 13
+to h=13 and class 14 to h=13,14,15. Use class 9 also for
+normalized bins under its own entry tests and common guard.
+For its rows at heights 13 through 15 allow X=4.6 in place
+of 4, with the corresponding entry check. For classes 1 and
+12 use zz=.30 n and test it explicitly. These are substitutions
+in the checked scalar inequalities. Retain the actual gap
+lower bound at exact small heights, .108 through height 19
+above them, and .062 thereafter by 4 sin^2(pi/25)>.062.
+For primed frequencies use the full 3-A bound of PROFILES
+section 6 with A the gap lower bound. Its condition
+2s<pi/2-s follows already from 4 cos^2(s)>3.65.
+
+In PREFIX replace the estimate s^4/4+s^2<10/h^2 by
+|lambda-exp(i psi)|^2 <= 2-2 cos(s) <= s^2 < 10/h^2,
+using |lambda|<=1 and projection at least cos(s), s=pi/h.
+For the projected logarithm at height 13 take .575 up to
+angle 2, |gamma|<=g=2 pi/13. In BLOCK-TILT section 3 the
+maximum circle quotient is bounded by
+
+ cos(g)(2-sin 2)/(2-2 cos 2) + sin(g)/2 < .574.
+
+The same monotonicities apply since tan(g)<.526. The ray
+derivative is below 1.464, less than 1.15(1-cos 2). Taylor
+bounds through degree 16 with the next term suffice, using
+sin(g) in (.46472,.46473), cos(g) in (.88545,.88546).
+
+In the supporting-line estimate for 1-cos x use slopes up to
+.817 on [0,2.80]. The small-angle conjugate is
+J(b)=b asin b+sqrt(1-b^2)-1. The endpoint comparison holds
+since 1-cos(2.80)>1.942 and
+
+ .817 (2.80) - .817^2/2 - .817^4/24 < 1.936.
+
+The difference b (2.80)-J(b) increases on this slope range.
+The only other possible maximum of bx-(1-cos x) is at asin b.
+For the upper penalty bound use
+
+ 2J(b)/b^2 <= 1+b^2/12+b^4/40+5 b^6/448+7 b^8/(1152(1-b^2)).
+
+This follows by integrating the arcsine series, whose resulting
+coefficients 2 binom(2j,j)/(4^j (2j+1)(2j+2)) decrease.
+All coefficients are nonnegative. Thus the same third moment
+argument of PROFILES applies to this updated leg function and
+the raised slope cap. Lower-height substitutions are made
+before selecting the slopes. The scalar driver checks the
+angle and slope conditions, including all calls to leg.
+
+For the vertex-count split the four-way tests can also be
+requested at d=9,12,13, including initial height 13. In (12,13) and (13,14)
+the first coordinate of the rectangle need never be bisected.
+All these changes only select valid sufficient tests.
+
+5. A stochastic lower bound on the number of hull vertices
+-----------------------------------------------------------
+
+If the right marks have k hull vertices, multiplying each vertex
+by lambda lands in their convex hull. Express those k images as
+convex combinations of the vertices. Thus lambda is also an
+eigenvalue of a k by k row stochastic matrix, and hence lies in
+the stochastic region of every order v>=k by direct sum. This
+observation supplies a necessary condition only. It never gives
+a doubly stochastic replacement.
+
+Use the radial boundary theorem of Kirkland, Laffey and Šmigoc,
+The Karpelevič Region Revisited, Theorems 4.2 and 4.3,
+https://arxiv.org/pdf/2005.02452 . Here are details of the
+conversion into a sine test without solving for the radius.
+Write the order-v Farey neighbors as a/q < b/s, after
+conjugation if necessary so q<s. Skip q=1. Put D=floor(v/q)
+and assume s>=D. For the argument theta define
+
+ A = q theta - 2 pi a,   B = (2 pi b - s theta)/D.
+
+The stochastic boundary radius R at this angle satisfies
+
+ R^(s/D) sin A + R^q sin B = sin(A+B).                                (3)
+
+For clarity the choice of branch in the theorem follows the
+endpoint b/s. In the interior, the Ito equation gives
+1=(1-u)z^(-q)+u xi z^(-s/D), z=R exp(i theta), xi^D=1,
+using the continuous angular determination of the power.
+The theorem supplies a continuous u, positive in the interior
+and equal to 1 at b/s. Thus xi is constant by continuity and
+equals exp(2 pi i b/D) at that endpoint. Resolving the sum
+of the two vectors at angles -A,B gives (3).
+
+If the witness has radius at least 1-E, inclusion implies
+R>=1-E. By Bernoulli and s A+q D B=2 pi,
+
+ 4 D sin(A/2) sin(B/2) sin((A+B)/2)
+   = D(sin A+sin B-sin(A+B)) <= 2 pi E.
+
+The three half arguments are in [0,pi/2] since their largest
+is bounded by max(pi/s,pi/(q D)). Take interval lower bounds
+for both A/2 and B/2, including their sum, and apply the cubic
+lower sine bound at those lower arguments. A strict reversal
+forces at least v+1 vertices. The loop checks the determinant
+and sum of denominators explicitly. When the smaller denominator
+is on the right, the same test divides the opposite argument
+by D, exactly as conjugation dictates.
+
+6. Further estimates used in the replay
+----------------------------------------
+
+Whenever lower bounds on earlier gaps reduce the radius
+ceiling, accumulate the resulting upper bounds on the sum of
+radii. Thus in PROOF (1) the upper bound for the mean can be
+used in both B and the angular energy bound. At each earlier
+anchor use its ceiling on every following radius, taking the
+smallest eligible ceiling. This upper profile is nonincreasing.
+The ordinary suffix scans bounding LQ and its squared-radius
+version Z may start at those upper values. Packing excess mass
+from the right to the left still increases the reciprocal sum
+at fixed sum, with just one moving coordinate. For Z apply
+the argument directly to squared radii.
+
+In INTERVAL-PRICE the cubic penalty can use
+mu >= sum a_i^(-3)/(sum a_i^(-1))^3 on the relevant block.
+Indeed, writing q for the angular numerator of the supporting
+slope, the correction to the leading penalty can be bounded by
+
+ min(B^2,q^2 mu)(1/12+B^2/20),
+
+where B<=.70 bounds q/(Q a_i). This follows by summing
+the individual penalties, using the bound B only for the
+quartic part after factoring out the individual squared slope.
+For mu start all inverse radii at the inverse common ceiling
+and increase a suffix to the inverse floors. At fixed sum
+this packing maximizes the sum of cubes by convexity. Between
+two successive profiles (c+x^3)/(b+x)^3 has derivative with
+sign b x^2-c, so the endpoints suffice. For the entire block
+use common ceiling one. The verifier performs this scan only
+for z>.005.
+
+Use the actual relative lower bound for a_h Q in the ordinary
+half-turn estimate, summing z/min(1,z+path) as in INTERVAL-PRICE.
+Thus when h z>=3.4 and this bound reaches 4.5, the same
+supporting slopes remain below .70. This also applies in a
+conditional sweep with stronger floors and caps. Other tests
+retain their own explicit slope restrictions. In the small-radius
+fallback of LAST-ANCHOR one may keep carrying the caps and
+floors past several ranks when the next rank is still in the
+small range. Once that fallback is entered there is no return
+to the dynamic program.
+
+7. Conditional angular transfer
+--------------------------------
+
+In the penultimate sweep, test the hypothesis a_(h+1)<T using
+the targets .085, .070, .055, .040 and .025 in decreasing order.
+An earlier conditional bound remains valid for a smaller target.
+The tests may also be tried when another cap was already found.
+Success gives the floor T and the gap cap 1-T. Reset before
+resuming the ordinary unconditional sweep.
+
+Here is the change to ORBIT-BUDGET (2). Take an earlier anchor
+k<i<h. Use its notation with the terminal index now h. Write
+z for the current floor on a_h and W for the weighted relative
+bound on a_h Qc there. Under the hypothesis above,
+
+ g_h Qc >= W (z-T)/z.
+
+Indeed (a_h-T)/a_h increases with a_h. Take a target t<=1/2
+with 2 pi^2 t^2 <= W (z-T)/z and tilt the second block toward
+distance at least t as in section 3. Let A be the weighted
+INTERVAL-PRICE numerator for t. It is at most 2 pi^2 t^2.
+If k and h both hold, the interval pays A/Qc by rearrangement.
+If h breaks, the radial term R_h pays g_h per break in
+expectation. Thus the same inequality as ORBIT-BUDGET (2)
+holds with A and cost 2 pi^2(1-E)(t-u)_+^2, u a lower bound
+on dist((h-k) alpha,Z). The two payments together cover at
+least the probability 1-P. As before use only positive net
+prices and scan the suffixes. At full rank take t=1/2 without
+a restriction from a further gap.
+
+8. Scope
+--------
+
+These are candidate sufficient tests for ordinary PM. Use
+ODD-BLOCKS.txt for the two extra flux estimates on (13,15). The order-25
+driver is odd25.py with the matching C++ file. At order 24
+use odd24.py and its C++ file, with the same estimates except
+that .068 replaces .062 since 4 sin^2(pi/24)>.068. Both lower
+bounds follow from the cubic lower sine estimate. At order 25 only, change class 9 at exact height 13
+to L=1.5 and zz=.09 n^2 with X=4.6. Both entry bounds are
+checked explicitly. All other class 9 rows are unchanged
+in their assumptions. These packets
+share the analytic dependencies and each has its own scalar rows.
+See PAIR-REPLAY.md for coverage and failure conventions. Neither
+an intermediate receipt nor an individual pass establishes either
+whole order. Independent proof and implementation review needed.
+No unrestricted HJL conclusion.
+
+Checked terminal receipts. Both joins below include source
+digest checks, with no external certification intended.
+The initial chord in each order is supplied analytically.
+
+range 24 24
+guards 203 37 7027 556
+odd24.cpp 9115581639a87b6608c012acf9ec95c6116722b21675f49f855a4e4b9629f5c0
+odd24.py 76b06c679696c1030c21cf1ef40a14b43bb0d77edacf6771c430333209e3c55b
+complete 24 89 2538 1808e2685eeab779424ec12b82ea410733f52c3e092fa0c2605ef6b43507a444
+
+range 25 25
+guards 189 1031 72 4639
+odd25.cpp 0c9632d1a25f441572a11d9d0db2ce8bcfc59d27158298f6e5104c0b2083a030
+odd25.py c8ba8f91bf6e399909de30fa6b5ae145b1e53001e3cf8ada2c63003e859daaf7
+complete 25 99 2822 c2b06fbbdd3366ca65b94588de853cb80f0556a0d720ab61b76d1b3a5bcd8844
+
+The exploratory runs angular_chain, neighbor_energy, radial_even,
+radial_chain and odd_even supply no coverage. The first had a
+census assertion error and the next three left open intervals.
+The last lacked an explicit sector guard. All results above
+are fresh complete runs with the sector guard.

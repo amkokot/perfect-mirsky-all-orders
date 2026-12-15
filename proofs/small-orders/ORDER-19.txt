@@ -1,0 +1,156 @@
+Sharing the shape and exit budgets of a hull
+============================================
+
+Research proof for independent review. This uses FIRST-EXIT,
+HULL-RETURN, ORBIT-BUDGET, MIXED-19 and the path refinements
+through FIRST-EXIT. The compatibility calculation for (10,11)
+is separate.
+
+1. Keep the variance
+
+Let the eigenvector hull have m vertices. Use a k-step return,
+reflected if necessary, with angle delta in (0,pi), upper
+tangent tau, eta=atan tau, L=2 pi/m and S=2m eta-2 pi. Put
+
+ V=sum (l_i-L)^2/2,       T=tau S-S^2/(2m),
+
+using the angular spacings l_i. Write alpha_i for the signed
+angle from vertex i to its outgoing normal, d_i=eta-alpha_i.
+As in FIRST-EXIT assume Z=sum d_i is bounded above by a number
+less than 2 eta. Thus |alpha_i|<=eta. For v<=V<=V0 put
+
+ W=L-sqrt(2 V0 (m-1)/m),
+ J=max over 1<=j<m of tau (j S/m+sqrt(2 V0 j(m-j)/m)).
+
+When W>0 and H is any known disk radius, we can use
+simultaneously the following disk radius and total return
+deficit bound in the stopping argument.
+
+ h=max(H,cos(eta) exp(-J)),
+ G=sin(delta) (1+tau^2) (T-v)/W.
+
+Indeed V+sum l_i d_i<=T and every spacing is at least W,
+so the estimate of G follows as in FIRST-EXIT. From a maximal
+vertex to the vertex j steps along the polygon, the log radius
+drop is at most tau sum(2 eta-l_i) over those j edges. Center
+the j-edge indicator to bound the deviation of this sum from
+j S/m by sqrt(2 V0 j(m-j)/m). Thus each vertex has radius at
+least exp(-J). Its outgoing support distance is its radius
+times cos(alpha_i), proving the claim about h.
+
+In particular, when the first nonvertex radius is close to
+the initial disk radius, small V permits a stronger disk,
+and larger V improves the numerator of the exit estimate.
+Optimizing these separately can lose the desired inequality.
+
+2. Application to (10,13) at order 19
+
+In the branch with exactly ten hull vertices and
+
+ theta=2 pi (3/10+t/130),   .30<=t<=.46,
+
+the three-step return in reverse has angle
+delta=2 pi(1/10-3t/130). Use tau=.32765 and sin(delta)<=.553.
+The bound r>=.99357 and both return bounds are checked by
+guard206.py on 1600 intervals from the two polygon chords
+with normals 7 pi/10 and 7 pi/13. ORBIT-BUDGET (1), with
+d=m=10, gives H=.894 from
+
+ r^9 min(exp(-tau^2/2),1-(2 pi t/13)^2/2).
+
+The total downward variation of log support is the same in
+either orientation by periodicity. The three-step reverse
+bound on variation is therefore available for the forward
+ten-step transport in this formula.
+
+The smaller-root argument of FIRST-EXIT gives Z<=.027. Thus
+each alpha_i>=eta-.027>0 and the vertex radii are at least
+H/cos(eta-.027)>.930. Separately, the first eight orbit
+points give the following sorted floors for the first ten
+radii, in thousandths.
+
+ 1000 993 987 980 974 968 962 955 930 930.
+
+For j=0,...,7 the orbit point is in the hull and some mark
+projects to at least r^j on its ray. The checker verifies
+disjointness of the angular intervals around those rays
+with widths arccos(.99357^j) on either side. Use the maximum
+of the ten-vertex floors and the resulting rank floors.
+
+INTERPOLATION at h=10 and stride 3, using the entry with
+floor .820 and gap .490, gives a_11>=.440. Suppose now
+a_11<=b=.850. Since b<H, the first ten labels are exactly
+the vertices. With W,J,h,G from section 1 the rational
+checker verifies on 161 intervals for V that
+
+ G h/(h-b) < 1-(1-.015/(1-b))^3.
+
+Here the cubic lower approximation to exp(-J) suffices.
+FIRST-EXIT section 2 now yields R_10<.015. This bound uses
+the actual three-step walk and the uniform column sums.
+
+3. Checking the alternatives
+
+The ten206 verifier first uses the usual interval checks.
+For the final band split at depth ten the initial vertex
+count lower bound is at least ten. Cover at least eleven
+vertices and exactly ten vertices separately.
+
+In the latter case, when the initial lower bound is ten,
+the special restart is used only in the t range of section 2.
+Before using it the checker verifies the whole rectangle
+
+ .30<=t<=.46,  .440<=a_11<=.850,  R_10<=.015
+
+under the ten listed radius floors, with E=.0065. It uses
+16 t intervals and 28 radius intervals, width .020 up to
+.800 and .005 thereafter. The remaining radius floors are
+zero. All gaps have initial upper bound one. Apply the same
+Sieve path inequalities as before starting at cut ten with
+these inputs. No artificial upper bound on the other tail
+coordinates is required beyond ordering. All 448 tests must
+succeed. These use the actual variable radii and cut flows,
+without assuming any angular separation of the tail.
+
+Thus in the remaining ten-vertex case we may start at rank
+eleven with floor .850 and raise the first ten floors to
+.930. This changes only the number of known large marks in
+the stopped-cut estimates. It makes no claim that an eleventh
+vertex exists. All hull geometry is computed before this
+restart. The count used in the initial orbit rank loop only
+truncates the valid list of floors. At start at least eleven
+there is no need to split the tenth gap and the thirteenth
+gap is subdivided as usual.
+
+Reproduce with g++, NumPy, SciPy and the earlier dependencies.
+
+ python3 -I -B guard206.py
+ python3 -I -B check105.py ten206.py
+ python3 -I -S -B ten206.py
+
+The interval run has 223 leaves. Use ten206-receipts.txt
+with the join option only for aggregation of trusted output.
+
+4. Order conclusion
+
+Start with ORDER-20 and DESCENT, giving 45 inherited chambers
+at 19. The other fourteen are as follows.
+
+ MIXED-19        (4,19) (5,16) (5,17) (5,19) (10,19)
+ ODD-19          (5,18) (10,17) (2,19)
+ JOINT-CHARGE    (9,11) (4,17) (7,13)
+ FIRST-EXIT      (3,17)
+ COMPATIBILITY   (10,11)
+ This note       (10,13)
+
+Use the normalization check of PREFIX-CYCLE section 3 for
+the earlier TWO-WINNERS uses. As in PROOF, include reflection,
+the initial chord and the reverse inclusion by circulants.
+Thus all 59 noninitial chambers are covered. This gives
+the research proof candidate D_19=U_19 and its two-permutation
+boundary consequence, subject to independent review of the
+mathematics and implementation. The last chamber transfers
+through order 13, with no use of Pi_19 on a shorter prefix.
+The count on the route through order 19 is now 384/565
+incidences at 9 through 22 with 79 direct tasks remaining,
+before any new direct calculations at 18 or below.

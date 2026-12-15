@@ -1,0 +1,193 @@
+GOAT | Match only the transpositions: (2,9) at order nine
+=========================================================
+14 December 2026. Computer-assisted ordinary PM proof candidate.
+Independent of the conclusion at ten. Uses the physical price lemma
+in BALANCE-10 section 1, and the path, disk and ordered-merge
+arguments of BALANCE-12 sections 3-4, with the constants below.
+
+Claim. For a doubly stochastic B of order nine, no eigenpair lambda,x
+can have
+
+     Re(exp(-iL) lambda)>c,       -Re lambda>D,                   (1)
+     L=pi-pi/8,     c=cos(pi/8),  s=sin(pi/8),   D=cos(pi/9).
+
+These are the exterior tests for Pi_8 and Pi_9 between 4/9 and 1/2.
+Reflect for the lower half. The chord between the two root rays
+supports all permutation numerical ranges: determinant one,
+denominator sum 11>9. As in BALANCE-10 this gives the triangle with
+corners -D+i sin(pi/9), -D+i(1-D)c/s and -1. Column sums center x,
+so write x=Xy with X the eight-row identity and a final row of -1s.
+
+For forward lookup (Px)_i=x_{P(i)} let
+
+          F(P)=c ||x||^2+Re(exp(i pi/8) x*P x).
+
+There must exist a winner P with F(P)<0 by Birkhoff. Relabel its
+cycles in forward order. Each exclusion below rules out EVERY winner
+of the given type. It is not necessary that P be optimal or that
+its arrows individually win. The price lemma excludes a list of
+simultaneous nonpositive quadratic forms by 81 physical edges and
+three triangle corners on the same vector, with nonnegative
+multipliers chosen separately on each comparison.
+
+1. Replacing the opposite winner by a matching
+----------------------------------------------
+
+This reduction works at odd n with D=cos(pi/n). By the second test
+in (1) some permutation Q has D||x||^2+Re(x*Qx)<0. All-odd Q is
+impossible: on a cycle of odd length j the real part is bounded
+below by -cos(pi/j) times its mass. On each even cycle, take the
+cheaper of the two alternating pairings. The mean of the two costs
+is exactly the old cost since Re(conj(x_i)x_j) is symmetric and
+each transposition pays twice. At least one pair is obtained.
+
+Let S be the resulting nonempty matching, U its unused labels,
+l=n-2|S| and C=cos(pi/l). All cycles left on U are odd. Their
+constant vector has eigenvalue 1, and on its orthogonal complement
+the real part is bounded below by -C, since each length is <=l.
+This includes l=1, C=-1. Hence we require
+
+  G(S) = D||x||^2 + 2 sum_{ij in S} Re(conj(x_i)x_j)
+         - C sum_{i in U}|x_i|^2 + (1+C)/l |sum_{i in U} x_i|^2 < 0.  (2)
+
+In particular no odd-cycle orders or orientations need be guessed.
+The mean correction is on U, not on all n labels. The verifier forms
+the physical real matrix of (2) before multiplying by X* and X.
+
+Enumerate matchings by leaving the first label unused or pairing it
+with each later label and recursing. For size k the count is
+n!/(2^k k! (n-2k)!). At nine these counts are 36,378,1260,945.
+Reduce by rotations of the winning ring, and for 7+2 also by the
+swap of its two extra labels. Use the lexicographically least sorted
+pair list in each orbit. No reflection of the winning ring.
+
+2. The 9 and 7+2 winners
+------------------------
+
+The sole profitable character of P is on an odd ring of length h
+with k/h in (3/8,1/2), hence k=(h-1)/2 and h=5,7,9. Write b for
+its unitary Fourier coefficient. For 7+2 put p=(x_7-x_8)/sqrt(2).
+The high part .76<=|p/b|<=1.16 is covered by one disk as in section
+3 below, after excluding 9. For the low part we may use
+
+                 T = |p|^2 - .76^2 |b|^2 <= 0.
+
+For the 9-ring take K=G. For 7+2 take K=G except when S contains
+the pair (7,8) itself. In that case take K=G+(1.0001-D)T. This
+nonnegative addition of a nonpositive form removes a common neutral
+obstruction to the simple spectral test. First try the single matrix
+
+              t F(P) + (100-t) K,       1 <= t <= 99.             (3)
+
+Strict positivity contradicts (1)-(2) on this branch. A stored t=0
+does NOT pass this test; it sends the matching to physical pricing.
+The exact ledger (ordered by k=1,2,3,4) is:
+
+   P       orbits               to pricing       passed (3)
+   9       4,42,142,105         2,4,3,10             274
+   7+2     5,36,105,75          2,7,6,9              197
+
+All 19 full-ring exceptions use F,G. Now exchange the successors
+of any ring label and either pair label of a 7+2 winner. The result
+P' is a 9-cycle, so -F(P')<=0. All 7+2 price tests use the 14
+such forms, with the sign of BALANCE-12 (4). The low cases also
+use F,G,T. Of the 24 exceptions two need a split:
+
+   S={(0,1)}                       radii 0, .40, .76
+   S={(0,1),(2,3),(4,5),(7,8)}    radii 0, .76.
+
+In both, interchanging labels 7 and 8 fixes S. Thus the sign of p
+is free even though the ring has already been rotated to put S in
+normal form. Use both disks centered at +/-pi/4 with half width pi/4
+on each listed interval. No further rotation of the ring is used.
+This gives 22 unsplit + 4 + 2 = 28 low price rows. A single low
+radius bound without these refinements did not separate in the
+proposal search. Enumerating entire opposite permutations or
+conditioning on a forced pair exit was unnecessary.
+
+3. The disk tests and the remaining ledger
+------------------------------------------
+
+On |p/b| in [l,r], arg(p/b) within eps of theta use
+
+  R=|p|^2+l r |b|^2-(l+r)/cos(eps) Re(conj(b) exp(-i theta)p)<=0,
+
+by bounding the mixed term to obtain (|p|-l|b|)(|p|-r|b|).
+Take all intervals closed and allow p=0 at l=0. When no S is
+fixed, ring rotations and the sign of p give theta=0, eps=pi/(2h).
+On an even cycle of length j, p is the alternating sum divided
+by sqrt(j), so rotating that cycle by one changes its sign.
+
+Here n-h labels are all on even cycles. On the ring use the
+unitary Fourier bound of BALANCE-12 section 3: with g_i the mode
+costs and a the absolute negative cost at k, the marks are at most
+
+        (1+sqrt(a sum_{i!=k} 1/g_i)) |b|/sqrt(h) < A |b|.
+
+From a largest mark follow strict L-row arrows supplied by Bx=lambda x.
+Each step retains more than c times the modulus. A repetition before
+reaching the ring would give a strict winning simple cycle of length
+<=n-h<=4, impossible. Thus |p/b|<=sqrt(j) A / c^(n-h).
+The verifier checks the following bounds with lower costs and lower c:
+
+     h    A       j   upper bound     disk boundaries
+     7   .699     2       1.16        .76,1.16 (high)
+     5   .665     4       1.85        0,.35,.75,1.24,1.85
+     5   .665     2       1.30        0,.30,.65,1.30.
+
+For 5+4 use only F and R. For 5+2+2 order the pairs by |q|<=|p|,
+including that inequality squared. Use the last row for p and the
+same boundaries for q through the upper endpoint of the p interval.
+When |p/b|<=.30 no q disk is needed. Otherwise on [0,.30] use just
+|q|^2<=.30^2 |b|^2; each later interval takes four angular disks with
+centers (-3,-1,1,3)pi/8 and half width pi/8 by the independent sign
+of q. These are 1+5+9=15 tests. Each uses the 20 ring/pair and four
+pair/pair exchanges, since 7+2 and 5+4 have now both been excluded.
+
+Pairing two fixed points changes F by -c times the squared distance,
+so excludes 7+1+1, 5+2+1+1 and 5+1+1+1+1 in turn. The remaining
+5+3+1 uses row 8-5 of PROOF.txt (the harmonic bound on each tail
+cycle is checked). The earlier row 8-7 also excludes 7+1+1.
+This is the entire winner ledger by integer partition enumeration.
+
+4. Replay
+---------
+
+From the tree root with Python >=3.10, standard library only:
+
+    python -I -S -B notes/winner-prices/odd.py
+
+Needs odd.py, order12.py, balance.py, verify.py, edge9.json and
+prices.json together. No earlier full-sector shard is needed.
+Expected: 471 strict spectral tests and (19+28+1+4+15)*84=5628
+strict price tests plus rows 8-5 and 8-7. The two mix lists in
+edge9.json follow the recursive enumeration above, skipping the
+empty set and previously seen orbits. Other data use BALANCE-10's
+price format. Optional untrusted search from this directory with
+NumPy and SciPy: python -B fit.py --order 9 NEW_OUTPUT.json
+
+Use PROOF.txt section 5 for phases and exact Gaussian-integer leading
+determinants. Unit phase errors are <10^-21; inverse square root
+errors <10^-24. For (2) the errors in each physical entry are
+<4*10^-21 and centering uses four entries. For F and the extra
+swap products the bounds of BALANCE-12 apply. Disk angles now allow
+cos(eps)>.70; the coefficient (l+r)/cos(eps) is <4 in every case
+with error <10^-19. The vectors have entries <=9 and errors
+<3*10^-20. Product expansion gives entry errors <10^-16 for the
+forms, including T. Thus (3) has error <10^-13 per entry. For
+price tests with at most 28 forms, multipliers <=10^6, complex
+scores <=2*10^6 and corner errors <10^-19 the entry error including
+rounding to 10^-12 is <4*10^-9. Even eight times that is below
+the 10^-5 reserve subtracted before each strict positivity test.
+
+Controls: a separate 9! permutation enumeration produced the same
+2619 nonempty matchings and checked the reduction on sample marks.
+5185 numerical comparisons of the forms with physical evaluations
+agreed within 10^-10. These are diagnostics only. Thirteen refusal
+checks included malformed and substituted weights, wrong phase,
+missing predecessor, reversed merger signs, too-small cap and -O.
+
+Relative to f9024eb7 and the branch results at ten and twelve,
+remove only (9,2,9): 6/13 at nine, 28 incidences and 20 direct
+tasks remain. Pending independent review. No whole order or HJL
+conclusion.

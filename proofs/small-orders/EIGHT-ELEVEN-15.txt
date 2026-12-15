@@ -1,0 +1,80 @@
+Order 15, the remaining quarter at (8,11)
+==========================================
+
+Private ordinary PM proof candidate for checking. Use
+RELATIVE-EXIT, ROTATED-VERTICES and PROFILE-CLAUSES.
+
+1. Coverage
+
+Three quarters are the checks of eight697.py at indices
+0,6,9 out of 12. On the other quarter use direct821.py.
+At denominator 1024 take left indices 256 through 511
+except 412. Use [824,825] and [825,826] at denominator
+2048 instead of that panel. A development trial at the
+coarser scale reached a range assertion and supplies no
+evidence. The new schedule uses all arithmetic assertions
+and the undefined behavior sanitizer. The quarter contributes
+257 successful leaves. There are 303 across the four parts.
+
+2. Additional profile test in direct821
+
+Write theta=2 pi(3/8-t/88) after reflection. Thus in
+w=-conjugate(lambda) the argument is pi/4+2 pi t/88.
+Use the Pi_11 normal 2 pi/11 in the w plane and the Pi_8
+normal 3 pi/8 there. Let B=pi/4. The point with coordinates
+(.988154,.028598) in this frame lies in the two interior
+half-planes, as checked by guard819. For all shifts
+-.214<=x<=.392 the projection on B+x thus exceeds the
+corresponding projection of this point. Use row angles
+pi-B-x in the theta frame. The total twist is positive
+and below 39, so the turn search used in the code suffices.
+
+Use RANK-PRICES with all intervals as genuine blocks,
+without compression. For the first list use the exact
+Pi_11 normal on all rows. At price 9 pi/11, if each
+block of length k has dist(9k,22 Z)>=k, the spectral
+upper bound on each block is at most cos(pi/11) times
+its squared mass. Discard these partitions including ties.
+Use rounded arithmetic on the remaining comparisons as
+in PROFILE-CLAUSES section 1.
+
+The hypotheses in thousandths are
+
+  a_1..a_11 >= 1000 987 974 961 948 935 922 840 730 615 535
+  g_8..g_10 <= 200 180 160
+  g_11 >= 420  or  g_12 <= 190.
+
+In addition X_11<=.64+2 X_12 holds throughout. Indeed
+if a_11>=.800 the reflected stride at 11 is four and
+the grid103 bound gives g_11<=.446 by INTERPOLATION.
+Use 2(.446)^2<.64. Below .800 it holds directly.
+
+Divide a_12 at 0,125,240,350,460,580,735,1000.
+On the first five intervals test g_11>=.420, hence
+a_12<=.580 and X_11-X_12>=.420(2*.535-.420)=.273.
+Also test g_11<=.420 with g_12<=.190. On the last
+two intervals just test g_12<=.190, since equality
+a_12=.580 is included by the preceding interval.
+Upper gap linearizations are as in FIVE-COVERS.
+
+3. Replay
+
+Use the earlier guards including guard696 and the
+following commands with assertions and one BLAS thread.
+
+  python3 -I -B check105.py eight697.py direct821.py
+  python3 -I -S -B eight697.py i 12    (i=0,6,9)
+  python3 -I -S -B direct821.py 0 1
+  python3 -I -B guard819.py i          (i=0,...,6)
+  python3 -I -B check822.py
+
+The last checks pins and coverage of the angular
+records. It also checks the conditional angular records
+of direct750 and direct793. No profile follows from this
+accounting check. The new facet inputs are only Pi_8
+and Pi_11, and the special proper prefix has positive
+eleventh radius. Hence the proof transfers through
+order 11 by DESCENT.
+
+records860.json lists both passes where required, together
+with the program pin. All seven intervals passed.

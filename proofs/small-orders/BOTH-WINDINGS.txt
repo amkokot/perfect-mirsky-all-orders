@@ -1,0 +1,200 @@
+Two forced windings and a uniform polygon theorem
+==================================================
+
+Private proof for independent review. This argument uses the sorting
+lemma in SORTED and the assignment inequality in ASSIGNMENT. It
+requires no cutoff result, scalar guard table or replay.
+
+Theorem. Let A be doubly stochastic of any order n. Normalize a
+nonzero right eigenvector so that the moduli in decreasing order
+satisfy 1=a_1>=...>=a_n. Fix 9<=h<=n. Suppose
+
+ a_h >= 1-1/h.
+
+If h<n require in addition
+
+ a_h-a_(h+1) >= h(1-cos(pi/h))   for h>=11,
+ a_h-a_(h+1) >= 5.6/h            for h=9,10.
+
+Then the eigenvalue lies in the filled regular polygon Pi_h.
+For h=n there is no gap requirement. In particular any witness
+exterior to the PM union at a remaining order 9 through 21 must
+have smallest radius strictly below 1-1/n. The theorem applies
+separately at every intermediate rank. It does not assert that
+a suitable rank always exists.
+
+1. An endpoint price
+
+Write b=pi/h, s=sin b, c=cos b, z=1-1/h and f(t)=1-cos t.
+Write the eigenvector entries as a_i exp(i phi_i). Suppose the
+facet of Pi_h with normal at (2p+1)b is strictly violated.
+The integer p is arbitrary, including zero. We will force two
+permutations preserving the top h labels, of respective windings
+p and p+1, with small squared deviations. Neither winding is
+required to generate the cyclic group by itself.
+
+Choose K in [zs,s] and t_i=asin(K/a_i) on the first h rows so
+
+ sum a_i sin(t_i-b)=0.
+
+This is possible by continuity at the two endpoints. Write
+d_i=t_i-b, X=||d||_2. The weighted mean direction of the t_i
+is exactly b since the deviations have magnitude <pi/2.
+Score a draw P of the Birkhoff law by
+
+ sum_{i<=h} a_P(i) cos(phi_P(i)-phi_i-2pb-t_i).
+
+Its expectation is Re(exp(-i(2p+1)b) lambda) sum a_i cos d_i,
+strictly greater than sum a_i cos t_i. Hence some draw beats
+that latter value.
+
+The reference loss L=sum a_i f(t_i) satisfies L<=h f(b).
+Indeed L=f(b) sum a_i + c sum a_i f(d_i). The last sum before
+multiplication by c can only increase if we replace b by asin K,
+since b is the weighted mean direction. By the mean value theorem
+
+ 0<=t_i-asin K <= b(1-a_i)/(z sqrt(1-(b/z)^2)) <= 1.23 b(1-a_i).
+
+Thus the correction is <=1.23^2 b^2 sum(1-a_i)/(2h), smaller
+than f(b) sum(1-a_i) when there is any deficit. A draw breaking
+the cut loses at least the stated gap even ignoring all angular
+cost, so the selected draw preserves it.
+
+Use signed principal errors v_i in the score. Then
+
+ sum a_P(i) f(v_i) < L,        sum v_i = -sum t_i mod 2 pi.
+
+We give all constants below in two columns, for h>=9 and h>=11
+respectively. Individual |v_i| are at most 1.20 and 1.05, since
+f(|v_i|)<pi^2/(2hz). Also f(v_i)>=.44 v_i^2 on this range.
+Consequently sum |v_i| <= pi/sqrt(.88 z) < 4.
+The t_i satisfy |d_i|<=1.23 b/h and 0<t_i<.405,.320.
+The only possible sums of v are -sum t_i and 2 pi-sum t_i.
+
+Taylor's inequality at either sign of t gives
+
+ f(v) >= f(t) + sin(±t)(v-(±t)) + J(v-(±t))^2,
+ J=1/2-(V^2+2 V t+3 t^2)/24,     |v|<=V.
+
+Use f''(u)>=1-u^2/2 and integrate. Since a_P(i) sin t_P(i)=K
+is constant, expansion about -t_P(i) rules out the first sum.
+This is the selection step. A score gain cannot come from a
+small distortion of the starting winding. Expansion about
++t_P(i) on the remaining branch now gives
+
+ z J ||v-t_P||_2^2 <= 2K sum d_i,                                     (1)
+
+using the same lower J on every row. The jump of P therefore
+has a lift of winding p+1, with deviation from 2(p+1)b equal to
+v_i-t_P(i)+d_i+d_P(i). Repeat the argument on the conjugate
+matrix equation (A is real), starting at the other endpoint
+with integer -p-1, and negate the lifts. This gives winding p.
+Both statements concern the same eigenvector. The two draws
+may have different probabilities, however small.
+
+2. Bounds for the two draws
+
+First,
+
+ K sum d_i <= (1/z+.0042) X^2.
+
+Indeed sum sin d_i = sum (1-s/sin t_i) sin d_i by the defining
+identity, and sin t_i>=zs. Use K<=s and |d-sin d|<=|d|^3/6,
+with max |d_i|<.07. Next, writing D0=max |d_i|, centering the
+radii at (1+z)/2 gives
+
+ |sum d_i| <= [(1-z)/(1+z)+D0^2/6] sqrt(h) X.
+
+The variance about the mean is at most one quarter of the
+squared range. The t range is <=b/(h z sqrt(1-(b/z)^2)).
+It follows that X<=Q b/sqrt(h), where Q=.615,.581.
+
+Here are outward bounds for (1), with the two sets of constants
+applied separately.
+
+   h       t cap    first V    first ratio    new V    new ratio
+   >=9     .405      1.20         2.60         .60       2.41
+   >=11    .320      1.05         2.44         .45       2.29
+
+The ratio bounds sqrt(2(1/z+.0042)/(z J)). The new V bounds
+the t cap plus the first ratio times Q b/sqrt(h), by (1).
+The estimates only improve with h, using the left endpoint
+in each row and b<=3.14160/h. Adding the two d terms proves
+that for each lift the Euclidean norm of its jump errors about
+its own mean is at most
+
+ x=W b/sqrt(h),             W=2.72, 2.50.                            (2)
+
+3. Recovering a single grid from two steps
+
+Order the first h arguments around the circle. Write them
+as phi0+2bi+w_i with sum w_i=0. By SORTED (1), for each of the
+strides p and p+1 the cyclic difference of w has norm <=x.
+The two sorts can use the same list, including in case of ties.
+We claim
+
+ ||w||_2 <= x/(2 sin b),       max |w_i| <= x sqrt(h/12).             (3)
+
+If one stride is coprime use SORTED (2). Otherwise take the
+one with smaller gcd g with h. Then 2<=g<=sqrt(h), since the
+two gcds are coprime divisors. Use the orthonormal discrete
+Fourier transform. Control all frequencies except multiples
+of h/g with the chosen stride. Control the remaining nonzero
+multiples with the other stride, which is coprime to g.
+The squared norm is at most
+
+ x^2 [1/(4 sin^2(pi g/h))+1/(4 sin^2(pi/g))].
+
+This is at most the square of the first bound of (3), by
+sin u>=2u/pi through pi/2 and
+(pi^2/4)(1/g^2+g^2/h^2)<= (pi^2/4)(1/4+1/9)<1.
+
+For one coordinate apply Cauchy separately on the two frequency
+sets. The first array of nonzero difference multipliers has the
+moduli for an h/g cycle each repeated g times. The second has
+those of a g cycle. Hence the bound is
+
+ x [sqrt(h^2/g-g)+sqrt(g^2-1)]/sqrt(12h).
+
+Here sum_{l=1}^{m-1} 1/(4 sin^2(pi l/m))=(m^2-1)/12.
+For instance the mean-zero inverse of the cyclic first difference
+has each row a permutation up to sign of 0,1/m,...,(m-1)/m
+minus their mean. Sum the squared entries by rows and by Fourier
+modes. Finally 1/sqrt(g)+g/h<=1, using g=2,h>=9 or g>=3,h>=g^2.
+This proves (3). There is no penalty growing with the length
+of a Bezout representation of 1 in the two strides.
+
+4. Assignment
+
+Use the last part of ASSIGNMENT with (3), taking
+D=x sqrt(h/12), L0=x/(2 sin b) and
+
+ H=[(1-z)/2+D^2/6] L0 /(sqrt(h) z cos D).
+
+Here H bounds the rotation needed to make the demodulated
+imaginary sum zero. The following bounds use (2).
+
+   h        D/b     H/b      (D+H)/b
+   >=9      .786    .037       .823
+   >=11     .722    .025       .747
+
+For H/b substitute W/(2h sin b) for L0/(sqrt(h)b) and
+use h sin b>=pi(1-b^2/6). In particular tan(D+H)<=z tan b
+by convexity. This suffices at full height.
+
+For a proper prefix the required gap, multiplied by h, is at most
+
+ h[1-c cos(D+H)+s sqrt(h)(L0+sqrt(h) H)]
+ <= pi^2 [1+((D+H)/b)^2]/(2h) + pi W/2 + pi^2 (H/b).
+
+This is <5.6 and <4.88 in the respective rows. For h>=11,
+h^2 f(b)>=pi^2/2-pi^4/(24 h^2)>4.90. All scalar comparisons
+above may use 3.14159<pi<3.14160 and the alternating sine
+and cosine polynomials through degree ten with next-term error.
+The assignment test now gives the entire polygon, contradicting
+the selected violated facet. This proves the theorem.
+
+The ordinary PM conclusion under these radius hypotheses is
+independent of the larger order packets. The remaining selection
+problem is to control the profiles with neither a high last mark
+nor a sufficiently large gap at a high prefix.

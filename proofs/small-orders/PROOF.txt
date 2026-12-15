@@ -1,0 +1,369 @@
+Stopped angular loss and the last short tail
+============================================
+
+Private proof for review, 11 December 2026. Ordinary doubly stochastic
+matrices. Companion files general.cpp, general.py, guard.py and receipt.json.
+The two-ring observation in RINGS.md is independent.
+
+Claim and dependencies
+-----------------------
+
+For every n=160,...,254 and every Farey chamber with smaller denominator
+d in [2,15], the entire eigenvalue region in that chamber is contained in
+U_n, the union of the filled root polygons Pi_j through n. Both orientations
+are included. The proof is computer-assisted, using the ordinary prefix
+argument of the project, sharpened in PREFIX.txt. The new calculation uses
+no previously paid subinterval at these denominators.
+
+UPDATE. UPPER.txt now gives a direct proof also for d>=16. Thus the
+packet gives D_n=U_n for all 95 orders 160 through 254 without a donor.
+There is a second way to complete the low-denominator result using the
+following additional project inputs for d>=16, cited at their own scope.
+
+* 160..175, GOAT a50f974e86475a189ddc9a9dbc617742f7ed4abe, issue #3
+  comment 7510822487, completing the residuals of the next item.
+* 176..235, GOAT 016aef85eaf144a856cc79af21040eddcac8e2a3, comment
+  7510240252, including the cited denominator-22 or higher argument.
+* From 236, the C1 chain of Ideas Guy 4b6caf3989dbfe040cbb500532b2229c974f5fdc,
+  comments 7509669886 and 7510735781, with its credited upper inputs.
+
+Combine separately with the project's order-255 and 256..449 results and
+the large-order preprint to obtain the proposed cutoff 160. Nothing here
+replays those results, asserts minimality, or settles unrestricted HJL.
+This is a research proof, subject to independent review. The calculation
+proves an upper containment for arbitrary witnesses, without an assumption
+about generic marks, minimal support, irreducibility, or a tight permutation
+preserving an eigenpair.
+
+For the other inclusions and endpoints, a convex combination of powers
+of a j-cycle has the selected combination of j-th roots as an eigenvalue.
+Pad with fixed points. A boundary point of U_n is on an edge of at least
+one constituent polygon, hence has a two-permutation witness. Real points
+and root rays are covered directly. In the first sector from 1 to the first
+n-th root the chord supports every permutation numerical range by unitary
+diagonalization, hence also every doubly stochastic numerical range.
+
+Idea
+----
+
+Run the SAME Markov chain from all labels in a prefix, killing each walk
+at its first crossing. The phase gap at each starting point charges angular
+loss to every surviving walk. The price of evading that charge is bounded
+by the expected number of crossings. But crossings already pay the radial
+gap. The resulting bounds at successive cuts depend on a single increasing
+quantity. A one-dimensional maximization combines them even though no
+eigenvector is known. Finally a short suffix of a preserving permutation
+has no low-energy frequency. Together these steps avoid a catalogue of
+matrices or hull shapes.
+
+1. Exterior geometry
+---------------------
+
+Suppose A v = lambda v with lambda outside U_n, A doubly stochastic. Set
+lambda=r exp(i theta), alpha=theta/(2 pi), and v_i=a_i exp(i phi_i) with
+1=a_1>=...>=a_n>=0. A zero mark can be assigned any angle. We have r<=1.
+At modulus one, following a maximal mark along positive entries gives
+equality in the triangle inequality at every step and then a root of order
+at most n. Thus 0<r<1. The hull K has 0 in its interior by centering,
+nonreality and noncollinearity, and lambda K is contained in K.
+
+After conjugation write alpha=p/d+t/(de), 0<t<1, d<e<=n<d+e,
+p e = -1 mod d. This is the usual adjacent Farey pair with the smaller
+denominator first. Set M=d floor(n/d), delta=2 pi t/e, epsilon=1-r.
+Outside a regular m-gon the radial deficit at fractional edge position
+v is at most 2 pi^2 v(1-v)/(m^2 cos(pi/m)), by the difference of cosines.
+Use v=Mt/(de) at M and distance (1-t)/d from the terminal ray at e.
+Consequently
+
+ epsilon <= min(t f, (1-t)g) <= E,
+ f >= 2 pi^2 (de-Mt)/(d^2 e^2 M cos(pi/M)),
+ g >= 2 pi^2 (d-1+t)/(d^2 e^2 cos(pi/e)).
+
+Here f,g denote upper estimates on a closed panel [t0,t1], using t0 in
+the first numerator and t1 in the second. Use E=min(t1 f,(1-t0)g)
+and tighten the bound on epsilon/t to min(f,E/t0) if t0>0. All claims
+at t=0,1 use root rays separately. Cells may touch these endpoints.
+
+Let tau bound (r^(-d)-cos delta)/sin delta from above. The kernel uses
+
+ [d f/((1-dE)(2 pi/e)) + delta_max/2] / [1-delta_max^2/6].
+
+This follows by Bernoulli and the sine and cosine Taylor bounds. Let G
+be the logarithm of the radial function of K. On a facet at angle beta,
+G'=tan(beta-normal angle) and G''>=1. Testing the image of the radial
+point under lambda^d against that facet gives G'>=-tau. Integrate along
+all facets and use periodicity. The half angular gaps b_i between successive
+vertex rays therefore satisfy
+
+ sum b_i=pi,     sum b_i^2 <= pi tau,     number of vertices >= pi/tau.
+
+Two lower bounds H for the minimum support of K are used. This step
+extends the powered-normal variation argument (western application in
+d80412b4) and uses the ordinary orbit bound. Rotate a maximal mark to 1.
+The first d orbit directions j theta have spacings differing by at most
+delta. Indeed the ideal residues jp mod d are permuted, displaced by
+j delta/d<2 pi/d, and consecutive index differences take two values
+d apart, also at the wrap. Thus spacings are <=2 pi/d+delta.
+
+(a) Advance from the preceding orbit direction by steps of delta, each
+costing d powers. Rounding to the nearest step needs at most e/t+3d
+powers in total. Projection gives H >= 1-e f-3dE-delta_max^2/8, in
+the sense that the right side is a valid floor.
+
+(b) For the support function u of K, lambda^d K subset K gives
+u(beta)>=r^d u(beta-delta). Use the vertex winning at beta to bound
+the right side from below. Hence (log u)'>=-tau. On a normal cone
+this derivative decreases with slope at most -1, so its integrated
+negative part is at most tau^2/2. Total negative variation <=n tau^2/2.
+Take the preceding orbit point among m theta, d-1<=m<=2d-2. If the
+forward distance exceeds the smallest spacing, the next orbit point
+is within delta, giving support >=1-(2d-2)E-delta_max^2/2. Otherwise
+arcs of this length starting at j theta, 0<=j<d, have disjoint interiors.
+Some arc has log drop <=n tau^2/(2d). Its initial support is >=r^j.
+Transport its endpoint by m-j further powers to the required direction.
+So another floor is 1-(2d-2)E-max(n tau^2/(2d),delta_max^2/2).
+
+Use the larger floor. All vertices have radius >=H. Initially s=ceil(pi/tau)
+labels have this floor, rounded conservatively in the code. If s>n this
+already contradicts exteriority. At any later rank h, either all vertices
+occur in the prefix, or a_(h+1)>=H and we may restart. In the former case
+the prefix phase half-gaps b_i (including zeros for ties) subdivide the
+vertex gaps, so still sum to pi with squared sum <=pi tau.
+
+2. A conserved radial budget
+-----------------------------
+
+Fix any Birkhoff representation A=E_P P, with P(i) the target in row i.
+At cut h write L=sum_(i<=h) a_i, Q=sum_(i<=h) 1/a_i, mu=L/h,
+g_h=a_h-a_(h+1) for h<n, P_h=probability P preserves the prefix,
+C_h=expected number going out. Define
+
+ D_i=phi_P(i)-phi_i-theta,
+ u_i=E_P a_P(i)(1-cos D_i)=(A a)_i-r a_i,
+ U_h=sum_(i<=h) u_i,           w_h=U_h/(E mu).
+
+Here E without subscript is the scalar upper bound on epsilon. The state
+w_h is nondecreasing on each fixed panel for a given putative witness:
+the numerator increases and the prefix mean decreases. Since missing
+prefix labels outweigh incoming labels by at least g_h each,
+
+ 0<=w_h<=h,  g_h(1-P_h) <= g_h C_h <= epsilon L-U_h <= E mu (h-w_h).    (1)
+
+At h=n the left-hand costs are zero. Only positive prefix floors enter
+these formulas.
+
+3. Stopping before a d-step return
+-----------------------------------
+
+Assume all vertices present. Start one unit of the A-chain at each prefix
+label i. Stop at time S equal to the first exit or d, whichever comes first.
+Evaluate lambda^(d-S) v_(X_S) exp(-i phi_i). Its expectation is exactly
+r^d a_i exp(i delta), by iterating the eigenvector relation after stopping.
+The expected total modulus is at most r^d L+d U_h. Indeed at step j<d
+the conditional drift in the modulus with the remaining power attached
+is r^(d-j-1) u_(X_j) on walks still alive. Their occupation at each label
+is <=1, by the column sums, and only prefix labels are alive. For the
+same reason the total mass exiting by time d is <=d C_h.
+
+Use the linear functional Re+tan(s_i) Im at starting label i, with
+s_i=min(b_i,s0) and b_i half the forward gap to the next prefix angle.
+Here 0<s0<pi/2. A surviving terminal angle is either zero or beyond
+the open arc (0,2s_i), so the functional is at most the modulus.
+An exiting endpoint costs at most sec(s0) times its modulus, at most
+one before the factor. Summing and using tan(s_i)>=s_i gives
+
+ U_h+(sec(s0)-1) C_h
+   >= r^d [sin(delta) sum a_i s_i - (1-cos delta)L]/d.                   (2)
+
+To use (2), put v=pi tau-pi^2/h, and
+ O=(pi-h s0+sqrt((pi-h s0)^2+h v))/2.
+Then sum(b_i-s0)_+<=O by Cauchy applied to the absolute deviations.
+For certified floors l_i<=a_i let m=mean l_i, z=min l_i. Three lower
+bounds for sum a_i s_i / mu are
+
+ z(pi-O),
+ pi m - sqrt(v sum(l_i-m)^2) - O,
+ pi - sqrt(h v (T/h^2-1)/m) - O/m,
+
+where T>=LQ. For the first two use mu<=1 when the numerator bound is
+positive and Cauchy on centered gaps. For the last, with c=h/Q,
+mean((a_i-mu)^2) <= mean((a_i-c)^2/a_i)=mu-c <= mu (T/h^2-1).
+Use Cauchy on the actual radii before normalizing. Take the positive
+part of the largest bound. If b lower bounds the positive part of the
+right of (2) divided by mu, and w in [w0,w1], (1) gives
+
+ g_h <= (sec(s0)-1) B/(b-E w1)   whenever b>E w1,  B=E(h-w0).          (3)
+
+The mu in the crossing budget cancels exactly. In particular no lower
+bound on the fraction of surviving walks is needed. The code tests
+s0=.012,.014,...,.090 and uses sin(delta)>=delta_min(1-delta_max^2/6).
+
+4. Tilt and tail tests
+-----------------------
+
+Let nu be the smaller endpoint distance of h alpha to the integers on
+the panel, rounded down. No interior integer is possible by Farey
+adjacency, so it is a lower bound. Let 0<=x<=1/2-nu. Choose a signed total tilt t of magnitude <=2 pi x
+so that the distance to zero of the sum of tilted deviations modulo
+2 pi on any preserving draw is >=2 pi(nu+x). Indeed start from the
+actual distance, move away from zero and stop at pi if necessary.
+Distribute this tilt across the rows by t_i=t/(Q a_i), so sum t_i=t.
+The expected increase in angular loss is exactly
+
+ r sum_(i<=h) a_i (1-cos t_i) <= t^2/(2Q) <= 2 pi^2 x^2/Q.
+
+This uses both real and imaginary row equations before conditioning.
+The reciprocal weights are essential. An earlier version here used a
+common tilt, which would leave an extra LQ/h^2 on x^2 in (4). The
+corrected proof gives (4) as used by the unchanged verifiers.
+
+On preservation, minimum weighted angular loss at a prescribed sum
+modulo 2 pi is attained with one sign and total the shortest distance:
+reduce the absolute principal angles until that total remains. The equal
+split costs <=pi^2/(2h)<z, so all minimizing angles are below pi/2.
+For positive total none vanishes (move a little mass to a zero angle).
+Their weighted sines are equal, at most pi/Q<=pi/h. Thus each angle
+is <=asin(pi/(hz)). Put y=pi/(hz), sigma=1-y^2/[12(1-y^2)].
+Since sinc^2(u/2)>=1-u^2/12, weighted Cauchy gives loss at least
+2 pi^2 sigma (nu+x)^2/Q. Consequently, writing A0=E T/(2 pi^2),
+
+ P_h <= (A0 w_h/h+x^2)/Y,   Y=sigma(nu+x)^2.                           (4)
+
+Use this only at positive Y. Whenever Y>A0+x^2, h=n is impossible.
+At a proper cut (1),(4) give g_h<=E h Y/(Y-x^2), since the ratio is
+maximal at w_h=0. This is <=E h+2 pi^2 x^2/h using T>=h^2. The code
+bisects for a sufficient tilt, retaining a passing endpoint at every
+step. No monotonicity of acceptance is needed. Also at any trial x use
+g_h<=B Y/(Y-A0 w1/h-x^2) when its denominator is certified positive.
+
+An alternative cap uses PREFIX.txt whenever the stated guards hold.
+With Z bounding the actual moment there, D=(11+15(Z-1))/h, take
+g_h<=z-sqrt(z^2-D) by monotonicity, or exclude h=n outright. A proper
+cut without either first cap is left unproved.
+
+New short-tail refinement. Let k=n-h<d and let G be any initial upper
+bound for g_h with G<z. On preservation the last k labels carry an
+entire permutation, with frequencies of denominators j<=k. Put
+b0=1/d-(d-1)t1/(de)>0. Then dist(j alpha,Z)>=b0 by the parent p/d.
+Every such eigenvalue is at squared distance >=16 r (b0/k)^2 from
+lambda by sin(pi t)>=2t on [0,1/2]. The tail norm is at least z-G
+because it contains label h+1. Normality of the tail permutation and
+E_P ||Pv-lambda v||^2=(1-r^2)||v||^2 give
+
+ P_h <= 2 n E / [16(1-E)(b0/k)^2(z-G)^2].
+
+Use (1) first with B=E h, then with the smaller cap and the current B.
+No lower bound on every omitted label has been assumed.
+
+5. Summation under the same permutation law
+-------------------------------------------
+
+For a window of width <=d ending at cut h, the expected number of
+preserved cuts is <=1+hE/c, where c=8 z b0^2/(d-1). In each draw,
+successive preserved cuts enclose disjoint blocks of lengths j<d.
+Summed unweighted angular deviations on each block are congruent to
+-j theta. Thus its loss costs >=8 z dist(j alpha,Z)^2/j by Cauchy and
+1-cos u>=2u^2/pi^2 on principal angles. Take expectations and use
+U_h<=hE. This uses the shared-law idea of the nested-cuts work
+(d9616e37), with the unweighted count and the angular loss of (1).
+
+Suppose the bounds above give g<=G in a state bin. For every price
+l>=0 we have
+
+ g-l P_i <= min(G,max(B,G-l max(0,1-B/G))) =: price_i.
+
+Take zero if G=0. Indeed for g>B, P_i>=1-B/g and g-l+l B/g
+is convex on [B,G]. Use its endpoints and the bound G. The displayed
+price is always nonnegative. Hence sum the prices in the window and
+add l(1+hE/c) once. We may choose a new price at each window.
+
+Here are the exact dynamic programming invariants. Bin j at rank i
+contains w_i in [j/bins,(j+1)/bins], with its top truncated at i.
+Use floor for the actual index, so indices never decrease. best_i(j)
+bounds the positive part of H-a_(i+1) conditional on that index.
+Initialize best_(s-1)=0. For every ending index, width and fixed price,
+take the maximum over nondecreasing index paths through the window
+of best immediately before it plus the sum of prices. Each extension
+is just a prefix maximum plus the new price. This is row in general.cpp,
+kept without the final common charge in series. Add the common charge,
+then take the minimum over widths and prices to get best, capped by 2.
+Infeasible indices can only add alternatives to a maximum. An omitted
+hull vertex causes no problem: through the last such rank the running
+deficit resets to zero. Retain all the nonnegative prices, and pay the
+window charge only once for the preserved cuts that follow the reset.
+Even when no reset occurs the same inequality holds by summing gaps.
+This proves the invariant by induction. Append the smaller of z and
+H-max_j best_h(j) to the list of floors. Keeping z in this minimum
+ensures a decreasing list, even when the new estimate improves.
+
+For floors l_i the needed T,V,Z are upper bounds for
+
+ (sum a_i)(sum 1/a_i),   1/mean(a_i^2),   mean(a_i^2) mean(1/a_i^2).
+
+V is evaluated at all floors. For both products separate convexity gives
+an endpoint maximum. Just lowering a selected coordinate need not
+increase the product. Instead sort the entire maximizing vector into
+descending order, which preserves feasibility by the ordered floors.
+The products are strictly convex in each coordinate for h>1. Hence
+this sorted maximizer also has each coordinate equal to 1 or to its
+own floor. This gives exactly the suffix scan in the kernel.
+
+6. Reproduction
+----------------
+
+Use a checkout with the two byte-exact inputs named and SHA256-checked
+in general.py. Retain line endings. The analytic source for PREFIX.txt
+is cited there. A CPython environment with mpmath 1.3.0 installed in
+the environment itself supports the following commands in this folder.
+Use no -O for Python and no NDEBUG. One CPU suffices.
+
+ python3 -I -S -B guard.py
+ g++ -std=c++17 -O2 -Wall -fsanitize=undefined -fno-sanitize-recover=all general.cpp -o /tmp/pm-returns
+ PM_RECORD=/tmp/pm-returns.json python3 -I -B general.py /tmp/pm-returns 11 $(seq 160 254)
+ python3 -I -S -B verify.py /tmp/pm-returns.json
+
+Choose unused output names. A single order or descending list is also
+accepted by general.py. For the recorded run Python -I -B was given
+the local mpmath 1.3.0 site directory before loading the driver with
+runpy.run_path, from the checkout root. An alternative entirely standard
+library replay (apart from the C++ compiler) is given by verify.py with
+--kernel. Its domain check is stricter than the general-purpose driver.
+
+Each d has precisely phi(d) possible e in the d consecutive integers
+n-d+1,...,n. The sum over d=2,...,15 is 71. Each starts with the eight
+closed eighths of [0,1]. Bisect only unproved panels, up to 2^11.
+Both endpoints are retained at each subdivision. The driver requires
+exact adjacency with rational endpoints and no unresolved leaf. The
+bin sizes and price meshes are choices of valid inequalities. There
+is no assumption of interpolation between tested states or angles.
+
+All angular-kernel bounds use integer arithmetic on scale 10^12.
+divq uses a ceiling when flagged, floor otherwise. For the square roots
+only a starting guess uses floating point, then integer products adjust
+to the exact ceiling or floor. PL and PU bracket pi (see the Machin
+check in guard.py). Use signed overflow instrumentation as above.
+The diagnostic triples returned by the interval prefix checker are
+floats AFTER the sign checks. guard.py supplies a second proof using
+only rationals and integer roots. Hashes of ordered accepted leaf lists
+are compared in verify.py, so storing raw trajectories is unnecessary.
+
+Exploratory history. Early coarse trials left open panels. A helper-name
+collision prevented one build and an early product overflow was caught
+by the sanitizer, before widening the product. Neither run counts as
+evidence. Earlier 236..254 and 200..235 partial drivers were superseded
+by a fresh unified calculation with the relative dispersion and tail
+bounds. A first version of the second scalar check refused an arcsine
+argument above .60, corrected by bounding the convergent series up to
+.72. No refusal was converted to mathematical exclusion.
+
+Suggested scrutiny and continuation
+-------------------------------------
+
+Check the normalization in (2)-(3), the first rank after a restart,
+the one-sided use of the tail singular value, and the P7 energy sum
+in PREFIX.txt. The strongest next simplification would replace the
+remaining local rank table by a direct bound on winding energy using
+the full distribution of already proved radii. Below 160 the inherited
+large-denominator join also needs work, especially near d and e both
+close to n/2. UPPER.txt supplies a new approach to these pairs.
+No extrapolation to these cases is part of this certificate.

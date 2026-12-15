@@ -1,0 +1,70 @@
+The same cut prices at orders 30 and 31
+========================================
+
+Use TWO-BLOCKS and its dependencies. The main new observation here
+is that the same tests suffice further down with proper cut prices.
+No enumeration of supports or permutation pairs is needed.
+
+1. Changes to the tests
+------------------------
+
+Use the proper-cut extension at the end of TWO-BLOCKS. In detail,
+keep both reciprocal shifts under the conditional assumption
+g_h>G, and require
+
+ G >= 2 pi^2(c S^2/i+T^2/j).
+
+The price on a draw breaking h is paid from R_h alone. It suffices
+for the two separate prices, and for the half-turn whole price by
+weighted Cauchy. Thus the split on whether i breaks and the affine
+endpoint calculation both hold without a further probability term.
+
+In the small-radius fallback also try INTERVAL-PRICE from k=0
+with p=D=0 and H=1. Use 1 for earlier unknown gap caps before
+the starting rank. This can exclude a full rank or tighten the
+first cap in the fallback. No positive lower bound on a gap at
+the origin is needed since this cut never breaks. At the later
+ranks of this fallback use its original tests.
+
+Increase class 7 X to 6.6 in both the entry test and the rational
+guards. The separate tests for L=4 and zz=.2 n^2 remain mandatory.
+Use the same order grouping as in UPPER section 4, with rows valid
+from n=30 and upper order at most 34. Full-only rows with an exact
+height check retain that requirement.
+
+2. Joint partition
+-------------------
+
+When four-way splits do not suffice, the joint subdivision at M,e
+of REFERENCE-CUT is also available for d>=9 at finer panel levels,
+including when 2d<=n. The two ranks are distinct since gcd(d,e)=1.
+Use consecutive thresholds
+
+ 0,1,1.5,2,2.4,2.7,3,3.3,3.6,3.9,4.2,4.5,4.8,4.935,5.2,5.7,6.4,50
+
+with the same convention of dividing by rank and rounding up.
+All 289 products must pass for an acceptance by this route.
+This is a partition of two scalar drops regardless of their
+relative order in the prefix. The four-way split can also be
+tried at d=7,8.
+
+An initial order-31 run left 19 intervals for (13,19). The final
+replay with the extended split starts afresh for both orders.
+There are 2 first chords, 149 upper incidences grouped into 82
+tests, and 142 lower incidences. Run python3 -I -S -B successive.py
+with g++ available. Both normalized branches are checked in every
+guard row. The two terminal counts sum to 4,760.
+
+Computer-assisted ordinary PM proof candidate for orders 30 and 31.
+Independent mathematical and implementation review requested.
+No general HJL or all-orders assertion.
+
+range 30 31
+guards 191 35 58627 130255
+successive.cpp 6e70b672b5f671387b20c64b6d95c42e101f15e88efc1e3d440eb1a58fae3350
+successive.py f5c94bd5a9bef4e468f3fa86782d32650aa2bc674696739677eb20e6b0ad98c5
+upper incidences 149
+82 966 0 0 d886064e21e8
+lower from 30
+142 3794 0 0 588d2d0cc081
+complete 30 31

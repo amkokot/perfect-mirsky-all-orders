@@ -1,0 +1,123 @@
+The assignment inequality after sorting
+=======================================
+
+Here is a separate way to close a block. It requires no variance
+identity for pairs of random permutations and no hypothesis on
+which permutations occur. Use h>=7, b=pi/h, c=cos b and s=sin b.
+Let u_l=exp(2 pi l sqrt(-1)/h) for cyclic indices l, and write
+the first h marks as
+
+ z_i=u_i(A_i+sqrt(-1) B_i),   A_i>0,    sum B_i=0.
+
+A common rotation of the marks is allowed. Assume
+
+ max |B_i| <= tan(b) min A_i.                                        (1)
+
+Define the periodic real sequence U by U_i-U_(i-1)=2s B_i.
+For h<n make one additional assumption
+
+ max_(i>h) |z_i| <= min_j [c A_j-(U_j+U_(j-1))/2] + min U.            (2)
+
+Then the original eigenvalue belongs to Pi_h. In particular
+(1) alone is sufficient at full height.
+
+Proof
+-----
+
+Fix a facet normal exp(i psi) with psi=(2p+1)b. On the first h
+rows score an arrival z_j by the real part of
+
+ exp(-i psi) conjugate(u_i) z_j.
+
+Here and below i in the exponential denotes the imaginary unit.
+On other rows give zero score. Renumber the active rows by
+l=i+p. Assign row prices U_l and column prices
+
+ V_j=c A_j-(U_j+U_(j-1))/2
+
+inside the block. The scores of column j at rows j and j-1
+in the new numbering are c A_j+s B_j and c A_j-s B_j.
+Both equal row plus column price.
+
+To reach any other row, take t>=1 further cyclic steps from one
+of those adjacent rows so that a=(2t+1)b<=pi. At that row the
+score is cos(a) A_j plus or minus sin(a) B_j, with the same sign
+as the adjacent score. The loss is at least the change in row
+price if
+
+ c-cos(a) >= tan(b) (|sin(a)-s|+2t s).                              (3)
+
+When cos((t+1)b)>=0 this reduces to sin^2(tb)>=t sin^2 b.
+For t=1 it is equality, for t=2 use 4 cos^2 b>=2, and for
+t>=3 use sin(tb)>=2tb/pi. Otherwise h is odd and t=(h-1)/2.
+The required inequality becomes
+
+ cos(b/2) cos(3b/2) >= t sin^2 b.
+
+The left side exceeds .75 for h>=7 and the right side is at
+most (h-1)pi^2/(2h^2)<.61. Thus every internal score is at
+most the price sum, by (1).
+
+Subtract min U from the active row prices and add it to the
+active column prices. If there are exterior labels, shift a
+further amount equal to the largest exterior radius from active
+columns to active rows. By (2) all active column prices remain
+nonnegative, and an active row covers any exterior arrival.
+Put all exterior prices equal to zero. This proves the score
+bound on all entries.
+
+The column and row masses are one. Hence the expected score
+is at most the price sum c sum A_i. The eigenvector equation
+gives it exactly as Re(exp(-i psi) lambda) sum A_i since
+sum B_i=0. This proves the result on every facet.
+
+From a cheap draw
+-----------------
+
+Apply SORTED (1)-(2) when the selected stride is coprime,
+with radii a_i in [z,1]. Write
+
+ L=x/(2 sin b),  D=x sqrt((h^2-1)/(12h)).
+
+If D<pi/2 rotate through the argument of sum a_i exp(i v_i)
+to enforce the zero imaginary sum. The magnitude of this
+rotation is at most
+
+ H=[(1-z)/2+D^2/6] L / (sqrt(h) z cos D).
+
+Indeed sum v_i=0, so center the radii at their midrange and
+use |sin v-v|<=D^2 |v|/6. The real part is at least h z cos D.
+Consequently (1) follows if
+
+ D+H < pi/2,       tan(D+H) <= z tan b.
+
+Also range(U)<=s sum |B_i|<=s sqrt(h)(L+sqrt(h) H) by the
+positive variation of U. Thus (2) follows if the gap is at least
+
+ 1-c cos(D+H)+s sqrt(h)(L+sqrt(h) H).
+
+Here the smallest prefix radius is at most one. These are
+sufficient, possibly conservative bounds. Radius sorting need
+only select the block, since the argument uses its cyclic order
+internally. The sorted assignment in the proof need never be
+a draw in the support of the given doubly stochastic matrix.
+
+A direct exclusion
+------------------
+
+Under the height-15 assumptions of SORTED section 2 the
+whole configuration is impossible for a point exterior to
+Pi_15 on the specified side. Indeed R<.005 improves the
+upper bound on L0-C mu to .028/59. Thus x<.115 since
+
+ .390(.115)^2-.0403(.115) > .028/59.
+
+Both possible strides are coprime. With z=.9 one gets
+
+ L<.277,  D<.129,  H<.0043,  tan(D+H)<.135<.9 tan b.
+
+The sufficient gap above is below .269, whereas the hypothesis
+provides .300. These comparisons use the same Taylor bounds
+as SORTED. This proves exclusion directly for every ambient
+order with that prefix, regardless of tail length or tail angles.
+The replay uses just the weaker consequence R<.005.

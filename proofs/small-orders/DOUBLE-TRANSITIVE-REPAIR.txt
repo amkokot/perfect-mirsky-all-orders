@@ -1,0 +1,112 @@
+A uniform inner diamond and stability for doubly transitive groups
+==================================================================
+
+Private theorem for review. No classification or PM hypothesis.
+Use the natural permutation action. Write S(G) for the union of
+spectra of convex combinations of its actual permutation matrices.
+The group need not be the entire symmetric group.
+
+Theorem. For every doubly transitive G of degree m>=4,
+
+        conv{1,-1,i/2,-i/2} is contained in S(G).                (1)
+
+If C is in the convex hull of G, |lambda|<=1, max |x_i|=1,
+delta=||Cx-lambda x||_1 (sum of moduli), then
+
+        lambda/(1+K delta) belongs to S(G),
+        K=(5/2) exp(8 pi/3).                                    (2)
+
+The constant is conservative. If G has an element with a cycle
+of even length >=4, one can instead use 2 exp((4 pi/3) tan b)
+times sec(b)^2 with b=pi divided by that length. For S_m use
+the sharper UNIFORM-RADIAL-REPAIR estimates. These statements
+concern the union of spectra, not the numerical range.
+
+1. Creating a quarter turn on a negative eigenspace
+
+Group order is divisible by m(m-1), so there is an involution.
+If it is a single transposition its conjugates include every
+transposition by double transitivity. In that case the full
+symmetric group is available. In all cases take an involution
+T swapping a,b and also c,d, with all four labels distinct.
+Other swaps are allowed. Use permutation matrices acting on
+basis columns. Choose P in G taking a to c and c to b. Put
+
+        A=(P+TPT+P^t T+T P^t)/4.
+
+This is in the required convex hull and commutes with T.
+On the minus eigenspace of T its restriction is the compression
+of (P-P^t)/2 and is real skew symmetric. For unit columns
+u=(e_a-e_b)/sqrt(2) and v=(e_c-e_d)/sqrt(2) one has
+
+        v^t P u >= 1/2,       u^t P v <= -1/2.
+
+Indeed Pa=c, Pc=b supply one term each, and injectivity
+excludes contributions of the wrong sign. Thus v^t A u>=1/2
+and there is an eigenvalue i s with s>=1/2 on that space
+by skew symmetry. The corresponding complex eigenvector is
+simultaneously an eigenvector of I,T,A, with eigenvalues
+1,-1,i s. Taking convex combinations gives the entire upper
+triangle. Conjugation gives the lower triangle. This proves
+(1) even if no element has a fourth root as an eigenvalue.
+
+2. Realizing the elementary corrections inside the group hull
+
+The uniform matrix belongs to the group hull by transitivity.
+For any prescribed probability row at i the completion with
+all other rows identical used in UNIFORM-RADIAL-REPAIR is
+also in this hull. For a point mass at j use the uniform
+conditional law on permutations with entry (i,j) equal to one.
+Double transitivity makes every other row uniform on the
+other columns. Mix over j. Thus the repair (2) in that note
+stays inside the group hull, including subsequent radial
+contraction on centered marks.
+
+Let R now denote the radial boundary of S(G). It exists and
+the whole segment is present by compactness, averaging and
+the identity. For excess g=r/R-1>0, (1) gives
+
+  g <= |Re lambda|+2|Im lambda|-1 <= 2|1-lambda|.
+
+The orbit argument through the penultimate display of section
+3 of UNIFORM-RADIAL-REPAIR therefore gives
+
+  g r^k cos(a) <= (1+1/m+kg) delta <= (5/4)(1+g)^k delta.
+
+Again use t=4 pi/3, alpha the distance to the nearer real ray,
+k<=t/alpha+2 and a=pi/3. By (1),
+
+  log(1/R) <= log(1+2 alpha) <= 2 alpha/(1+alpha/2).
+
+The last inequality follows by integration since
+(1+alpha/2)^2<=1+2 alpha on [0,pi/2]. Because t>=4,
+k log(1/R)<=2t. This proves (2). For an even cycle of
+length at least four use its polygon from mixtures of powers.
+Then g <= |Im lambda| tan b <= |1-lambda| using the side
+at the nearer real vertex as an exterior line bound only
+up to angle b, and the inscribed disk beyond b. More explicitly
+for alpha>=b use g<=r sec b-1<=r sin(alpha) tan b because
+sec b-1<=sin b tan b. The second estimate of section 4 of
+UNIFORM-RADIAL-REPAIR now applies with this b.
+
+3. Examples and scope
+
+The alternating group A_m for m>=4 is doubly transitive
+since one can correct parity on two unused labels. So are
+the affine groups of invertible affine transformations of
+a finite vector space of size at least four: translate the
+first point and map the nonzero difference vector by a
+basis change. The inner diamond and stability hold in their
+natural permutation actions. At degree three the full
+symmetric group already gives the obstruction in
+UNIFORM-RADIAL-REPAIR. No exact identification of all these
+group spectra is implied. The stochastic complement of a
+member of a group hull need not belong to a smaller group
+hull, so arbitrary-tail deletion still has the unrestricted
+doubly stochastic conclusion unless that membership is shown.
+
+For implementation controls run python3 -I -S -B diamond1235.py.
+It checks commutation, the minus space and the signed cross
+entry for 2456 pairs of matrices through degree eight, using
+standard involutions and all allowed P at the specified
+labels. The group argument above is independent of this check.

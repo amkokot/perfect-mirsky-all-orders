@@ -1,0 +1,241 @@
+GOAT | The right of the third root at ten: (3,8)
+=================================================
+14 December 2026. Ordinary PM computer-assisted proof candidate.
+This uses the methods and the coefficient lemma of TRIPLE at
+9caf6ff22732d5c948e1adc834742bb1fb76c0d3, NOT a transfer of
+either order-eleven third-root sector. It also applies at nine.
+
+1. Sector and relaxed costs
+---------------------------
+
+Claim. No eigenvalue lambda of a real doubly stochastic matrix B
+of order ten satisfies both
+
+  Re(exp(-i L) lambda) > cos(pi/8),     L = 5 pi/8,
+  Re(exp(-i R) lambda) > cos(pi/9),     R = 7 pi/9.                (1)
+
+On the open interval of turns (1/3,3/8) these are necessary for
+exteriority to the union of Pi_8 and Pi_9. The rays are covered.
+By determinant one and denominator sum 11, the chord from the
+third root to the eighth root supports all permutation numerical
+ranges. Together with (1) this puts lambda in the closed triangle
+Z with these two vertices and the intersection of the two lines,
+as in RINGS-9 section 1. The determinant sin(11 pi/72)>.46 is
+checked specifically for this interval in rings.Sector.
+
+Choose t=.46 on L and 1-t on R. A nonzero right eigenvector x is
+centered by column sums. Some permutation in a Birkhoff law for
+B has negative cost, since the mean cost is negative by (1).
+Each length-h cycle in forward lookup order contributes
+
+   sum_k g(h,k)|w_k|^2,    w_k=sum_j exp(-2 pi i kj/h)x_j/sqrt(h),
+   g(h,k)=t(cos(pi/8)-cos(2 pi k/h-L))
+          +(1-t)(cos(pi/9)-cos(2 pi k/h-R)).
+
+The only negative modes are (3,1),(6,2),(8,3),(9,3).
+Retain all modes on the displayed cycles. Scalar fees multiply
+the squared mass of the other labels.
+
+   retained    remaining                           partitions  rows
+   3           parts 1,2,4 at .15                      6          5
+   6           parts 1,2,4 at .15                      4          5
+   9           singleton at 1.50                       1          5
+   8           parts 1,2 at .33                        2         14
+   3+7         none                                    1          5
+   3+5         parts 1,2 at .33                        2         10
+   3+3+3       singleton at 1.50                       1         74
+   3+3         four at T below                         4         23
+   3+6         singleton at 1.50                       1         47
+                                                       22        188
+
+On four remaining labels y charge
+
+   T(y)=.33 ||y||^2 - .18 |w_1(y)|^2.
+
+Use successor order for a square; its first mode pays >.15
+and the others >.33. Otherwise any order works by the scalar
+bound on ones and twos. In all cases the relaxed cost F is
+negative. All these estimates concern totals, not single arrows.
+
+2. One active cycle
+-------------------
+
+Use THIRDS section 2 with psi=R. On an active list of length
+3r, score a row q against column j by
+
+  S_qj=Re(exp(-i psi) conj(v exp(2 pi i q/3)) x_j),
+
+where v=w_r of the list. The reference for active column j is
+S_{j-1,j}. Its sum sqrt(3r) cos(pi/9)|v|^2 is beaten on the active
+rows by B by (1) whenever v is nonzero. For a permutation scoring
+above this sum, biject outside arrivals with missing columns.
+Some internal score beats its reference or some outside score
+beats a missing reference. Use the corresponding difference H
+(reference minus score) as a nonpositive form. Rotate to receiving
+class zero. Test internal residues 0,2 and all three missing
+residues per arrival type. Rotating one repeated cycle by three
+puts the cited active column in its first copy.
+
+Apply this directly to 3,6,9 and to 3 in 3+7, with one type for
+the scalar tail or the rotating seven-cycle. The coefficient
+cannot vanish by the mode signs. For 8 use RINGS-8 section 2:
+project to frequency three, normal L, shifts 1 and 6 (residues
+3 and 2). They tie and their difference is a unit. Rotate to
+row zero, check all six other shifts and all eight possible
+missing columns against a representative of the scalar tail.
+
+For 3+5 let w be the first triangle coefficient and p the second
+pentagon coefficient. Again w is nonzero. When |p/w|<=1.12 use
+the triangle test with two arrival types and the squared cap.
+When |p/w|>=1.80 use F and the reversed cap only. In between,
+independent rotations generate all fifteenth roots. Put the
+argument within pi/15 of zero, and use F and
+
+   |p|^2 + 1.12*1.80 |w|^2
+        - (1.12+1.80) Re(conj(w)p)/cos(pi/15) <= 0.
+
+Indeed the left side is bounded by the product of the two
+radial differences. No rotation is required after this disk.
+
+3. Three triangles before two waves
+-----------------------------------
+
+Use the entire 75-direction lemma and symmetry reductions in
+TRIPLE sections 2-4 on the three frequency-one coefficients.
+The proof only needs positive total energy, the repeated-wave
+projection (1) at psi=R and a permutation with F<0. The last
+two labels of TRIPLE are replaced here by ONE singleton at rate
+1.50. This still gives exactly one outside type. Check all six
+families, with 8,8,16,5,21,16 reduced defects respectively.
+The same integer cover is run again. In particular the relaxed
+three-triangle cost is nonnegative on any hypothetical eigenpair
+as in (1), for EVERY labeling of three triangles and a singleton.
+No assumption that the permutation must occur with positive
+weight is used to contradict F<0.
+
+4. An eight-direction lemma
+---------------------------
+
+For a triangle A and cycle B of length 3r, r=1 or 2, write
+w=w_1(A), p=w_r(B), S=|w|^2+|p|^2>0. Consider the eight energies
+
+   |w|^2, |p|^2, |w+sqrt(r) exp(-i pi j/3) p|^2/(1+r)
+                                               for j=0,...,5.
+
+The last six come in three even (fused) and three odd (interlaced)
+directions. Use weights a,b,c,d for the first, second, even and
+odd classes respectively:
+
+      r       a     b     c     d    split alpha (units pi)
+      1      .61   .61   .89   .89          1/6
+      2      .54   .84   .84   .91          .21
+
+The maximum of energy divided by its weight is at least S.
+To see this put x=|w|^2/S. Only 1-b<=x<=a needs proof.
+The argument of p/w lies between adjacent even and odd directions.
+If its distance to the even one is at most pi alpha, use the
+even one; otherwise the odd distance is at most pi(1/3-alpha).
+For the applicable bound theta in radians the fraction of S
+captured is at least
+
+   (x+r(1-x)+2 sqrt(r x(1-x)) cos(theta))/(1+r).
+
+This is concave on the interval. At both endpoints it exceeds
+the indicated weight, checked by moving the linear terms to the
+other side, taking positive part and squaring with a lower
+cosine bound. Zero coefficients need no angles.
+
+Select a maximizing direction k. Impose BOTH its cap
+c_k S-E_k<=0 and all seven comparisons E_i/c_i-E_k/c_k<=0,
+with E denoting the energies and c their weights. In particular
+the projection used is nonzero. Independent rotations reduce
+even j to 0, odd j to 1. The full comparison list is invariant
+under these rotations after relabeling. No phase cut or ordering
+from the cover is imposed. When r=1 interchange also preserves
+the list, so the first two cases coalesce.
+
+  selected                 3+3   3+6     test
+  first triangle             8     8     active A
+  second cycle               -     8     active B
+  even j=0                   5    10     fused
+  odd j=1                   10    21     interlaced
+
+For either cycle alone use section 2 with two outside types,
+the other cycle and the tail. The four-slot projector allows
+cyclic rotation, so this tail is still a single type. For a
+fusion use section 2 on the concatenation. The normalized
+projection is (w+sqrt(r)p)/sqrt(1+r). Simultaneous rotations
+fix the receiving class. Swap equal cycles if r=1; if r=2
+retain both the triangle and six-cycle as possible active or
+missing columns, using the free rotation by three within B.
+
+For r=1 interlace A_i at 2i, B_i at 2i+1 modulo six. Its first
+coefficient has the indicated odd energy. Apply the projected
+two-shift test with normal psi, shifts 2,3 and height cos(pi/9)
+as in TRIPLE section 4. A one-place rotation is allowed because
+there is no ordering. Test four internal shifts and six missing
+columns against the tail.
+
+For r=2 put A_i at 2i and B_i,B_(i+3) at 2i+1, i=0,1,2.
+Use THIRDS section 5, side +1. Its coefficient is
+(w+sqrt(2) exp(-i pi/3)p)/sqrt(3). Keep both receiver parities
+and every secondary comparison into a doubled group. There
+are nine internal and twelve external cases. Here include three
+additional nonpositive forms: for i=0,1,2 split B after rotating
+it by i into two successive triangles, and take MINUS the
+relaxed 3+3+3 cost with A and the SAME singleton charge. All
+these signs follow from section 3, not from optimality of B
+or of a chosen assignment. The split may be made after all
+relabelings. In particular the proof does not assume that
+cutting the six-cycle preserves the sign of the winner cost.
+
+5. Exact certificates
+----------------------
+
+Use the common-vector price lemma of BALANCE-10 section 1 on
+all the nonpositive forms for each case (including F and, where
+used, the negative defect). With the usual centered basis X,
+add independently priced nonnegative combinations of the forms
+to A_i+C_j-Her(W_i^* X_j) on all 100 edges and to
+Her(z W^* X)-sum_i(A_i+C_i) at the three corners. The resulting
+matrices are strictly positive definite. Average on the same
+nonzero vector against the doubly stochastic entries and the
+barycentric weights for lambda. Prices cancel, contradicting
+the eigenvector equation. No strictness on the neutral third
+root is presumed in the absence of an improvement.
+
+Use the error bounds of TRIPLE section 5 and THIRDS section 6
+(determinant >.46, phase error <10^-21, corner error <10^-18).
+The new square projector and split costs are sums of at most
+ten ordinary cost terms and a bounded wave square. The mixed
+row uses r times the inverse square root of r, error <2*10^-24;
+its two Fourier rows have modulus <1 per entry and error
+<2*10^-20. The sum before squaring has modulus <3 and error
+<10^-19. The divisors are at least .54. All form entries thus
+retain the <10^-15 error bound, including the single disk
+(cos(pi/15)>.97). At most 69 multipliers per comparison.
+Including the corner term and component rounding at 10^12
+costs <10^-7 per entry as in TRIPLE, hence less in operator
+norm than the 10^-5 diagonal reserve in dimension nine.
+
+From the tree root, standard-library Python 3.10 or later:
+
+    python -I -S -B notes/winner-prices/cubic10.py
+
+Use cubic10.json, triple.py, thirds.py, rings.py, balance.py
+and verify.py. No data files for eleven are used. The 188
+integer rows give 19,364 strict comparisons after the 56,974
+leaf coefficient check. Optional proposal search in this
+directory: python -B fit.py --cubic10 NEW_OUTPUT.json.
+
+Diagnostics: independently found 22 winners among 42 partitions,
+checked 35,757 FFT, rotation, potential and other form evaluations
+to within 4*10^-15, and verified the reduced triple and paired
+orbits. In discovery the mixed interlacing without predecessor
+splits left a secondary comparison unpaid. The scalar four-label
+tail alone also failed in the two-triangle search. These failures
+are not lower bounds on what other price choices can achieve.
+
+At order nine append a fixed label and zero mark. This preserves
+(1) and gives the excluded order-ten eigenpair. Both polygons
+are available; in particular NO exteriority to Pi_10 is assumed.

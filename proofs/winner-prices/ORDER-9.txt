@@ -1,0 +1,199 @@
+GOAT | A complete candidate for ordinary Perfect--Mirsky at nine
+===============================================================
+14 December 2026. Computer-assisted research proof, conditional on
+the cited results and their prerequisites. Independent review pending.
+
+Claim: D_9 = U_9, the union of the filled regular root polygons
+of orders at most nine. No whole-order theorem above nine is
+assumed. Use these immutable trees:
+
+  S  f9024eb741c92303e5ca0a1d8c9168ef9acfc402  notes/stopped-angular-cuts
+  W  24b06d953e0974970b5b62cdce0f4f69c1aa77d0  notes/winner-prices
+
+The original transitions are in notes at S, with their arithmetic
+in certificates. Use the corrections below.
+
+1. Ledger
+---------
+
+By Birkhoff and normality of permutations, every eigenvalue of
+a real doubly stochastic matrix of order nine belongs to the
+convex hull of the roots of orders at most nine. In particular
+its modulus is at most one. The chord joining 1 to exp(2 pi i/9)
+supports that hull. Hence Pi_9 suffices from 0 to 1/9 in turns.
+The real segment and all root rays up to unit modulus are covered;
+use conjugation below the real axis. The following are the other
+open upper intervals. Sort their denominators as d<e. Write
+M=d floor(9/d); N is the applied order (the final price test
+when a shorter profile is used).
+
+   left   right    d   e   M   N   source
+BEGIN SECTORS
+    1/9    1/8     8   9   8  15   EIGHT-NINE-15:2
+    1/8    1/7     7   8   7   9   FIRST-TRANSITION
+    1/7    1/6     6   7   6   9   NEXT-GAP
+    1/6    1/5     5   6   5   9   CLIPPED-9
+    1/5    2/9     5   9   5   9   FIVE-NINE-9
+    2/9    1/4     4   9   8  11   FOURTHS
+    1/4    2/7     4   7   8  10   TEN
+    2/7    1/3     3   7   9   9   CUBIC-9
+    1/3    3/8     3   8   9  10   CUBIC-10
+    3/8    2/5     5   8   5   9   PENTAGONS-9
+    2/5    3/7     5   7   5   9   PENTAGONS-9
+    3/7    4/9     7   9   7   9   SHORTER-PROFILES
+    4/9    1/2     2   9   8   9   BALANCE-9
+END SECTORS
+
+2. Four specific transfers
+---------------------------
+
+For N>9 the table has max(M,e)<=9<=N<d+e and d floor(N/d)=M.
+An exterior eigenpair on nine labels still violates the indicated
+Pi_M and Pi_e sides after adjoining an identity block and zero
+marks. Use W for (4,9) at eleven (Pi_8,Pi_9), (4,7) at ten
+(Pi_7,Pi_8) and (3,8) at ten (Pi_9,Pi_8). Each exclusion uses
+those two strict excesses, not exteriority to U_N.
+
+For (8,9) use S, EIGHT-NINE-15 section 2 with DESCENT. The added
+labels are fixed on every draw. The hull is unchanged. A positive
+physical prefix ends by rank nine; a path forcing a positive
+later radius is impossible. Do not use a normalized prefix test
+at a zero. Keep the angular driver and forward estimates at 15
+and put the last added zero last even in ties. The high final
+radius is impossible. In BOTH zero-profile tests drop just that
+last fixed label, retaining a genuine eigenpair on fourteen.
+Use guard824 with Pi_8,Pi_9 and the full fourteen-block option,
+not the guards requiring Pi_15.
+
+3. Nine actual-order arguments
+------------------------------
+
+At W, CLIPPED-9 uses a necessary third projection: on (1/6,1/5)
+the ray lies between successive ninth roots 1/9 and 2/9.
+Use the resulting quadrilateral, not TEN with Pi_10. Use CUBIC-9
+for (3,7) with no tenth label; PENTAGONS-9 on both sides of 2/5
+instead of higher proofs requiring Pi_10; BALANCE-9 for (2,9)
+including the earlier harmonic checks 8-5 and 8-7.
+
+Two use profiles at S. Normalize a_1=1 and order the radii a_i
+decreasingly, X_i=a_i^2, g_i=a_i-a_(i+1). Use the .790 full-height
+test of WEIGHTED-INTERPOLATION, the rise alternatives and the final
+columns of SHORTER-PROFILES section 2.
+
+* (5,9): FIVE-NINE-9, first row ONLY. Use PREFIX-FIFTH and
+  FIVE-SUPPORT for the floors .970,.940,.912,.885,.520 after a_1.
+  For g_k<=c conditional on a_k>=z, take (z,c)=(.820,.694)
+  at seven, (.800,.609) at eight. At seven c>=z^2 so use
+  X_k <= z^2 + z^2 X_(k+1)/(z^2-c^2), by (c a_k-z^2)^2>=0
+  above the threshold. The endpoint slope (1-z^2)/(1-c)^2
+  of GAP-SLOPE suffices at eight, NOT at seven. The four
+  closed a_9 intervals have endpoints 0,.125,.240,.410,.790.
+* (7,9): SHORTER-PROFILES sections 1 and 2. Pad to thirteen
+  only for first1044 of FIVE-PROFILES-13 with Pi_7,Pi_9 and
+  the same positivity rule as in section 2. This forces the
+  listed profile including g_7<=.215,g_8<=.205. BROKEN-PATHS
+  on the original witness gives a_8>.795, hence a_9>.590.
+  The final price test uses nine labels, index 0.
+
+For the remaining two use these results at S:
+
+* FIRST-TRANSITION = notes/order9-first-transition-proof.md,
+  on [pi/4,2 pi/7], normals 3 pi/8 and pi/7. Keep the q7
+  two-tail hull lock and the corrected q9 assignment test:
+  exponent j-k*T(j), factor 81 when using the integer slack.
+  See notes/assignment-transpose-bijection-correction.md.
+  The q8 one-tail proof covers 45,418 strict Schur orbits and
+  two analytical shifts. The support script alone is partial.
+* NEXT-GAP = notes/order9-next-gap-closure-proof.md, on
+  [2 pi/7,pi/3], normals 3 pi/7 and pi/6. The q6 hull lock
+  handles all three tail types. The q8 proof uses a separate
+  outer normal 3 pi/8 with a rational lower offset, testing
+  all 45,420 orbits strictly. For q7 use the identity-tail
+  reference even for a selected swap: the swap adds a
+  positive semidefinite term. At tau<=9/400 use 51,848
+  strict orbits and FOUR analytical maps, at tau>9/400 use
+  51,850 strict orbits and two analytical maps. Both stages
+  cover 51,852 orbits; no threshold value is omitted.
+
+Thus no exterior ray remains. Conversely use a convex combination
+of powers of one j-cycle on a common Fourier vector, then identity
+padding to nine, to realize every point of each Pi_j.
+
+4. Replay and limits
+--------------------
+
+From the tree root with standard-library Python 3.10 or later:
+
+    python -I -S -B notes/winner-prices/join9.py
+
+This checks the ledger, not the proofs. At W:
+
+    python -I -S -B notes/winner-prices/odd.py
+    python -I -S -B notes/winner-prices/fourths.py
+    python -I -S -B notes/winner-prices/ten.py
+    python -I -S -B notes/winner-prices/pentagons9.py
+    python -I -S -B notes/winner-prices/clipped9.py
+    python -I -S -B notes/winner-prices/cubic10.py
+    python -I -S -B notes/winner-prices/cubic9.py
+
+At S keep all prerequisites of the named proofs. Targeted replays
+from notes/stopped-angular-cuts, assertions on, one BLAS thread,
+with existing NumPy and SciPy for proposals:
+
+    python -B guard824.py
+    python -B small1157.py 0
+    python -B nine1177.py 4
+    python -B nine1177.py 5
+    python -B nine1177.py 6
+    python -B nine1177.py 7
+
+All passed. Recursive calls: 121 and 272; 10; 45, 635, 1689, 426
+(the third piece originally 1089). Adaptive counts can vary.
+No credit from the partial rows of FIVE-NINE-9.
+
+Historical transition replays: use a fresh scratch copy of the
+required files from certificates at S, not a directory with
+saved results (the verifiers write output). Preserve the relative
+locations of incoming-schur-b5a3e13/exact_interval_ldl.py,
+exact_integer_hermitian.py and both q7 two-tail BLOCK-V2 proposal
+files. From that directory:
+
+    python -I -S -B verify-order9-transition-support.py
+    python -I -S -B verify-order9-q8-conic-fullgain-fast.py --max-seconds 295
+    python -I -S -B verify-order9-next-gap-q6-support.py
+    python -I -S -B verify-order9-q8-next-gap-fast.py --max-seconds 295
+    python -I -S -B verify-order9-q7-identity-two-stage.py --stage 1 --max-seconds 295
+    python -I -S -B verify-order9-q7-identity-two-stage.py --stage 2 --max-seconds 295
+
+Use the portable corrected assignment script at S, SHA256
+cd2493395dbb10cc6d44ec95d15dbc7819778a40158f45f509620b7a585bc292.
+The older note gives a different development hash. Fresh replay
+recovered the corrected ratio upper bound <.868 over 40,362
+cyclic orbits, both q7 locks and the q6 support result.
+
+Checked original coverage hashes, orbit ranges and underlying
+result packets. Coverage files in certificates at S:
+
+  order9-q8-full-coverage.json
+  bdad46ac2cd02340698d0852f54e5b8fa6e2e5f2a084a7af4831f6449174b93d
+  order9-nextgap-full-coverage.json
+  96feb03a024f56abc78c1f8feca12a190d8c2f105b6973dd0ed641f7826c2e0c
+
+Fresh complete replays of the four matrix checks above passed.
+The first uses the fast verifier on the entire range rather than
+combining two original Fraction runs with a fast suffix. Check
+the exit code and full_coverage_this_run; a partial range alone
+does not suffice. All 194,536 strict checks used integer-grid
+positivity, with no fallback and 204 Fraction crosschecks.
+
+   test                strict    analytic    nu=1     nu=2    nu=3
+   q8 first             45418          2        1    45417       0
+   q8 next              45420          0        2        0   45418
+   q7 stage 1           51848          4        0    51848       0
+   q7 stage 2           51850          2        0    51850       0
+
+The latter three results agreed with the saved packets except
+for runtime and local proposal paths.
+
+This is not an independent audit of every inherited argument
+or a resolution of unrestricted HJL.

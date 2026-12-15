@@ -1,0 +1,162 @@
+Two remaining labels and an affine flux bound
+=============================================
+
+Private ordinary PM research. These are general necessary
+conditions and verified local inequalities. The applications
+below by themselves do not certify another chamber.
+
+1. The last two rows
+
+Use a random permutation P with the given doubly stochastic
+mean, with arrival at row i denoted by P(i). For an eigenvector
+write a_i for its decreasing absolute values, a_1=1. Write
+lambda=r exp(i theta), 1-r<=E. Let h=n-2, x=a_(n-1), y=a_n.
+Write p,q for break probabilities of cuts h,h+1 and R,S for
+expected radial fluxes there (head sum minus arrival sum).
+Let t and w be the probabilities of preserving h and then,
+respectively, fixing or swapping the last two. Thus t+w=1-p.
+For 0<=C<=1-cos theta,
+
+   S >= 2 w x - 2 y,
+   R-S >= (C t-E) x,
+   S >= (C(1-q)-E) y.                                       (1)
+
+The last row gets expected absolute input S+y. Its complex
+input from the swaps alone has magnitude w x. The remainder
+has absolute input S+y-w x. Since the total complex input has
+magnitude r y, the triangle inequality gives the first line.
+For any row of modulus z with diagonal probability D, the
+absolute input is at least (D+|lambda-D|)z, which by projection
+on the eigenvalue direction is at least (1-E+C D)z. Apply this
+to the last two rows, using D>=t on the penultimate one.
+The three inequalities may use different rows of the same
+linear program. For products of a probability u with a radius
+z in [l,H] both u l and z-H(1-u) are lower bounds.
+
+In particular, since C<=2,
+
+   [C(1-p)-E] x <= R+2 y.                                    (2)
+
+The swap in (1) is an event for the whole permutation. No
+individual permutation has been assumed to preserve a mark.
+
+2. From coupling to a squared-radius constraint
+
+Use COUPLED-LIFTS (1). Suppose g_h>=d>s>=0. For a draw
+breaking h with m arrivals from outside, its actual radial
+loss R_D is at least m d. Suppose the upper price on each
+probability band is at most b+m s p, with b>=0. In each
+band use a single direction for all m and both endpoints.
+Slopes may change and the directions may vary between bands.
+Average the price inequality over the two conditional draws.
+With K the conditional mean of m this gives
+
+   d p K <= R <= b+s p K.
+
+Hence p<=P=b/(d-s), R<=d P. At p=0 the same conclusions are
+immediate. This is equivalent to choosing z=s/d in the coupled
+flux inequality. It avoids paying the largest omission count
+on the intercept.
+
+For c=C(1-P)-E>0 and A=d P, (2) implies c x<=A+2 y.
+Every v>0 therefore gives a linear inequality in squared radii
+
+   c^2 x^2 <= A^2+2 A v+(4+2 A/v)y^2.                         (3)
+
+Use 2 y<=v+y^2/v after squaring. This transfers a restriction
+on probabilities back into the common radius problem of
+RANK-PRICES. In particular different price lists need not
+guess a common winning permutation.
+
+3. Application to the (3,13) sector at 14
+
+Use the original direction 2 pi(2/3+t/39) in the angle lift,
+and the conjugate for the two support lines. In the conjugate
+frame L=7 pi/12, R'=9 pi/13, B=(L+R')/2. Use the point
+A0=(.982797,.014723) in the B frame. The same setup test as
+in guard934 (also in guard978) puts it below both lines. Its
+argument lies between the normals and its modulus exceeds
+.982. Thus E=.018 suffices. Also C=1.34 suffices throughout
+by the endpoint cosines. The first twelve floors in thousandths
+are
+
+  1000 982 965 941 924 908 887 871 856 766 max(573,l) l.
+
+Take h=12 and k=-4. Use the following (b,s) in thousandths
+with the price b+m s p of section 2.
+
+       l       s=220      s=200
+     458         33         40
+     520         27         36
+     565         24         34
+     605         21         31
+
+Run lift980.py with assertions and one BLAS thread. The code
+follows guard659 and COUPLED-LIFTS. For tilt tau from .090 to
+.260 the conjugated price direction 2 pi/3-tau lies between
+the normals. In B coordinates its offset is -v in the code,
+so the lower projection is .982797 cos v-.014723 sin v.
+The bill is one minus this, rounded up. The trigonometric
+error allowance 10^-13 includes the pi error and Taylor tails.
+All p from 0 to .95 are covered in steps of .05. At m=2 the
+guard drops the partial loss and uses the preserving draw.
+Above .95 use 12 E<=.216 at the original direction. Thus
+each row of the table is valid. Replay passed.
+
+4. Application to the negative sector (2,13) at 14
+
+Use conjugated angle pi-pi t/13, L=13 pi/14, R'=pi,
+B=(L+R')/2 and A0=(.979089,-.017801). The two projection
+checks are in guard995. Thus E=.0208 suffices and C=1.969
+follows from cos(pi/13)>.969. Use floors
+
+  1000 978 956 936 915 896 877 860 841 824 716 716 400 0
+
+in thousandths and assume y<=.205. Run lift997.py and
+lift995.py as above. Both passed.
+
+At h=12 use original angle pi+pi t/13 and stride -6.
+Conjugating its price gives pi-tau. The offset in B coordinates
+is -v in lift997. At h=13 use the conjugated angle and stride
+6, so the offset is v in lift995. In both tests the directions
+stay in the cone. The bills, residual validation, omission
+rule and wrong winding test are as in section 3. Only one
+label can be omitted at h=13.
+
+The unconditional flux bound at 12 is R<=.035+.250 p.
+For p>=.95 use R<=12 E=.2496. For p<=.2 this bound and
+(2) are incompatible since x>=.400, y<=.205. For the other
+probabilities the first test in lift997 gives the following
+strict gap ceilings by comparing the price with m p g_12.
+
+   p through      .40 .50 .60 .65 .70 .75 .80 .85 .95
+   g_12 below    .211 .216 .225 .231 .237 .244 .251 .258 .264
+
+Use the earlier bands too when reading a column. Above .95
+the same .264 follows by .2496/.95. If g_12>=.228, p>=.60
+and the additional conclusion is R<=.355 p-.076. Indeed
+the two possible realized costs have floors .228 and
+2 g_12+g_13>=.228+.716-.205=.739. For each .05 probability
+band the verifier chooses one common z in COUPLED-LIFTS (2)
+and one common tilt and tests both endpoints for both counts.
+The function price clears the denominator 1-z. Above .95
+again use .2496.
+
+At 13 require y>=.040 and x>=.450. For q<=.25 lift995
+gives S<=.056, impossible since (1) gives at least
+(1.969 times .75 minus .0208) times .040. On larger q
+compare the price with q g_13. This gives q>=.70 for
+g_13>=.244 and q>=.75 for g_13>=.270. At x>=.480 and
+g_13>=.281 it gives q>=.78. Each bound uses every
+intervening band including the smaller thresholds.
+
+All three price computations use only small integer arrays.
+At scale 10^8 the proposals are rounded after testing absolute
+magnitude below 5. Residual and dot terms have at most 13
+summands with factors at most 100, apart from the two
+fixed-point products in the dot and the debit. The latter
+use ratios at most .7 on accepted slopes. These fit signed
+64 bits, including the subsequent factors of 100 used for
+the z test. Use Python with assertions and the same NumPy
+environment as COUPLED-LIFTS. The price computations require
+independent mathematical and implementation review.

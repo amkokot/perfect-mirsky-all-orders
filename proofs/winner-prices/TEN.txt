@@ -1,0 +1,239 @@
+GOAT | Two noncubic sectors at ten: (4,7) and (5,6)
+====================================================
+14 December 2026. Computer-assisted ordinary PM proof candidates.
+
+For each line there is no eigenvalue lambda of a real doubly
+stochastic matrix B of order 10 with both strict excesses
+
+   Re(exp(-iL) lambda)>cos(pi/m),  Re(exp(-iR) lambda)>cos(pi/j).
+
+   pair     turns           L/pi   m    R/pi   j      t
+   (4,7)    1/4 to 2/7       3/7   7     5/8   8     .57
+   (5,6)    1/6 to 1/5      3/10  10     1/2   6     .91
+
+These are the adjacent polygon sides facing the open interval.
+The endpoint rays are covered. Thus (4,7) also holds at nine:
+pad the matrix with an identity block, the vector with zero;
+only Pi_7 and Pi_8 are assumed. No such conclusion at nine for
+(5,6): the pentagon side there is NOT the decagon side.
+
+1. Selector, prices and inventories
+------------------------------------
+
+Use RINGS-9.txt section 1. Both Farey determinants are one and
+both denominator sums are 11. All cycle eigenvalues of every
+permutation on ten labels are on the inner side of the chord.
+Hence so is the numerical range of B by Birkhoff. The two excesses
+therefore put lambda in the closed triangle Z with the root
+endpoints and the intersection of the two side lines.
+
+Let e(s)=exp(2 pi i s), u=t exp(-iL)+(1-t) exp(-iR), and C be
+the same convex combination of the two side heights. For the
+nonzero centered eigenvector x some forward permutation P satisfies
+
+    C ||x||^2 - Re(u x^* P x) < 0.
+
+In successor order an h-cycle costs g(h,k)=C-Re(u e(k/h)) on
+the squared modulus of each unitary coefficient
+w_k=sum_i e(-ki/h)x_i/sqrt(h). The complete lists of negative
+(h,k) are
+
+   (4,7): (4,1), (7,2), (8,2), (9,2), (10,3);
+   (5,6): (5,1), (6,1), (7,1), (8,1), (10,2).
+
+All other costs are positive. Keep the listed cycles below in
+full, sometimes including a weak cycle as well. The remaining
+cost is bounded below as shown. Write F for this relaxed cost
+including retained cycles; F<0. Counts are of integer partitions
+with at least one profitable mode, not of labeled permutations.
+
+   (4,7)     remaining parts         charge     partitions  rows
+    10          none                   -             1        8
+     9          1                     .94            1       16
+     8          parts <=2             .87            2        7
+     7          parts <=3             T              3       12
+     4          parts <=3             2 slots T      7        7
+     4+6        none                   -             1        7
+     4+5        1                     .87            1       15
+     4+4        parts <=2             .87            2       68
+                                                    18      140
+
+   (5,6)     remaining parts         charge     partitions  rows
+    10          none                   -             1        4
+     8          parts <=2             .40            2        1
+     7          parts <=3             .40            3        1
+     6          parts <=3             .40            4       10
+     6+4        none                   -             1       10
+     5          parts <=4             .09            6        9
+     5+5        none                   -             1       49
+                                                    18       84
+
+Scalar charges multiply squared tail mass. For (4,7), a
+three-label slot y with frequency-one coefficient q pays
+
+    T(y)=.87 ||y||^2 + (.0666-.87)|q|^2.
+
+Put each actual triple in successor order in its own slot.
+Modes 0 and 2 pay more than .87 and mode 1 more than .0666.
+The remaining ones and twos pay more than .87 in every mode,
+so fill any unused slots arbitrarily, even splitting pairs.
+The lower bound is invariant under rotating each slot and
+exchanging slots. Thus these labels give just one arrival type.
+
+Every price row uses the physical test of BALANCE-10.txt section 1.
+For x=Xv, X=[I_9;-1^t], take the indicated nonpositive forms H
+including F. To each of
+
+   A_i+B_j-Her(W_i^* X_j),                    all 100 edges
+   Her(z W^* X)-sum_i(A_i+B_i),               all three z in Z
+
+add a separate nonnegative combination of H. The data give
+strictly positive definite results. On v the base forms are
+therefore positive. Average them with the actual matrix entries
+and barycentric weights of lambda. Row and column prices cancel,
+giving Re((Wv)^*(lambda x-Bx))>0, impossible. P need neither
+act by lambda nor witness any of the improvements below.
+
+2. One profitable cycle
+------------------------
+
+For (5,6) and h=7,8 the price row uses just F. In each other
+single-profitable-cycle case the profitable coefficient of that
+cycle is nonzero. We use two kinds of projected tests.
+
+First use RINGS-8.txt section 2 with the following tied shifts.
+The last two lines will be used for interlacing in section 3.
+
+   pair     h    k    psi/pi      r    s
+   (4,7)   10    3     5/10       1    4
+            9    2     5/9        1    6
+            7    2     3/7        1    4
+   (5,6)    6    1     1/2        1    2
+   (4,7)    8    1     5/8        2    3
+   (5,6)   10    1     3/10       2    1
+
+For the first two lines the verifier checks every vertex of Z
+against cos(pi/h) at psi. The computed excesses exceed .00003
+and .017 respectively, ample after the errors in section 4.
+Thus the extra projections follow from the triangle alone, even
+at nine. The remaining lines use the assumed excesses.
+
+Set W_i=w_k e(ki/h)/sqrt(h) on this ring and
+S_ij=Re(exp(-i psi) conj(W_i)x_j). The actual active score exceeds
+H=cos(pi/h)|w_k|^2. Both indicated shifts have sum H and their
+difference is a unit modulo h. Solve a_i+b_{i+v}=S_{i,i+v} for
+v=r,s by differences along the single orbit (RINGS-9, (3)).
+These potentials sum to H. Some permutation has active score
+above H. Pair its outside arrivals bijectively with its missing
+active columns. Some a_i+b_j-S_{i,l} is negative, where l=j
+for a wrong internal shift or l is an outside arrival and j any
+missing column. Rotate to i=0 on single rings. For 6+4 the
+square can be rotated to supply its first label; for the other
+tails use section 1. No missing column is omitted.
+
+Second, for a d-wave, d=4 or 5, on h=d or 2d labels use
+psi=R for d=4 and psi=L for d=5. Write w=w_{h/d} and set
+S_ij=Re(exp(-i psi) conj(w e(i/d)) x_j). The sum of the column
+references S_{j-1,j} is sqrt(h) cos(pi/(2d)) |w|^2, below the
+actual score. As in RINGS-9 section 3 some used active column
+beats its reference, or an outside arrival beats the reference
+of a missing column. Rotate the receiver to class 0, testing
+j=0,2,...,d-1 internally and all d missing classes externally.
+For the single repeated cycle a further rotation by d puts
+the cited column in the first copy. In 4+6 the six-cycle
+rotates independently. These tests exclude in particular the
+relaxed 8-cycle and the full 10-cycle of the respective tables
+for EVERY labeling.
+
+For 4+5 let w,p denote the square and pentagon frequency-one
+coefficients. With |p|<=.68|w| use the square test with both
+outside types (pentagon and singleton), adding the squared cap.
+At |p|>=1.70|w| the cost cannot be negative:
+g(4,1)+1.70^2 g(5,1)>.004. Between, use consecutive closed
+bands with endpoints .68,.88,1.14,1.38,1.70. Independent rotations
+give all twentieth-root phases. Use F and the disk
+
+   |p|^2+lr |w|^2-(l+r) Re(conj(w) exp(-i theta) p)/cos(eps) <= 0
+
+for each band [l,r], theta=0, eps=pi/20. It holds whenever
+|p/w| is in the band and the phase is within eps of theta, by
+comparison with (|p|-l|w|)(|p|-r|w|). No arrival is fixed here.
+
+3. Two equal profitable cycles
+------------------------------
+
+Let w,p be the frequency-one coefficients of A,B ordered by
+|w|>=|p|, so w is nonzero. Include the negatives of d merged
+costs: concatenate A and B starting both at label i, for each
+i=0,...,d-1. Use exactly .87 on the last two labels at d=4,
+no tail at d=5. Section 2 excluded each such cost being negative,
+not merely the original partition cost. Choose these splices
+after relabeling.
+
+   d    low cap l    split b    low    central    outer
+   4       .72         .08       11        1        56
+   5       .73         .065       9        8        32
+
+If |p/w|<=l, use the squared cap and the d-wave comparison on
+A. The outside types are B and, only for d=4, the paid tail.
+Otherwise keep |p|^2-|w|^2<=0, rotate B to put arg(p/w) in
+[-pi/d,pi/d], and use the disk above on [l,1].
+
+On the central arc take theta=0 and eps=b pi. For d=4 these
+forms suffice. For d=5 fuse the waves: in the list A then B,
+w_2=(w+p)/sqrt(2) is nonzero. Apply the repeated d-wave test.
+Simultaneous rotations reduce the receiving class to 0. There
+is no free swap of A and B; test the referenced column in
+each copy, implemented by interchanging the two halves in
+the defect alone.
+
+On each outer arc take theta=delta (1/d+b) pi/2 and
+eps=(1/d-b) pi/2, delta=+1 or -1. Put A_i at 2i, B_i at
+2i+delta modulo 2d. The first coefficient of this list is
+(w+exp(-i delta pi/d)p)/sqrt(2), nonzero on this arc.
+Use the corresponding last line of the shift table. Common
+rotation preserves the phase condition and reduces receivers
+to the two parities. For d=4 cover all six wrong shifts and
+eight missing columns per sign and parity. For d=5 there are
+eight wrong shifts and no outside labels. This needs no
+angular sorting of the physical marks.
+
+4. Exact replay
+----------------
+
+From the tree root with standard-library Python 3.10 or later:
+
+    python -I -S -B notes/winner-prices/ten.py
+
+Inputs: ten4.json, ten5.json, rings.py, balance.py, verify.py.
+Expected: 18 winning partitions in each case, 140 rows / 14,420
+strict comparisons and 84 rows / 8,652 strict comparisons.
+Optional untrusted search from this directory: python -B fit.py
+--ten 4 NEW_OUTPUT.json or --ten 5 with a new path (NumPy/SciPy).
+
+Use the rational error argument of RINGS-9 section 6 and RINGS-8.
+The Machin/Taylor bound gives absolute cosine error below 10^-22;
+the rate bounds subtract or add twice this. Phase errors are below
+10^-21 and inverse-root errors below 10^-24. Both determinants
+exceed .57, giving corner errors below 10^-18. Mark entries have
+modulus <=1, hence Fourier row entries have modulus <4 and error
+<2*10^-20. For the disks l+r<=3.08, lr<2.35 and cos(eps)>.96.
+Costs, slots, caps and disks have entry errors <10^-15. The
+projected shift rows have entries of modulus <=1 in exact
+arithmetic and errors <3*10^-20. The checker keeps the computed
+gap divided by h on both shifts. Even summing ten score errors,
+differencing the adjusted targets through ten steps, recovering
+the row and subtracting a score leaves <10^-15 entry error.
+With at most nine forms, decoded real components bounded by
+10^6 and final rounding at 10^-12, the total comparison entry
+error is below 2*10^-8. In dimension nine its operator bound
+is less than the 10^-5 diagonal reserve. Gaussian-integer
+elimination checks strict positivity after subtracting it.
+
+Independent FFT, splice and least-squares diagnostics agreed
+within 3*10^-15 on 10,683 form evaluations. These are controls,
+not proof. At .57 a scalar tail and an unsplit 4+5 did not work
+in the initial search. At .735 the repeated decagon left a wrong
+class even with a two-edge relay attempt. Raising the tilt to
+.91 makes the single comparisons suffice at the price of adding
+the 8-cycle. No failed search is an impossibility assertion.

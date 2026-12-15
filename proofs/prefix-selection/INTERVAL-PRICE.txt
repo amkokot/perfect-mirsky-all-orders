@@ -1,0 +1,113 @@
+Moving the angular argument to an arbitrary interval
+===================================================
+
+Use BLOCK-TILT and its dependencies. The price identity applies
+on an interval even without nonincreasing prices, by linearity.
+In particular the difference between two prefix remainders is
+the exact radial contribution for the interval between them.
+This extends the reference-cut argument from unshifted angular
+loss to a family of tests with freely chosen terminal angles.
+
+1. An interval inequality
+-------------------------
+
+Suppose cut k has break probability at most p<1 and radial
+remainder R_k<=D. The kernel gets these from a lower bound
+g_k>G>D on the drop and takes p=D/G (rounded up). All following
+radii are bounded above by H, the ceiling at this cut, allowing
+for earlier assumed drops as well. If a floor exceeds H the branch
+is impossible. Fix h>k, write j=h-k and let q be the actual break
+probability at h. Write L,Q for the sum of radii and reciprocal
+radii, respectively, in positions k+1,...,h. Let z>0 be the floor
+at rank h, and u a lower bound on dist(j alpha,Z).
+
+Choose a target t in (0,1/2]. Shift only this interval towards a
+half turn, increasing the distance to t if initially smaller,
+and doing nothing otherwise. Use reciprocal proportions inside
+the interval. By the row equations, the expected shifted loss
+is at most
+
+ D + E L - R_h + C/Q,    C=2 pi^2 (t-u)_+^2.
+
+If neither cut breaks, the interval maps to itself. Absolute
+principal arguments after the shifts then sum to at least 2 pi t.
+Let A/Q be any lower bound for this loss. The union bound gives
+
+ R_h + (1-p-q)_+ A/Q <= D + E L + C/Q.                                (1)
+
+Suppose Y bounds (D+E L)Q uniformly and
+
+ (1-p) A > Y+C.                                                       (2)
+
+Then q>=1-p-(Y+C)/A>0, excluding full rank. Also
+
+ g_h <= (D+E j H + C H/j)/(1-p).                                     (3)
+
+Indeed R_h>=q g_h. The left side of (1) is at least
+(1-p) min(g_h,A/Q). Test (2) rules out the second choice,
+and Q>=j/H. No independence of the two cuts is assumed.
+Use the probability bound in the later rank calculation and
+intersect the new cap with the others.
+
+Compute Y by scanning the vectors with an initial block of H's
+and the rest at the individual floors. At fixed L fill from the
+left to maximize Q as in BLOCK-TILT. With one intermediate radius
+r, the product is of the form (a+E r)(b+1/r), convex since a>=0.
+Hence the endpoints suffice. Each use retains the original D,
+even when some intervening R bound is smaller.
+
+2. A lower price that works for small final radii
+-------------------------------------------------
+
+Let d_l be the sum of all intervening gap caps from rank l to h
+and d_h=0. With m the actual smallest radius of the interval,
+
+ m Q >= W := sum_l z/min(H,z+d_l).
+
+Indeed a_l<=min(H,m+d_l) and each ratio increases with m.
+Choose 0<=b<=1 with B=2 pi b t/W<=.70. Take
+
+ A=2 pi^2 t^2 b [2-b(1+B^2/12+B^4/20)].
+
+To prove this use the supporting lines of JOINT and PROFILES on
+each absolute argument with slope 2 pi b t/(Q a_P(l)). These
+slopes are <=B and valid through pi. Sum after multiplication
+by a_P(l), using that the arriving radii are a permutation of the
+same block on this event. The integrated arcsine remainder gives
+the stated coefficient because 1/(40(1-B^2))<=1/20.
+The code uses the largest downward-rounded b allowed by W and
+rounds the debit up. This calculation needs no lower bound for
+j z, unlike a direct test at the unmodified half-turn slope.
+It may also be used before the fallback for small h z.
+
+3. Implementation and replay
+------------------------------
+
+For k=e-d in the additional return calculation of BLOCK-TILT
+the angle is in [loD,hiD] within [0,1]. Bound 1-cos at hiD by
+the Taylor polynomial through degree six and sin at loD from
+below through degree seven. Both functions increase there.
+All other estimates and both physical guard branches are inherited.
+Allow the four-way split of REFERENCE-CUT at d<=6 as well as d>=9.
+Only the list of trials changes. All four branches must pass in
+one split to accept the interval that way.
+
+The initial replay resolved (17,19), (17,20), (17,21) but left
+103 intervals in (5,29). Enabling the additional split and
+restarting at the whole chambers gave the following receipt.
+One initial chord, 100 upper chambers and 71 lower chambers.
+Run python3 -I -S -B interval_price.py with g++ available.
+
+Computer-assisted ordinary PM proof candidate for order 33,
+pending independent argument and implementation review.
+No all-orders or general HJL conclusion.
+
+range 33 33
+guards 228 35 58627 135769
+interval_price.cpp 0afe92ba9cb6ec8587ea0609326b238cf1b308a560634715e8eb0889a8aece43
+interval_price.py 1e2e6333b223ee3dce9f7289da115a8fc0f52394f9c533c565ee1bc6931d1474
+upper incidences 100
+100 1094 0 0 1346c49d52fd
+lower from 33
+71 1536 0 0 429b8c5468a7
+complete 33 33

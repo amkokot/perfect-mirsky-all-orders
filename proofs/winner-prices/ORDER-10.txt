@@ -1,0 +1,154 @@
+GOAT | A complete candidate for ordinary Perfect--Mirsky at ten
+===============================================================
+14 December 2026. Computer-assisted research proof, conditional on
+the cited results and their prerequisites. Independent review pending.
+
+Claim: D_10 = U_10, the union of the filled regular root polygons
+of orders at most ten. Use the immutable trees
+
+  S  f9024eb741c92303e5ca0a1d8c9168ef9acfc402  notes/stopped-angular-cuts
+  W  12110d9e2e2c394cb53a0c57b8559c5b0aee8e95  notes/winner-prices
+
+The dimension-ten R2 argument is in notes at S. No whole-order
+result above ten is assumed.
+
+1. Ledger
+---------
+
+The numerical range of a permutation lies in the convex hull of
+the roots of orders at most ten by unitary diagonalization. By
+Birkhoff this holds for every doubly stochastic matrix of order
+ten. In particular its eigenvalues have modulus at most one.
+The chord from 1 to exp(2 pi i/10) supports that hull, so the
+initial ray interval in turns [0,1/10] is covered by Pi_10.
+The real segment and all root rays up to unit modulus are covered;
+use conjugation below the real axis. The following are the other
+open upper intervals. Denominators d<e are sorted, M=d floor(10/d),
+and N is the applied order (final price guard for a shorter profile).
+
+   left   right    d   e   M   N   source
+BEGIN SECTORS
+   1/10    1/9     9  10   9  17   ORDER-17:2
+   1/9     1/8     8   9   8  15   EIGHT-NINE-15:2
+   1/8     1/7     7   8   7  10   FIRST-ROOT-RATIOS
+   1/7     1/6     6   7   6  10   R2
+   1/6     1/5     5   6  10  10   TEN
+   1/5     2/9     5   9  10  13   PENTAGONS-13
+   2/9     1/4     4   9   8  11   FOURTHS
+   1/4     2/7     4   7   8  10   TEN
+   2/7     3/10    7  10   7  13   SEVEN-TEN-13
+   3/10    1/3     3  10   9  11   TRIPLE
+   1/3     3/8     3   8   9  10   CUBIC-10
+   3/8     2/5     5   8  10  12   RINGS-8
+   2/5     3/7     5   7  10  11   RELAY
+   3/7     4/9     7   9   7  10   SHORTER-PROFILES
+   4/9     1/2     2   9  10  10   BALANCE-10
+END SECTORS
+
+2. Eight transfers
+------------------
+
+For N>10 we have max(M,e)<=10<=N<d+e and d floor(N/d)=M.
+Append an identity block and zero marks to any alleged exterior
+eigenpair. It still violates the two indicated endpoint supports
+of Pi_M and Pi_e. This is a transfer of specific implications,
+not of PM at N.
+
+Five use W. Apply FOURTHS only on the (4,9) side, RINGS-8
+for (5,8), PENTAGONS-13 for (5,9), RELAY for (5,7), and THIRDS
+followed by TRIPLE for (3,10). In the last case THIRDS leaves
+exactly two partitions covered by TRIPLE at the same selector.
+The extra 11-gon projection is implied with surplus >.011
+throughout the Pi_9,Pi_10 triangle. Similarly the off-endpoint
+projections in the other proofs follow from those triangles,
+not from exteriority to an unaffordable polygon.
+
+Three use S with DESCENT. Fix the padded labels on every draw,
+sorting them after physical zeros. No new hull vertex is added,
+and positive physical prefixes have length at most ten. Skip
+impossible positive ranks; do not evaluate positive-prefix
+inequalities at a padded zero.
+
+* (9,10) requires ORDER-17 section 2: use guard543 in place
+  of guard484. The last fixed zero precludes a final long
+  block. Its target uses Pi_9,Pi_10 only, not Pi_17.
+* (8,9) uses EIGHT-NINE-15 section 2. Drop just the last fixed
+  label in the two zero-profile guards. Use guard824 on fourteen
+  labels with Pi_8,Pi_9, not the old Pi_15 projections.
+* (7,10) uses prime1013 index 3 and THREE-SEVENS-13 with
+  extra919 for stride three at length twelve. Retain the
+  SEVEN-TEN-13 correction for a_13<=.275: guard1049 indices
+  0..4 and guard1042 indices 1..3, not guard1034 index 0.
+  Only the first piece is needed when a_12=a_13=0.
+
+3. Seven actual-order arguments
+-------------------------------
+
+Use W directly for (4,7),(5,6) by TEN, (2,9) by BALANCE-10
+including its 10-7 prerequisite, and (3,8) by CUBIC-10.
+The latter uses only Pi_8,Pi_9. The former three are not
+collectively transferable to nine.
+
+For (7,8) use FIRST-ROOT-RATIOS sections 1,2,4 at S. The floors
+1000,977,954,932,910,889,868,781 in thousandths yield g_8<=.609,
+a_9>=.171. Use step1199 index 2. For (7,9) use SHORTER-PROFILES
+sections 1,2. Pad to thirteen only for first1044 of FIVE-PROFILES-13
+with Pi_7,Pi_9. On the original ten ranks BROKEN-PATHS gives
+a_8>.795 and hence a_9>.590. Keep the rise alternatives and
+use small1157 index 2, not a guard for eleven or thirteen.
+
+For (6,7) use notes/dimension10-r2-transition-proof.md at S,
+NOT SIXTHS-7 which needs Pi_11. Exteriority between 1/7 and 1/6
+implies strict excesses at 3 pi/7 and pi/6 against Pi_7 and
+Pi_6. This is exactly R2. Use the six-cycle hull lock, the
+eight-cycle exact exclusion and the seven-cycle two-stage
+exclusion there. In particular both stages cover all 92,898
+orbits and stage two uses no positive assignment-maximality
+multiplier. See also notes/reviews/dimension10-final-proof-and-node-guard-audit.md
+and the q7 and q8 reviews cited in that directory.
+
+This accounts for every exterior ray. For the converse realize
+any convex combination of j-th roots using the same combination
+of powers of one j-cycle on a common Fourier vector. Pad to ten
+by an identity block and take the union.
+
+4. Replay and limits
+--------------------
+
+From the root, standard-library Python 3.10 or later:
+
+    python -I -S -B notes/winner-prices/join10.py
+
+This checks the ledger, not the proofs. At W the price commands are
+
+    python -I -S -B notes/winner-prices/balance.py
+    python -I -S -B notes/winner-prices/ten.py
+    python -I -S -B notes/winner-prices/cubic10.py
+    python -I -S -B notes/winner-prices/thirds.py
+    python -I -S -B notes/winner-prices/triple.py
+    python -I -S -B notes/winner-prices/fourths.py
+    python -I -S -B notes/winner-prices/rings8.py
+    python -I -S -B notes/winner-prices/thirteen.py
+    python -I -S -B notes/winner-prices/relay.py
+
+For S retain all the named sources' dependencies. Targeted replays
+here from notes/stopped-angular-cuts (assertions on, one BLAS thread,
+existing NumPy/SciPy for the two adaptive guards):
+
+    python -I -S -B ratios1204.py
+    python -B step1199.py 2
+    python -B small1157.py 2
+
+All passed. Both price guards covered [0,.790], here in 219 and
+2811 calls versus 222 and 2812 at S. Subdivisions may differ.
+For R2 the two coverage files in certificates at S are
+
+  dimension10-q7-full-coverage.json
+  a5b0f417ca14c83a1bd92847dca909bb4bf838292820133eb8290e4d47e7c95e
+  dimension10-q8-full-coverage.json
+  53b281c895db16ac419f856c3938841031f0e07308c15b87a2e0e4ae66f030df
+
+Checked the two hashes, coverage ranges and all 6+5 constituent
+result hashes, not a fresh replay of those external matrix proofs.
+This is neither an independent audit of all inherited arguments
+nor a conclusion about unrestricted HJL.

@@ -1,0 +1,133 @@
+Projection onto a winning mode with competing assignments
+==========================================================
+
+Private research proof for checking. This is a general improvement to
+WINNING-MODE and a new restriction on potential PM counterexamples at
+order 15. Use the normalization, arrival convention and inner product
+of that note. A winner supplies a reference wave. The second test
+uses injectivity, and the full Fourier spectrum of the first test
+controls the cost of perturbing that wave.
+
+1. The radius conclusion
+
+At (3,13), reflect so theta=2 pi(1/3-t/39), 0<=t<=1.
+Set B=3 pi/5 and c=cos(pi/15). For an exterior eigenvalue the
+projections at B and 9 pi/13 strictly exceed c and cos(pi/13)
+respectively. The normal B'=7 pi/11 is between them. The sine
+rule for the positive linear combination of unit normals gives
+
+  11 Re(exp(-iB') lambda) > 11 C + .28,     C=cos(pi/11).
+
+Suppose the first twelve sorted radii, maximum one, exceed or
+equal the following floors in thousandths
+
+  1000 984 968 952 936 920 904 888 872 856 750 750.
+
+Then a_15 < .450. To prove this assume a_15 >= .450.
+
+2. Identifying the actual cycles
+
+There is a draw P whose score at B strictly exceeds c times
+the squared mass. Split it at every preserved initial segment.
+On each resulting block of length k use CYCLE-PRICE, hence
+a lower bound on c times mass minus score given by
+
+  [c-cos(dist(k B,2 pi Z)/k)] times mass.
+
+Use the floors for positive charges, and one as the radius upper
+bound for negative charges. On a final block of length 4 or 8 also
+use diagonal charges on the ordered squared radii, in ten-thousandths
+
+  1007 0 0 0
+  300 461 297 417 522 0 0 0.
+
+These follow by the leading-minor test in PREFIX-CYCLE section 2.
+guard658.py checks the entire list of possible block sizes. Only
+(11,4) can have negative total deficit.
+
+Now use ordinary cycle diagonalization within each of those two
+sets on P itself. In the first eleven, a positive deficit coefficient
+on length k multiplies at least the squared mass of the smallest k
+of those eleven. The final block owes at least .1007 times .750^2.
+Together these exclude every cycle decomposition of the first eleven
+except a single cycle. Likewise the last four must be a single cycle,
+using .450 as floor there against the maximum profit on the eleven.
+This step matters because the rearranged cycle need not occur.
+
+3. Retain the whole spectrum
+
+Label the eleven by j modulo 11 so that P maps j to j+3. Write
+u_j=exp(2 pi i j/11). This is the unique winning mode there.
+Its coefficient in v is nonzero and of modulus at most one.
+Scale the entire eigenvector by its reciprocal. Thus
+
+  v_j=u_j(1+w_j),   sum w_j=0.
+
+Let x denote the decreasing moduli of the four other entries at
+the new scale. We have x_1>=.750. For the unitary discrete Fourier
+transform with negative exponent write hats. Diagonalizing on the
+eleven and using WINNING-MODE (1) on the four gives
+
+  sum_{k=1}^{10} gamma_k |hat w_k|^2 + x^T Q x < A,
+
+  gamma_k=c-cos(6 pi(k+1)/11-B)>0,    A=.07927,
+  Q=.02709 I + .642 (I-J/4),
+
+where J has all entries one. Here A rounds up 11(cos(6 pi/11-B)-c).
+For the indicator of the first m of the four entries the squared
+dual norm in Q is
+
+  T_m=m^2/(4 times .02709)+(m-m^2/4)/.66909.
+
+Consequently x^T Q x >= .750^2/T_1. By evaluating the inverse
+Fourier transform with Cauchy,
+
+  |w_j|^2 < (A-.750^2/T_1) sum_{k=1}^{10} (1/gamma_k)/11 < .260^2.
+
+4. Competing assignments
+
+Test the eigenvalue equation on the eleven rows against exp(iB') u.
+The expected real score exceeds 11 C+.28. On any draw let m exterior
+labels enter these rows, contributing at most the first m entries
+of x in sum. For each of the 11-m retained labels j the available
+directions of the rows relative to u_j are odd multiples of pi/11.
+Round the assigned direction to the nearest on the same side, with
+either choice at pi. This increases the score by at least .15 if
+the direction changed, since for 1<=l<=5
+
+  C-cos((2l+1) pi/11)-.520 sin(l pi/11) > .15.
+
+Record the sign of each rounded direction, and zero for the m
+missing labels. A plus at j and a minus at j+1 both request row
+j-3. At least one of these two directions had to change. These
+cyclic adjacent pairs are disjoint. Denote their number by b.
+
+Put q_j=0 on missing labels and exp(plus or minus i pi/11) on
+the others. The contribution from retained labels is at most
+
+  (11-m) C - .15 b + Re <q,w>.
+
+By the two quadratic forms in section 3, it suffices to check
+
+ A [T_m + sum_{k=1}^{10} |hat q_k|^2/gamma_k]
+             < (.28+.15 b+.95949 m)^2.
+
+guard658.py verifies this for all words, rotating one zero to
+the beginning whenever there is one. Rotation multiplies the
+Fourier coefficients by phases. Thus every draw falls short of
+the required expectation. This proves the radius conclusion.
+
+The verification is rational. Use pi within 10^(-15) of the stated
+value and reduce arguments modulo a turn. Cosine through degree 30
+with the floor to 14 decimal places and the pi substitution is
+within 10^(-13). The word check expands the squared Fourier modulus
+as a double sum, taking the upper gamma endpoint when the numerator
+upper bound is negative. It rounds each kernel value up to units
+of 10^(-8). No numerical spectral tests enter the conclusion.
+
+The method applies whenever a winning primitive cycle has a single
+profitable mode and the remaining labels have a usable price. The
+direction of the second test can be any odd multiple of pi/h for
+a cycle of length h. If the nearest choices overlap in more general
+patterns, any disjoint set of conflicts still gives a valid debit.
+There is no claim of an eigenpair-preserving permutation.

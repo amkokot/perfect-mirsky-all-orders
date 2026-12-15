@@ -1,0 +1,384 @@
+GOAT | Ordinary Perfect--Mirsky: the all-order join
+====================================================
+14 December 2026. Cross-branch research result, issue 3 claim 7690406135.
+
+Conclusion IF the cited lemmas and computer-assisted exclusions hold:
+
+       D_n = U_n for every positive integer n other than 5;
+       U_5 is a proper subset of D_5.
+
+D_n is the set of individual eigenvalues of real nonnegative n by n
+matrices with all row and column sums one. Pi_k is the convex hull of
+the kth roots of unity. U_n is the UNION of Pi_1,...,Pi_n. In particular
+this would settle equality for every n>=6, not restore the original
+false assertion at five. There is no unassigned order in this route.
+This is a proof by cases conditional on the inputs, NOT an independent
+verification of the whole proof. In particular see the evidence needed
+at eight below. No conclusion about unrestricted HJL is asserted.
+
+1. Common argument and disjoint index
+--------------------------------------
+For each k<=n a k-cycle has a Fourier eigenvector at a primitive kth
+root. Mix powers of that cycle on this SAME vector and pad by fixed
+states. This gives every point of Pi_k, hence U_n is contained in D_n.
+For the opposite inclusion use the indicated result at the ACTUAL order.
+
+Every stochastic eigenvalue has modulus <=1. For n>=3 the real segment
+[-1,1] and every segment from zero to a root of order <=n belong to U_n.
+By Birkhoff and normality of permutations, a Rayleigh quotient is in
+the convex hull of all these roots. On the unit circle this already
+forces a root, by strict convexity of the disk. This larger hull is
+only an outer bound: its first upper chord from 1 to exp(2 pi i/n) is
+a side of Pi_n and suffices on the first interval. Reflect in the real axis.
+The remaining upper intervals are indexed once by unordered denominator
+pairs 2<=d<e<=n, gcd(d,e)=1, d+e>n. Indeed, orient the smaller one
+first, solve bd-ae=1 with 0<a<d, and take a/d,b/e or the reflection.
+The determinant and sum conditions give Farey adjacency; conversely
+adjacency gives both. Thus there are (sum_{k=1}^n phi(k))/2 intervals
+INCLUDING the first chord, with phi(1)=1.
+
+The table gives inclusive orders, U versus D, that census for 9..449,
+and primary entry points in amkokot/perfect-mirsky-hjl. The counts
+are not numbers of independent computations. The note for the first
+order in a group of individual ledgers stands for ALL of them below.
+Paths are Git object paths. VG is arXiv:2611.30905v2, not a moving tip.
+
+BEGIN ORDERS
+  1   3 =       - here     elementary
+  4   4 =       - LPK      2015
+  5   5 <       - here     MR-2007
+  6   6 =       - VG       B.3
+  7   7 =       - east     notes/block-256-271/order7-east-extension.txt
+  8   8 =       - eight    notes/pm-uniform/PM8_PROOF.md
+  9  13 =     103 winners  notes/winner-prices/ORDER-9.txt
+ 14  21 =     401 cuts     notes/stopped-angular-cuts/ORDER-14.txt
+ 22  22 =      75 cuts     notes/stopped-angular-cuts/BACKWARD.txt
+ 23  23 =      86 cuts     notes/stopped-angular-cuts/TWO-POINT.txt
+ 24  25 =     190 cuts     notes/stopped-angular-cuts/CHAIN-ENERGY.txt
+ 26  26 =     106 cuts     notes/stopped-angular-cuts/LAST-ANCHOR.txt
+ 27  27 =     115 cuts     notes/stopped-angular-cuts/ORBIT-BUDGET.txt
+ 28  28 =     121 cuts     notes/stopped-angular-cuts/HULL-COUNT.txt
+ 29  29 =     135 cuts     notes/stopped-angular-cuts/JOINT-FLUX.txt
+ 30  31 =     293 cuts     notes/stopped-angular-cuts/SUCCESSIVE.txt
+ 32  32 =     162 cuts     notes/stopped-angular-cuts/TWO-BLOCKS.txt
+ 33  33 =     172 cuts     notes/stopped-angular-cuts/INTERVAL-PRICE.txt
+ 34  34 =     180 cuts     notes/stopped-angular-cuts/BLOCK-TILT.txt
+ 35  39 =    1068 cuts     notes/stopped-angular-cuts/REFERENCE-CUT.txt
+ 40  44 =    1375 cuts     notes/stopped-angular-cuts/PROFILES.txt
+ 45  49 =    1720 cuts     notes/stopped-angular-cuts/FLUX.txt
+ 50  59 =    4605 cuts     notes/stopped-angular-cuts/JOINT.txt
+ 60  69 =    6435 cuts     notes/stopped-angular-cuts/PARTITION.txt
+ 70  79 =    8566 cuts     notes/stopped-angular-cuts/WEIGHTED.txt
+ 80  99 =   24712 cuts     notes/stopped-angular-cuts/COUPLED.txt
+100 149 =  120326 cuts     notes/stopped-angular-cuts/SHIFT.txt
+150 254 =  669050 review   notes/full-150-254-review/REVIEW.txt
+255 255 =    9910 west     notes/western-support-transfer/PROOF.txt
+256 257 =   20076 around   notes/punctured-donor-descent/PROOF.txt
+258 258 =   10144 square   notes/whole-258-native-join/PROOF.txt
+259 261 =   30936 bridge   notes/three-order-cubic-bridge/PROOF.txt
+262 262 =   10449 quantile notes/physical-quantile-descent/PROOF.txt
+263 263 =   10580 occupy   notes/hull-occupation-alternative/PROOF.txt
+264 271 =   87325 cuts     notes/block-256-271/PROOF.txt
+272 286 =  178196 cuts     notes/block-270-303/CAMPAIGN.txt
+287 292 =   76690 cuts     notes/block-270-303/JOINT-BLOCK.txt
+293 293 =   13133 cuts     notes/block-270-303/THREE-FAMILY.txt
+294 296 =   39829 cuts     notes/block-270-303/FINAL-RANK.txt
+297 303 =   96063 cuts     notes/block-270-303/RESULT.txt
+304 304 =   14072 cuts     notes/block-304-319/ORDER-304.txt
+305 319 =  222712 cuts     notes/block-304-319/RESULT.txt
+320 381 = 1163797 low      notes/pm-whole-orders-320-381/PROOF.txt
+382 413 =  770895 high     notes/pm-whole-orders-382-413/PROOF.txt
+414 418 =  131725 splice   notes/transfer-414-418/FIVE-ORDER-PROOF.txt
+419 449 =  889829 upper    REPRODUCING.md
+450   * =       - VG       A:Theorem-6
+END ORDERS
+
+BEGIN PINS
+base7    aa3019add27d6db5c43c2475dd3d8ffe8a6c2202
+front7   2cfe7e9a1621992c65bca155d694678528af23be
+east     47966a4a10b4781bb259a6681256ec0fe8ca6959
+fixed7   705daee038d51f9a5ad8473246e84533e5ae75b8
+cold8    14986983ad6ca863de269aadb4caa0fcc6f89cfe
+eight    08a47a90246b1fef8d111e5f0734766a47ae16b0
+map      f9024eb741c92303e5ca0a1d8c9168ef9acfc402
+winners  69d7b719546a218755acc52e6f6a9f48461bc03a
+cuts     32f9b506b534d22be28de7f23408995024ceec11
+review   6e40ef1c9f30151ceccd2b02c160c2e813cc0e69
+prior255 d766d9329b9c84c365084d8400d8535b4ad3d7d3
+west     d80412b4fc07a79677979fe762a16137a6a1166d
+around   dea3053221caa15f725e4b5c55406d13540f3f86
+square   48a24b2edf680b3e50ac65ccf907971d88e04c25
+pm2      c59dde5859ed090da60f8d254ad4c5fb48b82fc3
+bridge   2eff99069bdaca4a7223d6662e52f36e2a96086a
+quantile 8e96b66246dbd5cef7ee7c2ae9ea33bf3f169e25
+occupy   1ebf6a3478a19b04540ff1a54be478f509688777
+low      8ae6047a06850aabf5d7b85e0227147cbe61c1d2
+high     66330fb577671413a9cc6e527afa30199e67c9e7
+splice   215bb63c739af8fdff137fcd889afe5402605ef6
+upper    069a1cdd063908f88ad3eca1e21a8a6ff0264f9b
+END PINS
+
+2. Small orders and the infinite tail
+--------------------------------------
+One and two follow from the row sums and the real spectrum in these
+sizes. At three a nonreal pair x+/-iy has 1+2x=trace >= 0. Cutting the
+outer hull above at x>=-1/2 gives exactly Pi_3. See Perfect and Mirsky
+(1965), doi:10.1007/BF01313442. At four use Levick, Pereira and Kribs,
+Proc. AMS 143 (2015), 1951-1956, doi:10.1090/S0002-9939-2014-12412-9.
+
+Here is a short check of the exception. Use Mashreghi and Rivard
+(2007), doi:10.1080/03081080600899296, in VG Appendix B.1's labelling.
+At t=1/2 the rows of 2A are 02000, 00200, 10010, 10001, 00011.
+Each row and column sums to two. Expansion gives
+  4 det(zI-A) = (z-1) q(z),    q(z)=4z^4+2z^3+z^2-z-1.
+All decimals here are exact. Take c=-.2793+.7635i and r=.0005.
+Substitution gives |Re q(c)|+|Im q(c)|<.001, Im q'(c)<-5, |c|<1.
+The quadratic and cubic coefficients at c are 24c^2+6c+1 and 16c+2.
+On |w|=r the difference q(c+w)-q'(c)w has modulus less than
+  .001 + 31 r^2 + 18 r^3 + 4 r^4 < 5r.
+By Rouche there is a root x+iy with -.280<x<-.278 and y>.763.
+It violates the square and triangle sides y<=1+x, sqrt(3)y<=1-x.
+It also violates the pentagon side
+  sqrt(10+2 sqrt(5)) y <= (1+x)sqrt(5)+1-x:
+the left exceeds 3.804*.763 while the right is below .722*2.237+1.278
+(square 2.236 and 2.237 to bracket sqrt(5)). Pi_1 and Pi_2 are real.
+No full description of D_5 is needed.
+
+Use https://arxiv.org/html/2611.30905v2 Appendix B.3 and the ancillary
+order-six proof for D_6=Pi_4 union Pi_5 union Pi_6=U_6. Use Appendix A,
+Theorem 6 for every n>=450, not the hand bound 10^30 of Theorem 5.
+External computer-assisted inputs, NOT locally certified by this join.
+See https://arxiv.org/src/2611.30905v2/anc/README.txt and the separate
+small-orders/README.txt (verify450.py and verify_small_orders.py 6).
+
+3. Seven and eight are separate results, not consequences of nine
+------------------------------------------------------------------
+At base7 use REPRODUCING.md, especially "closing the western gap",
+"eastern completion campaign" and "joining the first eastern half-chord"
+with their predecessors. They supply [0,75.75] and [87.35,180] degrees,
+the eastern reduction to 51+12 primary/companion pairs and the first
+half of face 1. The driver experiments/order-seven-east-finish.py
+retains a separate list of earlier repairs. The catalogue reduction
+and those earlier repairs are premises, not proved by listing 63 IDs.
+
+For 55 pairs take the whole-east bank in fixed7, notes/wpb-verifier,
+replay_certs.py. For the other eight take primary 5 with companions
+866,867,890,891,928,1011,1048 and primary 6 with 901. Use front7,
+notes/seven-east-frontier/THEOREM.txt and verify.py, then GOAT simp's
+east note and its extension, refit and switch commands. The complete
+closed affine parameter joins are:
+
+  pentagon      0, 1/2, 9/16, 37/64, 19/32, 3/4, 7/8, 29/32, 1
+  heptagon      0, 1
+  square BACK   0, 1/2, 3/4, 13/16, 1
+
+The last square piece is [0,3/16] forwards (six plain proofs even
+reach 1/4). Face 2 meets the exact common endpoints of 1 and 3.
+The face joins do not use rounded switch angles. Whole-east 866 is
+allowed where listed. The switch packets use full row-winner trees
+for 867. In the east checkout use the CORRECTED verifier, not the
+9f22eea pin embedded in the historical driver. Run the following with
+no final argument, then with --square, then with --middle:
+
+  python -I -B -c "import sys; sys.path.insert(0,r'notes\block-256-271'); import verify_order7_pentagon_switch as v; v.VERIFIER='705daee038d51f9a5ad8473246e84533e5ae75b8'; v.main()"
+
+Small Boy reports re-verification of the bank and all three closures
+(453600,151200,332640 blocks) after fixing 53-bit re-rounding of
+interval endpoints: issue 3 comment 7435102008. This is NOT a new
+end-to-end replay of the original non-east and catalogue arguments.
+
+At eight take Small Boy's corrected written proof at eight, including
+the guard audits, and the original cold run at cold8 (receipt 58f80966,
+kernel lineage 5e4401aeda40742a1833c768fa2c248ff907f57d). Do not silently
+substitute the later receipt-enabled replay code. A strictly exterior
+mark gives a maximizing permutation for the active side. A cycle of
+length c must have a character j strictly inside its arc, equivalently
+mc < jk < (m+1)c for side (k,m). The 21 faces give 181 eligible
+face/type pairs out of 462. The contour proof, selection, switch and
+tree lemmas and the verified guards on the original mark are needed;
+matching just the number of types is not sufficient.
+
+At cold8 from the root, DIR must contain the actual joined inputs:
+
+  python -B notes\pm-uniform\replay.py 8 DIR --workers 12 --goatsimp notes\pm-uniform\evidence\goatsimp-f17 --json replay8.json
+
+The author's receipt in notes/pm-uniform/evidence/pm8-whole reports
+264/264 certificates, 56/56 families, 21/21 trees, failed=[], every
+face [0,1]. The last count includes the native face-17 projection
+join. The manifest describes 108162 members totalling 295226961 bytes;
+it does not supply those packets.
+The author reports holding the archive locally pending a hosting
+decision (issue 3 comments 7523472017, 7524073158, 7525433966).
+I found no full archive in the cited tree or release list. A fresh
+public-input replay requires approved access to that archive, matching
+EACH member size and SHA-256, plus the separate face-17 files. This
+is a concrete reproduction dependency, not an uncovered angular cell.
+
+4. Nine through 254
+---------------------
+Use all five ORDER-n.txt at winners WITH their proof versions, not
+just the working tree of one branch. At map the original map1215.py
+has 31 open incidences grouped into 23 targets. Desktop's three later
+inputs at cuts are FIXED-TAIL-PHASE, NEGATIVE-PHASE-13, SEVEN-NINE-COVER
+for (3,11),(2,13),(7,9) respectively. Use their whole sectors and
+PENTAGONS-13 for all of (5,9), not the 82/87 predecessor. In order
+9..13 the noninitial local/inherited counts are 9/4, 7/8, 10/10,
+9/13 and 9/19: 98 in all. These proofs do not use PM at a smaller
+order. In particular the two-wave mixed winners at nine and ten
+use the exclusions of three triangles FIRST, in the same dimension.
+
+The transfer condition for the stopped cuts is
+   M=d floor(N/d),   max(M,e)<=n<=N<d+e.
+Pi_M and Pi_e are available (also Pi_d when the initial count uses it).
+For an alleged exterior eigenvalue lambda, lambda!=1, so the column
+sums force the eigenvector entries to sum to zero. Thus zero is already
+in their hull. Pad the matrix by identity and the vector by zeros;
+this preserves the hull. Fix the added labels in every permutation
+and place them last even in ties. A prefix requiring positive last
+radius has height <=n. Forced positivity beyond n contradicts the padding;
+do not normalize a zero radius. Retain DESCENT's hypotheses AND each
+special guard. For the winner proofs check every required support
+instead. The grouping ceiling min(d+e,(floor(n/d)+1)d)-1 is not a
+mandatory applied order: at twelve (5,9) uses RINGS-9 at twelve.
+At nine use the actual (5,9) profiles, CLIPPED-9 with Pi_9 for (5,6),
+the corrected exponent j-k*T(j) and factor 81 of ORDER-9, and the
+actual pentagon proofs. Retain R2 for (6,7) at ten.
+
+At cuts use notes/stopped-angular-cuts and read down from 23. Order 22
+uses 64 from DESCENT plus 2+4+1+2+1 from two22, stride22, negative22,
+reverse22 and fifth22. At 21 down to 14 respectively the splits are
+54+15, 50+13, 45+14, 42+8, 34+13, 32+7, 25+10, 22+9. Use ORDER-21
+through ORDER-14 and their named predecessors; TWENTY's two direct
+checks are part of the 13, not of the 50. Include PREFIX-CYCLE section
+3's normalization of TWO-WINNERS, ORDER-17 section 2's guard543 for
+padded (9,10), EIGHT-NINE-15 section 2's guard824 dropping only the
+last fixed zero, and test896 rather than the failed guard894 index 0.
+Retain the SAME profile across conditional price tests. Partial runs
+at 18 contribute only their proved panels, not a whole interval.
+
+For 22..25 use the five drivers above then turn23, odd24 and odd25
+with their matching C++ files. See PAIR-REPLAY.md and ODD-BLOCKS.
+For 26..149 each listed note ends with its own paired files, range
+and receipt; use the full drivers, not the exploratory logs. Use
+ec4ee9e85d4df605691347b47336ab7186f09d84's reflected-orbit convention
+for 27 and 28 (2786 and 2927 accepted leaves). Keep PROFILES (3)'s
+-(R-1)V1 omitted-term correction, the corrected REFERENCE-CUT and
+PARTITION guards and PROOF section 4's reciprocal tilt throughout.
+See the directory README for replay, including checked C++ arithmetic.
+For 14..149 I checked composition, not all the underlying computations.
+
+At 150..254 review records the separate complete replay of low and high:
+105 first chords + 7455 low + 661490 high. Use its pinned base, extension,
+reciprocal-tilt repair 9abc073d and PREFIX D factor-of-four explanation.
+Run python -I -S -B notes\full-150-254-review\range_replay.py with
+argument high and separately low. This reuses the propagation kernels;
+it is not an independent second implementation.
+
+5. Upper blocks, in dependency order
+-------------------------------------
+At upper read the three standalone-*-419-449.txt files in
+experiments/pm-fixed-orders/descent-rank, the manifest and the
+"Standalone 419" section of REPRODUCING.md. Run replay_lower.py
+separately at 419..424 and replay.py at 425..449, not their defaults.
+Keep the first-rank, full-prefix leakage and 419 L8 corrections.
+The splice uses the parameterized implications at
+629815579fa390a065f5def87ebb742b5eaeeea0, NOT the 419 conclusion.
+Use its section 5: guard-prefix --self-test, the P8 scalar extension,
+localization and both guard-prefix and physical-splice for EACH n.
+At each of 414..418 there is one first chord, 95 small (d=2..17)
+and 300 medium (18..36) representatives; the large (d>=37) counts
+are 25687,25851,25947,26085,26175. The 981 small panels are not
+981 distinct sectors. Both packages pin VG v2 ancillary data.
+
+Preserve the two separate proofs linked by
+23feefa34488f616d80ec194d47ca2a0c1076ecc:notes/pm-range-320-413/RESULT.txt.
+Use low and high, each with its own REPLAY.txt and ZIP. Both cover the
+initial, western, d=3..7 and d>=8 sectors; 992 and 512 representatives
+respectively at d=3..7. The local replacement of the historical 450
+splice at high is NOT asserted at low. Keep the historical 256..413
+inputs where cited: 07b39748a9261c0f090e101eb01ae02e222eef74 (midblock),
+1d6ff3140cb2e03be714365263588d820647b227 (12..20),
+26c098028186eddbd57d37ee0748a4eaf825c872 (d>=21), with the exact
+450 inheritance atlas 74df572a573887ec9b79aa0441176c1cdfeec0c6
+ONLY on its proved subset. VG at 450 is available before this step.
+
+Indeed padding to m>n gives containment only in U_m on a proved ray.
+Every added polygon must be dominated there by affordable polygons.
+On a cone of width < pi, fixed-edge reciprocal radii are linear forms
+on unit directions. If one affordable edge pays both ends, linearity
+on their positive span pays the cone. Split at new polygon vertices.
+Do not substitute unrelated endpoint winners, or assume a transfer
+from an unresolved sector. Use the actual tests in the source proofs.
+
+At cuts, block-304-319/PROOF and RESULT join 305..319 and leave one
+western sector at 304. ORDER-304 adds it by joint-west.py, not by the
+old negative margin. Then read the five block-270-303 notes in decreasing
+order. Their actual-order western and low-sector checks plus guarded
+transfers pay all 21 d=2..8 identities per order down to 272. Use
+pilot.py join, the successive join-final commands, then join-campaign.py
+--complete. The five open identities of the latter at 270,271 are
+not counted there. Use block-256-271/PROOF sections 1..22, including
+close-267-266, and join.py --require-whole 264 265 266 267 268 269 270 271.
+This block tracks d=2..9, with d=1 and d>=10 supplied separately.
+
+Use bridge's sectors.jsonl in notes/block-256-271 (blob
+6c530533bc3e8e45c33ccbb6c01a2036be7a4720). Its 369 entries with
+proofs already include the added (263,7,257) and (262,7,257) at
+024c5e1ee4be2ea8559aba4a3d84116cfdc86e47. Its 63 remaining entries
+are accounted for as follows, never by the withdrawn cycle-band
+claim (sections 24,33; withdrawal 0d01f601567ce541aea325e61d3e5d10923518fc).
+
+* At 263 use the two cubics ae41defb, dcf1c29e and occupy's two
+  sixths, including only the proved suffix transfer from 264.
+  At 262 quantile proves (3,260),(6,257) on physical ranks and
+  transfers (3,262),(6,259) from 263. No clamp is a mass floor.
+* At 261..259 bridge uses those corrected 262 transfers, the
+  actual (261,3,259) hull split, 5faa3bd6's four fifths at 259
+  and PM(2)'s cubic centers. For the ten cubics at 256..260 join
+  the 112 accepted leaves in pm2 on [3/20,16/25] to both d=3
+  collars. This uses the cited native results, NOT the 91 refusals
+  or timeout. For regeneration distinguish the Git manifest from
+  the frozen archive (shelf 8dc5d3251a9245e92645a8c6, SHA-256
+  61712ec88f7090958e34af1db3a019d3f4c0e693702cad4ca018f16a6c6f17f1).
+* Use the preceding fifth, sixth and seventh proofs through
+  7605190851e26164a8fed4c77908bbae06e4e370 and
+  b062e35968e011c134e71c31de6aa84b58124f71. At around, 257 uses
+  258 only outside its open square plus whole 259; 256 can then
+  use 257. No circular premise. At square, (258,4,255) uses a
+  guarded left transfer from 259, six native leaves up to 3/4 and
+  the published right collar. This gives 432/432, not 431/432.
+* At 255 use prior255, notes/ordinary-255-west-reduction/PROOF.txt
+  (13 native leaves and joins: 9909/9910), then west for (2,255).
+  Both published-source replays passed, issue 3 comment 7523810391.
+
+For occupy, quantile, bridge, around, square, prior255 and west the
+command is python -I -B <corresponding proof directory>\check.py certificate
+at each named pin. Follow the individual proof instructions for
+prerequisite objects and upstream sector replays. An index join alone
+does not establish a matrix inequality.
+
+6. Scope of this check
+-----------------------
+From the repository root with Python >=3.10, assertions on and the
+Git histories above available locally (no checkout of other branches):
+
+  python -I -S -B notes\winner-prices\composition.py
+
+The check binds the two tables to the listed entry points and counts
+4616357 conjugate representatives at 9..449 including 441 first chords.
+It checks the polynomial and rational bounds at five, the eastern
+packet domains at seven and the receipt, manifest and eligibility
+census at eight. It checks all five winner ledgers against the files
+at winners, the 14..22 descent counts, 283 receipts and their eight
+aggregate hashes at 22..25, and the range counts and paired source
+hashes at 26..149. At 150..254 it recounts the two review blocks.
+Higher checks include the ten central unions, both campaign rosters,
+the two ZIP hashes and the five splice counts.
+
+These are selective checks of how the proofs fit together. They do
+not validate the prose, re-prove transfer inequalities, regenerate
+terminal digests, replay the separate archives or run the external
+software. There are 448 equality orders through 449 plus the explicit
+exception. The tail starts at the very next integer. What remains is
+proof and reproducibility review, not a further order deduced by
+extrapolating a cutoff.

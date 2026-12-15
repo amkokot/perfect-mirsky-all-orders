@@ -1,0 +1,77 @@
+Order 13 between the first seventh and eighth roots
+=====================================================
+
+Private ordinary PM proof candidate for (7,8). This gives
+24/28 at order 13, subject to independent review. The
+remaining intervals there are (2,13), (3,11), (5,9), (7,9).
+
+1. Apply the directed result first
+
+For 2 pi/8 < theta < 2 pi/7, outside the union, use
+FIRST-ROOT-RATIOS. Square the first six ratios .9770 and
+the seventh .9009 as base rows on the normalized squared
+radii. Use the first eight floors of DIRECTED-ONE-EXIT.
+That result gives a_9>.380. The earlier conditional
+calculation at order 13 is not needed here.
+
+Use SHIFT-BEFORE-SORTING as in FIRST-ROOT-RATIOS to retain
+the ceiling .609 on g_8. For the other proper heights
+9 through 12 the GAP-SLOPE rows are (.820,c) with c=.547,
+.520,.496,.481. Also include (.800,.609) at eight. All
+strides are one. Use extra1020 and check105. At full height
+use WEIGHTED-INTERPOLATION to assume a_13<=.790.
+
+2. Three support normals
+
+Put L=pi/7, M=3 pi/13, R=3 pi/8 and B=(L+R)/2. The sector
+lies strictly between 2 pi/13 and 4 pi/13, so all three
+exterior support inequalities hold. Start with three exact
+normal lists, rejecting a partition on the corresponding
+list if no length k in it has dist(b k,2 h Z)<k for
+(b,h)=(1,7),(3,13),(3,8) respectively. Use BOTH-NORMALS.
+
+For adaptive prices the aggregate direction is the argument
+of the sum of the individual directions weighted by their
+positive amplitudes times squared radii. All shifts from B
+are in [-.750,.800]. Each direction is positive and within
+1.4 of both outer normals. Total twists are below 48.
+For the aggregate direction use the following interior
+targets in the B frame
+
+          M through R      (.977418,.030074)
+          L through M      (.977891,.035410).
+
+Setup checks each target strictly below its two supporting
+lines. Positive linear combination therefore works throughout
+its indicated cone. Always include the first alternative.
+Omit the second only if the weighted sum of the sines of
+the offsets from M is certified nonnegative on the box.
+Outside the outer normals use the two original side tests
+of SHORTER-PROFILES, with parameters .449 and .393 since
+theta-L<=pi/7 and R-theta<=pi/8. Include the same rise
+alternatives and FINAL-BLOCK columns with kappa=2. The
+rounding, partition and dual checks are unchanged.
+
+3. Exact replay
+
+Use the preceding dependencies with assertions enabled.
+Run ratios1204.py and one1211.py as in DIRECTED-ONE-EXIT.
+For a_13 from .125 to .790 use python3 -I -B third1202.py i
+with i=1,...,6 on the intervals with successive endpoints
+
+   .125, .235, .345, .465, .570, .675, .790.
+
+For a_13 in [0,.125] use python3 -I -B third1207.py i
+
+   i=2     .345 <= a_9 <= .480
+   i=4     .480 <= a_9 <= .620
+   i=6     .620 <= a_9 <= 1.
+
+The first begins below the proved .380. Other indices have
+no credit here. In particular index zero of each program
+hit its search cap. The directed argument and these three
+subdivisions replace the open computations. records1212.json
+contains the nine execution records. See map1212.py for the
+remaining 24 highest-order tasks. The use of Pi_13 here does
+not justify descent to smaller orders. The earlier proofs
+there stand independently.

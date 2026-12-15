@@ -1,0 +1,248 @@
+Controlling radial loss over a whole interval of cuts
+======================================================
+
+Ordinary PM proof candidate for orders 45..49. Independent analytic
+review and separate implementation checks are requested. Use JOINT
+and its dependencies including corrected PROOF section 4 throughout.
+The refinements below are direct arguments on arbitrary witnesses.
+
+1. One quadratic inequality for any window
+------------------------------------------
+
+Fix a draw P and consecutive proper ranks l through h. Write B_i for
+the indicator of breaking cut i and x_i=g_i B_i, zero off the window.
+The missing-minus-incoming sum at i on this draw is r_i. Then
+
+ sum g_i r_i >= sum x_i^2 + sum x_i x_(i+1)
+              = (1/2) sum (x_i+x_(i+1))^2
+              >= 2 (sum x_i)^2/(h-l+2).                               (1)
+
+The square sum includes both endpoints with zero neighbors. Each broken
+cut pays its gap. When adjacent cuts both break, a jump skips the
+middle label in at least one direction, as in COUPLED (3). In one
+direction the farther incoming label pays an extra g_(i+1) at i.
+In the other direction the farther missing label pays an extra g_i at
+i+1. Either gives the same product after weighting. These extras can
+all be used at once. The two possible extras at one cut are on opposite
+sides of the cut, one in the missing and one in the incoming sum. They
+are additive even with a single crossing each way. This proves (1).
+
+For trial M>0, tangent minorization of the last quadratic and expectation
+give, with b_i=1-P_i,
+
+ sum g_i <= (h-l+2) M/2 + sum g_i (1+R_i/M-2 b_i).                      (2)
+
+The kernel takes the upper bound price=max G[1+B/M-2u]_+ over state
+bins, G the local gap cap, B the bound on R_i and u the break floor.
+The best lower bound on a_(h+1) from all windows ending at h is thus
+at least max(previous bound,z-M/2)-price-M/2, z the current floor at
+h. Starting with zero is safe. The vector debt runs this for 24
+positive prices. This argument also applies under any of the fixed
+conditional hypotheses below.
+
+2. Two tilts, and propagation from a large gap
+----------------------------------------------
+
+At proper cuts i<h, put j=h-i. In the notation of JOINT section 3,
+let Q be the reciprocal sum in any one block, k its length, z a
+floor, v a lower bound for dist(k alpha,Z). For a trial r<=1/2 set
+
+ x=(r-v)_+,     Y=sigma r^2,     V=2 pi^2/Q,
+
+with sigma the usual sinc estimate at y=2 pi r/(k z)<1 and
+2 pi^2 r^2<k z. The block angular loss is at least V(Y P-x^2)
+when the block maps to itself with probability at least P. Tilt
+only when necessary to reach distance r. In this lower bound V
+may be replaced by its lower bound even for a negative bracket,
+by nonnegativity of loss.
+
+For g_i>=l>0 use P>=1-R_i/l on the first i labels. Hence with
+a lower V0 and V0 Y<l,
+
+ R_i <= [i E - V0 (Y-x^2)]_+ / (1-V0 Y/l)                               (3)
+
+when Y>x^2. The code only applies this test where the first block
+already passed i z>=5.1. Use the best bound R from this and i E.
+Now tilt the enclosed j labels, with their own V,Y,x. The block
+loss is U_h-U_i<=j E+R-R_h. Put B=j E+R. The failure probability
+is at most R/l+R_h/g_h, so for positive g_h,
+
+ Y(1-R/l)-x^2 <= B/V+(Y/g_h-1/V) R_h <= B max(1/V,Y/g_h).
+
+Consequently if the left side exceeds B/V0, the gap g_h is at
+most B Y divided by that left side. The same cap holds for g_h=0.
+Within each bin [l,l+.005] of g_i take this cap plus the upper
+endpoint, clamped to the individual caps. The first bin starting
+at zero just uses both individual caps. Take the maximum over bins
+and add the intervening gap caps. This supplements JOINT (2).
+
+The second use of (3) is to condition on a large gap at a rank k.
+If g_k>G>pi^2/(2k), tilt to a half turn, use v as above and put
+D=2 pi^2 [sigma/4-(1/2-v)^2]_+. With L,Q for this prefix,
+
+ R_k <= [E L-D/Q]_+ G/(G-pi^2/(2k)).                                    (4)
+
+Indeed the charge lost through failure is at most pi^2 R_k/(2kG).
+For D=0 the ordinary untilted bound suffices. Bound the numerator
+by the WEIGHTED suffix scan. Carry the upper bound forward since
+R_(k+1)<=R_k+E a_(k+1). Every previous large gap also lowers the
+ceiling on each subsequent radius by its threshold. The carried
+bound starts at (start-1)E BEFORE adding the first increment.
+An exploratory initialization at zero skipped that cost and is
+excluded. Only the corrected kernel below is used.
+
+When 2d>N we can split on the two ranks d and e. In each of four
+branches take g_k<=G_k or g_k>G_k with G_k=C/k rounded upward,
+C=5.3 or 5.9, the same C for all four branches. A gap at the
+actual full order is assigned zero. In fact each visited rank
+already excludes a full order there before using its own gap.
+Ranks before start can always be ignored. Each large branch can
+discard state bins whose gap cap is too small, or close when a
+floor exceeds its ceiling. A discarded bin is assigned -1 as an
+upper bound on the empty set of histories, with other upper bounds
+retained if useful. Early contradictions can occur in a conditional
+pass too. They then exclude only its hypothesis. The code sets the
+last-rank output to N for a closed branch. Acceptance by splitting
+requires all four branches for a single C. Unsplit runs use no such
+hypothesis. As in JOINT, independent attempts may use different G
+for conditional descent, never smaller than 5/h. These auxiliary
+choices do not alter G_k or the set of histories being proved.
+
+3. Polygon and stopped-return refinements
+------------------------------------------
+
+In PROOF section 1 the exact chord loss at fractional position v
+is 2 s^2 v(1-v) sinc(sv) sinc(s(1-v))/cos(s(1-2v)), s=pi/k.
+Use the endpoint lower arguments for the two sinc factors with the
+quartic Taylor upper bound, and the maximum absolute argument for
+the cosine with the quadratic lower bound. This gives chordfactor
+for both available polygons, with k=M and k=e respectively.
+
+In PROOF section 3 write p=pi/h and b_i for the phase half-gaps,
+t_i=min(b_i,s), O=sum (b_i-s)_+, V>=sum (b_i-p)^2. The variance
+sum of t_i is at most V by contraction. Thus in the centered
+Cauchy estimate we may subtract O directly instead of O/m,
+since we center AFTER truncation. For s>p we have more precisely
+
+ sum (t_i-mean t)^2 <= V-2(s-p)O-2 O^2/h.
+
+Expand the squares and use sum (b_i-s)_+^2>=O^2/h. Split at
+four fifths of the computed upper bound for O. Below this use
+the smaller upper bound on O. Above it use the variance saving
+at that split point. Take the smaller resulting estimate.
+If w lower bounds sum a_i t_i/mu, then w+w^3/(3h^2) lower bounds
+sum a_i tan(t_i)/mu by Jensen. The trial s values now extend to .32.
+Finally every exiting radius is at most 1-g_h. With A=sec(s)-1,
+B=E(h-w0), D=b-E w1>0 in PROOF (3), we therefore have
+
+ g_h D <= (1-g_h) A B,    g_h <= A B/(D+A B).
+
+4. Recovering the cost of the omitted cycles
+---------------------------------------------
+
+Use the notation of SHIFT and PARTITION for an oriented unit-winding
+pair, with g=2 pi/h, a=4 sin^2(pi/h). Let t be the actual fraction
+off its single winding cycle when Y'<y, t<t0 as before. We improve
+the lower estimate for Tplus in this situation. Write p2 for the
+PARTITION two-turn bound and d=p2/2. Then
+
+ Tplus/a >= p2 + t (d-V1)_+^2/V1.                                      (5)
+
+Indeed apply the same supporting line with D=g d on the main cycle
+only. Its translated sum in units hg is 2-t. The dropped linear term
+costs 2 d t in units g^2. The saved quadratic term is at least
+d^2 t/U, where U=V_o/t is the mean squared radius off the main cycle.
+For this use the AM-GM inequality on the products of consecutive
+radii, then the harmonic mean inequality. The full quadratic
+penalty still has the PARTITION bound and every dropped L factor
+is at least one. On each omitted cycle the translated energy is at
+least a times its squared mass, by diagonalizing the cyclic shift.
+Its length is <h/2 so the nearest frequency to g is zero. Since
+a<=g^2 and the main energy is nonnegative, the resulting improvement
+in units a is at least t(U-2d+d^2/U). Minimize over U<=V1. The
+case t=0 uses the original bound. This proves (5).
+
+Use a grid ratio of 3.8 instead of 3.9 for the primed modes, verified
+in the guard. Use 1/2.8 and 3.13 for the corresponding coefficients.
+The signed area factor 1/1.4 remains valid since
+1/(2(1-1/3.8))<1/1.4. The four Fourier charges of SHIFT imply
+
+ Y' >= f(t) = t bb(t)/((1-t)^2+eps t).
+
+On each of the two halves of [t1,t0] this is bounded below by the
+smaller endpoint value. The numerator is concave and positive there
+and the denominator is positive convex. Use the far estimate
+2+(4-p2-lo*(d-V1)_+^2/V1)/min f on such a half with lower endpoint
+lo. This follows from T+Tplus=2 cos(g) E'+2a and (5). If the
+numerator is negative the original far coefficient >=2 suffices.
+Use the ordinary far estimate at Y'>=y. The indicator I in SHIFT
+now selects the unit-winding pairs with Y'<y AND t<t1. The floor
+for the complementary unit-winding Y' is the minimum of y and the
+two endpoint tests, used in cb. When t1=t0 the middle set is empty.
+
+For t<=t1 keep the factor a/a_1 in the third charge. Thus ct0
+can be taken as the larger of 1/bb(0) and
+((1-t1)^2+eps t1)/bb(t1), by the same endpoint argument. All other
+near-case charges use this improved t<=ct0 Y'. These estimates
+are uniform with eps fixed at the guard upper bound.
+
+5. Two improvements to the phase calculation
+---------------------------------------------
+
+In PREFIX D let W be a single coordinate of W_P on good draws,
+U=E_G xi_P W, w=|U|>=m, and let v be the ordinary complex variance
+of W. Put s=sqrt(1-b0^2)/b0. Then |U-E_G W|<=s sqrt(v).
+Expand the logarithm about the point Z on the ray of U of modulus
+max(w,rho). The weighted linear term is now real. Its imaginary part
+still vanishes, and log Z has the required argument. The summed
+weighted comparison with the original marks is valid because the
+lifted log ratios for each draw sum to zero in BOTH parts.
+
+If w<rho write l=rho-w. Since |W|>=rho and E_G|W-U|^2<=v/b0^2,
+
+ l(rho+w) <= v/b0^2+2w s sqrt(v).
+
+Consequently l/sqrt(v) <= offset, the positive root of
+x^2-s x-(rho-m)/((rho+m)b0^2)=0. For zero variance l is zero.
+Thus in every case E_G|W-Z|^2 <= v[1+(s+offset)^2]. Both endpoints
+of the log expansion have modulus at least rho and the same angle
+bound as before applies. The coefficient C in the phase estimate
+can therefore be taken as
+
+ Klog [1+(s+offset)^2]/(2 rho^2 b0).
+
+Finally separate the resolvent coefficients on J and on the rest.
+Put u=|M2| and use the good-pair coefficient b of SHIFT. Write
+
+ H=(zz-G/2)x,    C1=cb J/H,    L=(D+2V s_l)/H,    u0=(x-Gamma)/(zz x).
+
+The split and unsplit resolvents give u<=C1+L and u<=u0+L.
+Thus u^2<=u0 C1+(u+u0)L. Indeed multiply (u-L)_+<=min(C1,u0)
+by itself, or use u(u-L)<= (u0+L)(u-L) when u>=L.
+As in SHIFT, b<=G(x-Gamma) and s_l<=h Gamma/K. Hence b u0<=G x/zz
+and b(u+u0)<=G x(2+V1 n/(2 k0))/zz using the unsplit resolvent.
+Use F0=M G/(zz(zz-G/2)) on cb J and F=F0(2+V1 n/(2 k0)) on the
+other terms. At full rank with a full-only row use F0 for both as
+in SHIFT. The resulting S test uses F0 and A uses F. All uniform
+bounds are taken at the row lower ranks. In particular b0 and m
+increase in the favorable direction, and the offset decreases.
+
+6. Replay
+----------
+
+Run python3 -I -S -B flux.py with g++ on PATH. The two files work
+together. Assertions, the rational two-branch scalar checks, and
+undefined behavior checks are enabled. The five first chords, 355
+smaller-denominator and 1360 larger-denominator incidences give
+1720 conjugate representatives. The receipt format follows SHIFT.
+The joint result is ordinary PM only. No all-order conclusion is made.
+
+range 45 49
+guards 241 13 156843 280330
+flux.cpp fbfbd758951d6d7541371a60b5df4a73e9101d9c646113a1a2814af88cbef769
+flux.py 61990e6ec2015864ac7e6d4864677dfc39c80dcec619f8579f6f5631c1d28321
+upper incidences 1360
+365 2602 0 0 6e55442e75ff5330bfd2b5d38c0f292c82ddab0b680cd96bdb194572b2e464f9
+lower from 45
+355 4623 0 0 013f16129dff87fac637cde3c529f35305d8b1eaa2e0f5e82db7a6e4ecd64610
+complete 45 49

@@ -1,0 +1,133 @@
+A small tilt selects one winding
+================================
+
+Here is a second way to make a cheap preserving draw charge
+the breaking draws. The method is independent of the ambient
+order. We give constants for a prefix of size k=13 on a side
+joining the first two nontrivial roots. Reflect if needed.
+All radii are in units of the largest. Suppose
+
+ b=pi/13, g=2b, arg lambda=g+u, 0<=u<=.025,
+ Re(exp(-3ib) lambda) >= cos b,
+ a_13>=.910, a_13-a_14>=G, R<=R0.
+
+Here R is expected radial loss at cut 13. Two useful conclusions:
+
+   G        R0     improved upper bound on R
+  .250     .066              .015
+  .230     .056              .025
+
+An initial bound R<=13(1-|lambda|) always holds.
+
+1. Choose the supporting direction slightly inside the sector
+
+Put t=b-.01, f(v)=1-cos v, C=13 f(t)<.348, and mu the mean
+radius on the prefix. For each draw use the sum L of angular
+losses a_P(i) f(delta_i) over these rows, where delta_i is the
+principal error from the jump g+t. The row equations give
+
+ R + E L <= C mu + .0034.                                             (1)
+
+Indeed the additional loss per unit radius over f(t) is at most
+sin(.01) sin(u)/cos(b-u) by the facet inequality. Use
+13(.01)(.025)/.97<.0034. The break probability P satisfies
+P<=R/G<=.264.
+
+Take a minimizing preserving draw in the support. Its loss L0
+satisfies L0-C mu <= [.0034+(.348-G)P]/(1-P)<.043
+by inserting R0/G in each case.
+In particular L0<.391, so all absolute errors are below 1 since
+.91 f(1)>.418. The errors sum to -13t modulo 2 pi. The sum of
+absolute values is <3.5 by Cauchy and f(v)>=.458 v^2 on this interval.
+Their mean s must therefore be -t or b+.01.
+
+Writing x^2=sum(delta_i-s)^2, Taylor expansion gives
+
+ L0 >= 13 mu f(s) - B x + A x^2,
+
+where B=.09 sqrt(13) |sin s|/2 by the variance bound and
+A=.91 [1/2-(1+2|s|+3s^2)/24], as in ODD-BLOCKS. In the
+second case A>.38 and B<.041. But
+13 mu [f(b+.01)-f(t)]>.056, excluding it by completing the
+square. Thus s=-t and
+
+ L0 >= C mu + d(x),    d(x)=.39 x^2-.038 x.                          (2)
+
+This gives x<.39. These comparisons use 3.14159<pi<3.14160
+and sine and cosine series through degree 12 with next-term error.
+
+2. A circular order at no combinatorial cost
+
+All the actual lifted jumps are g+e_i with e_i=delta_i+t,
+sum e_i=0, sum e_i^2=x^2. Every jump is positive because
+x<.39<g. They sum to 2 pi. Each cycle of the permutation
+must consume a positive integral multiple of 2 pi, so there
+is a single cycle and its successive steps give the actual
+spacings. Index the marks in this order.
+
+On a single exit the other twelve rows stay. For a row at i
+the first forward mark is at g+e_i and the second at
+2g+e_i+e_(i+1). Its absolute error from g+t, capped at t,
+is at least
+
+ t - max(0, e_i, -e_i-e_(i+1)-.02).
+
+Indeed if this is positive the target lies between the two
+marks and their distances from it are at least the displayed
+quantity, since g=2t+.02. This also handles a fixed row. Let j and l
+count the selected positive single and double terms respectively. Thus
+j+l<=12. Their sum has the form c.e-.02 l. The coefficients
+sum to j-2l. Their squared norm is at most j+4l since a negative
+incidence can occur at most twice at a given mark, a positive
+one only once and cancellation only helps. Subtract their mean.
+The remaining squared norm is at most
+
+ j+4l-(j-2l)^2/13 <= 27.25,
+
+and is at most 20.31 when l<=3. Indeed putting u=j-2l gives
+u+6l-u^2/13, maximal at the smaller of 6.5 and 12-3l.
+Thus the sum of capped distances is at least the smaller of
+
+ 2.772-4.51 x,   2.852-5.23 x,
+
+using 12t>2.772 and the extra .08 if l>=4. Both are positive.
+Since f(t)/t^2>.497 and the internal arriving radii are >=.91,
+the loss is at least J, the smaller of .0376 times their squares.
+
+3. Combine the two prices without counting the radial flux twice
+
+Let p1,p2 be the probabilities of exactly one and at least two
+exits. Thus G p1+2G p2<=R. By (1),(2),
+
+ .0034 >= d+R-p1(.348+d-J)-p2(.348+d).
+
+For fixed R, put r=R/G. The right side is bounded below by
+the least of the following three expressions:
+
+ (1-r)d+r(G-.348+.0376 (a-c x)^2)  for the two pairs (a,c) above,
+ (1-r/2)d+r(G-.174).
+
+Indeed spend the radial budget on the type giving greatest
+saving per unit loss. Each expression is affine in r for fixed
+x, so use the two endpoints for R between the proposed new
+bound and R0. Lower bounds on the minima over x are
+
+ G      R       first     second    multiple
+ .250   .015    .005      .005      .0036
+ .250   .066    .006      .007      .019
+ .230   .025    .007      .007      .005
+ .230   .056    .007      .0039     .012
+
+For verification, in the first two columns put
+ A=.39(1-r)+.0376 r c^2, B=.038(1-r)+.0752 r a c.
+The minimum is r(G-.348+.0376 a^2)-B^2/(4 A).
+In the last column use d>=-.038^2/1.56. All values exceed
+.0034, contradicting (1).
+
+In the (12,13) interval with parameter w>=2/5 the reflected
+argument is 2 pi/13+2 pi(1-w)/156, giving the required range.
+Exteriority to the polygon ensures the facet inequality. The
+implementation checks the three remaining conditions on the
+particular path. The estimate changes only the bound on carried
+radial loss. It never asserts that the minimizing draw itself
+has the selected eigenvalue.

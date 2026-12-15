@@ -1,0 +1,175 @@
+Ordered support maps and a necessary switch
+=============================================
+
+Private structural deduction. This supplies candidate
+orderings without a small-distortion hypothesis. It is
+independent of the price solver. It uses only one
+eigenvector and gives necessary conditions, not PM or
+an eigenvalue-preserving replacement.
+
+1. Shortest cycles
+
+Let x be a complex right eigenvector of a row stochastic
+matrix with eigenvalue lambda. At angle psi use
+
+    N(z)=Re(exp(-i psi) z),       N(lambda)>c>0.
+
+Draw an arrow from a nonzero mark x_i to x_j when
+
+                 N(conj(x_i) x_j)>c |x_i|^2.
+
+Every such row has an arrow. One can work in a subset
+instead whenever each of its rows has an arrow staying
+inside. For example this holds on a positive top prefix
+whose next radius is at most c times its smallest radius.
+
+Take a shortest directed cycle on that set. Restricted
+to the cycle, every chosen successor is the unique
+maximizer in the direction arg(x_i)+psi. Indeed no other
+vertex on it can even beat the threshold, since the new
+edge and the return along the cycle would be shorter.
+The statement includes loops. For length h>=2 the marks
+are distinct exposed points of their own hull. They also
+lie on distinct rays. Two on one ray would require two
+different unique maximizers for the same direction.
+
+Here is the useful order property. Lift an input argument
+to t in R, and the argument of a maximizing output to u
+such that |u-t-psi|<pi/2. This is possible since the
+winning support is positive. For distinct inputs t<t'
+the outputs satisfy u<=u'. For t'-t>=pi this follows
+from the widths. Otherwise, if u>u', both outputs make
+positive projections throughout the interval, and
+
+     cos(u-s-psi)/cos(u'-s-psi)
+
+is strictly increasing with s from t to t', by the log
+derivative. Multiplying by the fixed radius ratio gives
+a contradiction to maximization at the two ends. This
+proof also works with ties and requires no origin or
+convex-position assumption on the initial set.
+
+On the cycle the lifted output order is strict and
+commutes with addition of a turn. In the increasing
+periodic list of arguments, a strictly increasing
+bijection of the indices is just a shift by an integer p.
+Hence gcd(p,h)=1, and the average lifted increment is
+2 pi p/h. The original arrows in angular labeling are
+all j to j+p, even if the original order of labels is
+unknown. Multiplying the h inequalities and using log
+cosine concavity gives
+
+                  cos(2 pi p/h-psi)>c.                          (1)
+
+The mean difference is in (-pi/2,pi/2), fixing the lift.
+At support psi=b pi/H with c=cos(pi/H), every possible
+cycle must therefore pass the primitive test
+
+                  |2 H p-b h| < h,     gcd(p,h)=1.
+
+If the set is closed only in the sense that it has
+one internal winner per row, the same proof applies to
+the graph restricted to it. None of these cycles is
+asserted to be a permutation in a decomposition.
+
+2. A stronger condition when the direction moves
+
+Use a fixed active set S. For each direction take actual
+maximizers over S, not arbitrary winning arrows. Work on
+distinct input rays, keeping the outermost radius per ray
+and identifying duplicate marks. This does not change any
+positive maximum. Suppose over a closed interval of psi
+the maximum is positive on every such row. Break ties
+consistently, for example use the rightmost lifted
+maximizer. The resulting map is nondecreasing on the
+lifted ordered list and commutes with addition of a turn.
+
+Each periodic orbit has a coprime rotation p/h by the
+same proof. All periodic orbits of one such map have
+the same rotation. Indeed lift two starts to within
+one turn, in increasing order. Their iterates stay in
+that order within one turn. Divide displacement by the
+number of iterates and take the limit. The limit exists
+by eventual periodicity. The rotation is nondecreasing
+in psi, since the same cosine-ratio argument orders the
+outputs as psi increases, and pointwise ordered monotone
+maps have ordered iterates.
+
+Changes occur at finitely many angles, since distinct
+points tie at isolated directions. At a positive jump
+take a cycle of each limiting map, with rotations p/h
+on the left and q/k on the right. At the jump both are
+maximizing cycles on exactly the same marks. They must
+share a ray. Otherwise choose the indicated outputs on
+both cycles and any consistent maximizing choices on the
+remaining rays. The resulting map would have two rotation
+numbers. Moreover at some common ray they have different
+successors, since otherwise following the common ray
+would give the same cycle. The two outputs are on a
+common exposed face perpendicular to that input direction
+plus psi. At least h+k-|S| rays are shared as well.
+
+One quantitative improvement is that at least h q-k p
+shared rays have differing successors. To see it, lift
+the left cycle to arguments a_i and the right cycle to
+b_j in traversal order, extended by a_(i+h)=a_i+2 pi p,
+b_(j+k)=b_j+2 pi q. Sum over 0<=i<h and 0<=j<k the
+differences
+
+ ceil((b_(j+1)-a_(i+1))/(2 pi)) - ceil((b_j-a_i)/(2 pi)).
+
+The sum is h q-k p by periodic extension. At distinct
+input rays the summand cannot be positive, by translating
+the right input by a whole number of turns to lie just
+below the left and applying the order property. At equal
+rays a positive contribution is at most one by the
+output widths, and requires different outputs. Each
+shared ray occurs only once among these index pairs.
+
+3. Application between first roots
+
+Suppose 2 pi/(d+1)<arg lambda<2 pi/d with the two
+exterior support inequalities of FIRST-ROOT-RATIOS.
+Take H=d or 2d, d>=5, L=2 pi/d-pi/H and R=3 pi/(d+1).
+Use the entire set of nonzero marks. Throughout [L,R]
+the maximum divided by the departing modulus (for unit
+scoring directions) is at least N(lambda)>0 by the row
+equation and positive interpolation of supports.
+
+At L all rotations exceed 1/d-1/H and are strictly
+below 1/d. For H=d, a positive fraction below 1/d
+has denominator at least d+1. The same holds for H=2d.
+In either case if the order n<=2d, the numerator is one.
+Thus rotation at L is at most 1/(d+1). At R it is strictly
+above 1/(d+1). These conclusions use (1) with strict
+endpoint inequalities, and persist for the adjacent
+one-sided maps by finiteness. A positive jump is mandatory
+in the interior. This remains true for a positive prefix
+if the ratio of next to last active modulus is at most
+min(cos(pi/H),cos(pi/(d+1))), since the interior projection
+is at least this minimum.
+
+The selected cycles consist of actual exposed marks of
+the active hull when taken to one side of the jump. At
+the jump take the same two cycles by continuity. If a
+cycle has length h, mean increment mu=2 pi p/h and
+increments t_i in its chosen lift, the stronger estimate
+
+  sum (t_i-mu)^2 <= 2 h log(cos(mu-psi)/N(lambda))
+
+follows by the second derivative of log cosine and the
+row equations, multiplying around the cycle. This version
+uses the full set, or a prefix for which the maximum on
+that set still reaches the required projection. Thus
+both distortion budgets apply to the same exposed face.
+
+4. What is missing
+
+The cycles can differ greatly from a uniform assignment.
+Overlap and the common support line do not force a
+permutation preserving the eigenvector. The opportunity
+is to test the two sets of inequalities on a shared
+quadratic price, with the tied row giving an equality.
+Even for a single cycle longer than d+1 the first
+numerical search at d=5,6 did not supply the required
+prices. No mathematical obstruction follows from that.

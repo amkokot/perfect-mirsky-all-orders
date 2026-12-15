@@ -1,0 +1,153 @@
+GOAT | A third supporting line for (5,6) at nine
+================================================
+14 December 2026. Computer-assisted ordinary PM proof candidate.
+
+No eigenvalue lambda of a real doubly stochastic matrix B of
+order nine satisfies all three strict excesses
+
+   Re(exp(-i psi) lambda)>cos(pi/m),
+   (psi/pi,m)=(1/5,5), (1/2,6), (1/3,9).
+
+This covers turns 1/6 to 1/5: the endpoints are covered root
+rays, and in the open interval all three excesses are necessary
+for exteriority. In particular the interval is inside (1/9,2/9),
+the two adjacent ninth roots about normal pi/3. This uses Pi_9
+at the actual order, NOT the Pi_10 hypothesis in TEN.txt.
+
+1. Quadrilateral and selector
+-----------------------------
+
+The Farey determinant is one and 6+5>9. Every cycle eigenvalue
+is on the inner side of the endpoint chord, hence so is the
+numerical range of B by Birkhoff and normality of permutations.
+The first two excesses therefore bound lambda by the triangle
+with endpoint roots a,c and vertex v at the intersection of
+the 5- and 6-lines (RINGS-9.txt, section 1). The 9-excess is
+>.038 at a,c and <-.004 at v. Thus clipping to its closed
+positive half-plane gives exactly the convex hull of
+
+   a, intersection(9,6), intersection(5,9), c.
+
+Call this list Z. Both new crossings are interior to the
+corresponding edges. The 9-excess is NOT deduced from the
+original triangle.
+
+Select on the 9- and 6-lines, not the 5- and 6-lines:
+
+   u=.90 exp(-i pi/3)+.10 exp(-i pi/2),
+   C=.90 cos(pi/9)+.10 cos(pi/6).
+
+For the centered eigenvector x some forward permutation P in a
+Birkhoff law for B has C||x||^2-Re(u x^* P x)<0. In successor
+order a cycle of length h costs g(h,k)=C-Re(u exp(2 pi i k/h))
+on the squared modulus of each unitary Fourier coefficient w_k,
+as in PENTAGONS-9.txt section 1. The exact sign ledger gives
+only (5,1), (6,1), (7,1), (8,1) and (9,2) negative. All other
+costs are positive. There is just one profitable cycle; its
+profitable coefficient w is nonzero.
+
+Keep all modes on the named cycles. On the other labels lower
+bound the cost by the given scalar times squared mass; call
+the resulting total F. Then F<0. Counting all integer partitions
+with a profitable cycle, the complete inventory is:
+
+   retained    other labels      fee    partitions    rows
+      5        parts <=3         .39        4           8
+      5+4      none               -         1          12
+      6        parts <=2         .48        2          10
+      6+3      none               -         1          10
+      7        parts <=2         .48        2          12
+      8        singleton         .48        1          14
+      9        none               -         1          10
+                                           12          76
+
+The verifier checks each discarded mode, in particular the
+singleton rate >.48 and the first triple mode >.39.
+
+2. Projected defects and phase disks
+-------------------------------------
+
+Apply the projected comparison in PENTAGONS-9 section 2 with
+the following profitable cycle, frequency, normal and shifts:
+
+     h   k   psi/pi   r  s
+     5   1    1/5     1  0
+     6   1    1/2     1  2
+     7   1    3/7     1  2
+     8   1    3/8     1  2
+     9   2    1/3     1  5
+
+For h=7,8 the extra support follows from Z: the computed
+excess over cos(pi/h) exceeds .021 at every vertex. For the
+other h it is assumed. Project the active marks onto their
+k-mode Y. Their actual score against B is
+Re(exp(-i psi) lambda)|w|^2, strictly exceeding the common
+score cos(pi/h)|w|^2 of the two shifts. Solve the two shift
+equations by differences (s-r is a unit). An improving
+permutation then has a negative defect: either a wrong shift
+or an outside arrival paired with a missing active column.
+This permutation need not be P. Rotate to row zero; test all
+h-2 wrong shifts and, unless h=9, all h missing columns.
+The scalar tails are interchangeable; a retained square or
+triple can be independently rotated to the cited arrival.
+
+Only 5+4 and 9 need a split. Use the defect test with the cap
+|p|^2-l_0^2|w|^2<=0 for ratios at most the first listed cut
+l_0. Otherwise use consecutive closed bands [l,r]:
+
+   5+4   p=first square mode      .525, .605, .70, .82, .94
+     9   p=first nine-cycle mode  .32, .45, .59, .75
+
+Larger ratios contradict F<0 because
+g(5,1)+.94^2 g(4,1)>.003 and g(9,2)+.75^2 g(9,1)>.0006.
+For 5+4 independent rotations multiply p/w by every twentieth
+root. At 9 both modes belong to the SAME cycle, but the
+frequency difference 1-2 is a unit mod 9: its single rotation
+gives all ninth roots on the ratio. Hence |arg(p/w)|<=eps
+after relabeling, with eps=pi/20 or pi/9 respectively. Include
+just F and the nonpositive form
+
+   |p|^2+lr |w|^2-(l+r) Re(conj(w)p)/cos(eps).
+
+It is bounded above by (|p|-l|w|)(|p|-r|w|). No receiving row
+or outside column is fixed on these disks.
+
+3. Prices and exact replay
+---------------------------
+
+Use PENTAGONS-9 section 1 (BALANCE-10 section 1) on x=Xv,
+X=[I_8;-1^t]. Each row adds separate nonnegative combinations
+of its forms to the 81 edge and FOUR corner comparisons. Strict
+positivity makes the unadjusted comparisons positive on v.
+Averaging with B and a convex representation of lambda on Z
+cancels all row and column prices and contradicts Bx=lambda x.
+No such representation needs to be unique.
+
+From the tree root, with standard-library Python 3.10 or later:
+
+    python -I -S -B notes/winner-prices/clipped9.py
+
+Inputs: clipped9.json, rings.py, balance.py, verify.py.
+Expect 12 winning partitions, 76 rows / 6,460 strict checks;
+a k-form row has 1296+85k integers. Optional untrusted search
+from here: python -B fit.py --pentagons9 6 NEW_OUTPUT.json.
+
+Use the rational bounds of PENTAGONS-9 section 4. Here even
+the new crossing determinants exceed .40, so with phase errors
+<10^-21 the quotient errors remain <10^-18. This suffices for
+the clipping and extra support tests. The selector sign checks
+allow twice 10^-22 for the two weighted cosine differences.
+The disks now have cos(eps)>.93, l+r<=1.76 and lr<.78. With
+h<=9 the same <10^-15 entry bounds on costs, defects and
+disks apply. No corner is summed with another in any test.
+With at most three forms the total entry error, including
+rounding at 10^-12, is <2*10^-8. Thus in dimension eight the
+subtracted 10^-5 identity reserve covers the operator error.
+All leading minors are checked by Gaussian-integer elimination.
+
+Numerical history, not evidence: Pi_9 alone left unpaid
+singleton arrivals at six and seven, and the two original
+supports did not give a common regime for six and 5+4 in the
+tested splits. Extrapolating the projected score broke the
+shift-gap condition and was discarded. The mixed selector
+introduces a profitable nine-cycle, handled above instead.

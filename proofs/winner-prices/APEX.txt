@@ -1,0 +1,322 @@
+GOAT | One angle for a whole Farey interval
+===========================================
+15 December 2026. Ordinary Perfect--Mirsky, issue 3, claim 7723394831.
+Research proof for review. Use A1--A3 and B of PM-FROM-40.md in
+notes/stopped-angular-cuts at 0bdcfc0953a61464d492d0b83e1157a2e6f17018
+(called T). We use just ONE rectangle of the chord lemma B1.
+
+Theorem. In the notation of PAPER section 2, an exterior witness is
+impossible in every block with
+
+                  N >= 194,    d >= 25.
+
+Here N is the TRUE last order; this includes all actual orders >=194
+with d>=25. For N=194..449 the same test works from d=17. More
+generally it removes 59,029 of the 69,263 genuine 40..449 groups from
+the native finite calculation. These finite statements use the integer
+replay in section 3. For N>=450, d>=25 the proof in sections 1,2,4
+needs only three explicit functions, with 5+5+6 trapezoids in all.
+
+Idea. The radial loss is bounded by a tent. Both the distance to an
+integer turn and the product of the distances to the two neighboring
+integers are concave on the same interval. Compare each with the
+SAME tent. Thus one rational angle controls both the admission and
+the price of a tilt, even at ranks with zero mismatch at one endpoint.
+For large orders add these prices by congruence class, not by angle.
+
+1. Hull and chord
+-----------------
+Write lambda=r exp(2 pi i alpha). With d<e coprime, put
+
+  alpha=p/d+t/(de),  pe=-1 mod d,  0<t<1,
+  M=d floor(n/d),    a=min(M,e),   N=a+d-1,   D=de(M+e).
+
+The original order n satisfies max(M,e)<=n<=N. Pad a putative witness
+Bx=lambda x to N with fixed zeros. Sort the moduli a_i of the marks,
+1=a_1>=...>=a_N; the unindexed a is an integer polygon size.
+We use only Pi_M and Pi_e until a_h>0 has been proved. Only then may
+we use exteriority to Pi_h: h cannot exceed n. In particular the test
+is valid even BEFORE a clip at the end of a block.
+
+Suppose d>=3 and a>=60. By A1, dropping factors at most one and using
+2 pi^2/(1-pi^2/7200)<19.8,
+
+ E=1-r <= 19.8 min(t/(Mde),(1-t)/(de^2)) = u(t) E_*,
+ E_*=19.8/D,   t_*=M/(M+e),   u(t)=min(t/t_*,(1-t)/(1-t_*)).   (1)
+
+There are at least k marks of radius at least H, where
+
+ H=1-22/a^2-12/(da),     k=ceil(.99 Me(M+e)/(M^2+Me+e^2)).
+
+One may increase k to ceil(.98 d(M+e)/(M+2e-d)) if larger and d>=30.
+In particular k>=ceil(.66a). Here and below ceilings round UP.
+
+Indeed apply the vertex count pi/arctan(tau) of A2. In the forward
+return through angle 2 pi t/e, (1), Bernoulli and the sine bound in A2
+give
+
+ tau <= (pi/.99) [min(1/M,(1-t)/(et))+t/e]
+     <= (pi/.99) [1/M+M/(e(M+e))] <= pi/(.66a).
+
+The bracket increases to t_* and then decreases. For the last step
+multiply by a: the result is 1+x^2/(1+x) if x=M/e<=1, and x+1/(1+x)
+if x=e/M<=1, both <=3/2. This corrects the intermediate bound in T,
+C1: with m=M/d, q=e/d the maximum there is 1/m+m/[q(m+q)], NOT
+1/m+1/(m+q) when m>q. For example at (450,200,251) it is 323401/326802
+instead of 1051/1302. The final .66 count survives.
+
+For the reflected return at e-d, the angle lies between 2 pi/e and
+2 pi/d. Using (e-d)E_* gives the bound (pi/.98)[1/d+(e-d)/(d(M+e))].
+For both estimates, the coefficient multiplying pi is enlarged by
+at most
+
+       [19.8/(2 pi^2)] / [(1-b)(1-(2 pi/m)^2/6)],
+
+with (m,b)=(60,9.9/3600) or (30,19.8/3600) respectively, since
+dE_* or (e-d)E_* is at most b. These factors are <1/.99 and <1/.98.
+For height use the forward estimate alone. A2 bounds vertex loss by
+(d-1)E_*+max(N tau^2/(2d),2 pi^2/e^2). Multiply by a^2 to get at most
+9.9+12(1+a/d), proving the stated H.
+
+For h>=k use the following conditions, all in the original scale:
+
+    S=mean a_i^2 >= .8,   Z=S mean a_i^(-2) <= 1.105,
+    h a_h^2 >= 33,                         (i<=h).             (2)
+
+Then h cannot be full and
+
+                    Delta_h=a_h^2-a_{h+1}^2 < 12.5/h.         (3)
+
+Indeed in B1 take V=1/S<=1.25 and h rho^2=h a_h^2/S>=33.
+By A3, d|1-lambda|>=5 and d|1-lambda^2|>=3.8 (use d>=3, e>=60,
+r>=1-19.8/21600). Thus L_chord<=7.92/a<=.132 and one may take
+z=.095 e(M+e)>=684 with h/z<.176. From h>=40 and V<=1.4 we get
+f<=.343 h/z^2<.01, F<=.35 h/z^2. Hence
+
+ K <= 10+22(.105)+6.9(.132)^2+.61(.35)(.176)^2 < 12.5.
+
+Scale the squared drop back by S<=1. This is the ordinary table,
+not an interpolation or a use of the second table.
+
+For a hand check of the single B5 entry (V_*,Z_*,R)=(1.25,1.105,33),
+substitute y=.059, t_0=.205, t_1=.10 in B5, using pi<=3.1416,
+s_1=s_*=.0952 as upper bounds. The following are outward bounds:
+
+  Z_* L_0(2s_1/Z_*)<1.108, p_2>3.583, required t_0<.20493,
+  epsilon<.01434, beta(t_0)>.184, d_* /(1-t_0)^3<29.
+
+The two values of t beta(t)-y((1-t)^2+epsilon t) at t_0,t_1 exceed
+.00028 and .00076 respectively. At t_1, beta>.486, C_e<2.878,
+m_0>.736, C_m<1.518, P<.182. The far coefficient is <9.068 and
+the other four are <1.34, 3.23, 4.64, .90 in displayed order.
+The absorption coefficient k of B3 is <.0963, so k C_T<.874.
+These are direct rational substitutions, not requirements on the
+other rectangles. The argument of B2--B5 is still an input.
+
+2. One winding calculation
+---------------------------
+Write L=sum a_i, Q=sum 1/a_i on the prefix and nu=dist(h alpha,Z).
+For constant weights let C(y) be the minimum angular cost of y turns
+as in A3. If (2) holds, pi/(Q a_h)<=pi/33<.096. Thus for 0<=y<=1/2,
+
+     C(y)<=2 pi^2 y^2/Q,    C'(y)>=.998 (4 pi^2)y/Q.
+
+Use the common tangent of A3: the minimizing angles are arcsines
+with arguments at most .096, and 1-.096^2/(6(1-.096^2))>.998.
+The prefix reciprocal product satisfies
+
+    LQ/h^2-1 <= (Z-1)/4 :
+
+sum over pairs, using x^2+x^(-2)-2=(x+1/x-2)(x+1/x+2).
+Consequently A=E LQ/(.998 times 2 pi^2) <= u(t) 1.032 h^2/D.
+
+If A<nu(1-nu), tilt toward a half turn by x turns, with
+nu(nu+2x)>A and 0<=x<=1/2-nu. The difference C(nu+x)-C(x)
+exceeds EL. By (W) of A3 a preserved draw alone would cost too
+much, so the gap g_h=a_h-a_{h+1} is at most EL+C(x). Decrease x
+to (A/nu-nu)_+/2, using zero directly if possible. This subtraction
+BEFORE bounding the two costs avoids a spurious error near nu=0.
+
+Set q=hp mod d in [0,d), v(t)=q/d+ht/(de). Then v stays in [0,1]:
+(d-q)e=h mod d and h<d+e imply (d-q)e>=h. It is strictly inside at
+interior t. Both nu=min(v,1-v) and nu(1-nu)=v(1-v) are concave and
+nonnegative. Each therefore dominates u(t) times its value at t_*,
+by taking the two chords to the endpoints. Calculate just
+
+    W^- = qe(M+e)+hM,    W^+ = D-W^-,    W=min(W^-,W^+),
+    nu_0 = min(qe,(d-q)e-h)/(de).
+
+Here nu(t_*)=W/D and nu>=nu_0. The rule for ALL t is now
+
+    if W(D-W)>1.032 h^2 D,                                     (4)
+       g_h <= G_h := h E_* + (4.94/h)(1.032 h^2/W-nu_0)_+^2.   (5)
+
+Indeed (4) implies A<nu(1-nu), and A/nu<=1.032 h^2/W. Use
+Q>=h and pi^2/2<4.94. This is not an assumption that the loss or
+the ratio in the actual problem is worst at the chosen angle.
+
+To certify (2) it suffices to propose decreasing positive floors b_i
+and check
+
+ h b_h^2>=33 for h>=k,    mean b_i^2>=.8,
+ [1+mean Phi(1-b_i^2)/(2c)]^2<=1.105,    c=.85,
+ Phi(u)=max((1-c)^2,(1-u-c)^2/(1-u)).                         (6)
+
+The means here are over all N. Each bounds the corresponding prefix
+in the required direction since Phi is increasing (weakly) and convex
+on [0,1). For the last test,
+
+  sqrt(Z) <= mean(a_i^2+c^2/a_i^2)/(2c).
+
+Maximize the convex function x+c^2/x on [b_i^2,1] at an endpoint.
+This gives (6). There is no assumption about a future actual mark:
+given floors through h, apply the prefix bounds, then (3) and, when
+available, (5) to prove the next floor. At N, (3) excludes full rank.
+
+3. The finite calculation
+--------------------------
+Start with b_1=...=b_k=H. For each proper rank take
+
+      b_{h+1} = max(sqrt(b_h^2-12.5/h), b_h-G_h),               (7)
+
+omitting the second term unless (4) holds. Stop without credit on
+failure of the rank test in (6); otherwise the radical is positive.
+This is a single scalar pass, not an angular partition or a search
+over conditional probabilities.
+
+In apex.py the unit for radii is 1/S_0 with S_0=10^10. Round H down,
+each of the two terms of G_h up, subtract the ceiling of 12.5/h in
+squared units before the integer square root, and round Phi up in
+squared units. Every admission, rank and moment comparison is exact
+on these conservative values. No tolerance, solver or saved price
+table is used. On the genuine groups of roots.layer(40,450):
+
+  result / first failed requirement    groups     incidences
+  succeeds                              59029       2729171
+  d>=3, a>=60                            2630         30730
+  rank mass                              4961         28837
+  mean square                             582         29225
+  reciprocal product                     2061         23771
+
+Of the successes 25,322 are splits and 33,707 are changes of
+multiple. They include 128 clipped blocks. The 10,234 residual
+groups are still assigned to T. For d>=17 the last failure is
+(N,d,e)=(193,97,98): the proposed mean square is between .79814
+and .79815, below .8. This is not a counterexample.
+
+4. Unbounded orders by congruence classes
+-----------------------------------------
+Take N>=450, d>=25, k=ceil(.66a). Put delta=d/a<=1, so a>=225,
+and write y=h/a. We use the very same (3)--(5) but bound the sum
+without generating any sector or enumerating individual ranks.
+
+The extra charge J_h=(Delta_h-2hE_*)_+ is at most 12.5/h. Also
+
+  J_h <= 10.6 h^3/W^2  if W>1.07 h^2,  and
+  J_h <= 14.5 h^3/W^2  always.                                  (8)
+
+For the first line (4) holds. If W/D<=.03 use 1.032/1.07<.97;
+otherwise use 1.032 h^2/D <= 1.032(1/d+3/a)/2 < .03(.97).
+Now Delta_h<=2g_h and 9.88(1.032)^2<10.6. In the other case
+12.5(1.07)^2<14.5 gives the second line.
+
+One layer of residues. Select at most one rank per q, each with
+.66<=h/a<=Y<=2. The sum of a J_h is at most
+
+                  0                         Y<.66
+       P(Y) =     10.6 Y + 14.7 Y^3        .66<=Y<.93
+                  27 + 5.4 Y^3             .93<=Y<1.5
+                  44 + 3.1 Y^3             1.5<=Y<=2.           (9)
+
+Here is a proof allowing DIFFERENT ranks within the layer. With
+l=d-q we have
+
+   W^- >= a^2(2q+y),   W^+ = l e^2+(le-h)M >= a^2(2l-y).
+
+First consider q=0 and l=1. Up to y=.93 both use the first line
+of (8), giving 10.6y and 10.6y^3/(2-y)^2 respectively. Thereafter
+bound each by 12.5/.93, which dominates the earlier values too.
+
+The remaining denominators are paired as 2j+y and 2j+2-y, j>=1.
+Use the sum of reciprocal squares to dominate their maximum. Each
+term times y^3 is increasing, so y may be replaced by Y. The sum
+of the bare reciprocal squares is convex and symmetric about 1,
+hence at most its value pi^2/12-1/4<.575 at 0. On [.66,1.5]
+use its value at 1.5, at most
+
+              .575-5/16+4/49+4/25 < .505
+
+by separating the first pair. Up to 1.5 all these ranks qualify
+for the first line of (8), since min(2+y,4-y)>1.07y^2. This
+proves the middle lines of (9), using 10.6(.505+1/1.07^2)<14.7.
+
+Beyond 1.5 charge q=1 and l=2 at most 12.5/1.5 each; this also
+dominates their earlier bounds. For j>=2 the only possible failure
+of the first line of (8) is from 6-y (l=3). Use 14.5 instead of
+10.6 on just this summand. The tail coefficient is at most
+10.6(.575-5/16)+3.9/16<3.1. This proves (9).
+
+Summation. At rank i put s=i/(N+1), y=i/a=(1+delta)s. Reading
+earlier cuts backwards, occurrences of each residue are separated
+by d. Its (j+1)-st occurrence thus has position at most y-j delta.
+Apply (9) once to each layer. Including the starting loss and
+sum_{k<=h<i} 2hE_* <= E_*(i^2-k^2)_+, we get
+
+  1-a_i^2 <= [(44 delta+24)/a+9.9(y^2-.66^2)_+]/d
+                   + (1/a) sum_{j>=0} P(y-j delta).            (10)
+
+This bound assumes (2) only at earlier cuts from k. It also holds
+at i<=k, since 1-H^2<=2(1-H).
+
+Three upper functions U(s) for (10). For delta<=1/12 use
+(v,b)=(1/12,25). For 1/12<delta<=.35 take (.35,34), since
+d>450/13. Thus delta<=v, d>=b and 1/a<=w=(1+v)/450. Set
+
+ U(s) = [w(44v+24)+9.9(s^2-.66^2)_+ + integral_0^s P(t)dt]/b
+           + w[P((1+v)s)+P(s)+9.9(2+v)s^2].                   (11)
+
+Indeed the first two prices use y<=s(1+v) and y-delta<=s.
+The remaining sum times delta is at most the integral, by the
+increasing P and y-j delta<=s-(j-1)delta. For the base charge
+expand y^2=s^2+delta(2+delta)s^2.
+
+For .35<delta<=1 only two layers can occur, since y-2 delta<.66.
+Take
+
+ U(s) = .003 + [P(2s)+P(1.35s-.35)+9.9(4s^2-.66^2)_+]/225.     (12)
+
+Here y-delta<=1.35s-.35. The initial loss is <=136(27/7)/450^2.
+For the base use (1+delta)^3/delta<=8 (maximum at an endpoint)
+and (1+delta)/delta>=2, with N+1>=450.
+
+Now propose b_i^2=1-U(i/(N+1)). Each U is increasing. For either
+f=U or f=Phi(U), the mean on these N points is at most 451/450
+times the integral on [0,1], by integrating to the RIGHT of each
+point. On each piece U is convex, as is Phi(U). Cut [0,1] only
+where a price argument crosses .66, .93 or 1.5. Apply the trapezoid
+upper bound on each piece with its own one-sided endpoint values.
+In (11) first bound the integral of P to each node by trapezoids on
+the same partition. Thus the following rounded strict upper bounds
+are reproducible just by adding rational numbers:
+
+ delta            pieces   U(1)    1/(1-mean U)   (1+mean Phi(U)/1.7)^2
+ (0,1/12]            5     .700       1.152                1.104
+ (1/12,.35]          5     .652       1.172                1.100
+ (.35,1]             6     .610       1.245                1.097
+
+Since .66(225)(.30)>33, all of (6) holds. Starting with H, (10)
+therefore proves the floors inductively, giving the contradiction
+at full rank. Neither C nor D of T is used in this theorem.
+
+Replay from the research tree (standard library, Python 3.10+):
+
+    python -I -S -B notes/winner-prices/apex.py --tail
+    python -I -S -B notes/winner-prices/apex.py
+    python -I -S -B notes/winner-prices/apex.py --emit residual
+
+The first checks constants and the three functions. The second
+also proves the finite arithmetic and checks the stated threshold.
+The third emits the remaining N d e triples; --emit apex prints
+their complement in the 69,263. No native kernel is run. The
+original A and B lemmas and all other inputs specified in PAPER
+retain their own proof and review obligations.

@@ -1,0 +1,156 @@
+Move both ends before sorting the two winning permutations
+===========================================================
+
+Private ordinary PM research. The following improves the
+proper-prefix test of WEIGHTED-INTERPOLATION. It uses actual
+lower bounds on the ordered radii. Its six applications below
+are gap ceilings. None by itself proves an order.
+
+1. Keep the interpolation coordinate
+
+Use INTERPOLATION sections 1 and 2, its symbols and all of its
+preconditions. In particular b=pi/h, s=sin b, c=cos b, z>0 is
+the floor, t_i=b+d_i=asin(K/a_i), sum a_i sin d_i=0. Let R
+bound the width of the d_i. It bounds their absolute values.
+Write Y>=sum a_i d_i^2. The two winning draws have signs
+sigma=-1,+1 and the SAME interpolation coordinate x in [-1,1].
+They preserve the prefix under the stated gap condition.
+Write e=sigma v-b as there, and use primes for arrivals.
+In each draw let
+
+  f=e-d'-sigma x d,     C=c+s R/3.
+
+Then
+
+ sum a'_i f_i^2 <= Y [ (1+sigma x) C/J - z(1-x^2) ].             (1)
+
+Here J>0 is the Taylor remainder coefficient of INTERPOLATION.
+Indeed the mixture of the two squared remainders is exactly
+f_i^2+(1-x^2)d_i^2. The linear term gives the budget
+(1+sigma x) K sum d_i before division by J. We have
+
+ K sum d_i = sum a_i [c d_i sin d_i + s(d_i cos d_i-sin d_i)]
+           <= C sum a_i d_i^2.
+
+Use the centering identity, and integrate -u sin u to bound
+the second expression in parentheses by |d_i|^3/3 in absolute
+value. Also sum a'_i d_i^2>=z sum a_i d_i^2 since a_i<=1.
+This proves (1), whose bracket is nonnegative here since
+C/J>=2z (also clear from J<=1/2 and c>=z for the six rows).
+Summing without the subtracted terms gives the safe norm
+bound sqrt(2 C Y/(z J)) for tightening the Taylor cap.
+The code recomputes J five times, always using the preceding
+valid cap.
+
+2. A shift that cancels the departure error
+
+Retain the original angular lifts for both draws. Replace
+each mark argument phi_i by phi_i+x d_i, periodically on
+the line. The oriented error on each edge becomes
+
+   e + sigma x(d'-d) = f + (1+sigma x)d'.                       (2)
+
+The total lift is unchanged by the telescoping correction.
+There is no need to reduce the corrected errors to principal
+values. Reverse edges in the negative class as before. In
+each class sort the shifted configuration, using LOCAL-GRID
+section 2. Thus for the centered offsets w* of the shifted
+order from the uniform grid, D_m w* is a doubly stochastic
+average of the errors (2), where m=-r,r+1 for the negative
+and positive classes on side r.
+
+The indexing can be chosen so w*-w has range at most |x| R.
+Indeed interpolate continuously from zero shift on the
+periodic line. Track sorted ranks through crossings. Between
+crossings each order statistic moves at a speed in the
+interval spanned by the x d_i. This gives the claim after
+integration and centering. There are finitely many crossings
+per period after separating coincident tracks, with ties
+handled by continuity. The stride after sorting is unchanged
+since the sum of lifted edge increments in each draw is
+unchanged. This argument permits changes of cyclic order,
+including crossings at the seam.
+
+For a centered target vector v, choose two centered coefficient
+rows B_sigma and put u=v-sum D_m^T B_sigma. For floors
+l_1>=...>=l_h=z on the sorted radii, set
+
+  N(B)^2 = sum_i b_i^2/l_i,    b_i = |B| in INCREASING order,
+  T_sigma = sqrt(Y [(1+sigma x) C/J - z(1-x^2)]).
+
+By weighted Cauchy and rearrangement, the cost of the f
+term in each row is at most T_sigma N(B_sigma). This holds
+for any permutation of the errors, hence also for the sorted
+average. The contribution from d' costs at most its width
+times half the coefficient one-norm, by centering. Thus
+|v.w| is bounded by
+
+  7 ||u||_1 + sum_sigma T_sigma N(B_sigma)
+   + R/2 [ |x| ||v||_1 + sum_sigma (1+sigma x)||B_sigma||_1 ].   (3)
+
+Here the first term uses the oscillation at most 2 pi of
+the centered grid offsets for any ordered configuration.
+We can also omit the shift, retaining the same f estimates
+but replacing the last bracket by
+
+       (1+|x|) sum_sigma ||B_sigma||_1.
+
+The shorter bound can be chosen separately for every target
+and for each interval of x. Neither sorting operation
+changes the witness used in the final assignment bound,
+which concerns w in the ORIGINAL order.
+
+3. Incorporating all the floors
+
+At fixed mean mu the vector consisting of a prefix of ones,
+one intermediate value and the remaining prescribed floors
+majorizes every possible profile. Indeed its first j entries
+have the maximal sum min(j,h mu-sum_(k>j) l_k). It therefore
+maximizes V=mu^2 sum 1/a_i-h mu. Between successive corners
+of this path, V is convex since each mu^2/a_i is a quadratic
+perspective. Use the larger endpoint value. Then use
+WEIGHTED-INTERPOLATION (1) with the upper mean in the
+denominator for Y and also for the width R.
+
+If D bounds |w_i|, the centering rotation has absolute value
+at most
+
+ H=[(h-sum l_i)D+h D^3/6]/[(sum l_i)cos D].
+
+Indeed sum w_i=0. Replace the weights in sum a_i sin w_i by
+one and bound the discrepancy by D sum(1-a_i). The cosine
+denominator is bounded below as stated, and arctangent on
+the positive axis is bounded above by its argument. Use
+W=D+H and the remaining assignment and proper-prefix checks
+of WEIGHTED-INTERPOLATION unchanged.
+
+4. Replay and scope
+
+Run python3 -I -B shift1063.py with bridge51.py, assertions
+enabled. All six rows passed. For a violation of the specified
+side take the following initial floors and gap ceilings, all
+in thousandths. Each line is a separate implication.
+
+ h   r   floors                                             gap
+11   3   1000 977 955 932 911 890 870 850 827 710 710       475
+11   3   1000 977 955 932 911 890 870 850 827 720 720       446
+ 9   3   1000 980 960 940 920 900 795 730 730               553
+ 9   1   1000 977 955 933 910 765 765 765 765               543
+ 8   1   1000 976 952 928 904 780 780 780                   609
+ 7   1   1000 976 952 928 904 780 780                       694
+
+Use the height-seven justification of THREE-SEVENS-13.
+The coefficient proposals are rounded, centered and checked
+by their actual rational residuals. Use 800 intervals of
+width 1/400 for x. The quadratic inside (1) is convex, hence
+its maximum is attained at an endpoint. All costs in (3)
+are rounded outward at scale M=10^7. The code rounds Y C/J
+up and z Y down, uses exact integer square roots rounded
+outward, and takes the cheaper certificate on each rectangle
+before maximizing. The NumPy int64 budgets are bounded by
+3 times 400^2 M in absolute value. Each root is below 2 M,
+each rate at most 2 M and each stored coefficient at most
+60 M. Even twelve products at 120 M^2 fit int64. The larger
+square-root intermediate uses Python integers. Other Taylor
+and square-root bounds are those in bridge51. This proof
+and the implementation still need independent review.

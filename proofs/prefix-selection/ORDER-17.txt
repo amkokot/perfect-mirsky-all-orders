@@ -1,0 +1,82 @@
+Order 17 and a correction to descent
+======================================
+
+Private computer-assisted candidate for ordinary PM. Subject
+to review, D_17=U_17. Here is the full chamber accounting.
+
+  34  from ORDER-18 and DESCENT
+   7  SEVEN-17
+   2  ARC-SCORE
+   2  MISSING-MASS
+   1  RANK-PRICES (9,10)
+   1  this note (9,11)
+
+This counts 47 noninitial chambers. The initial interval,
+reflections, endpoints and real segment are treated as before.
+Reverse inclusion follows by circulants with identity padding.
+
+1. Last intervals of (9,11)
+
+Use SEVEN-17, ANGLE-EXIT and check487.py. The 214 indices
+left by wing312 are reduced to 55 after pair400, upper421,
+lower422 and middle429. Each remaining index i represents
+the entire closed interval [i,i+1]/1024. The remaining set
+is 431 through 485 inclusive.
+
+wide431 uses the proof of middle429, with more subdivision
+nodes and a different choice of which gap band to split.
+The Python driver checks closed intervals with numerators
+
+   [431+4i, min(435+4i,488)]      0<=i<15
+
+over 1024. The driver passes BOTH endpoints to the kernel,
+including for the shorter last interval. All 15 pass. In
+particular this is an interval cover, not interpolation
+between samples. Check the original prerequisites and run
+
+  python3 -I -B check105.py wide431.py
+  python3 -I -S -B wide431.py i 15
+  python3 -I -B check487.py
+  python3 -I -B check542.py
+
+on each indicated shard i for the second command. As always,
+the accounting scripts check coverage and recorded driver
+hashes. They do not prove the lemmas or replace independent
+replay. The chamber transfers down to order 11 by DESCENT.
+The angular and flux tests in ANGLE-EXIT use no polygon
+above the original order of a padded witness.
+
+2. Correction to RANK-PRICES section 4
+
+The last descent sentence there needs an additional argument.
+The full order-17 proof stands. In a padded witness the last
+radius is zero, but guard484 uses Pi_17 in its lowest range
+too. Positivity on that prefix cannot be assumed. The fix is
+guard543.py. Run it with python3 -I -B.
+
+For orders 10 through 16 pad with fixed labels, sorting the
+last added label last even in ties. Keep the two endpoint
+polygons Pi_9 and Pi_10. In the B-frame of RANK-PRICES the
+point (.982672,.109556) is strictly inside both supporting
+half-planes of interest. The two comparisons are checked by
+the guard. Every price direction lies between the normals,
+so its projection of the putative eigenvalue strictly exceeds
+the projection of this point. Use it for every target.
+
+The new last coordinate is fixed on each draw. Hence no
+long block ends at 17, and the final run of short blocks
+includes that singleton. Compression of short runs remains
+valid. The guard checks exactly the same radius floors and
+gap ceilings as guard484 with X_17=0. Only this one profile
+guard can be reached on a padded witness, since guard462 and
+the higher ranges require positive last radius. No Pi_17
+is used by the new guard. This proves the claimed transfer
+without extrapolating the old projection comparison.
+
+The project now has a proposed ordinary PM proof through the
+order-17 cutoff, conditional on the earlier higher-order
+packets and their own review. At order 16 there are 32
+inherited and three direct chambers (WINNING-MODE and TWO-16)
+through this checkpoint. The remaining direct pairs are
+(3,14), (5,12), (6,11), (7,10). No claim about unrestricted
+HJL follows from this partial range.

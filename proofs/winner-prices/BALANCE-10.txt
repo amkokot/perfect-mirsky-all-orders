@@ -1,0 +1,181 @@
+GOAT | A discounted edge and a neutral disk: (2,9) at order ten
+================================================================
+14 December 2026. Computer-assisted proof candidate for ordinary PM.
+Based on f9024eb741c92303e5ca0a1d8c9168ef9acfc402 and the 10-7 row of
+PROOF.txt (1530c0a57740e15a20f77bba8c0de22f2181b978).
+
+Claim. No doubly stochastic matrix B of order ten has an eigenvalue
+lambda satisfying BOTH
+
+  Re(exp(-iL) lambda)>c,     -Re lambda>D,                         (1)
+  L=pi-pi/10,  c=cos(pi/10),  s=sin(pi/10),  D=cos(pi/9).
+
+This covers the entire open upper Farey sector between 4/9 and 1/2
+outside Pi_10 and Pi_9: on those rays the two radial boundary edges
+have just these normals and support values. Reflect for the lower
+half. No radius profile, transfer, or assumption about an optimizing
+matrix is needed. Pi_10 is essential; this does NOT cover (2,9) at 9.
+
+1. Setup and the price test
+---------------------------
+
+Use forward lookup, (Px)_i=x_{P(i)}. The chord from exp(8 pi i/9)
+to -1 supports every permutation numerical range: its endpoints are
+consecutive roots among orders <=10 (Farey determinant one and
+denominator sum 11). Diagonalize the cycles, then average using
+Birkhoff. Consequently (1) confines lambda to the closed triangle Z
+with corners
+
+    -D+i sin(pi/9),    -D+i (1-D)c/s,    -1.                     (2)
+
+Write the nonzero eigenvector as x=Xy with X the nine-row identity
+followed by a row of minus ones. Indeed lambda is not 1 and column
+sums give centering. Set
+
+    F = c ||x||^2 - Re(exp(-iL) x*P x).
+
+Some permutation P has F<0 by the first projection. By the cycle
+costs in PROOF.txt, the profitable mode must have k/j in (2/5,1/2).
+The possible cycle lists are 9+1, 7+2+1, 7+3 and 7+1+1+1.
+The last two are excluded by 10-7 in that proof, checked again here.
+Relabel in cycle order. In each remaining case sections 2 and 3
+force ONE of a short list of forms R to be nonpositive.
+
+Here is a general exclusion test. Regard F and R as Hermitian matrices
+in y, and write Her for Hermitian part. Take an arbitrary complex
+matrix W with rows W_i, Hermitian row and column prices A_i and C_j,
+and for EACH of the following comparisons add a separately chosen
+nonnegative linear combination of F and R. Require that the results
+are positive definite:
+
+   A_i+C_j-Her(W_i* X_j)                          all i,j
+   Her(z W* X)-sum_i (A_i+C_i)                   all z in Z.       (3)
+
+For F<0, R<=0, even the unaugmented forms are strictly positive
+on y. Average the first line with B_ij and the second with any
+barycentric weights for lambda. All prices cancel, by the two sets
+of unit sums. What remains is Re((Wy)* (lambda x-Bx))=0, impossible.
+The score W is NOT forced to be cyclic after conditioning on R.
+This argument also works with any finite number of nonpositive forms.
+It uses one and the same x on all edges. P need not act by lambda.
+
+2. The endpoint 9+1: one discounted edge suffices
+-------------------------------------------------
+
+Use indices 0,...,8 modulo nine and 9 for the fixed label. Put
+
+   S_ij=Re(conj(x_i) x_j),   G=D ||x||^2 + sum_i S_{i,P(i)}.
+
+G>=0 since the smallest real part on P is -D. Solve for symmetric
+potentials on the odd ring:
+
+   a_i=(1/2) sum_{k=0}^8 (-1)^k S_{i+k,i+k+1},     a_9=S_99/2.
+
+Thus a_i+a_{P(i)}=S_{i,P(i)} on every label. In particular
+2 sum a_i = G-D ||x||^2. Use R_ij=S_ij-a_i-a_j+G/10. Exactly
+
+       sum_{ij} B_ij R_ij = (Re lambda + D) ||x||^2 < 0.          (4)
+
+The column sums are needed. An adjacent edge in either direction,
+or the loop on 9, has R_ij=G/10>=0. Some other edge has R_ij<0.
+By symmetry of this form in i,j and cyclic relabeling, check only
+R_0j for j=0,2,3,4,9. No reflection of the winning orientation or
+assumption of a unique defect. Five strict price rows pass (3).
+
+3. The 7+2+1 winner: cover just one complex ratio
+-------------------------------------------------
+
+Take the seven labels 0,...,6, the pair 7,8 and singleton 9. Define
+unitary Fourier coefficients
+
+    b=sum_{j=0}^6 exp(-2 pi i 3j/7) x_j / sqrt(7),
+    p=(x_7-x_8)/sqrt(2).
+
+The first is the unique profitable mode (so b is nonzero), the
+second is neutral. The first costs at least -.040 and all modes
+except these two cost at least .22, including the constant modes
+of the pair and singleton (2c). Thus
+
+    ||x||^2 < (1+.040/.22) |b|^2 + |p|^2.                        (5)
+
+For the other bound note B is a real Euclidean contraction by
+Birkhoff, so I-B^t B is positive semidefinite. Hence
+
+    |1-lambda^2| |x^t x| <= (1-|lambda|^2) ||x||^2.
+
+Indeed bound the absolute bilinear form by its Hermitian version,
+using the real square root. Also |1-lambda^2|^2=(1-|lambda|^2)^2+
+4(Im lambda)^2, 1-|lambda|^2<=2(1+Re lambda), and Im lambda>
+(1+Re lambda)c/s. It follows that |x^t x|<=s ||x||^2. Rotating
+so p is real and projecting Re x on the real pair character gives
+2|p|^2 <= ||x||^2+|x^t x|. Together with (5) and s<.31, this gives
+
+    |p/b|^2 < (1+.040/.22) 1.31/.69 < 1.60^2.                   (6)
+
+Cycle rotations give every seventh-root phase on b, independently
+of negating p by swapping the pair. Hence arrange arg(p/b) within
+pi/14 of zero; at p=0 use any such angle. Partition |p/b| at
+
+    0, .30, .43, .54, .66, .83, 1.60.
+
+Use center theta=0 and half width eps=pi/14 on the first and last
+intervals. On EACH of the four others take both theta=+/-pi/28
+with eps=pi/28. All intervals are closed. On [l,r] with the given
+angle restriction use
+
+   R=|p|^2+l r |b|^2-(l+r)/cos(eps) Re(conj(b) exp(-i theta) p).
+
+This is <= (|p|-l|b|)(|p|-r|b|)<=0. Thus ten disks suffice and
+all ten pass (3). In particular (6) did not divide by a zero cost
+or assume circularity of the eigenvector.
+
+4. Replay and arithmetic
+------------------------
+
+From the tree root, Python 3.10 or later, standard library only:
+
+    python -I -S -B notes/winner-prices/balance.py
+
+Expected: 5 defects, 10 disks, 1545 strict checks plus 10-7.
+The only imported local code is verify.py; use the adjacent prices.json
+and edge10.json. The latter stores one list per case, signed integers
+in units of 10^-8 with decoded magnitudes at most 10^6. Read W by rows
+(real, imaginary); then all A, then all C (upper triangle row order,
+real diagonal, real and imaginary off diagonal). Finally read the
+nonnegative F,R coefficients for each edge in row order then for the
+three corners in (2). The sums, costs and covers are reconstructed.
+
+The phase bounds and leading determinant check of PROOF.txt section 5
+apply. In detail, use absolute complex error <10^-21 per unit phase
+and <10^-24 for inverse square roots by integer square root. X is
+exact with entries of magnitude <=1. F and G have entry errors
+<3*10^-20; the S and a forms are exact. Corner errors are <10^-19
+by s>.30. For a disk the b,p and rotated p rows have entries bounded
+by 8 and errors <3*10^-20 by the defining sums. The coefficient
+(l+r)/cos(eps) is <4 with error <10^-19 since cos(eps)>.9. Expanding
+the three products gives entry error <10^-16 in R. The decoded prices
+are exact. Allowing two multipliers <=10^6 and ten complex W entries
+of modulus <=2*10^6 against a corner, errors are <3*10^-10 per entry,
+including rounding each component to units of 10^-12. The operator
+error is at most nine times this, below the subtracted 10^-5 diagonal
+reserve. Gaussian-integer elimination checks strict positive leading
+minors of every reserved matrix.
+
+Optional, untrusted proposal search from this directory, with NumPy
+and SciPy: python -B fit.py NEW_OUTPUT.json. A first-order least-squares
+search on the negative eigenvalues of the shifted price matrices is
+enough; convergence is NOT a proof criterion. The published verifier
+needs no optimizer, regeneration or agreement of floating-point data.
+
+Controls: 600 direct form comparisons including independently solved
+odd potentials, and a separate floating-point reconstruction of all
+1545 inequalities agreed (diagnostics only). Negative multipliers,
+missing or trailing entries, excessive magnitude, erased R weights,
+swapped half-disks, wrong corner, zero scores and -O were refused.
+Earlier linear-score caps, the first single-defect nonperiodic search
+and the pair-jump condition alone did not close this problem. Enumerating
+two whole winning permutations was informative but unnecessary here.
+
+On the f9024eb7 map this changes only (10,2,9), from 8/15 to 9/15
+at ten, 31 to 30 open incidences and 23 to 22 highest direct tasks.
+This is not a whole order, a review of other sectors or an HJL proof.

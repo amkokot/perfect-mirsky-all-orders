@@ -1,0 +1,102 @@
+Signed prices in a partial assignment
+=====================================
+
+Private ordinary PM proof candidate for checking. Under
+the (5,9) conditions of SHIFTED-STRIDE, a_9>=z implies
+a_10>x at every ambient order, in thousandths.
+
+ z   765 780 800 825 850 875 900 935 960
+ x   500 530 552 585 620 645 665 710 740
+
+In particular the column at .850 removes original grid
+1221 boxes 46,90,110,186,206. The order-13 residual is
+78,98,158,162,182,210,214,246,254,294 before any new
+projection or phase work. The (5,9) sector is open.
+
+1. Leave a sign on the missing coefficient
+
+Use TILT-TIE throughout with p=-2. The only changes are
+bounds on the breaking draw at a tie. Use the same N,X,
+y,t,K and the same shifted arguments q. First treat one
+missing arrival. On the other eight internal arrivals,
+choose lifts with principal actual errors w_i. The virtual
+errors for corrected arrivals are w_i+d'_i for the very
+same lifts. Apply the convex inversion swaps of SORTED
+to these virtual errors between the two periodic subsets.
+The resulting increasing lift has jump errors equal to
+a doubly stochastic average of the original eight virtual
+errors. This uses period eight on both lists, with a full
+turn after eight retained positions. Swaps at the seam
+act on a pair of error values within the period in exactly
+the same way. Equal angles can be treated by continuity.
+The corrected errors need not start principal.
+
+In PARTIAL-ASSIGNMENT (2), put the missing source last.
+The high rows form a suffix of length j. For j other
+than one use the usual bound of TILT-TIE, minimizing just
+over these j. For j=1 give the seven low rows prices
+-g_i and the high row +g_8, all g_i nonnegative. Let
+
+     G=sum g_i,   m=max g_i,   g2=sum g_i^2.
+
+The signed score in the increasing lift is at least
+
+     Rg=G t + 2y g_8 - W(C) N,
+
+with row C given by the same coefficient rule as in
+PARTIAL-ASSIGNMENT, now scaling each source contribution
+by its g_i. Indeed low arrivals are no higher than the
+stride-p arrival and the high arrival is at least one
+index further. The centered path bound uses the PRESERVING
+draw as in TILT-TIE. Pull the signed prices back through
+the averaging matrix. The resulting prices c_i on the
+original virtual errors are in [-m,m], sum to 2g_8-G
+and have sum of squares at most g2.
+
+Extend the c_i to the missing column by zero. The cost
+of returning from virtual to actual errors is at most
+
+    sum c_i d'_i <= (9m-G+2g_8)(T-t).                         (1)
+
+Indeed sum d_i>=0 since K sum d_i is the sum of
+
+ a_i [cos(t) d_i sin d_i + sin(t)(d_i cos d_i-sin d_i)],
+
+nonnegative for |d_i|<=.52, t<=pi/9 using
+|d cos d-sin d|<=|d|^3/3. Add m to every coefficient
+including the missing one, then bound d_i<=T-t. This is
+why the signs help even if destinations get rearranged.
+
+Also sum c_i^2/a'_i <= Qg=g2+m^2(Q-8), where Q bounds
+the retained reciprocal sum. Thus the original Cauchy
+cost sqrt(Qg Y0) is available too. Take J1 to be Rg
+minus the cheaper cost, clipped below at zero. Apply
+the proof of FIXED-TAIL-PHASE (4) with individual slopes
+.97 J1 c_i/Qg and maximal absolute slope divided by z
+at most .6, checked before use. This gives the TILT-TIE
+loss formula with J1,Qg in place of L0,Q. Add the same
+radial term. The ordinary uniform estimate is still used
+when sufficient, with the .484 coefficient of SHIFTED-STRIDE.
+The signed prices are chosen separately for each missing
+radius interval. They are proof multipliers for a single
+draw, not new prices for the expectation.
+
+2. Two exits
+
+For two missing arrivals use PARTIAL-ASSIGNMENT (1).
+The seven virtual absolute errors sum to at least
+7t-(sqrt(7)+3)X. The retained reciprocal sum is at most
+the full bound minus two. As before subtract the Cauchy
+cost and use the .484 loss coefficient in addition to
+2(z-x). Three exits already lose by radial cost.
+
+3. Exact replay
+
+  python3 -I -S -B turn1263.py
+
+Requires turn1253.py and the proofs of TILT-TIE and its
+dependencies. The checked constants and coverings are
+as there, with the added price families given explicitly
+in tenths. The .850 column used 46 mean intervals and
+2879 tilt leaves. All nine columns passed. These checks
+only exclude the stated profiles.

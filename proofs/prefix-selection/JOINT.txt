@@ -1,0 +1,190 @@
+Joint angular tests and the descent to order 50
+================================================
+
+Ordinary PM proof candidate for 50..59, pending independent review.
+Use PARTITION.txt and its dependencies including the reciprocal version
+of PROOF section 4. These arguments apply to an arbitrary eigenvector.
+None requires a classification of supports or a larger-order conclusion.
+
+Common principle. Every cut uses the same law on permutations. A cut
+that loses mass pays for the radial gap. If two cuts keep their mass,
+both blocks have prescribed angular sums modulo a turn. In the first
+two tests we tilt the whole prefix and use these two sums. In the
+third, tilting only the enclosed block gives a joint bound on the
+two gaps even without any hypothesis on the terminal rank.
+
+1. Two supporting lines at a half turn
+--------------------------------------
+
+Use the conditional descent of WEIGHTED. Rank h is full or g_h>G,
+with G h>=pi^2/2. Write v=dist(h alpha,Z) in [nu,vmax], orient as
+in PARTITION, x=1/2-v and use the unweighted reciprocal tilt x.
+Write Q=Q_h and measure loss in units 2 pi^2/Q. On preservation at h
+we already have the lower bound B=sigma/4. The scaled mean loss plus
+Q R_h/(2 pi^2) is at most D=A+(1/2-nu)^2, A>=E L_h Q/(2 pi^2).
+
+On simultaneous preservation at i<h and h, the two tilted angular
+distances to integers in turns are w and 1/2-w, exactly. For either
+choice of first block let q be its share of Q. For a>=b>=0 with
+2 pi a/(h z)<=.70 the scaled cost is at least
+
+ 2(a-b) w+b-q p(a)-(1-q) p(b),
+ p(t)=t^2 (1+u^2/12+u^4/20),   u=2 pi t/(h z).                       (1)
+
+Indeed apply the supporting line from PARTITION section 2 to the
+absolute principal deviations with slope 2 pi t/(Q a_P(j)), using t
+for that block. The endpoint test through pi holds since
+.70 pi-2<.70^2/2, and 1/(1-u^2)<2. The weights on each block are
+permuted within it. Summing the linear terms uses the absolute sum
+lower bounds 2 pi w and 2 pi(1/2-w). This proves (1).
+
+For the first i labels the distance is that of u_i+x q to Z,
+u_i the oriented lift in PARTITION. For the other block it is the
+distance of the same expression to Z+1/2, with q then replaced by
+1-q. Restrict to a strip between consecutive target points, verified
+on the entire box of admissible lifts, x and q. On this strip distance
+is concave. Thus the chord through the endpoint lower estimates for w
+is a lower bound throughout the q interval. Each endpoint estimate
+uses the smaller distance over both extremes of the lift plus tilt.
+Consequently (1) need only be evaluated at the two endpoints with the
+SAME slopes. The midpoint is used only to select them.
+
+Truncate this improved lower bound at h G/(2 pi^2) if h is possibly
+proper. Call the result C. When C>B and C>D,
+
+ 1-P_i >= 1-max(0,D-B)/(C-B).
+
+Indeed failure at h already pays C from the radial term in expectation.
+Draws preserving h but breaking i still pay B. This is the enforce
+test in the kernel.
+
+2. A tilt chosen after the marks are fixed
+------------------------------------------
+
+Take the one-step weight 1+b on the first i labels and 1 on the
+remaining j=h-i. Use Qb,Lb,Nb as in WEIGHTED. Let q be the share of
+Qb in the first block. Its lower and upper bounds are
+
+ i/(i+(1+b) sum_tail 1/l_k),    i/(i+(1+b)j),
+
+with l_k the certified floors. Choose C>1/2, with
+2 pi^2 C^2<z Nb and, for possibly proper h, 2 pi^2 C^2<G Nb.
+Let sigma_C be the WEIGHTED sinc bound using 2 pi C/(z Nb)<1.
+
+Suppose c-1/2<=u_i+(c-v) q<=1/2 at c=C on the whole panel.
+Both tests persist for 1/2<=c<=C by the slopes in c. On simultaneous
+preservation the two distances add to c. On preservation of h alone
+the distance is at least 1-c. Apply the weighted reciprocal tilt
+c-v. The longer absolute sum is handled by decreasing absolute angles
+to total 2 pi c and minimizing as in WEIGHTED. The radial term absorbs
+failure at h. Thus
+
+ b R_i <= E Lb - 2 pi^2 [sigma_C c^2-(c-v)^2]/Qb
+                   + 2 pi^2 sigma_C (2c-1)(1-P_i)/Qb.
+
+Bound the right side at the base by a nonnegative J satisfying
+
+ J >= E Lb - 2 pi^2 [nu(1-nu) - (1-sigma_C) C^2]/Qb.
+
+Indeed the square bracket in the previous inequality is at least this
+last bracket plus 2 nu(c-1/2). The program takes the positive-part
+suffix bound for the old half-turn need and adds the positive loss
+of numerator divided by the lower bound for Nb. This is valid since
+Qb>=Nb. Only positive new numerators are used.
+
+When nu>0 and J Qb < 4 pi^2 nu(C-1/2), choose any sufficiently small
+eta>0 and set c=1/2+(J+eta) Qb/(4 pi^2 nu). This depends on the
+putative marks and is allowed by the strict test with an upper bound
+for Qb. It gives
+
+ b g_i (1-P_i) <= b R_i <= -eta+(J+eta)(1-P_i)/nu.
+
+This excludes P_i=1. Divide and let eta decrease to zero to get the
+direct cap g_i<=J/(b nu). No smaller-order induction is needed.
+
+3. A joint radial bound without a terminal hypothesis
+-----------------------------------------------------
+
+Let i<h both be proper and put j=h-i. On simultaneous preservation
+the intervening j labels are permuted among themselves. Use only these
+rows. Let v lower bound dist(j alpha,Z), and take 0<c<1/2. If the
+actual distance is less than c, tilt that block alone to distance c
+in proportion to reciprocal radii. Otherwise use zero tilt. Write
+
+ V=2 pi^2/(Q_h-Q_i),   x=max(0,c-v),
+ s=1-y^2/(12(1-y^2)),  y=2 pi c/(j z),    S=V s c^2.
+
+Require 2 pi^2 c^2<j z, y<1 and s>0. As in section 2 the mean
+tilted loss is at most U_h-U_i+V x^2 and the cost on simultaneous
+preservation is at least S. Write b_k=1-P_k. Then
+
+ S(1-b_i-b_h) <= U_h-U_i+V x^2 <= h E-R_h+V x^2.
+
+In particular, for positive gaps,
+
+ B := V(s c^2-x^2)-h E <= S i E/g_i + max(0,S/g_h-1) h E.             (2)
+
+Here R_h>=g_h b_h and b_k<=k E/g_k. Use a lower bound for B via
+the reciprocal floors when the parenthesis is positive. Bound S
+above by S0=2 pi^2 c^2/j. With positive B and caps X,Y at i,h,
+the branch g_h>=S0 gives g_i<=S0 i E/B. On the other branch we need
+
+ A/g_i+D/g_h >= B+h E,   A=S0 i E,  D=S0 h E.
+
+Maximize the sum over the capped rectangle, dropping the branch
+restriction. It suffices to intersect this inequality with the two
+outer edges g_i=X and g_h=Y. Indeed on a line of fixed sum the
+left side is convex so an endpoint does at least as well. If the
+line ends at a zero gap the sum is already <=max(X,Y). The code
+also takes the first branch cap plus Y, uses outward upper bounds for
+A,D, and retains the original caps if an edge denominator is not
+positive. Add the intervening individual caps to propagate a floor.
+This handles zero gaps as well and works inside conditional passes.
+
+4. Constants and replay
+------------------------
+
+Use the guard of PARTITION with 3.5 in place of 3.6 at both entry
+and use, and both minimum-radius tests as before. The upper endpoint
+2.75 in the supporting line test is valid since cos(2.75)<-.9 by
+the Taylor series through degree 12 and .77(2.75)-1.9<.77^2/2.
+The tolerance on eps is .1. Its calculated value is used throughout,
+and the Fourier ratio test against 3.9 is retained. The kernel checks
+h z>=5.1 before the unweighted tilt. The tail estimates apply also
+when grouping several orders, since N-h bounds the actual positive
+tail length and N E bounds the full loss. The full rank has already
+been excluded at each cut where a tail estimate is used.
+
+For local prices at d>=9 use span 3 below d=16 and 9 thereafter,
+with the current floor z in place of .765. The short cost bound at
+the first extension of a window is at least its final value, because
+floors decrease. Thus the starting discount in SHIFT section 5 is
+no larger than the one justified at the final cost. This preserves
+the upper bound. The adjacent-break bound applies for any d.
+
+Use up to sixteen conditional refinements at h>=22. The first G is
+.32 for d<16, otherwise .28 below h=43 and .16 above or at 43.
+At fine subdivisions the kernel can retry the entire panel with .24
+or .35, always taking at least 5/h. A retry uses fresh unconditional
+floors. Acceptance requires a complete proof in one run.
+
+Run python3 -I -S -B joint.py with g++ on PATH. The script tests
+both branches on all 311 rows with rational guards and compiles
+joint.cpp with assertions and undefined behavior checks. There are
+10 first chords, 710 lower incidences and 3885 upper incidences,
+4605 conjugate representatives. Rows below give the guard minima in
+millionths and the replay counts and digests in SHIFT format.
+Independent review is requested, especially of (1), (2) and the
+conditional bookkeeping. This does not settle unrestricted HJL.
+
+range 50 59
+guards 311 19 423877 4282
+joint.cpp a738d38025bf7004050a0b1fe4ebfd72455a82a83aae064101218494846c6903
+joint.py 9b50cb8e2ccfd75b83a25ba5acd5af9c9d56984180ae9b22535b7f7531895de4
+upper incidences 3885
+649 3532 0 0 c02bb80aa309b223f7655e9ddccf8bef1b0712b519f14a3d9a60c41235a51004
+lower from 50
+355 4625 0 0 d2066cca66e8aaef970140320556abe2523fd551940057789e2148afd09af3e1
+lower from 55
+355 4014 0 0 d48ef8acc886ad666fe9f2754ce74ba056d9be909e463f08f60e2a1f31db80ac
+complete 50 59

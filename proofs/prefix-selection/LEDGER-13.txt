@@ -1,0 +1,79 @@
+Order 13 ordinary PM • partial proof map
+========================================
+
+Private candidate for verification. The count is 27 of 28
+sectors via FIVE-PROFILES-13 and THREE-NORMALS-13. No order-12 theorem is
+needed. The 408 cells are the original 1221 desktop grid in
+four residual sectors. They vary in size and difficulty.
+
+ sector   roots   covered   current proof and replay instructions
+ (3,11)     87      87      FIXED-TAIL-PHASE.txt, check1243.py
+ (2,13)     90      90      NEGATIVE-PHASE-13.txt, check1245.py
+ (7,9)     144     144      SEVEN-NINE-COVER.txt, check1262.py
+ (5,9)      87      82      below, check1268.py
+ total     408     403
+
+The counts use successful original angular runs, with frozen
+proposals extracted for reproduction. Full fresh replays and
+independent mathematical review are separate tasks. The new
+geometric and matching certificates were checked during
+construction. No inference to HJL or full PM at 13.
+
+(5,9) ledger
+-------------
+
+Use FIVE-PROFILES-13.txt and its dependencies. Normalize a1=1
+and sort radii in decreasing order. Work in thousandths.
+The first nine floors are 1000 977 955 933 910 765 765 765 765,
+the ninth gap is at most 543 and a13 at most 790. Use grid
+
+ a9    765 850 935 1000
+ a10   222 360 490 620 740 860 1000
+ a13   0 100 210 345 500 650 790.
+
+Keep closed cells with ordered interior. If two ranks meet
+at a grid boundary one can take the cell above for the
+earlier rank or below for the later rank. The grids and
+all subdivisions are reconstructed by
+
+  python3 -I -S -B check1268.py open
+
+The first split fills a11 from the lower a13 endpoint
+through the upper a10 endpoint. The second fills a12 from
+the lower a13 endpoint through the upper a11 endpoint.
+Intersect with ordering throughout. The resulting leaves are
+
+ 34 stride, by SIGNED-MISSING.txt and turn1263.py
+ 10 ten, by EVEN-ODD-TIE.txt and dec1265.py with exact1267.cpp
+ 53 angular, by SHORTER-PROFILES.txt and guard1223.py
+ 17 OPEN.
+
+Follow the commands in the two tie/stride notes. For the
+53 angular leaves use the same frozen procedure as in
+SEVEN-NINE-COVER, with the (5,9) rows, one gap cap, and
+its one-step propagation on subdivided runs. Source runs
+1221/1222/1223 contribute 42/6/5 leaves with 138241 calls.
+Replay all with
+
+  python3 -I -B check1268.py
+
+Append indices for a subset. Entries 8 43 32 passed fresh
+spot replays. The cover command alone checks the partition
+and the assignment of inputs to leaves.
+
+Open 1221 roots and their 1223 leaf numbers
+
+  78   37 78 101
+  98   36 38 167
+ 158   80 82 138 150
+ 214   86 88 116
+ 246   48 94 134 146
+
+On these leaves a9 is in [765,850) and a10 in (500,620].
+At a10 <= 530,552,585,620 respectively one can restrict a9
+to < 780,800,825,850 by SIGNED-MISSING. Splitting at these
+values and intersecting with order gives 65 further boxes
+with nonempty relative interior in the a10 interval. At an
+isolated lower endpoint use the next interval including its
+left endpoint. The new desktop search on these boxes is
+exploratory. No part of it is counted here.

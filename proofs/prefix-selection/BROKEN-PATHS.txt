@@ -1,0 +1,133 @@
+Scoring broken paths on an ordered block
+=========================================
+
+Private ordinary PM research for independent review. In
+the (7,9) sector, any eigenvalue exterior to Pi_7 and Pi_9
+requires a_8>.795, whatever the ambient order. This removes
+the entire low eighth-mark branch from FIVE-PROFILES-13.
+The higher branch remains open.
+
+1. General principle
+
+Choose m active rows and m active columns, numbered separately
+around a circle, and a real linear score on each active row.
+Give the other rows zero score. Denote the scores at column
+l and l+1 of row l by L_l and R_l respectively. Suppose all
+other arrivals in that row have score at most H_l. Suppose
+
+ R_l + sum_(k=l+1 to l+d) (R_k-L_k) >= H_l,   0<=d<m.              (1)
+
+Then the total score on any permutation is at most the larger
+of sum L and sum R. Indeed if every active arrival uses one
+of its two designated columns, injectivity forces a uniform
+choice. Otherwise mark every row using a different arrival.
+Each run of L choices must start just after a marked row, as
+R cannot be followed by L. Charge the run and its marked
+predecessor to the R choices on that interval using (1). Empty
+runs are included. These intervals are disjoint. The result
+also holds in expectation for a doubly stochastic law, by
+permutation decomposition.
+
+Thus one may tilt the individual row scores in different
+directions and rescale them independently. To rule out an
+eigenpair it suffices to beat both full assignments with
+the targets given by the row equations, while satisfying
+these m^2 short inequalities. The proof never requires a
+designated assignment to occur in the law.
+
+2. Apply this to the seven vertices
+
+Suppose a_8<=H=.795. Use FORCED-ORDERING, LOG-RETURN and
+RETURN-PRICES with m=7, in the reversed orientation. Put
+b=pi/7, c=cos b, s=sin b. Write the vertices as
+
+ z_j=exp(2 i j b) Y_j,  Y_j=A_j+i B_j=exp(h_j+i w_j).
+
+Choose the same common rotation so sum B_j=0. Write
+lambda=-r exp(i rho), pi/9<=rho<=b. Then r cos rho>c
+by the Pi_7 facet. First, if the return slope
+(r^(-2)-cos(2 rho))/sin(2 rho) is at most tan(.4494),
+repeat RETURN-PRICES section 2 with eta=.4494 and H as
+the threshold. This excludes every such case. Otherwise
+
+        .402<rho<.430,       .382<r sin rho<.417.
+
+Indeed the increasing and decreasing bounds of FORCED-ORDERING
+section 2 at .402 and .430 respectively are smaller than
+tan(.4494). Use r>.981 for the lower bound on r sin rho.
+
+With the general slope bound of LOG-RETURN, use the linear
+constraints of RETURN-PRICES, adding A as variables. For
+w in [a,b'] use
+
+ 1+h-((a+b')w-a b')/2 <= A <= 1+h+.070^2/2.                       (2)
+
+The right side follows by Taylor expansion of exp on
+[-.070,0]. Initially .910<=A<=1 since .932 cos(.18)>.910.
+If the maximum is at index zero the checked bounds on
+w times 1000, in cyclic order, are
+
+ lower   -22 -77 -89 -89 -55 -85 -84
+ upper    89  66  57  64  66  59  61.
+
+Rotate these bounds for other maximum indices. Hence
+A>=.922 and |B|<=.089. The internal assignment estimate
+of RETURN-PRICES applies. If every price sum exceeds H
+we are done. Otherwise relabel so the failing row price
+is U_0. There are just 49 choices of maximum index and
+failing column j. Add
+
+ c A_j - s B_j - 2s sum_(1<=k<j) B_k <= H                         (3)
+
+for j>0, or c A_0+s B_0<=H at zero. This is V_j+U_0.
+Of the 49 choices, 37 are infeasible by the linear constraints.
+
+3. The twelve remaining pairs
+
+For each pair the verifier supplies seven complex numbers
+q_l=x_l+i y_l with .55<=x_l<=1.45 and |y_l|<=.22. Use
+row l for starting vertex l-3, in the frame whose positive
+real axis has angle (2l+1)b. Score an arrival by the real
+dot product with q_l in this frame. Thus
+
+ L_l = q_l . ((c-i s) Y_l),    R_l = q_l . ((c+i s) Y_(l+1)).
+
+Use H_l=H |q_l|. Exterior arrivals obey this bound. Other
+active arrivals have angular distance at least
+3b-.089-atan(.22/.55)>.85 from q_l and hence score at most
+H_l since cos(.85)<H. The row target is
+
+                   q_l . ((r cos rho+i r sin rho) Y_(l-3)).
+
+We can reduce r cos rho to c since x_l A_(l-3)-y_l B_(l-3)>0.
+For each endpoint .382 and .417 of the imaginary interval
+the sum of reduced targets strictly beats both full scores.
+Together with (1) these are 53 linear checks per pair.
+Interpolation and section 1 give the contradiction.
+
+Replay
+------
+
+Run python3 -B path1143.py here with gate1121.py alongside. NumPy and SciPy propose
+multipliers. The proof for each test is a nonnegative integer
+combination of rounded inequalities with the residual minimized
+exactly on the box, as in RETURN-PRICES. Infeasibility uses an
+auxiliary LP with common slack and the same exact check.
+The rational directions are stored in millionths. For each
+norm take the integer square root of the squared numerators
+plus one before division. The errors in c and s below 10^-9
+give at most 4 times this per dot product on the unit box.
+The allowance of 100 times this covers each comparison, with
+at most 14 products, and 20 times suffices for (3). All other
+coefficient rounding is charged separately. The scalar tangent
+comparisons use the same Taylor bounds as LOG-RETURN.
+
+The verifier also enumerates all injective L,R,other
+patterns on seven rows and checks exact coverage of L rows
+by the forward paths. An earlier unshared exploratory test
+reversed this direction. Its proposed weights are superseded.
+
+Result of replay here was PASS 12 37 636. The direction search
+used cutting planes, adding a minimizing geometry for each
+losing comparison and the tangent to the norm there. None of
+the search decisions is needed in verification.

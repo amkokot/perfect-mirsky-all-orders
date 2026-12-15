@@ -1,0 +1,36 @@
+Order 13, completing the fourth sector of THREE-SEVENS-13
+==========================================================
+
+Private proof candidate for ordinary PM. Use the complete
+angular calculation of prime1013 index 3, the order-13
+dependencies of THREE-SEVENS-13, and the same profile.
+Include extra919.py explicitly for the length-12 stride-3
+gap .409 at floor .780 in that note, in both (7,11) and
+(7,10). It also follows at .820 by check105.
+
+It remains to exclude a_13<=.275 for (7,10). Split a_12 at
+
+     0, .125, .205, .265, .315, .370, .545, .700, .835, 1.
+
+Apply the lower endpoint to all preceding radii. Apply the
+upper endpoint to a_13 if it is below .275. For the first
+five pieces use guard1049, for the next three guard1042.
+These are exactly the earlier proof with a narrower box.
+Above .835 the gap at 12 is at least .560, impossible by
+the .409 ceiling. In particular no search or optimizer
+status on that last range is used. At smaller orders the
+last range is either impossible by the padded zeros or the
+same length-12 test applies.
+
+Run with assertions and one BLAS thread.
+
+  python3 -I -B extra919.py
+  python3 -I -B guard1049.py i     0 through 4
+  python3 -I -B guard1042.py i     1 through 3
+
+All eight passed, totalling 36881 recursive calls. See
+records1061.json. guard1042 indices 0 and 4 are unused.
+Together with the successful guard1034 intervals and
+WEIGHTED-INTERPOLATION this gives the entire profile and
+the sector. It descends as far as ten by DESCENT.
+Independent review remains pending.

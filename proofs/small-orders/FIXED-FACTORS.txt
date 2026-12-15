@@ -1,0 +1,134 @@
+Fixed row factors and vertices of the radius polytope
+=====================================================
+
+Private ordinary PM research for independent review. This
+gives a new general certificate and a first application at
+order 13. In (3,11) of FIVE-PROFILES-13 it forces a_12>.285.
+No full chamber or order is claimed here.
+
+1. Swap the variable used for the row factor
+
+Use the notation of CYCLE-PRICE, with ordered radii a_i and
+arbitrary phases phi_i at zero. Fix real directions psi_i
+and positive decreasing (weakly) row factors b_i. Score a
+permutation P by
+
+ sum b_i a_P(i) cos(phi_P(i)-phi_i-psi_i).
+
+Its expectation is sum b_i a_i Re(exp(-i psi_i) lambda).
+For the given list let a lower bound for this expectation
+be the minimum of finitely many linear forms in a, each
+with fixed coefficients. Allow also a linear charge on a
+draw, depending on its partition into indecomposable blocks,
+with nonpositive expectation, as in FINAL-BLOCK section 1.
+
+On any polytope of ordered radii it suffices to check at
+its vertices that for every target, partition and draw
+
+ target + charge - score > 0
+
+for all phase assignments. Indeed the inequality with
+phase assignment, permutation and target fixed is linear
+in a. Proving it for every choice at each vertex extends
+it to the polytope. Taking expectations then contradicts
+the lower bound. Equivalently, maximizing the score less
+charge and target gives a convex function of the radii.
+The same b, directions and charge multipliers must work
+at all vertices of the polytope. Separate polytopes may
+choose different lists. A vertex need not be realizable
+by an eigenvector.
+
+For bounds L_i<=a_i<=U_i with L and U each nonincreasing,
+list consecutive plateaus recursively. Each maximal constant
+run [i,j] at a vertex takes value L_i or U_j. Otherwise the
+full run can move either way. The checker uses precisely
+this recursion and strict decrease between runs.
+
+2. A short enumeration when the first h factors agree
+
+On a block, bound the score by H from CYCLE-PRICE with
+log products log b_i + log a_P(i) and total turn equal to
+the distance of the sum of the psi_i on the block to 2 pi Z.
+We need only increasing-then-decreasing cycles on the ranks.
+Indeed for each real s the array
+
+ (log b_i + log a_j - s)_+
+
+has nonnegative adjacent mixed differences. The subword
+of BITONIC section 2 improves all the relevant prefix counts
+at once. Telescoping the array, the sum of positive parts
+therefore increases weakly for every s. Total log product
+is unchanged, so apply majorization as in CYCLE-PRICE.
+Zero radii follow by taking limits within this bound.
+
+Suppose b_1=...=b_h. On a block inside these ranks all
+assignments have the same product multiset. If the block
+crosses h, a two-arm cycle has just one tail row mapping
+to the leading ranks and one leading row mapping to the
+tail. We may have the tail row map to h. Indeed if it
+maps to j<h, swap its arrival with that of the leading
+row supplying h. This pairs the larger factor with the
+larger radius, increasing the log products in majorization.
+All other leading rows have identical factors. Equivalently
+contract the initial segment to rank h in the two-arm
+cycle, and give the omitted ranks their own product b_i a_i.
+The contracted cycle still has two arms. The angular bound
+retains a SINGLE total turn over the entire block. In
+particular there is no separate angle constraint on an
+omitted rank. A tail-only block needs the original two arms.
+
+Thus each block needs at most 2^max(0,n-h-1) product lists,
+independent of the number of ranks tied at the top. On each
+list we may order the products arbitrarily around a cycle
+for the angular bound since H is symmetric. The checker
+sorts them and gives them to a Hermitian cycle on unit
+modulus entries with the original total turn. Use the
+integer continuant test of ALTERNATING-PRICES with the
+products as edge weights. The code tests directly with
+d twice the proposed diagonal, rounded up after summing
+and halving. A zero product or failed proposal permits
+the upper bound by the sum of the products. The singleton
+uses cosine directly. A longest path on contiguous blocks
+adds the upper scores and subtracts the charge on the
+final block. This path computation is repeated at each
+vertex. Numerical proposals do not determine acceptance.
+
+3. Application
+
+At (3,11) take theta=2 pi(1/3+t/33), 0<=t<=1. Use normals
+L=7 pi/11 and R=9 pi/12, B=(L+R)/2. The three targets of
+THREE-SEVENS-13 use (.978249,.018115) in the B frame,
+(cos(pi/11),.286) in the L frame, and (cos(pi/12),-.262)
+in the R frame. Multiply each projection by b_i a_i.
+The aggregate direction is that of sum b_i a_i exp(i psi_i).
+All shifts from B lie in [-1.1,.8], hence each price makes
+an acute angle with either normal. The aggregate is nonzero
+and the sign argument of THREE-SEVENS-13 applies. The two
+outside bounds use theta-L<=pi/11 and R-theta<=pi/12.
+Use U,V of FINAL-BLOCK with k=1.820 since
+|1-lambda|<=2 sin(4 pi/11)<1.820, and c=cos(pi/12).
+For example the upper Taylor polynomial of degree nine
+at 4(3.141593)/11 proves the sine comparison.
+
+Use thousandths. At the floors of FIVE-PROFILES-13 the
+gap ceiling 475 implies a_12>=235. If a_12<=285 then
+a_11<=760. Retain the weaker floors
+
+  1000 910 910 910 910 827 827 827 827 710 710 235 0.
+
+Split a_13 at 120,185,235. The four lists in flat1091.json
+have h=9. Each stores the lower and upper arrays, h, then
+the shifts from B, the final n-h factors (first h equal to
+one), and the multipliers of U,V, all these prices in
+millionths. Run with Python, NumPy and assertions
+
+  python3 -I -B flat1094.py flat1091.json
+
+The 400,400,400,300 vertex checks passed. The smallest
+certified gap exceeded .00340 in units of the original
+score. The verification scale is 10^11 times 10^6 times
+1000. Use the pi and trig errors of THREE-SEVENS-13, with
+all total turns positive below 40. The actual signed
+residuals use Python integers. The verifier is standalone.
+Larger a_12 still requires work, especially where a_10 and
+a_11 are close and the last two marks are both small.

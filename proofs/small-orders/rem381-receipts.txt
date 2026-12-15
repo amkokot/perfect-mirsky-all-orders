@@ -1,0 +1,2 @@
+receipt {"part":0,"pair":[17,7,11],"pin":["a7ec26b972a4ed1f7fa71dde38014d02cee843b6a3458c1d597dad1e2c213c6f","fe37f2700db48ce2d12bc38986afc7f75a09ab713514eb025d23eb575597370f"],"paid":1,"digest":"ad10ffefbf049890c7e26205fdab900b3061e770eba1dc3cbfd6db07e79137ed","residual":[]}
+receipt {"part":1,"pair":[17,7,11],"pin":["a7ec26b972a4ed1f7fa71dde38014d02cee843b6a3458c1d597dad1e2c213c6f","fe37f2700db48ce2d12bc38986afc7f75a09ab713514eb025d23eb575597370f"],"paid":1,"digest":"e50809f10ff2c662cef9c3baa800db2c127415dd4f8d895e33f6ef62bbb7a4e7","residual":[]}

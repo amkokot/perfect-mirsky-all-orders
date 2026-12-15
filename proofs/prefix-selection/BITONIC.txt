@@ -1,0 +1,221 @@
+A path certificate for a whole family of radial profiles
+=========================================================
+
+A sufficient test for ordinary PM. Independent review requested.
+There is no general PM or HJL conclusion here.
+
+1. The certificate
+
+Order the marks by decreasing radius 1=a_1>=...>=a_n>=0.
+Use angles phi_i (arbitrary at zero), lambda=r exp(i theta),
+1-r<=E. Take any finite list of tests (I,y,w), with I a
+consecutive interval of ranks, y an angular offset in radians
+and w>=0. Require that
+
+ c_i=sum_{I containing i} w
+
+be nonincreasing. Set b_i=sum_{I containing i} w(1-E-y^2/2).
+In particular no monotonicity of b is needed. The eigenpair
+equations and uniform column masses imply that some permutation
+P satisfies
+
+ sum_i (b_{P(i)}-c_i) a_{P(i)}
+   + sum_tests w sum_{i in I} a_{P(i)} f(phi_{P(i)}-phi_i-theta-y)
+ <= 0,                 f(x)=1-cos x.                                 (1)
+
+Indeed take a random permutation of the given doubly stochastic
+law. The expected left side is sum b_i a_i minus the sum of
+w r cos(y) a_i on the tested rows. Use r cos y>=1-E-y^2/2.
+
+Split any P at every preserved prefix, including the endpoints.
+The pieces form a path from 0 to n with edges (l,h) for blocks
+J=(l,h] on which no proper initial segment is preserved. For a
+test containing the entire block, the sum of signed errors in
+that block equals -|J|(theta+y) modulo 2 pi. Take any certified
+nonnegative lower bound A(J,y) for the corresponding angular
+loss summed just on J. Discard all partial overlaps. The radial
+term, in contrast, is kept in full.
+
+Assume ordered radii are known to satisfy L_j<=a_j<=U_j.
+For each block use the directed edge costs
+
+ d(i,j)=min{(b_j-c_i)L_j,(b_j-c_i)U_j}.
+
+Let M(J) be the minimum cost of a cycle that visits the ranks
+in J once, increasing from the smallest to the largest along
+one arm and decreasing back along the other. The arms may skip
+ranks but together use all of them. A singleton uses its loop.
+Form the path weights
+
+ W(l,h)=M(J)+sum_{tests containing J} w A(J,y).                       (2)
+
+If the shortest path from 0 to n is strictly positive, the
+postulated witness is impossible. This is valid for simultaneous
+intervals of angles and boxes of radii, with the same prices and
+uniform bounds. The minimizing cycle used for a bound need not be in the support.
+
+2. Why two arms suffice
+
+Hold the actual radii fixed first. On an indecomposable block
+we want to maximize sum c_i a_{P(i)}. Express P by adjacent
+swaps, starting at the identity, increasing the inversion count
+by one at each swap. Such a word is obtained by reversing a
+bubble sort. Every internal boundary occurs, since omitting it
+would preserve that prefix. Retain one occurrence of each.
+
+For every prefix length k and threshold t the number of entries
+>t in the first k positions for the retained word is at most the
+same count for the full word. This holds inductively. Swapping
+at k in the full word places the larger entry first, making
+that count min(N_{k-1}+1,N_{k+1}); no other prefix count changes.
+The subword can reach at most this value and the full count
+does not decrease. Summation over the thresholds with weights
+a_t-a_{t+1}, then over prefix lengths with weights c_k-c_{k+1},
+shows that retaining the subword can only increase the score.
+
+A product using every adjacent swap exactly once is a two-arm
+cycle. Induct on the block length. Its last boundary swap commutes
+past all but the preceding boundary swap. Move it to the beginning
+or the end of the word according to which side of that swap it
+occurs on. It inserts the largest rank immediately before or
+after the previous largest in the shorter cycle. This proves
+the claim in both directions. The first term sum b_j a_j is
+unchanged. Only now minimize each column term separately over
+its radius interval. This order matters. No rearrangement
+property is assumed of the endpoint-minimized matrix d.
+This proves (2) and the certificate.
+
+For fixed left end keep states (s,t) of an open increasing arm
+ending at s and a decreasing arm beginning at t. Both start
+at the left end with cost zero. At the next largest rank k
+one can close with d(s,k)+d(k,t), advance s for d(s,k), or
+advance t for d(k,t). Retain the minimum for equal states.
+One endpoint is always the most recent rank. Hence O(n^3)
+arithmetic operations suffice for all radial block prices.
+The scalar angular costs in the replay take O(n^2) per test
+with prefix sums. The last shortest path takes O(n^2).
+
+3. A stronger version and an arbitrary tail
+
+The same subword proof works for a score matrix whose every
+adjacent mixed difference is nonnegative, by the same two
+summations. For example, take just one direction y_i per row
+with nonincreasing amplitudes c_i. For each block choose s>=0,
+s<=.7 min c_i L_j over pairs in the block. Put
+
+ F_s(x)=max_{0<=u<=pi}(x cos u+s u)
+       =sqrt(x^2-s^2)+s asin(s/x),    F_0(x)=x.
+
+For s>0 the interior maximum beats the endpoint pi. It suffices
+to compare 1+t^2/2 against pi t-1 for 0<=t=s/x<=.7, using
+the value at angle t for the first bound. In the relevant range
+
+ d^2 F_s(c a)/(dc da)=1/sqrt(1-(s/(c a))^2) >=1.
+
+The score on the block is at most sum F_s(c_i a_{P(i)})-s T,
+where T=dist(sum_{i in J}(theta+y_i), 2 pi Z). Thus in the
+two-arm program use the smaller endpoint value of
+b_j a-F_s(c_i a) and add s T on closure. Endpoint minimization
+is valid by concavity in a. This variant needs its own prices
+if s changes with the right endpoint. The replay uses (2).
+
+If tests end at rank k, one additional rank with interval
+[0,U] suffices to handle any number of further radii <=U.
+A block crossing k receives no angular price. In its two-arm
+cycle contract all ranks above k to one. They form a single
+consecutive stretch around the turning point. Only the edge
+entering the stretch has a possibly nonzero source price and
+its target is bounded by U. The returning edge has source
+price zero. All further blocks have zero cost. Thus a positive
+path bound at length k+1 works for every longer tail. A shorter
+witness of length k can be padded by one zero with fixed point.
+
+4. Reproducible applications
+
+Run python3 -I -S -B bitonic.py. The only output dependencies
+are the standard library and the explicit integers in the file.
+The conclusion for each e=12,...,15 is as follows. Suppose
+
+ theta/(2 pi)=p/11+t/(11e),   0<=t<=1,    p e=-1 mod 11,
+
+or the conjugate angle. If the normalized ordered radii meet
+the box specified below then lambda belongs to Pi_11 union Pi_e.
+At order 21 these are four of the remaining angular intervals.
+Coverage is conditional on the radii, so these checks retire
+no complete interval.
+
+For e=12 use at least 16 marks with
+
+ a_13 >= .860,
+ .790 <= a_14 <= .830,   .710 <= a_15 <= .750,
+ .625 <= a_16 <= .665,   all later radii <=.576.
+
+This uses only four untilted prefix tests ending at 13,14,15,16
+with equal weights. For e=13,14,15 use at least 21 marks.
+The first ten radii lie in [.9,1]. For ranks 11 through 21 use
+the 11 entries a of the respective test line, in thousandths.
+The lower bound is min(900,a-width) and the upper bound is
+min(1000,a+width), both in thousandths. Widths are 40,12,45.
+Further radii may be arbitrary up to .010,.002,.002 respectively.
+These boxes were chosen for testing after exploratory runs.
+They are hypotheses, never inferred from the angle alone.
+
+5. Exact rounding
+
+Outside both polygons the radial deficit is at most the smaller
+of the two chord bounds, by intersection of the ray with their
+edges. In each of 32 panels the largest distances from the two
+rays, in units of one edge, are (r+1)/(32e) and (1-r/32)/11.
+The loss increases up to distance 1/2. Bound the numerator
+cosine below by degree six and the denominator above by degree
+four. Use 3.141592653589 < pi < 3.141592653590 throughout.
+The target T is bounded below by the distance to the two
+neighboring lifts after widening both the angle and 2 pi.
+An uncertain crossing gives zero.
+
+For a block of length j and minimum floor z>0 take the larger of
+
+ j z [(T/j)^2/2-(T/j)^4/24],
+ s T - s^2 Q [1+(s/z)^2/12+(s/z)^4/20]/2,
+
+with Q an upper bound on the reciprocal sum and s<=.7z.
+The first follows by reducing absolute errors to sum T<=pi
+and averaging pairs. Indeed averaging two errors of sum <=pi
+does not increase their cosine loss. Iterate to equal errors.
+The second is the supporting slope estimate in PROFILES,
+or expand F_s(x)-x at s/x<=.7. After factoring s^2/(2x),
+the coefficients of even powers start with 1,1/12,1/40
+and decrease, by integrating the arcsine series. Use
+(1/40)/(1-.49)<1/20. Price zero when
+z=0. In angular the degree-four polynomial is evaluated at
+the rounded-down argument. Its validity needs only that
+1-cos is increasing through pi and bounds that polynomial
+from above at the rounded argument. No monotonicity of the
+polynomial itself near pi is needed.
+
+Offsets are in thousandths of a radian, weights are integers,
+and the internal unit F is 10^9. Costs are scaled by F^2.
+The fixed-profile diagnostic compares the two-arm program
+against all indecomposable permutations of each subinterval
+of seven small test vectors. It is separate from the proof.
+
+fixed profiles through 7 checked
+12 15 2401768457000000000
+13 14 9740035831200000000
+14 13 34988728448000000
+15 13 1115919589600000000
+bitonic.py 1a96edda6f7e5d3c4d26394af7280e3ecf029079d16d45af898adcbcd007aabe
+
+6. What remains
+
+This groups many shifted cuts without making independent
+assumptions about which ones break. It avoids enumeration of
+permutations even in the optimization step. A uniform choice of
+prices over a cover of all feasible profiles is missing. In
+particular, assigning all profiles the same test using only
+a lower radius bound of zero can give no angular price on a
+long crossing block. Useful next steps are to combine the path
+recursion with the floors from the stopped-cut proof, and
+to vary the prices when two successive large gaps exchange
+their order. The exact test can check guesses from a numerical
+optimizer without trusting its feasibility tolerances.

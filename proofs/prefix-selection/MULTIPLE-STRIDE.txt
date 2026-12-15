@@ -1,0 +1,175 @@
+Partial assignments without a primitive stride
+================================================
+
+Research proof for independent review. This completes the six
+denominator-seven chambers at order 20. The new check is a cap
+on g_14 when the near-root stride has two cycles. It uses
+TWO-WINNERS even though we are scoring only part of the list.
+
+1. One deletion, arbitrary stride
+
+Use PARTIAL-ASSIGNMENT section 1. Suppose the centered angular
+list w at h has ||D_r w||_2<=X for a stride r. Put g=gcd(r,h).
+In the sorted lift of a partial permutation with one missing
+source and one missing arrival, take the missing source last.
+The high rows are a suffix of length j. Keep all the low rows
+and just the LAST J=g floor(j/g) high rows. This loses fewer
+than g rows. Write k=h-1-j+J. At direction 2rb+t, b=pi/h,
+0<t<2b, the absolute angular errors on the retained rows
+sum to at least
+
+ (h-1-j)t + J(2b-t) + C.D_r w.                                      (1)
+
+The first two terms are the ideal errors. For low rows add -1
+to C at their own indices. For the kept high rows add +1
+there. The extra term from the high rows is
+
+ w_(h-1+r) - w_(h-1-J+r).
+
+Both endpoints belong to the same stride orbit. Add +1 on
+the forward r-path between them, including the start and
+excluding the end. Take the empty path at coincidence. Center
+C separately on every orbit. This does not change the dot
+product since differences sum to zero on each orbit. Formula
+(1) follows by the low and high inequalities in PARTIAL-ASSIGNMENT.
+Sorting minimizes the sum on the whole injection, so the bound
+on its retained part bounds the original total as well.
+
+For the loss bound with denominator k below one must also
+justify use of only k errors. Here is that detail. Sort for the
+sum of a convex increasing function of absolute lifted errors
+which agrees with 1-cos up to .25 and continues by its tangent
+afterwards. This minorizes 1-cos on [0,pi] by the endpoint
+check in PARTIAL-ASSIGNMENT. The same inversion swaps work by
+convexity, with squared cost as tiebreaker. It is the sorted
+list for THIS cost to which we apply (1). Discard its other
+terms and use Jensen on the k retained ones. This step avoids
+assuming that sorting for absolute error also sorts for cosine.
+
+2. Bootstrapping the stride estimate at 14
+
+Within the chamber (7,e), 15<=e<=20, use the PROOF coordinate
+t0<=t_ch<=t1, with 1/4<=t0 and t1<=.52. Suppose 14E<=.09 and
+the first fourteen radii have the following floors in thousandths
+
+ 1000 993 987 981 975 969 963 950 880 880 880 880 880 880.
+
+We claim g_14<.25. Assume instead g_14>=G=.25. Use h=14,
+z=.88, b=pi/h, s=sin b, c=cos b. The stride r is twice the
+left numerator in PROOF, an even number from 2 to 12. The
+eigenvalue angle is 2rb+u with u=2 pi t_ch/(7e).
+For the projection coordinate p of TWO-WINNERS,
+
+ u cos b/(2s) <= p <= (u+E s)/(2s),
+
+so .024<=p<=.08. By HALF-TURN the dispersion V is at most
+.054. The expected radial loss at 14 is <=R=.09 from PROOF.
+
+For the one-deletion vectors above the norm is <=4.32, checked
+by missing in bridge51.py, and k is 12 or 13. When the angle
+offset lies in [t,2b-t] with 0<t<=b, an exit of multiplicity
+one pays at least G in radial loss and at least
+
+ K(t)=.49 z (12t-4.32 X)_+^2/12
+
+in angular loss. Indeed the Jensen argument uses mean at least
+(t-4.32 X/k)_+, and 1-cos x>=.49 x^2 for x<=b. The bound is
+increasing in k. Multiple exits pay at least 2G in radial loss.
+Thus any breaking draw costs at least B=min(2G,G+K(t)).
+
+Start with K=0 (the code uses X=1 only to zero this expression).
+In four successive tests take y=.035,.020,.009,.001 radians,
+t=b-y. The expected loss at 2rb+t is strictly below
+
+ C mu + S,    C=h(1-cos t),    S=2h(.08)s y,
+
+since the difference from the facet projection is bounded
+using 2 p s sin y per unit radius. The probability of breaking
+is at most R/G. Therefore some preserving draw has angular
+loss <= C mu + H where
+
+ H=(G S + R(C-B)_+)/(G-R).
+
+As in PARTIAL-ASSIGNMENT the errors are at most 1.2 in absolute
+value and have mean -t or b+y. For either mean m, Taylor
+expansion gives
+
+ J Z^2 - sin(|m|) sqrt(V/z) Z <= H/z,
+
+where Z is the norm of the centered errors weighted by the
+arriving radii and divided by sqrt(z). It dominates the ordinary
+norm. First take J=.40. Improve the error cap to b+y plus
+the upper root with |m|=b+y, or retain 1.2 if smaller. This
+certifies J=.45. The alternative m=b+y would require
+
+ 2 h z s sin y <= H + V sin^2(b+y)/(4J),
+
+which fails in each test. The negative mean gives the stride r.
+Use the upper root at |m|=t and SORTED to get X for the next
+test. Successive verified upper bounds were .320196,.263057,
+.204300,.136379. All uses are on the same cyclic list, even
+when the draws change.
+
+3. Both winners now stay inside
+
+Take Y=.0114 as a bound on the absolute tangent of the tilt
+in TWO-WINNERS. The final X gives
+
+ min(2G,G+K(b-Y)) > h(1-c+ s Y).
+
+This lower bound on breaking cost exceeds every winning budget
+in the tilted comparisons. In particular these comparisons
+admit preserving winners, even at their intersection. Apply
+TWO-WINNERS on the first 14 marks. Its required tilt bound is
+at most Y, checked by win. We obtain the internal assignment
+inequalities. No claim has been made that the 14 by 14 submatrix
+has the eigenvalue.
+
+For the exterior assignment prices use (3) of TWO-WINNERS also
+on the centered indicators of intervals of lengths 1 through 7.
+Translate and reflect for either sign. Denote the largest sum
+bound by span. For the offsets after rotation bounded by W,
+the range of U from ASSIGNMENT is at most
+
+ 2s [ (1+z) span/2 + ((1-z)/2 + W^2/6) h W/2 ].
+
+Indeed center the interval indicator since the weighted sine
+sum vanishes. Its one-norm is <=h/2. Subtract (1+z)/2 times
+the rotated offsets in the sine sum and bound the remainder
+pointwise. Centering cancels the rotation from the linear term.
+The exterior condition is thus implied by
+
+ 1-c cos W + range(U) <= G.
+
+This passes at all six strides. The assignment on the entire
+matrix now contradicts strict violation at Pi_14. This proves
+the gap cap. The proof uses the polygon only at 14 positive
+radii and only in the indicated parameter window.
+
+4. Replay and scope
+
+Use TWENTY with its dependencies and the endpoint and onward
+tests of BANDS, together with the preceding cap. In this
+directory run
+
+ python3 -I -B bridge51.py
+ python3 -I -S -B multi51.py
+
+The second requires g++. It can run with additional arguments
+i 6 for i=0,...,5. The check with arguments join multi51-receipts.txt
+only rechecks the scalar rows and aggregation. The first uses
+the TWO-WINNERS verification with the additional interval sums.
+
+The order-20 verifier tested 107 scalar rows and 357 terminal
+panels in (7,e) for e=15,...,20. Counts were 94,96,61,48,40,18.
+The 14-gap estimate is a sufficient inequality in each branch.
+The earlier exploratory depth-10 run without the final adaptive
+gap split left 40 and 41 panels at e=15,16. Only the complete
+multi51 run is used here.
+
+This brings order 20 to 58 of 63 noninitial chambers, plus
+the analytic first chord. By DESCENT each of the six transfers
+as far as order e. That adds 21 incidences across 15..20 and
+brings this route to 329 of 565 at 9..22. There are 98 direct
+tasks remaining. No new complete order or unrestricted HJL
+conclusion.

@@ -1,0 +1,143 @@
+Direct high-denominator completion for 160..254
+================================================
+
+This replaces the optional join to a50f974e and its dependencies in
+PROOF.txt. Together the two computations cover all 632,521 conjugate
+representatives across the 95 orders: 95 first chords, 6,745 with
+2<=d<=15 and 625,681 with d>=16. Equivalently sum half the order-n
+Farey gap counts, (1+sum_(j=2)^n phi(j))/2. The order-160 count alone
+is 1+71+3831=3903. The whole-order conclusion for 160..254 uses neither
+a larger-order PM theorem nor an independent stochastic-hull cover.
+
+Use sections 1, 2 and 4 of PROOF.txt for the two polygon bounds, radial
+and support estimates, single-cut tilted test and physical cap. The
+suffix moment calculation of section 5 is unchanged. There are four
+differences from the low-denominator calculation.
+
+1. Return in the other direction
+---------------------------------
+
+We still compute H with the d-step angle. Additionally, the (e-d)-step
+return rotates in the opposite direction through
+
+  psi = 2 pi (t/e+(1-t)/d).
+
+This follows by subtracting the d-step and e-step turns. Apply the same
+radial derivative proof after reflection, obtaining the additional vertex
+count lower bound pi/tau2 with
+
+  tau2 = [(e-d)E/(1-(e-d)E)+psi_max^2/2]
+                  / [psi_min (1-psi_max^2/6)].
+
+Take the stronger count. There is no assumption that the hull has a
+majority of the labels. If the count exceeds n we are done, otherwise
+we start with the certified number of radii at height H.
+
+2. A prefix test without a population condition
+------------------------------------------------
+
+Use the nonwestern constants of PREFIX.txt but the twelve rows in
+upper.cpp, with theta0=.81, h0>=66, h0 rho>=60, rho>=.60, Z1<=1.08.
+Here aa<.053. No high fraction is required. In PREFIX.txt B we have
+w<=.02, S/(m u)>=1. The leaking ratio is at most
+9.89(.02)/(11+60(.02)-9.87)<.09 and the nonleaking ratio at most
+9.89(.02)/(132(.60)(1-cos(.75))-pi^2)<.09. Use .09 and .91 throughout
+for the probability bounds with their occurrences in e0 and es. All
+other algebra in PREFIX.txt is unchanged, with the actual smaller h0
+in each comparison. In particular eps is computed again, the P5
+short test still suffices and the 3.1 joint energy coefficient is used.
+upper.py rechecks the full list by exact rational arithmetic. The
+least lower margins in millionths are 24111, 304991, 220395.
+
+3. Two nearby gaps cannot both be expensive
+--------------------------------------------
+
+This is a stand-alone centered variance argument. For a fixed draw let
+
+  R=Pv-lambda v,    E_P R=0,    E_P ||R||^2 <= 2 n E =: J,
+
+in ordinary Euclidean norm with physical marks. If on an event of
+probability p the conditional mean of R has squared norm at least q>0,
+then p<=J/(J+q). Indeed centering fixes the opposite conditional mean
+and the between-class variance alone costs p q/(1-p). The claim also
+excludes p=1.
+
+Apply this to preservation of BOTH ranks i and h, j=h-i in {1,2}.
+The intervening labels are permuted among themselves. With z the
+certified radius floor at h we have the following choices for q.
+
+* j=1. The label is fixed, so take z^2 |1-lambda|^2, using the chord
+  lower bound in PREFIX.txt.
+* j=2. All permutations on two labels are real symmetric. Their
+  conditional mean is Hermitian, so on this pair the residual norm
+  is at least |Im lambda| times the pair norm. Use
+  q=2 z^2 [(1-E) 2.7 (1-2/e)/d]^2. In fact dist(2 alpha,Z)>=(1-2/e)/d.
+  For b=(1-2/e)/d<=1/16, sin(pi b)>=2.7 b by the cubic estimate.
+
+Thus at least one of the two cuts has leakage probability >=q/(2(J+q)).
+By (1) at least one radial gap costs at most 2hE(J+q)/q. Bound the other
+by the larger of the two original individual caps. At distance two add
+the middle cap. Use these sums from the previously proved floor at i,
+also retaining the single-cap propagation and ensuring a decreasing
+list of floors. These are the only joint estimates in upper.cpp. They
+are independent of any hypothesis on the arrangement of hull marks.
+One can replace the intervening singleton or pair by any block on which
+the conditional mean is quantitatively separated from the eigenpair.
+A scalar numerical-range separation suffices by Cauchy. A spectral gap
+for each individual permutation alone would not justify this step.
+
+4. Why one computation covers a group of orders
+-----------------------------------------------
+
+At fixed d,e,M=d floor(n/d) take the largest eligible order N in the
+range. This is a common bound for a direct proof, not an assertion that
+smaller-order polygons equal the larger-order region. The tested chord
+polygons M and e are available at every order in the group. E, the
+angles, the integer rank distances and the initial vertex count use
+only d,e,M and the panel. H uses the worse N for the variation term.
+The physical entry tests use N^2 E and so give all the needed bounds at
+the actual n. In particular |1-lambda^2|/x>=3.8 n^2/80 is needed only
+with the actual n. The 12 local rows were proved uniformly for n>=160.
+The joint estimate uses J=2 N E as an upper bound.
+
+Now argue for the actual n. If the vertex count exceeds n we are done.
+Otherwise run exactly the same floors and inequalities until h=n.
+At EVERY visited rank, before paying a cap, the evaluator requires
+either the strict tilt condition or a valid physical row. Either one
+excludes a full prefix. Hence a successful computation through N proves
+the statement for every group member, with the contradiction at its
+own h=n. No full-prefix-only weakening enters a proper-rank calculation.
+
+5. Receipt and replay
+----------------------
+
+CPython 3.12.3, g++ 13.3.0, single process, assertions on.
+
+ g++ -std=c++17 -O2 -Wall -fsanitize=undefined -fno-sanitize-recover=all upper.cpp -o /tmp/pm-upper
+ python3 -I -S -B upper.py /tmp/pm-upper
+
+Source SHA256
+  5e9266ebf9fdffcde99a51e74d2e1323536cede21f6dd839db64bcc9bad60bbf upper.cpp
+  08662d33362c647aee224aca9bf7a336949a2ffb6e84451b73914006c90931bb upper.py
+
+625681 incidences, 21575 groups. Start with one closed panel per group.
+Each unaccepted leaf generates both closed halves. Counts by depth are
+
+  width       tested   split
+  1            21575   11599
+  1/2          23198    2281
+  1/4           4562     589
+  1/8           1178     137
+  1/16           274      45
+  1/32            90      21
+  1/64            42      12
+  1/128           24       0
+
+36259 accepted leaves, concatenated accepted-row SHA256
+d98945a26f51337b0e704d97c28fc42f7bb4eb59fd3d224c7bc723eed1a9e52d.
+
+An earlier attempt without the singleton comparison left twenty groups,
+all with e=d+1. An earlier pilot at 160 without the pair comparison
+left an obstruction at d=81,e=83. Those refusals were the motivation
+for using conditional means and both block lengths. The depth limit
+is a refusal guard. All groups actually terminated by depth seven.

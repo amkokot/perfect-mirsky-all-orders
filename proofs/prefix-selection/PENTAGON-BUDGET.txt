@@ -1,0 +1,89 @@
+A common shift budget for the two pentagons
+============================================
+
+Private ordinary PM proof candidate for checking. In the
+(5,9) chamber under the nine floors of EVEN-ODD-TIE, at
+any ambient order, a10>=z implies a11>x in thousandths.
+
+ z   580 585 590 595 600 605 610 615
+ x   170 185 195 210 225 235 245 260
+
+For instance on the remaining order-13 root 98, leaf 167,
+a12<=.155. At a10>=.600 we now have a11>.225 and hence
+a gap at rank 11 exceeding .070. This does not exclude
+the whole leaf. No new root is credited.
+
+Follow EVEN-ODD-TIE except for the following changes.
+
+1. Bound the mean square correction by a secant
+
+Put D0=1-(T^2+Tt+t^2)/6. The average of cos on the
+interval between t and t_i is at least D0, by integrating
+1-u^2/2 and using 0<=t_i<=T. Thus one may use
+
+       Y=sin^2(t) V / D0^2.
+
+Indeed sum (K-a_i sin t)^2/a_i <= sin^2(t) V by section 1
+of WEIGHTED-INTERPOLATION, before its last Lipschitz step.
+Its hypothesis holds even at z=.580 and sin t=.310.
+Use T<=.570 and B<.88z. Then |w|<1.46 for every internal
+edge of a preserving winner since cos(1.46)<.12. The
+absolute sum is below 2 pi by Cauchy and 1-cos w>=.4 w^2.
+The initial Taylor coefficient .30 remains valid since
+
+  1.46^2+2(1.46)(.57)+3(.57)^2 < 4.8.
+
+The same recursive test handles ordering, inversion,
+exterior prices and the other tie types.
+
+2. Share a limited supply of positive corrections
+
+Let f_i=asin(K/a_i)-asin K, so Pf=Pd. Write U for an
+upper bound on sum f_i. Each f_i is nonnegative, at most
+R, and at most R2 except at the single designated smallest
+radius (choose any in a tie). Use K0=mu sin t in place of
+K and the majorizing radius list of SHIFTED-STRIDE at the
+given sum. Indeed asin(K/a)-asin K is increasing in K,
+decreasing and convex in a. On a sum interval use the upper
+K0 and lower moving radius. This proves the total bound
+computed in budget1277.py.
+
+For the comparison from column i to its neighbor j, use
+q in [1,4) as checked explicitly. Use
+q as in EVEN-ODD-TIE, with denominator z if i is designated
+and .765 otherwise. This works since the right side of
+LOCAL-GRID (3) has radius at most one, and for negative
+offsets only the lower bound on the left radius is needed.
+The checked W<=.410 and (1+q)W<=1.240 suffice through
+three steps since 1.240<4b and 1.240+6b<pi. The four-step
+global comparison is checked separately.
+
+The shift cost is |(Pf)_i-q(Pf)_j|. The parities differ.
+If i is designated, then (Pf)_i>=0. A positive value of
+q(Pf)_j-(Pf)_i costs at most 4qR2/5. In the other direction
+multiply by five and bound by
+
+     4 f_i + q(U-f_i) <= 4R+q(U-R)_+,
+
+since q<4. One may also use the range bound 4(R+qR2).
+If i is ordinary use the range bound 4(qR+R2), or
+
+     4qR+(U-R)_+.
+
+Indeed for either sign of the difference the positive
+contributions have at most one coefficient of size 4q
+or 4 and four of size 1 or q respectively. The total is
+maximized by using the largest coefficient first up to R,
+then the next four up to R each. With u=min(U,R) and
+v=min(4R,U-u), we have 4u+qv<=4qu+v since v<=4u.
+This proves the stated upper bound after division by five.
+The proof also applies in reverse angular order.
+
+3. Reproduction
+
+  python3 -I -S -B budget1277.py
+
+Keep turn1263.py and turn1253.py beside it. Inverse sine
+uses the cubic lower sine on [0,.8] for inputs up to .69.
+The tests above passed for the eight columns. The
+remaining (5,9) ledger is still LEDGER-13.txt.

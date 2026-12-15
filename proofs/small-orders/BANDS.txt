@@ -1,0 +1,57 @@
+Five partial intervals at 21
+============================
+
+Private ordinary PM check. Uses the corrected prior 21 packet
+PARTIAL-ASSIGNMENT, including all its qualifications. No complete
+additional denominator pair. The parameter is t in PROOF section 1.
+
+Apply ANGULAR-BOX also when h>=16 and the last lower radius is
+between .005 and .60. endpoint first tries the full turn pi
+(with pi rounded down), then shorter turns for a proper block.
+The upper list is one throughout unless the last radius has
+been binned. In each bin cap earlier radii by adding certified
+gaps backwards and truncating at one. Where no gap bound is
+present reset the upper bound to one. Propagate lower bounds
+backwards by maxima. An inconsistent bin may be discarded.
+
+onward uses the same argument from h>=15 to propagate one more
+radius. In a bin [x,y] use the smallest available gap cap, either
+the one already known or any of the comparisons (2). The next
+radius is at least x minus that cap. At any stopping point all
+unvisited radii >=x give at least x minus the original cap.
+This explains both the while condition and the final truncation
+by 1 minus the original cap. If the returned bound only recovers
+the old floor no improvement is used. This works also after
+entering the small-radius fallback, with the successive gap
+bounds kept in order.
+
+turnBox uses section 4 with the lower polynomial through degree
+eight for 1-cos u (alternating tail for 0<=u<=pi), rounding
+the subtracted term u^4 (1-u^2 (1-u^2/56)/30)/24 up. It is
+safe to truncate a negative lower bound at zero. Slope choice
+is free below the indicated cap, and all losses are rounded
+down and budgets up. A crossing of a root ray inside a panel
+cannot occur at these heights, by Farey adjacency. All other
+tests are inherited from missing21.cpp.
+
+Run python3 -I -S -B angular2.py i 5 for i=0,...,4 with the
+paired C++ file. The terminal assertion on a nonempty residual
+is EXPECTED TO FAIL. Verify the preceding receipt lines against
+angular2-receipts.txt. Never interpret a nonempty list as a
+proof of the whole open interval. These are the counts and the
+union of closed panels still unpaid, with endpoints in 1/1024.
+
+ d  e   certified leaves    unresolved
+ 2 21         44             75..519
+11 12        190            450..520
+11 13        171            405..489
+11 14        131            404..464
+11 15         91            408..451
+
+The successful leaves include all t outside the respective
+closed interval. For each d=11 row this transfers unchanged
+down to order e inclusive by DESCENT, using only the polygons
+available on the padded witness. For d=2 this argument stays
+at order 21. Thus 627 certified leaves leave 701 elementary
+panels in five contiguous ranges. No inference about the
+measure of the eigenvalue set follows from these widths.
