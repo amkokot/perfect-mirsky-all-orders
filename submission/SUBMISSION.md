@@ -4,7 +4,7 @@
 
 Title — Perfect–Mirsky holds for every order N ≠ 5
 
-The PDF and pdfLaTeX source are in the manuscript directory. Replace the two placeholder names in the author command. Add or remove names as needed. The manuscript has no institutional affiliations.
+The PDF and pdfLaTeX source are in the manuscript directory. Replace the two placeholder names in the author command. Add or remove names as needed. The manuscript has no institutional affiliations. Replace the contact-email placeholder in the second author's footnote.
 
 The source archive is [hexagon-source.zip](hexagon-source.zip). It contains main.tex and figures/perfect-mirsky-geometry.pdf.
 
